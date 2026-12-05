@@ -35,14 +35,13 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-37.1'
 
-      - name: Set up Gradle 9.5.0
+      - name: Set up Gradle Wrapper and cache
         uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '9.5.0'
           cache-provider: basic
 
       - name: Run lint, unit tests and assemble debug APK
-        run: gradle --no-daemon --stacktrace :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+        run: ./gradlew --no-daemon --stacktrace :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
 
       - name: Upload debug APK
         if: success()

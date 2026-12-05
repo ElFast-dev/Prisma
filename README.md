@@ -42,6 +42,7 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 | Automatización | GitHub Actions |
 | JDK | 17 |
 | Android SDK | Compile 37.1 / Target 37 |
+| Gradle | Wrapper 9.5.0 con verificación SHA-256 |
 
 Las versiones están centralizadas en `gradle/libs.versions.toml`. La compatibilidad entre Android Gradle Plugin, Gradle, Kotlin y KSP se registra en [Decisiones técnicas](docs/DECISIONS.md).
 
@@ -70,8 +71,11 @@ Consulta [la especificación de Espectro](docs/SPECTRUM.md).
 .
 ├── app/                       # Aplicación Android
 ├── docs/                      # Definición, arquitectura y decisiones
-├── gradle/                    # Catálogo y configuración de Gradle
+├── gradle/
+│   └── wrapper/               # Gradle Wrapper y checksum
 ├── .github/workflows/         # Integración continua
+├── gradlew
+├── gradlew.bat
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── README.md
@@ -83,13 +87,21 @@ La primera implementación utiliza un módulo de aplicación con paquetes por fu
 
 Requisitos: Android Studio Quail 4 (2026.1.4) o posterior, JDK 17 y Android SDK Platform 37.1.
 
-La CI instala/actualiza la plataforma Android 37 y ejecuta con Gradle 9.5.0:
+El repositorio incluye Gradle Wrapper 9.5.0. El ZIP de Gradle se verifica con el SHA-256 publicado oficialmente antes de utilizarse.
+
+En macOS/Linux:
 
 ```bash
-gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+./gradlew :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
 ```
 
-Se añadirá el Gradle Wrapper cuando pueda generarse con una distribución oficial y verificarse contra el checksum publicado por Gradle. No se incorporará un JAR binario sin validar su procedencia.
+En Windows:
+
+```powershell
+.\gradlew.bat :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
+```
+
+La integración continua ejecuta las mismas tareas con el Wrapper y valida el JAR del Wrapper en cada ejecución.
 
 ## Configuración de TMDB
 
