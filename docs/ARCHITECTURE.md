@@ -2,7 +2,7 @@
 
 ## Principio general
 
-Prisma será una aplicación **offline-first / Local-First**. Room constituye la fuente de verdad para la información persistente que usa la interfaz. Las fuentes remotas son mecanismos de importación y actualización, no la base de lectura de las pantallas.
+Prisma es una aplicación **Local-First**. Room constituye la fuente de verdad para la información personal persistente. Las fuentes remotas son mecanismos de importación y actualización de catálogo, nunca la fuente de lectura de la biblioteca.
 
 ## Capas
 
@@ -12,50 +12,42 @@ Prisma será una aplicación **offline-first / Local-First**. Room constituye la
 - Pantallas organizadas por funcionalidad.
 - ViewModels para estado de pantalla y coordinación de casos de uso.
 - Sin llamadas HTTP ni acceso SQL desde composables.
+- Las pantallas observan flujos del repositorio local.
 
 ### Dominio
 
 - Entidades y reglas independientes del proveedor externo.
-- Casos de uso pequeños y verificables.
-- Reglas para cambiar estado, valorar, registrar visionados y mantener listas.
+- Tipos explícitos para medio (MOVIE, SERIES), estado (WATCHED, PLANNED) y filtros.
+- Validación de valoraciones personales enteras en el rango 1–10.
 - Interfaces de repositorio que no exponen Retrofit ni Room.
 
 ### Datos
 
-- Room / SQLite para catálogo persistido, biblioteca personal, visionados, listas y perfil derivado.
+- Room / SQLite para catálogo persistido, biblioteca personal y visionados.
 - DataStore para preferencias de interfaz y configuración no secreta.
 - Fuente TMDB aislada detrás de un cliente y repositorio de catálogo.
 - Mapeadores entre DTO remotos, entidades locales y modelos de dominio.
 - Caché de imágenes con política de almacenamiento controlada por la aplicación.
 
-### Espectro
-
-- Procesamiento local y determinista de señales personales.
-- Perfil de preferencias versionado.
-- Generación de características de catálogo.
-- Predicción, explicación y calibración separadas de la interfaz.
-- Evaluación mediante conjuntos de validación temporales o retrospectivos.
-
 ## Separación de catálogo e información personal
 
-No se debe almacenar la valoración dentro de la entidad que representa los metadatos de TMDB.
+No se guarda la valoración dentro de la entidad que representa los metadatos de TMDB.
 
-Modelo conceptual:
+El primer esquema Room (versión 1) establece:
 
-- `CatalogItem`: identidad externa, tipo, título, fechas, sinopsis, géneros y referencias de imágenes.
-- `PersonalLibraryEntry`: estado personal, puntuación, notas y fechas de alta/actualización.
-- `WatchEvent`: un evento por visionado, con fecha propia.
-- `UserList` y `UserListItem`: listas y pertenencia ordenada.
-- `SpectrumProfile`: versión, señales agregadas y fecha de cálculo.
-- `SpectrumPrediction`: obra, puntuación estimada, confianza, explicación y versión del modelo.
+- catalog_media: identidad interna, identificador TMDB opcional, tipo, título, sinopsis, referencias de imágenes, fecha y puntuación agregada remota.
+- library_entries: relación única entre un medio y la biblioteca personal, estado, valoración personal de 1 a 10, notas y marcas temporales.
+- watch_events: un evento por visionado, fecha propia, valoración opcional y notas. Una obra puede tener múltiples eventos.
 
-Las relaciones deben usar identificadores internos estables y conservar el identificador TMDB como referencia externa. El tipo de contenido también forma parte de la identidad remota para evitar colisiones entre películas y series.
+La identidad de catálogo se compone del identificador externo y el tipo de medio. Películas y series no colisionan aunque compartan un identificador numérico. Las fichas introducidas manualmente pueden existir sin identificador TMDB y recibirlo cuando se implemente la vinculación al catálogo.
+
+Las relaciones personales usan claves internas estables. Eliminar una entrada de la biblioteca elimina sus eventos por cascada; no modifica otras fichas de catálogo.
 
 ## Flujo de lectura
 
 1. La pantalla observa un Flow proveniente de un repositorio local.
-2. Room emite inmediatamente lo que ya existe.
-3. Si procede, un caso de uso solicita refresco remoto en segundo plano.
+2. Room emite lo que ya existe, sin esperar a la red.
+3. Si procede, un caso de uso solicita refresco remoto.
 4. La respuesta se valida y mapea.
 5. Se actualizan únicamente campos de catálogo.
 6. Room vuelve a emitir el estado actualizado.
@@ -66,15 +58,15 @@ La UI no debe bloquear esperando a TMDB para pintar la biblioteca.
 
 1. El usuario cambia un estado, valoración, fecha, lista o nota.
 2. El caso de uso valida la operación.
-3. La transacción local se confirma en Room.
-4. La interfaz refleja el nuevo estado.
-5. Espectro recibe un evento de aprendizaje después de persistir la operación.
+3. Una transacción local se confirma en Room.
+4. La interfaz observa el nuevo estado mediante Flow.
+5. Espectro recibirá señales de aprendizaje después de persistir la operación.
 
-Los fallos de red no afectan este flujo.
+La primera versión de Biblioteca permite añadir títulos manualmente, filtrar entre Todo/Vistas/Pendientes, cambiar estados, valorar de 1 a 10, registrar visionados repetidos y eliminar entradas. La entrada y su primer evento de visionado se escriben en una transacción. Mover una obra de Vista a Pendiente conserva los eventos anteriores.
 
 ## Sincronización y conflictos
 
-No se necesita sincronización entre dispositivos en la primera versión. Por tanto, no se introducirá un modelo de conflictos distribuido ni un servidor propio. Si en el futuro se añade sincronización, habrá que definir identidad, cifrado, resolución de conflictos y recuperación antes de implementarla.
+No se necesita sincronización entre dispositivos en la primera versión. No se introduce un modelo de conflictos distribuido ni un servidor propio. Si en el futuro se añade sincronización, habrá que definir identidad, cifrado, resolución de conflictos y recuperación antes de implementarla.
 
 ## Caché
 
@@ -92,6 +84,10 @@ No se necesita sincronización entre dispositivos en la primera versión. Por ta
 - La UI permite reemplazar y eliminar la credencial.
 - La app debe explicar que la protección local no evita que un dispositivo comprometido o con depuración avanzada revele secretos que el propio usuario introdujo.
 
+## Migraciones
+
+Room está en la versión de esquema 1. Antes de distribuir una versión pública a usuarios se debe activar la exportación de esquemas, guardar los JSON generados en control de versiones y añadir pruebas de migración entre versiones. No se deben usar migraciones destructivas para datos personales reales.
+
 ## Escala modular
 
-La primera implementación usa un solo módulo Gradle (`:app`) con paquetes por responsabilidad. Se extraerán módulos únicamente cuando existan límites estables y beneficios medibles en aislamiento, compilación o pruebas.
+La primera implementación usa un solo módulo Gradle (:app) con paquetes por responsabilidad. Se extraerán módulos únicamente cuando existan límites estables y beneficios medibles en aislamiento, compilación o pruebas.
