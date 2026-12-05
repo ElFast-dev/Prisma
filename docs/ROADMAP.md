@@ -34,8 +34,10 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - [x] Estados Pendiente y Vista.
 - [x] Valoraciones enteras de 1 a 10.
 - [x] Eventos de visionado repetido.
+- [x] CI con pruebas instrumentadas de Room en emulador.
+- [ ] Esquema JSON de Room exportado y guardado en Git.
+- [ ] Migraciones Room verificadas con datos existentes.
 - [ ] Búsqueda y selección TMDB desde Descubrir.
-- [ ] Migraciones Room exportadas y verificadas.
 - [ ] Listas personales y orden manual.
 - [ ] Exportación e importación de respaldo.
 
@@ -82,4 +84,4 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 
 ## Prioridad actual
 
-M2. Validar el esquema, los flujos de escritura y lectura, y la persistencia offline antes de conectar el catálogo TMDB.
+M2. Guardar los esquemas Room versionados y probar sus migraciones antes de ampliar el catálogo TMDB.

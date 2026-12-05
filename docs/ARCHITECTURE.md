@@ -84,9 +84,11 @@ No se necesita sincronización entre dispositivos en la primera versión. No se 
 - La UI permite reemplazar y eliminar la credencial.
 - La app debe explicar que la protección local no evita que un dispositivo comprometido o con depuración avanzada revele secretos que el propio usuario introdujo.
 
-## Migraciones
+## Esquemas y migraciones
 
-Room está en la versión de esquema 1. Antes de distribuir una versión pública a usuarios se debe activar la exportación de esquemas, guardar los JSON generados en control de versiones y añadir pruebas de migración entre versiones. No se deben usar migraciones destructivas para datos personales reales.
+Room exporta los esquemas JSON con el Room Gradle Plugin. Estos archivos se conservan en control de versiones y se añaden como assets de androidTest para que las pruebas de migración futuras puedan reconstruir la estructura anterior.
+
+El esquema inicial es la versión 1. Antes de cambiar tablas, índices, relaciones o columnas se debe revisar el JSON anterior, definir una migración incremental y probar que los datos personales sobreviven. No se deben usar migraciones destructivas para datos personales reales.
 
 ## Escala modular
 

@@ -16,7 +16,7 @@ import dev.elfast.prisma.data.local.entity.WatchEventEntity
         WatchEventEntity::class,
     ],
     version = 1,
-    exportSchema = false,
+    exportSchema = true,
 )
 @TypeConverters(PrismaConverters::class)
 abstract class PrismaDatabase : RoomDatabase() {

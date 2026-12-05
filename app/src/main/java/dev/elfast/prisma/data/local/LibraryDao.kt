@@ -58,6 +58,9 @@ interface LibraryDao {
     @Query("DELETE FROM library_entries WHERE id = :entryId")
     suspend fun deleteEntry(entryId: Long)
 
+    @Query("SELECT COUNT(*) FROM watch_events WHERE libraryEntryId = :entryId")
+    suspend fun countWatchEvents(entryId: Long): Int
+
     @Transaction
     suspend fun addToLibrary(
         media: MediaEntity,
