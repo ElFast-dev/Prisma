@@ -44,10 +44,12 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - [x] Pruebas instrumentadas de guardar, leer, reemplazar y borrar credenciales.
 - [x] Cliente HTTP inicial con OkHttp, autenticación y errores sanitizados.
 - [x] Métodos del cliente para búsqueda de películas y series.
-- [ ] Conectar búsqueda y resultados de catálogo a Room y Descubrir.
+- [x] Conectar búsqueda y resultados de catálogo a Room y Descubrir.
 - [x] Configuración de imágenes, pósteres y fondos en el cliente.
 - [ ] Detalles, créditos, géneros y filtros.
-- [ ] Caché persistente y gestión de errores / límites.
+- [x] Caché persistente inicial del catálogo y caché de imágenes en disco.
+- [x] Estados de carga, resultados vacíos, credenciales ausentes y conectividad.
+- [ ] Política de actualización avanzada, paginación y limpieza de caché.
 
 **Aceptación:** descubrimiento conectado y caché útil, sin hacer que la biblioteca dependa de la disponibilidad del servicio.
 

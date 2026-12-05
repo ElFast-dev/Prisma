@@ -41,7 +41,13 @@ data class TmdbImageConfiguration(
         supportedSizes: List<String>,
         preferredSize: String,
     ): String? {
-        if (!path.startsWith("/") || path.contains("..") || path.contains("?")) return null
+        val relativePath = path.removePrefix("/")
+        val validPath = path.startsWith("/") &&
+            relativePath.isNotBlank() &&
+            !path.contains("//") &&
+            path.split('/').none { it.isBlank() || it == "." || it == ".." } &&
+            path.all { it.isLetterOrDigit() || it in "/._-" }
+        if (!validPath) return null
         val size = when {
             preferredSize in supportedSizes -> preferredSize
             "original" in supportedSizes -> "original"

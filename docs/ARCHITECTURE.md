@@ -83,7 +83,11 @@ Los endpoints iniciales son búsqueda y popular de películas y series, además 
 
 El cliente distingue credenciales ausentes o rechazadas, límite HTTP 429 (incluyendo `Retry-After` cuando existe), errores HTTP, indisponibilidad temporal y fallos de conexión. No reintenta indefinidamente ni bloquea la lectura local. Las redirecciones HTTP están desactivadas para no arrastrar credenciales a otros hosts.
 
-Las rutas de imagen se construyen con el `secure_base_url` y los tamaños devueltos por `/configuration`, junto con `poster_path` o `backdrop_path` obtenidos de TMDB. La capa HTTP no escribe directamente en las entidades personales. La integración con Room y la cuadrícula de Descubrir se desarrollan por separado.
+Las rutas de imagen se construyen con el `secure_base_url` y los tamaños devueltos por `/configuration`, junto con `poster_path` o `backdrop_path` obtenidos de TMDB. La configuración pública de imágenes se conserva localmente y se renueva cada 30 días. La caché de carteles de Coil utiliza memoria y disco, con un límite de almacenamiento para no consumir el espacio del dispositivo sin control.
+
+Los resultados de búsqueda y las listas populares se almacenan en `catalog_media`. El DAO actualiza cada ficha usando su clave primaria interna estable: no utiliza inserciones con conflicto `REPLACE`, ya que reemplazar una fila padre con claves foráneas `ON DELETE CASCADE` podría eliminar entradas personales e historial. Las valoraciones, estados y eventos de visionado no se actualizan desde TMDB.
+
+Al añadir desde Descubrir, una transacción comprueba primero si ya existe una entrada personal. Si existe, la operación no altera su estado, nota ni eventos; si no existe, crea la entrada y, para el estado Vista, el primer evento de visionado. La cuadrícula muestra únicamente carteles; al seleccionar una obra, la ficha permite añadirla como pendiente o vista.
 
 ## Sincronización y conflictos
 

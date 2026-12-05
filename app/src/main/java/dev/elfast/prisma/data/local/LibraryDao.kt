@@ -61,6 +61,88 @@ interface LibraryDao {
     @Query("SELECT COUNT(*) FROM watch_events WHERE libraryEntryId = :entryId")
     suspend fun countWatchEvents(entryId: Long): Int
 
+
+    @Query(
+        """
+        SELECT * FROM catalog_media
+        WHERE mediaType = :mediaType
+          AND (
+            :query IS NULL
+            OR LOWER(title) LIKE '%' || LOWER(:query) || '%'
+            OR LOWER(COALESCE(originalTitle, '')) LIKE '%' || LOWER(:query) || '%'
+          )
+        ORDER BY updatedAt DESC, id ASC
+        """,
+    )
+    fun observeCatalog(mediaType: MediaType, query: String?): Flow<List<MediaEntity>>
+
+    /**
+     * Updates catalog rows in place. Never uses REPLACE: catalog_media is the
+     * parent of library_entries, whose FK uses ON DELETE CASCADE.
+     */
+    @Transaction
+    suspend fun cacheCatalogMedia(items: List<MediaEntity>) {
+        items.forEach { incoming ->
+            val tmdbId = incoming.tmdbId ?: return@forEach
+            val existing = findMediaByTmdbId(tmdbId, incoming.mediaType)
+            if (existing == null) {
+                insertMedia(incoming.copy(id = 0))
+            } else {
+                updateMedia(incoming.copy(id = existing.id))
+            }
+        }
+    }
+
+    /**
+     * Adds a catalog title only if it is not already in the personal library.
+     * Existing personal status, rating, notes and watch history are untouched.
+     */
+    @Transaction
+    suspend fun addCatalogToLibraryIfMissing(
+        media: MediaEntity,
+        status: LibraryStatus,
+        now: Long,
+    ): Boolean {
+        val tmdbId = requireNotNull(media.tmdbId) {
+            "El título debe tener un identificador TMDB."
+        }
+        require(tmdbId > 0L) { "El identificador TMDB debe ser positivo." }
+
+        val existingMedia = findMediaByTmdbId(tmdbId, media.mediaType)
+        val mediaId = if (existingMedia == null) {
+            insertMedia(media.copy(id = 0, updatedAt = now))
+        } else {
+            updateMedia(media.copy(id = existingMedia.id, updatedAt = now))
+            existingMedia.id
+        }
+
+        if (findEntryByMediaId(mediaId) != null) return false
+
+        val entryId = insertEntry(
+            LibraryEntryEntity(
+                mediaId = mediaId,
+                status = status,
+                personalRating = null,
+                notes = null,
+                addedAt = now,
+                updatedAt = now,
+                lastWatchedAt = if (status == LibraryStatus.WATCHED) now else null,
+            ),
+        )
+
+        if (status == LibraryStatus.WATCHED) {
+            insertWatchEvent(
+                WatchEventEntity(
+                    libraryEntryId = entryId,
+                    watchedAt = now,
+                    rating = null,
+                    notes = null,
+                ),
+            )
+        }
+        return true
+    }
+
     @Transaction
     suspend fun addToLibrary(
         media: MediaEntity,
