@@ -45,7 +45,7 @@ data class TmdbImageConfiguration(
         val validPath = path.startsWith("/") &&
             relativePath.isNotBlank() &&
             !path.contains("//") &&
-            path.split('/').none { it.isBlank() || it == "." || it == ".." } &&
+            relativePath.split('/').none { it.isBlank() || it == "." || it == ".." } &&
             path.all { it.isLetterOrDigit() || it in "/._-" }
         if (!validPath) return null
         val size = when {
