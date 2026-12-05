@@ -45,7 +45,12 @@ jobs:
         run: ./gradlew --no-daemon --stacktrace :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
 
       - name: Verify Room schema snapshots are up to date
-        run: git diff --exit-code -- app/schemas
+        run: |
+          git status --short -- app/schemas
+          test -z "$(git status --porcelain -- app/schemas)" || {
+            echo "Committed Room schema snapshots do not match the generated database schema."
+            exit 1
+          }
 
       - name: Enable KVM for the Android emulator
         run: |
