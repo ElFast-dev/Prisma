@@ -34,12 +34,14 @@ class RoomSchemaTest {
                     entity.getString("createSql").replace("\${TABLE_NAME}", tableName),
                 )
 
-                val indices = entity.optJSONArray("indices") ?: continue
-                for (indexPosition in 0 until indices.length()) {
-                    val indexBundle = indices.getJSONObject(indexPosition)
-                    val createSql = indexBundle.optString("createSql")
-                    if (createSql.isNotBlank()) {
-                        database.execSQL(createSql.replace("\${TABLE_NAME}", tableName))
+                val indices = entity.optJSONArray("indices")
+                if (indices != null) {
+                    for (indexPosition in 0 until indices.length()) {
+                        val indexBundle = indices.getJSONObject(indexPosition)
+                        val createSql = indexBundle.optString("createSql")
+                        if (createSql.isNotBlank()) {
+                            database.execSQL(createSql.replace("\${TABLE_NAME}", tableName))
+                        }
                     }
                 }
             }
@@ -70,6 +72,15 @@ class RoomSchemaTest {
                 "watch_events",
                 setOf("libraryEntryId", "watchedAt", "rating", "notes"),
             )
+            assertHasIndices(
+                database,
+                setOf(
+                    "index_catalog_media_tmdbId_mediaType",
+                    "index_library_entries_mediaId",
+                    "index_library_entries_status_updatedAt",
+                    "index_watch_events_libraryEntryId_watchedAt",
+                ),
+            )
             assertCascadeForeignKey(database, "library_entries", "catalog_media")
             assertCascadeForeignKey(database, "watch_events", "library_entries")
         } finally {
@@ -80,7 +91,8 @@ class RoomSchemaTest {
     private fun readTableNames(database: SQLiteDatabase): Set<String> {
         val names = mutableSetOf<String>()
         database.rawQuery(
-            "SELECT name FROM sqlite_master WHERE type = 'table'",
+            "SELECT name FROM sqlite_master " +
+                "WHERE type = 'table' AND name != 'sqlite_sequence'",
             null,
         ).use { cursor ->
             while (cursor.moveToNext()) {
@@ -105,6 +117,25 @@ class RoomSchemaTest {
         assertTrue(
             "$tableName is missing columns: ${expectedColumns - actualColumns}",
             actualColumns.containsAll(expectedColumns),
+        )
+    }
+
+    private fun assertHasIndices(
+        database: SQLiteDatabase,
+        expectedIndices: Set<String>,
+    ) {
+        val actualIndices = mutableSetOf<String>()
+        database.rawQuery(
+            "SELECT name FROM sqlite_master WHERE type = 'index'",
+            null,
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                actualIndices += cursor.getString(0)
+            }
+        }
+        assertTrue(
+            "SQLite snapshot is missing indices: ${expectedIndices - actualIndices}",
+            actualIndices.containsAll(expectedIndices),
         )
     }
 
