@@ -6,9 +6,9 @@ Este documento registra decisiones que afectan a la arquitectura o al mantenimie
 
 **Estado:** aceptada.
 
-**Decisión:** Kotlin y Jetpack Compose como tecnologías principales de Android.
+**Decisión:** Kotlin integrado en Android Gradle Plugin y Jetpack Compose como tecnologías principales de Android.
 
-**Motivo:** la plataforma objetivo es Android y la experiencia requiere integración nativa, UI declarativa y mantenimiento directo en el ecosistema oficial.
+**Motivo:** la plataforma objetivo es Android. AGP 9 incorpora Kotlin integrado; aplicar además el antiguo plugin `org.jetbrains.kotlin.android` provoca una configuración duplicada. El plugin de Compose se mantiene para el compilador de Compose.
 
 ## ADR-002 — Local-First
 
@@ -26,19 +26,19 @@ Este documento registra decisiones que afectan a la arquitectura o al mantenimie
 
 **Motivo:** reduce configuración y fricción inicial; permite extraer módulos cuando los límites de dominio sean estables.
 
-## ADR-004 — Versiones de construcción iniciales
+## ADR-004 — Versiones de construcción
 
 **Estado:** aceptada para el arranque; revisar en actualizaciones coordinadas.
 
 | Componente | Versión |
 | --- | --- |
-| Android Gradle Plugin | 8.13.0 |
-| Gradle | 8.13 |
-| Kotlin | 2.4.21 |
+| Android Gradle Plugin | 9.3.1 |
+| Gradle | 9.5.0 |
+| Kotlin Gradle Plugin alineado por Compose | 2.4.21 |
 | Kotlin Compose Compiler plugin | 2.4.21 |
-| KSP | 2.3.14 |
+| KSP | 2.3.15 |
 | Java | 17 |
-| Compile / Target SDK | 36 |
+| Compile / Target SDK | 37 |
 | Compose BOM | 2026.11.01 |
 | Activity Compose | 1.13.0 |
 | Lifecycle | 2.11.1 |
@@ -46,7 +46,7 @@ Este documento registra decisiones que afectan a la arquitectura o al mantenimie
 | Room | 2.8.5 |
 | DataStore | 1.3.0 |
 
-**Motivo:** las versiones se seleccionaron con las matrices de compatibilidad de Kotlin, Android Gradle Plugin y KSP. No se intenta usar la última versión de cada componente si la combinación no está plenamente soportada.
+**Motivo:** las dependencias AndroidX resueltas en la primera CI requieren API 37 y una versión de AGP que lo soporte. AGP 9.3.1 trabaja con Gradle 9.5.0; Kotlin 2.4.21 declara compatibilidad completa con AGP hasta 9.3.1 y Gradle hasta 9.7.0. KSP 2.3.15 requiere como mínimo Gradle 8.13 y KGP 2.2.10.
 
 **Política:** Dependabot propone actualizaciones; CI debe validarlas. Las actualizaciones de AGP, Gradle, Kotlin, KSP y Compose se revisan como conjunto.
 
@@ -88,4 +88,4 @@ Este documento registra decisiones que afectan a la arquitectura o al mantenimie
 
 **Decisión:** no se añade una licencia hasta que el propietario seleccione expresamente sus condiciones de reutilización y redistribución.
 
-**Motivo:** un repositorio público no equivale a una licencia abierta. La licencia no se debe inferir de que las descargas sean gratuitas.
+**Motivo:** un repositorio público no equivale a una licencia abierta.

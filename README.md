@@ -6,33 +6,33 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 
 ## Estado
 
-**Etapa actual: fundamentos del proyecto.** El repositorio se está preparando; la aplicación todavía no está publicada ni se considera funcional como producto.
+**Etapa actual: fundamentos del proyecto.** El repositorio ya contiene una estructura Android inicial, documentación, navegación conceptual y CI. La aplicación todavía no está publicada ni se considera un producto funcional completo.
 
 ## Objetivos del producto
 
 - Mantener una biblioteca personal de películas y series.
 - Gestionar estados como **Pendiente** y **Vista**, con valoraciones personales de 1 a 10.
 - Registrar visionados individuales, incluyendo revisiones de una misma obra.
-- Descubrir películas y series a través de un catálogo visual.
+- Descubrir obras mediante un catálogo visual.
 - Construir un perfil cinematográfico personal.
 - Utilizar **Espectro**, un motor local de preferencias, recomendaciones y predicción de valoraciones.
-- Seguir siendo útil sin conexión a Internet para todas las funciones basadas en datos locales.
+- Seguir siendo útil sin conexión para las funciones basadas en datos locales.
 
 ## Principios no negociables
 
 1. **Local-First:** la base de datos del dispositivo es la fuente de verdad de los datos personales.
-2. **Privacidad:** las valoraciones, listas, historial y perfil de gustos no necesitan una cuenta ni un servidor propio.
+2. **Privacidad:** valoraciones, listas, historial y perfil de gustos no necesitan una cuenta ni un servidor propio.
 3. **Resiliencia:** TMDB es una fuente externa de catálogo, no una dependencia para consultar la biblioteca guardada.
 4. **Transparencia:** Espectro debe distinguir predicciones, confianza e incertidumbre; no debe fingir precisión.
 5. **Mantenibilidad:** arquitectura proporcional, límites claros entre capas y dependencias justificadas.
-6. **Calidad verificable:** no se declarará una función terminada hasta comprobar sus criterios de aceptación.
+6. **Calidad verificable:** una función no se declara terminada hasta comprobar sus criterios de aceptación.
 
-## Plataforma y tecnologías previstas
+## Plataforma y tecnologías
 
 | Área | Elección |
 | --- | --- |
 | Plataforma | Android nativo |
-| Lenguaje | Kotlin |
+| Lenguaje | Kotlin integrado en AGP |
 | UI | Jetpack Compose + Material 3 |
 | Persistencia principal | Room / SQLite |
 | Preferencias | DataStore |
@@ -40,36 +40,29 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 | Catálogo externo | TMDB API |
 | Distribución | APK mediante GitHub Releases |
 | Automatización | GitHub Actions |
-| Java de compilación | 17 |
+| JDK | 17 |
+| Android SDK | Compile / Target 37 |
 
-Las versiones exactas están centralizadas en `gradle/libs.versions.toml`. La compatibilidad entre el Android Gradle Plugin, Kotlin, Gradle y KSP se documenta en [Decisiones técnicas](docs/DECISIONS.md).
+Las versiones están centralizadas en `gradle/libs.versions.toml`. La compatibilidad entre Android Gradle Plugin, Gradle, Kotlin y KSP se registra en [Decisiones técnicas](docs/DECISIONS.md).
 
 ## Local-First: regla arquitectónica
 
-La aplicación debe seguir este flujo:
-
-- La UI lee datos desde repositorios locales.
-- Room conserva la biblioteca, estados, puntuaciones, listas y eventos de visionado.
-- Las respuestas de TMDB se convierten en datos de catálogo y se guardan localmente.
+- La UI lee desde repositorios locales.
+- Room conserva biblioteca, estados, puntuaciones, listas y eventos de visionado.
+- Las respuestas de TMDB se validan, mapean y almacenan localmente.
 - Las operaciones personales se confirman primero en local.
-- La red actualiza el catálogo cuando está disponible; nunca bloquea la lectura de la biblioteca.
-- Las credenciales TMDB se introducen en Ajustes y no se guardan en el código, recursos, repositorio ni configuración de CI.
+- La red actualiza el catálogo cuando está disponible; no bloquea la biblioteca.
+- Las credenciales TMDB se introducen en Ajustes y no se guardan en código, recursos, repositorio o CI.
 
-Consulta [la arquitectura](docs/ARCHITECTURE.md) para conocer las responsabilidades y límites previstos.
+Consulta [la arquitectura](docs/ARCHITECTURE.md).
 
 ## Espectro
 
-Espectro no es un recomendador de popularidad. Su objetivo es modelar las preferencias individuales y estimar cómo podría valorar el usuario una obra que todavía no ha visto.
+Espectro modela preferencias individuales y estima cómo podría valorar el usuario una obra no valorada.
 
-La primera versión se desarrollará de forma incremental:
+La primera versión será incremental y explicable: perfil de preferencias, afinidad por atributos, similitud entre obras, predictor ligero y evaluación retrospectiva. Los títulos pendientes no se tratarán como gustos positivos o negativos; las valoraciones reales serán la señal principal.
 
-1. Perfil de preferencias interpretable.
-2. Señales derivadas de metadatos y valoraciones explícitas.
-3. Similitud entre obras y afinidad por atributos.
-4. Predicción de puntuación con calibración y confianza.
-5. Evaluación retrospectiva con datos no usados durante el ajuste.
-
-Los títulos pendientes no se tratarán como gustos positivos o negativos. Las valoraciones reales serán la señal de aprendizaje principal. Más detalles: [Espectro](docs/SPECTRUM.md).
+Consulta [la especificación de Espectro](docs/SPECTRUM.md).
 
 ## Estructura del repositorio
 
@@ -84,33 +77,33 @@ Los títulos pendientes no se tratarán como gustos positivos o negativos. Las v
 └── README.md
 ```
 
-La implementación empezará con un módulo de aplicación. Los paquetes internos separarán navegación, funcionalidades, datos, diseño y Espectro. La extracción a módulos Gradle se hará cuando aporte aislamiento, reutilización o una mejora medible.
+La primera implementación utiliza un módulo de aplicación con paquetes por funcionalidad y responsabilidad. Los módulos Gradle se extraerán cuando aporten aislamiento, reutilización o beneficios medibles.
 
 ## Construcción
 
-Requisitos previstos: Android Studio compatible con AGP 8.13, JDK 17 y Android SDK 36.
+Requisitos: Android Studio compatible con AGP 9.3.1, JDK 17 y Android SDK Platform 37.
 
-En esta primera configuración, la integración continua provisiona Gradle 8.13 mediante GitHub Actions. El Gradle Wrapper se incorporará cuando pueda generarse y verificarse con una distribución oficial; no se añadirá un JAR binario sin comprobar su integridad.
-
-Comandos de CI:
+La CI instala Gradle 9.5.0 y ejecuta:
 
 ```bash
 gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
 ```
 
+Se añadirá el Gradle Wrapper cuando pueda generarse con una distribución oficial y verificarse contra el checksum publicado por Gradle. No se incorporará un JAR binario sin validar su procedencia.
+
 ## Configuración de TMDB
 
-Cada instalación utilizará las credenciales propias del usuario, introducidas en Ajustes. Nunca se deben añadir claves reales a `.env`, `local.properties`, archivos de Gradle, recursos, ejemplos o commits.
+Cada instalación utiliza la credencial propia del usuario, introducida desde Ajustes. Nunca añadas claves reales a `.env`, `local.properties`, archivos de Gradle, recursos, ejemplos o commits.
 
-La política particular de uso de TMDB comunicada al propietario del proyecto se conservará como documentación privada fuera de este repositorio público. Los términos y credenciales no se inferirán a partir de este README.
+La comunicación particular de autorización de TMDB facilitada al propietario del proyecto es privada y no se replica en este repositorio público. Los términos y credenciales no se infieren a partir de este README.
 
 Documentación oficial: [Autenticación de aplicación de TMDB](https://developer.themoviedb.org/docs/authentication-application).
 
 ## Distribución
 
-Las versiones instalables se publicarán gratuitamente en [GitHub Releases](https://github.com/ElFast-dev/Prisma/releases). La publicación se hará después de verificar el build, los artefactos y las notas de versión.
+Las versiones instalables se publicarán gratuitamente en [GitHub Releases](https://github.com/ElFast-dev/Prisma/releases), después de verificar el build, los artefactos y las notas de versión.
 
-## Documentación del proyecto
+## Documentación
 
 - [Resumen y alcance](docs/PROJECT_BRIEF.md)
 - [Arquitectura](docs/ARCHITECTURE.md)
