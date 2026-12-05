@@ -159,6 +159,7 @@ class LibraryDaoTest {
 
         assertTrue(dao.observeLibrary(null).first().isEmpty())
         assertNull(dao.findEntryById(entryId))
+        assertEquals(0, dao.countWatchEvents(entryId))
     }
 
     private fun media(tmdbId: Long, type: MediaType) = MediaEntity(
