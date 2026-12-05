@@ -10,9 +10,7 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - Identidad de aplicación, tema y navegación de tres destinos.
 - Documentación de alcance, arquitectura, seguridad y Espectro.
 - Gradle Wrapper verificado.
-- Integración continua para build, lint y pruebas unitarias.
-
-**Aceptación:** CI compila el APK debug, ejecuta lint y pruebas; la navegación principal existe y el repositorio no contiene credenciales.
+- Integración continua para build, lint y pruebas unitarias e instrumentadas.
 
 ## M1 — Sistema visual y experiencia de navegación
 
@@ -23,31 +21,30 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - Componentes reutilizables de búsqueda, filtros, carátulas, tarjetas y estados vacíos.
 - Adaptación a diferentes densidades, tamaños y orientación compatible.
 
-**Aceptación:** flujos principales navegables, consistencia visual, accesibilidad básica y estados vacíos claros.
-
 ## M2 — Datos locales y biblioteca
 
-**Estado:** primera implementación en desarrollo.
+**Estado:** primera implementación integrada.
 
-- [x] Esquema Room inicial con catálogo, entrada personal y eventos de visionado.
+- [x] Esquema Room v1 con catálogo, entrada personal y eventos de visionado.
 - [x] Separación de metadatos y datos personales.
 - [x] Estados Pendiente y Vista.
 - [x] Valoraciones enteras de 1 a 10.
 - [x] Eventos de visionado repetido.
+- [x] Pruebas instrumentadas de persistencia y estructura SQL.
+- [ ] Migraciones Room con datos reales entre versiones.
 - [ ] Búsqueda y selección TMDB desde Descubrir.
-- [ ] Migraciones Room exportadas y verificadas.
 - [ ] Listas personales y orden manual.
 - [ ] Exportación e importación de respaldo.
 
-**Aceptación:** todas las operaciones de biblioteca persisten offline y sobreviven a reinicios y migraciones verificadas.
-
 ## M3 — TMDB
 
-- Ajustes para credencial individual.
-- Cliente HTTP y autenticación.
-- Búsqueda de películas y series.
-- Detalles, créditos, géneros, imágenes y filtros.
-- Caché persistente y gestión de fallos / límites.
+- [x] Pantalla Ajustes para API Key v3 o API Read Access Token.
+- [x] Almacenamiento cifrado local con AES-GCM y Android Keystore.
+- [x] Pruebas instrumentadas de guardar, leer, reemplazar y borrar credenciales.
+- [ ] Cliente HTTP y validación de credencial.
+- [ ] Búsqueda de películas y series.
+- [ ] Detalles, créditos, géneros, imágenes y filtros.
+- [ ] Caché persistente y gestión de errores / límites.
 
 **Aceptación:** descubrimiento conectado y caché útil, sin hacer que la biblioteca dependa de la disponibilidad del servicio.
 
@@ -68,8 +65,6 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - Accesibilidad, rendimiento, pruebas de persistencia y restauración.
 - Pulido visual y estados de error.
 
-**Aceptación:** experiencia coherente y comprobada en dispositivos o emuladores representativos.
-
 ## M6 — Distribución
 
 - Configuración de firma sin secretos en Git.
@@ -78,8 +73,6 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - Notas de versión, APK y suma SHA-256.
 - Procedimiento de instalación y actualización.
 
-**Aceptación:** una versión instalable se publica tras completar validaciones, con artefactos verificables y sin claves de firma expuestas.
-
 ## Prioridad actual
 
-M2. Validar el esquema, los flujos de escritura y lectura, y la persistencia offline antes de conectar el catálogo TMDB.
+Cerrar las pruebas del almacenamiento seguro y el flujo de Ajustes; después conectar el cliente TMDB y la búsqueda a la base de datos local.

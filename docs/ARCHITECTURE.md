@@ -19,21 +19,22 @@ Prisma es una aplicación **Local-First**. Room constituye la fuente de verdad p
 - Entidades y reglas independientes del proveedor externo.
 - Tipos explícitos para medio (MOVIE, SERIES), estado (WATCHED, PLANNED) y filtros.
 - Validación de valoraciones personales enteras en el rango 1–10.
-- Interfaces de repositorio que no exponen Retrofit ni Room.
+- Interfaces de repositorio que no exponen clientes HTTP ni Room.
 
 ### Datos
 
 - Room / SQLite para catálogo persistido, biblioteca personal y visionados.
-- DataStore para preferencias de interfaz y configuración no secreta.
-- Fuente TMDB aislada detrás de un cliente y repositorio de catálogo.
+- DataStore para preferencias de interfaz no sensibles.
+- Android Keystore + AES-GCM para secretos locales como la credencial TMDB.
+- Cliente TMDB aislado detrás de un repositorio de catálogo.
 - Mapeadores entre DTO remotos, entidades locales y modelos de dominio.
-- Caché de imágenes con política de almacenamiento controlada por la aplicación.
+- Caché de imágenes persistente para carteles y fondos.
 
 ## Separación de catálogo e información personal
 
 No se guarda la valoración dentro de la entidad que representa los metadatos de TMDB.
 
-El primer esquema Room (versión 1) establece:
+El esquema Room v1 establece:
 
 - catalog_media: identidad interna, identificador TMDB opcional, tipo, título, sinopsis, referencias de imágenes, fecha y puntuación agregada remota.
 - library_entries: relación única entre un medio y la biblioteca personal, estado, valoración personal de 1 a 10, notas y marcas temporales.
@@ -62,7 +63,17 @@ La UI no debe bloquear esperando a TMDB para pintar la biblioteca.
 4. La interfaz observa el nuevo estado mediante Flow.
 5. Espectro recibirá señales de aprendizaje después de persistir la operación.
 
-La primera versión de Biblioteca permite añadir títulos manualmente, filtrar entre Todo/Vistas/Pendientes, cambiar estados, valorar de 1 a 10, registrar visionados repetidos y eliminar entradas. La entrada y su primer evento de visionado se escriben en una transacción. Mover una obra de Vista a Pendiente conserva los eventos anteriores.
+La Biblioteca permite añadir títulos manualmente, filtrar entre Todo/Vistas/Pendientes, cambiar estados, valorar de 1 a 10, registrar visionados repetidos y eliminar entradas. La entrada y su primer evento de visionado se escriben en una transacción. Mover una obra de Vista a Pendiente conserva los eventos anteriores.
+
+## Credenciales de TMDB
+
+La pantalla Ajustes permite guardar una API Key v3 o un API Read Access Token. Se recomienda el token Bearer porque TMDB lo admite en las API v3 y v4.
+
+El secreto se guarda como ciphertext AES-GCM en preferencias privadas. La clave AES de 256 bits se genera y conserva en Android Keystore; el archivo de preferencias solo contiene el IV y el texto cifrado en Base64. Se utiliza AAD fija para vincular el ciphertext al propósito de la credencial. No se escribe el secreto en logs, BuildConfig, recursos ni archivos del repositorio.
+
+La pantalla no vuelve a leer el secreto para mostrarlo: solo presenta el tipo de credencial configurada. El usuario puede reemplazarlo o eliminarlo. La protección del Keystore reduce la exposición en reposo, pero no evita que un dispositivo comprometido o una app ejecutándose bajo depuración avanzada inspeccione secretos durante su uso.
+
+La API Key v3 necesita viajar como parámetro de autenticación en la URL; el cliente HTTP deberá desactivar los logs de URL/cabeceras y sanear mensajes de error. El token Bearer se enviará en Authorization y es el método recomendado.
 
 ## Sincronización y conflictos
 
@@ -73,20 +84,11 @@ No se necesita sincronización entre dispositivos en la primera versión. No se 
 - Los metadatos se almacenan localmente y se actualizan de forma explícita.
 - La caché de imágenes debe ser reutilizable y sobrevivir a reinicios.
 - El código debe distinguir errores de red, límites de API, ausencia de datos y fallos de decodificación.
-- Las políticas de expiración y limpieza se documentarán aunque el proyecto disponga de la autorización específica de caché descrita por su propietario.
+- La expiración y la limpieza no deben borrar datos personales del historial.
 
-## Credenciales
+## Esquemas y migraciones
 
-- El usuario introduce su credencial TMDB en Ajustes.
-- No se incorpora ninguna credencial por defecto.
-- No se guarda en BuildConfig, recursos, preferencias en claro ni logs.
-- El secreto se cifra con una clave protegida por Android Keystore.
-- La UI permite reemplazar y eliminar la credencial.
-- La app debe explicar que la protección local no evita que un dispositivo comprometido o con depuración avanzada revele secretos que el propio usuario introdujo.
-
-## Migraciones
-
-Room está en la versión de esquema 1. Antes de distribuir una versión pública a usuarios se debe activar la exportación de esquemas, guardar los JSON generados en control de versiones y añadir pruebas de migración entre versiones. No se deben usar migraciones destructivas para datos personales reales.
+El esquema Room v1 se exporta y versiona mediante el Room Gradle Plugin. La prueba de SQLite en emulador valida el SQL del snapshot, las columnas, índices y claves foráneas. Al introducir v2, se debe añadir una migración incremental y una prueba de recorrido con datos representativos que demuestre que las valoraciones, estados y eventos sobreviven. No se deben usar migraciones destructivas para datos personales reales.
 
 ## Escala modular
 
