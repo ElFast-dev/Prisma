@@ -17,9 +17,12 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Movie
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -79,16 +82,30 @@ fun DiscoverScreen(
             )
         }
 
-        Text(
-            text = if (state.query.isBlank()) {
-                if (state.mediaType == MediaType.MOVIE) "Películas populares" else "Series populares"
-            } else {
-                if (state.mediaType == MediaType.MOVIE) "Resultados de películas" else "Resultados de series"
-            },
-            color = PrismaColors.primaryText,
-            fontSize = 21.sp,
-            fontWeight = FontWeight.SemiBold,
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = if (state.query.isBlank()) {
+                    if (state.mediaType == MediaType.MOVIE) "Películas populares" else "Series populares"
+                } else {
+                    if (state.mediaType == MediaType.MOVIE) "Resultados de películas" else "Resultados de series"
+                },
+                modifier = Modifier.weight(1f),
+                color = PrismaColors.primaryText,
+                fontSize = 21.sp,
+                fontWeight = FontWeight.SemiBold,
+            )
+            IconButton(onClick = discoverViewModel::refresh) {
+                Icon(
+                    imageVector = Icons.Outlined.Refresh,
+                    contentDescription = "Actualizar catálogo",
+                    tint = PrismaColors.secondaryText,
+                )
+            }
+        }
 
         state.message?.let { message ->
             Text(

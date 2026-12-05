@@ -21,7 +21,7 @@ class TmdbImageConfigurationStore(context: Context) {
         val backdropSizes = preferences.getString(KEY_BACKDROP_SIZES, null)
             .toSizeList()
 
-        if (posterSizes.isEmpty() && backdropSizes.isEmpty()) return null
+        if (posterSizes.isEmpty()) return null
 
         return TmdbImageConfiguration(
             secureBaseUrl = baseUrl,
@@ -32,6 +32,7 @@ class TmdbImageConfigurationStore(context: Context) {
 
     fun save(configuration: TmdbImageConfiguration) {
         require(configuration.secureBaseUrl.startsWith("https://", ignoreCase = true))
+        require(configuration.posterSizes.isNotEmpty())
         check(
             preferences.edit()
                 .putString(KEY_BASE_URL, configuration.secureBaseUrl)
@@ -43,8 +44,11 @@ class TmdbImageConfigurationStore(context: Context) {
     }
 
     fun shouldRefresh(now: Long = System.currentTimeMillis()): Boolean {
+        if (load() == null) return true
         val lastUpdated = preferences.getLong(KEY_UPDATED_AT, 0L)
-        return lastUpdated <= 0L || now - lastUpdated >= CONFIGURATION_TTL_MILLIS
+        return lastUpdated <= 0L ||
+            now < lastUpdated ||
+            now - lastUpdated >= CONFIGURATION_TTL_MILLIS
     }
 
     private fun String?.toSizeList(): List<String> =

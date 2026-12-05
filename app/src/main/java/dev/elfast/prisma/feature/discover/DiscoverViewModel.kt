@@ -111,11 +111,20 @@ class DiscoverViewModel(
     }
 
     fun setMediaType(value: MediaType) {
-        if (mediaType.value != value) mediaType.value = value
+        if (mediaType.value != value) {
+            mediaType.value = value
+            isRefreshing.value = true
+            message.value = null
+        }
     }
 
     fun setQuery(value: String) {
-        query.value = value.take(MAX_QUERY_LENGTH)
+        val normalized = value.take(MAX_QUERY_LENGTH)
+        if (query.value != normalized) {
+            query.value = normalized
+            isRefreshing.value = true
+            message.value = null
+        }
     }
 
     fun refresh() {
