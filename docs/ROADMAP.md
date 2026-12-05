@@ -29,14 +29,14 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 
 **Estado:** primera implementación en desarrollo.
 
-- [x] Esquema Room inicial con catálogo, entrada personal y eventos de visionado.
+- [x] Esquema Room v1 y JSON exportado versionado.
 - [x] Separación de metadatos y datos personales.
 - [x] Estados Pendiente y Vista.
 - [x] Valoraciones enteras de 1 a 10.
 - [x] Eventos de visionado repetido.
 - [x] CI con pruebas instrumentadas de Room en emulador.
-- [x] Esquema JSON de Room exportado y versionado en Git.
-- [ ] Migraciones Room verificadas con datos existentes.
+- [x] Prueba de ejecución del SQL del esquema v1 en SQLite.
+- [ ] Migraciones Room verificadas con datos existentes a versiones posteriores.
 - [ ] Búsqueda y selección TMDB desde Descubrir.
 - [ ] Listas personales y orden manual.
 - [ ] Exportación e importación de respaldo.
@@ -84,4 +84,4 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 
 ## Prioridad actual
 
-M2. Guardar los esquemas Room versionados y probar sus migraciones antes de ampliar el catálogo TMDB.
+M2. Mantener el snapshot del esquema de Room versionado y añadir pruebas de migración de datos reales al introducir una nueva versión, antes de ampliar el catálogo TMDB.
