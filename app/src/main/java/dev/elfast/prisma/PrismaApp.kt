@@ -15,8 +15,10 @@ import dev.elfast.prisma.feature.discover.DiscoverScreen
 import dev.elfast.prisma.feature.home.HomeScreen
 import dev.elfast.prisma.feature.personal.LibraryScreen
 import dev.elfast.prisma.feature.personal.PersonalScreen
+import dev.elfast.prisma.feature.settings.SettingsScreen
 import dev.elfast.prisma.navigation.PrismaBottomBar
 import dev.elfast.prisma.navigation.PrismaDestination
+import dev.elfast.prisma.navigation.PrismaRoutes
 import dev.elfast.prisma.ui.theme.PrismaColors
 import kotlinx.coroutines.launch
 
@@ -29,6 +31,12 @@ fun PrismaApp() {
     fun showNotReadyMessage(feature: String) {
         coroutineScope.launch {
             snackbarHostState.showSnackbar("$feature estará disponible en una próxima etapa.")
+        }
+    }
+
+    fun openSettings() {
+        navController.navigate(PrismaRoutes.SETTINGS) {
+            launchSingleTop = true
         }
     }
 
@@ -63,14 +71,17 @@ fun PrismaApp() {
             composable(PrismaDestination.HOME.route) {
                 HomeScreen(
                     onFiltersClick = { showNotReadyMessage("Los filtros") },
-                    onSettingsClick = { showNotReadyMessage("Ajustes") },
+                    onSettingsClick = ::openSettings,
                 )
             }
             composable(PrismaDestination.DISCOVER.route) {
                 DiscoverScreen(
                     onFiltersClick = { showNotReadyMessage("Los filtros") },
-                    onSettingsClick = { showNotReadyMessage("Ajustes") },
+                    onSettingsClick = ::openSettings,
                 )
+            }
+            composable(PrismaRoutes.SETTINGS) {
+                SettingsScreen(onBack = { navController.popBackStack() })
             }
         }
     }

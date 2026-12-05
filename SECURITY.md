@@ -8,19 +8,20 @@ Nunca publiques ni incluyas en commits:
 
 - API Keys o API Read Access Tokens de TMDB.
 - Contraseñas, tokens, cookies o credenciales.
-- Archivos de firma Android (`*.jks`, `*.keystore`) ni sus contraseñas.
+- Archivos de firma Android (*.jks, *.keystore) ni sus contraseñas.
 - Copias de la base de datos personal, exportaciones o diagnósticos que identifiquen al usuario.
 - Comunicaciones privadas de autorización recibidas de terceros.
 
-Las credenciales de TMDB serán introducidas por cada usuario desde Ajustes y guardadas localmente con protección criptográfica respaldada por Android Keystore. No se incluirán en BuildConfig, recursos ni parámetros del repositorio.
+Las credenciales de TMDB las introduce cada usuario desde Ajustes. Se cifran con AES-GCM; la clave se genera y almacena en Android Keystore. Las preferencias privadas conservan únicamente el IV y el texto cifrado. No se guardan secretos en BuildConfig, recursos, logs ni archivos del repositorio.
 
 ## Diseño de privacidad
 
 - La base de datos local será la fuente de verdad para los datos personales.
 - No se introducirá telemetría ni analítica remota sin una decisión expresa.
 - Espectro procesará las señales personales en el dispositivo.
-- Los registros no deberán imprimir credenciales ni datos sensibles.
+- Los registros no deberán imprimir credenciales ni URLs autenticadas.
 - Las exportaciones deberán ser explícitas y comprensibles para el usuario.
+- La protección del Keystore no garantiza confidencialidad mientras el secreto está descifrado y en uso en un proceso comprometido.
 
 ## Reportar una vulnerabilidad
 

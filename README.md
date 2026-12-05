@@ -6,7 +6,7 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 
 ## Estado
 
-**Etapa actual: primera biblioteca local en desarrollo.** La navegación principal está implementada y la sección Biblioteca ya cuenta con una primera interfaz de gestión y persistencia Room en la rama de desarrollo. La integración de TMDB, Espectro, calendario, listas, perfil y distribución Release todavía están pendientes. No se considera un producto completo ni una versión de producción.
+**Etapa actual: biblioteca Local-First y configuración segura de TMDB.** La navegación principal, la biblioteca persistente con Room y la pantalla para guardar la credencial personal de TMDB están implementadas en sus respectivas ramas de desarrollo. La conexión de red con TMDB, búsqueda y catálogo visual siguen pendientes. Espectro, calendario, listas, perfil y distribución Release también siguen pendientes. Prisma todavía no es un producto completo ni una versión de producción.
 
 ## Objetivos del producto
 
@@ -53,7 +53,7 @@ Las versiones están centralizadas en `gradle/libs.versions.toml`. La compatibil
 - Las respuestas de TMDB se validan, mapean y almacenan localmente.
 - Las operaciones personales se confirman primero en local.
 - La red actualiza el catálogo cuando está disponible; no bloquea la biblioteca.
-- Las credenciales TMDB se introducen en Ajustes y no se guardan en código, recursos, repositorio o CI.
+- Las credenciales TMDB se introducen en Ajustes, se cifran con Android Keystore y no se guardan en código, recursos, repositorio o CI.
 
 Consulta [la arquitectura](docs/ARCHITECTURE.md).
 
@@ -101,11 +101,13 @@ En Windows:
 .\gradlew.bat :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
 ```
 
-La integración continua ejecuta las mismas tareas con el Wrapper y valida el JAR del Wrapper en cada ejecución.
+La integración continua ejecuta las mismas tareas con el Wrapper y valida el JAR del Wrapper en cada ejecución. También ejecuta las pruebas instrumentadas de persistencia y seguridad en un emulador Android.
 
 ## Configuración de TMDB
 
-Cada instalación utiliza la credencial propia del usuario, introducida desde Ajustes. Nunca añadas claves reales a `.env`, `local.properties`, archivos de Gradle, recursos, ejemplos o commits.
+Cada instalación utiliza la credencial propia del usuario, introducida desde Ajustes. Prisma admite API Read Access Token (recomendado) y API Key v3. El secreto se cifra localmente con AES-GCM y una clave protegida por Android Keystore.
+
+Nunca añadas claves reales a `.env`, `local.properties`, archivos de Gradle, recursos, ejemplos o commits. La pantalla de credenciales no implica que la búsqueda de catálogo esté ya conectada; el cliente de TMDB se implementa en una fase separada.
 
 La comunicación particular de autorización de TMDB facilitada al propietario del proyecto es privada y no se replica en este repositorio público. Los términos y credenciales no se infieren a partir de este README.
 
