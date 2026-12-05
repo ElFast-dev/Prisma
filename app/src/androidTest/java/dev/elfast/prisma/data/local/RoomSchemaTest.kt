@@ -55,7 +55,7 @@ class RoomSchemaTest {
 
             assertEquals(
                 setOf("catalog_media", "library_entries", "watch_events", "room_master_table"),
-                readTableNames(database),
+                readRoomTableNames(database),
             )
             assertHasColumns(
                 database,
@@ -88,11 +88,12 @@ class RoomSchemaTest {
         }
     }
 
-    private fun readTableNames(database: SQLiteDatabase): Set<String> {
+    private fun readRoomTableNames(database: SQLiteDatabase): Set<String> {
         val names = mutableSetOf<String>()
         database.rawQuery(
             "SELECT name FROM sqlite_master " +
-                "WHERE type = 'table' AND name != 'sqlite_sequence'",
+                "WHERE type = 'table' " +
+                "AND name NOT IN ('sqlite_sequence', 'android_metadata')",
             null,
         ).use { cursor ->
             while (cursor.moveToNext()) {
