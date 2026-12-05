@@ -90,3 +90,16 @@ Este documento registra decisiones que afectan a la arquitectura o al mantenimie
 **Decisión:** no se añade una licencia hasta que el propietario seleccione expresamente sus condiciones de reutilización y redistribución.
 
 **Motivo:** un repositorio público no equivale a una licencia abierta.
+
+
+## ADR-010 — Cliente HTTP de catálogo con OkHttp
+
+**Estado:** propuesta implementada en rama de desarrollo, pendiente de validación CI.
+
+**Decisión:** utilizar OkHttp 5.5.1 y el parser JSON integrado en Android para las primeras operaciones REST de TMDB. No añadir Retrofit ni un segundo framework de serialización en esta etapa.
+
+**Motivo:** el alcance inicial requiere pocas operaciones GET y un control explícito de autenticación, errores y redirecciones. OkHttp ofrece timeouts, pooling y soporte HTTP moderno sin introducir otra abstracción extensa. Usar `org.json` evita generar modelos de serialización hasta que el contrato de catálogo esté estable.
+
+**Seguridad:** no instalar un interceptor de logging; no incluir URLs ni cuerpos de respuesta en excepciones; desactivar redirecciones; enviar Bearer en cabecera y API Key v3 como query param solo para ese tipo de credencial.
+
+**Pruebas:** MockWebServer comprueba encabezados, query params, mapeo de resultados, credencial ausente/rechazada y límites HTTP.

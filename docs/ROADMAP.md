@@ -41,10 +41,11 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - [x] Pantalla Ajustes para API Key v3 o API Read Access Token.
 - [x] Almacenamiento cifrado local con AES-GCM y Android Keystore.
 - [x] Pruebas instrumentadas de guardar, leer, reemplazar y borrar credenciales.
-- [ ] Cliente HTTP y validación de credencial.
-- [ ] Búsqueda de películas y series.
+- [ ] Cliente HTTP, autenticación y errores (implementación inicial en revisión).
+- [ ] Conectar búsqueda y títulos populares de películas y series a Descubrir.
+- [ ] Guardar resultados del catálogo en Room sin sobrescribir datos personales.
 - [ ] Detalles, créditos, géneros, imágenes y filtros.
-- [ ] Caché persistente y gestión de errores / límites.
+- [ ] Caché persistente de metadatos e imágenes y gestión de errores / límites.
 
 **Aceptación:** descubrimiento conectado y caché útil, sin hacer que la biblioteca dependa de la disponibilidad del servicio.
 

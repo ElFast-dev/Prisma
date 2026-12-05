@@ -6,7 +6,7 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 
 ## Estado
 
-**Etapa actual: biblioteca Local-First y configuración segura de TMDB.** La navegación principal, la biblioteca persistente con Room y la pantalla para guardar la credencial personal de TMDB están implementadas en sus respectivas ramas de desarrollo. La conexión de red con TMDB, búsqueda y catálogo visual siguen pendientes. Espectro, calendario, listas, perfil y distribución Release también siguen pendientes. Prisma todavía no es un producto completo ni una versión de producción.
+**Etapa actual: biblioteca Local-First integrada; cliente TMDB en desarrollo.** `main` incluye navegación, Biblioteca persistente con Room y Ajustes para guardar la credencial personal cifrada. Una rama de desarrollo implementa el cliente HTTP para buscar películas y series, consultar títulos populares y resolver la configuración de imágenes. Todavía falta conectar esas respuestas con Room y la cuadrícula visual de Descubrir. Espectro, calendario, listas, perfil y distribución Release siguen pendientes. Prisma todavía no es un producto completo ni una versión de producción.
 
 ## Objetivos del producto
 
@@ -105,9 +105,9 @@ La integración continua ejecuta las mismas tareas con el Wrapper y valida el JA
 
 ## Configuración de TMDB
 
-Cada instalación utiliza la credencial propia del usuario, introducida desde Ajustes. Prisma admite API Read Access Token (recomendado) y API Key v3. El secreto se cifra localmente con AES-GCM y una clave protegida por Android Keystore.
+Cada instalación utiliza la credencial propia del usuario, introducida desde Ajustes. Prisma admite API Read Access Token (recomendado) y API Key v3. El secreto se cifra localmente con AES-GCM y una clave protegida por Android Keystore. El cliente de TMDB usa OkHttp, JSON del sistema Android y errores sanitizados.
 
-Nunca añadas claves reales a `.env`, `local.properties`, archivos de Gradle, recursos, ejemplos o commits. La pantalla de credenciales no implica que la búsqueda de catálogo esté ya conectada; el cliente de TMDB se implementa en una fase separada.
+Nunca añadas claves reales a `.env`, `local.properties`, archivos de Gradle, recursos, ejemplos o commits. La pantalla de credenciales y el cliente de red son módulos separados. El cliente no escribe directamente en la biblioteca: la siguiente etapa conectará catálogo, caché y Descubrir.
 
 La comunicación particular de autorización de TMDB facilitada al propietario del proyecto es privada y no se replica en este repositorio público. Los términos y credenciales no se infieren a partir de este README.
 
