@@ -38,7 +38,7 @@ private data class PersonalArea(
 )
 
 private val personalAreas = listOf(
-    PersonalArea("Biblioteca", "Películas y series vistas o pendientes", Icons.Outlined.Movie),
+    PersonalArea("Biblioteca", "Gestiona tus películas y series sin conexión", Icons.Outlined.Movie),
     PersonalArea("Calendario", "Tu historial de visionados por fecha", Icons.Outlined.CalendarMonth),
     PersonalArea("Listas", "Colecciones y selecciones personales", Icons.Outlined.List),
     PersonalArea("Perfil cinematográfico", "Los patrones que definen tus gustos", Icons.Outlined.Person),

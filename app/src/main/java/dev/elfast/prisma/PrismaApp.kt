@@ -7,13 +7,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.padding
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import dev.elfast.prisma.feature.discover.DiscoverScreen
 import dev.elfast.prisma.feature.home.HomeScreen
+import dev.elfast.prisma.feature.personal.LibraryScreen
 import dev.elfast.prisma.feature.personal.PersonalScreen
 import dev.elfast.prisma.navigation.PrismaBottomBar
 import dev.elfast.prisma.navigation.PrismaDestination
@@ -46,8 +46,19 @@ fun PrismaApp() {
         ) {
             composable(PrismaDestination.PERSONAL.route) {
                 PersonalScreen(
-                    onAreaClick = { area -> showNotReadyMessage(area) },
+                    onAreaClick = { area ->
+                        if (area == "Biblioteca") {
+                            navController.navigate(PrismaDestination.LIBRARY.route) {
+                                launchSingleTop = true
+                            }
+                        } else {
+                            showNotReadyMessage(area)
+                        }
+                    },
                 )
+            }
+            composable(PrismaDestination.LIBRARY.route) {
+                LibraryScreen(onBack = { navController.popBackStack() })
             }
             composable(PrismaDestination.HOME.route) {
                 HomeScreen(

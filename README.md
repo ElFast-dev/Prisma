@@ -6,7 +6,7 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 
 ## Estado
 
-**Etapa actual: fundamentos del proyecto.** El repositorio ya contiene una estructura Android inicial, documentación, navegación conceptual y CI. La aplicación todavía no está publicada ni se considera un producto funcional completo.
+**Etapa actual: primera biblioteca local en desarrollo.** La navegación principal está implementada y la sección Biblioteca ya cuenta con una primera interfaz de gestión y persistencia Room en la rama de desarrollo. La integración de TMDB, Espectro, calendario, listas, perfil y distribución Release todavía están pendientes. No se considera un producto completo ni una versión de producción.
 
 ## Objetivos del producto
 

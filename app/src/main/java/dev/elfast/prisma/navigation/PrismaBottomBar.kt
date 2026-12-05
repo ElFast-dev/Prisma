@@ -54,7 +54,8 @@ fun PrismaBottomBar(navController: NavHostController) {
             ) {
                 NavigationPillItem(
                     destination = PrismaDestination.PERSONAL,
-                    selected = currentRoute == PrismaDestination.PERSONAL.route,
+                    selected = currentRoute == PrismaDestination.PERSONAL.route ||
+                        currentRoute == PrismaDestination.LIBRARY.route,
                     onClick = { navigateTo(navController, PrismaDestination.PERSONAL) },
                 )
 
