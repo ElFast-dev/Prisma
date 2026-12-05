@@ -103,7 +103,7 @@ No se necesita sincronización entre dispositivos en la primera versión. No se 
 
 ## Esquemas y migraciones
 
-Room exporta los esquemas JSON con el Room Gradle Plugin. Los esquemas versionados están en `app/schemas/dev.elfast.prisma.data.local.PrismaDatabase/` y se añaden como assets de androidTest. La migración 1→2 crea únicamente el índice relacional del catálogo; no modifica ni recrea `catalog_media`, `library_entries` o `watch_events`.
+Room exporta los esquemas JSON con el Room Gradle Plugin. Los snapshots Room v1 y v2 están versionados en `app/schemas/dev.elfast.prisma.data.local.PrismaDatabase/` y se añaden como assets de androidTest. La migración 1→2 crea únicamente el índice relacional del catálogo; no modifica ni recrea `catalog_media`, `library_entries` o `watch_events`.
 
 `RoomSchemaTest` lee los JSON exportados, ejecuta el SQL generado en SQLite en memoria y verifica tablas, columnas, índices y claves foráneas con borrado en cascada. `RoomMigrationTest` crea una base v1 a partir de su snapshot, inserta una película valorada y un evento de visionado, ejecuta Room con la migración 1→2 y comprueba que esos datos personales siguen intactos y que la nueva tabla está disponible.
 

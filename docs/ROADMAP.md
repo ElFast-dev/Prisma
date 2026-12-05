@@ -25,7 +25,7 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 
 **Estado:** primera implementación integrada.
 
-- [x] Esquema Room v1 con catálogo, entrada personal y eventos de visionado.
+- [x] Esquemas Room v1 y v2 versionados: catálogo, entrada personal, eventos de visionado e índice de resultados por consulta.
 - [x] Separación de metadatos y datos personales.
 - [x] Estados Pendiente y Vista.
 - [x] Valoraciones enteras de 1 a 10.
@@ -33,7 +33,7 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - [x] Snapshot JSON Room v1 exportado y versionado.
 - [x] CI con prueba instrumentada de ejecución del snapshot SQL en SQLite.
 - [x] Migración incremental Room 1→2 validada con estado, valoración y visionados existentes.
-- [ ] Búsqueda y selección TMDB desde Descubrir.
+- [x] Búsqueda y selección TMDB desde Descubrir.
 - [ ] Listas personales y orden manual.
 - [ ] Exportación e importación de respaldo.
 
@@ -80,4 +80,4 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 
 ## Prioridad actual
 
-Mantener el snapshot Room v1 versionado y preparar el cliente/caché TMDB sin modificar estados, valoraciones ni historial personales.
+Completar la experiencia de detalle y filtros del catálogo, después avanzar Espectro con datos locales y evaluación honesta. Mantener las migraciones incrementales y nunca permitir que una actualización de metadatos altere estados, valoraciones, notas o visionados personales.
