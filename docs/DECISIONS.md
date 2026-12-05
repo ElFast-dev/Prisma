@@ -38,7 +38,8 @@ Este documento registra decisiones que afectan a la arquitectura o al mantenimie
 | Kotlin Compose Compiler plugin | 2.4.21 |
 | KSP | 2.3.15 |
 | Java | 17 |
-| Compile / Target SDK | 37 |
+| Compile SDK | 37.1 (API menor 1) |
+| Target SDK | 37 |
 | Compose BOM | 2026.11.01 |
 | Activity Compose | 1.13.0 |
 | Lifecycle | 2.11.1 |
@@ -46,7 +47,7 @@ Este documento registra decisiones que afectan a la arquitectura o al mantenimie
 | Room | 2.8.5 |
 | DataStore | 1.3.0 |
 
-**Motivo:** las dependencias AndroidX resueltas en la primera CI requieren API 37 y una versión de AGP que lo soporte. AGP 9.3.1 trabaja con Gradle 9.5.0; Kotlin 2.4.21 declara compatibilidad completa con AGP hasta 9.3.1 y Gradle hasta 9.7.0. KSP 2.3.15 requiere como mínimo Gradle 8.13 y KGP 2.2.10.
+**Motivo:** las dependencias AndroidX resueltas por Compose UI 1.13.0 requieren compilar contra API 37.1. AGP 9.3.1 admite ese nivel y requiere Gradle 9.5.0; Kotlin 2.4.21 declara compatibilidad completa con AGP hasta 9.3.1 y Gradle hasta 9.7.0. KSP 2.3.15 requiere como mínimo Gradle 8.13 y KGP 2.2.10.
 
 **Política:** Dependabot propone actualizaciones; CI debe validarlas. Las actualizaciones de AGP, Gradle, Kotlin, KSP y Compose se revisan como conjunto.
 

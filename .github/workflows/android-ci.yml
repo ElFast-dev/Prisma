@@ -36,6 +36,11 @@ jobs:
           gradle-version: '9.5.0'
           cache-provider: basic
 
+      - name: Accept Android SDK licenses and update API 37 platform
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager --update "platforms;android-37"
+
       - name: Run lint, unit tests and assemble debug APK
         run: gradle --no-daemon --stacktrace :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
 

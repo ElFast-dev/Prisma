@@ -41,7 +41,7 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 | Distribución | APK mediante GitHub Releases |
 | Automatización | GitHub Actions |
 | JDK | 17 |
-| Android SDK | Compile / Target 37 |
+| Android SDK | Compile 37.1 / Target 37 |
 
 Las versiones están centralizadas en `gradle/libs.versions.toml`. La compatibilidad entre Android Gradle Plugin, Gradle, Kotlin y KSP se registra en [Decisiones técnicas](docs/DECISIONS.md).
 
@@ -81,9 +81,9 @@ La primera implementación utiliza un módulo de aplicación con paquetes por fu
 
 ## Construcción
 
-Requisitos: Android Studio compatible con AGP 9.3.1, JDK 17 y Android SDK Platform 37.
+Requisitos: Android Studio Quail 4 (2026.1.4) o posterior, JDK 17 y Android SDK Platform 37.1.
 
-La CI instala Gradle 9.5.0 y ejecuta:
+La CI instala/actualiza la plataforma Android 37 y ejecuta con Gradle 9.5.0:
 
 ```bash
 gradle --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
