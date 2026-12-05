@@ -1,0 +1,98 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "c0834bb50fdee03a113bb83c622453d6",
+    "entities": [
+      {
+        "tableName": "catalog_media",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `tmdbId` INTEGER, `mediaType` TEXT NOT NULL, `title` TEXT NOT NULL, `originalTitle` TEXT, `overview` TEXT, `posterPath` TEXT, `backdropPath` TEXT, `releaseDate` TEXT, `tmdbVoteAverage` REAL, `updatedAt` INTEGER NOT NULL)",
+        "fields": [
+          {"fieldPath":"id","columnName":"id","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"tmdbId","columnName":"tmdbId","affinity":"INTEGER"},
+          {"fieldPath":"mediaType","columnName":"mediaType","affinity":"TEXT","notNull":true},
+          {"fieldPath":"title","columnName":"title","affinity":"TEXT","notNull":true},
+          {"fieldPath":"originalTitle","columnName":"originalTitle","affinity":"TEXT"},
+          {"fieldPath":"overview","columnName":"overview","affinity":"TEXT"},
+          {"fieldPath":"posterPath","columnName":"posterPath","affinity":"TEXT"},
+          {"fieldPath":"backdropPath","columnName":"backdropPath","affinity":"TEXT"},
+          {"fieldPath":"releaseDate","columnName":"releaseDate","affinity":"TEXT"},
+          {"fieldPath":"tmdbVoteAverage","columnName":"tmdbVoteAverage","affinity":"REAL"},
+          {"fieldPath":"updatedAt","columnName":"updatedAt","affinity":"INTEGER","notNull":true}
+        ],
+        "primaryKey": {"autoGenerate":true,"columnNames":["id"]},
+        "indices": [
+          {
+            "name":"index_catalog_media_tmdbId_mediaType",
+            "unique":true,
+            "columnNames":["tmdbId","mediaType"],
+            "orders":[],
+            "createSql":"CREATE UNIQUE INDEX IF NOT EXISTS `index_catalog_media_tmdbId_mediaType` ON `${TABLE_NAME}` (`tmdbId`, `mediaType`)"
+          }
+        ]
+      },
+      {
+        "tableName": "library_entries",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `mediaId` INTEGER NOT NULL, `status` TEXT NOT NULL, `personalRating` INTEGER, `notes` TEXT, `addedAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, `lastWatchedAt` INTEGER, FOREIGN KEY(`mediaId`) REFERENCES `catalog_media`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {"fieldPath":"id","columnName":"id","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"mediaId","columnName":"mediaId","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"status","columnName":"status","affinity":"TEXT","notNull":true},
+          {"fieldPath":"personalRating","columnName":"personalRating","affinity":"INTEGER"},
+          {"fieldPath":"notes","columnName":"notes","affinity":"TEXT"},
+          {"fieldPath":"addedAt","columnName":"addedAt","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"updatedAt","columnName":"updatedAt","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"lastWatchedAt","columnName":"lastWatchedAt","affinity":"INTEGER"}
+        ],
+        "primaryKey": {"autoGenerate":true,"columnNames":["id"]},
+        "indices": [
+          {
+            "name":"index_library_entries_mediaId",
+            "unique":true,
+            "columnNames":["mediaId"],
+            "orders":[],
+            "createSql":"CREATE UNIQUE INDEX IF NOT EXISTS `index_library_entries_mediaId` ON `${TABLE_NAME}` (`mediaId`)"
+          },
+          {
+            "name":"index_library_entries_status_updatedAt",
+            "unique":false,
+            "columnNames":["status","updatedAt"],
+            "orders":[],
+            "createSql":"CREATE INDEX IF NOT EXISTS `index_library_entries_status_updatedAt` ON `${TABLE_NAME}` (`status`, `updatedAt`)"
+          }
+        ],
+        "foreignKeys": [
+          {"table":"catalog_media","onDelete":"CASCADE","onUpdate":"NO ACTION","columns":["mediaId"],"referencedColumns":["id"]}
+        ]
+      },
+      {
+        "tableName": "watch_events",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `libraryEntryId` INTEGER NOT NULL, `watchedAt` INTEGER NOT NULL, `rating` INTEGER, `notes` TEXT, FOREIGN KEY(`libraryEntryId`) REFERENCES `library_entries`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {"fieldPath":"id","columnName":"id","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"libraryEntryId","columnName":"libraryEntryId","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"watchedAt","columnName":"watchedAt","affinity":"INTEGER","notNull":true},
+          {"fieldPath":"rating","columnName":"rating","affinity":"INTEGER"},
+          {"fieldPath":"notes","columnName":"notes","affinity":"TEXT"}
+        ],
+        "primaryKey": {"autoGenerate":true,"columnNames":["id"]},
+        "indices": [
+          {
+            "name":"index_watch_events_libraryEntryId_watchedAt",
+            "unique":false,
+            "columnNames":["libraryEntryId","watchedAt"],
+            "orders":[],
+            "createSql":"CREATE INDEX IF NOT EXISTS `index_watch_events_libraryEntryId_watchedAt` ON `${TABLE_NAME}` (`libraryEntryId`, `watchedAt`)"
+          }
+        ],
+        "foreignKeys": [
+          {"table":"library_entries","onDelete":"CASCADE","onUpdate":"NO ACTION","columns":["libraryEntryId"],"referencedColumns":["id"]}
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c0834bb50fdee03a113bb83c622453d6')"
+    ]
+  }
+}

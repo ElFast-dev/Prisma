@@ -86,9 +86,11 @@ No se necesita sincronización entre dispositivos en la primera versión. No se 
 
 ## Esquemas y migraciones
 
-Room exporta los esquemas JSON con el Room Gradle Plugin. Estos archivos se conservan en control de versiones y se añaden como assets de androidTest para que las pruebas de migración futuras puedan reconstruir la estructura anterior.
+Room exporta los esquemas JSON con el Room Gradle Plugin. El esquema inicial versionado está en app/schemas/dev.elfast.prisma.data.local.PrismaDatabase/1.json. La carpeta completa se añade como assets de androidTest.
 
-El esquema inicial es la versión 1. Antes de cambiar tablas, índices, relaciones o columnas se debe revisar el JSON anterior, definir una migración incremental y probar que los datos personales sobreviven. No se deben usar migraciones destructivas para datos personales reales.
+RoomSchemaTest utiliza MigrationTestHelper para crear una base de datos v1 desde ese JSON y verificar que contiene catalog_media, library_entries y watch_events. La prueba protege el archivo exportado y la correspondencia con la definición de Room actual.
+
+Al cambiar tablas, índices, relaciones o columnas se debe conservar el JSON anterior, aumentar la versión, definir una migración incremental y comprobar que las valoraciones, estados y eventos sobreviven. No se deben usar migraciones destructivas para datos personales reales.
 
 ## Escala modular
 

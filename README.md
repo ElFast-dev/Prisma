@@ -6,7 +6,7 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 
 ## Estado
 
-**Etapa actual: primera biblioteca local en desarrollo.** La navegación principal está implementada y la sección Biblioteca ya cuenta con una primera interfaz de gestión y persistencia Room en la rama de desarrollo. La integración de TMDB, Espectro, calendario, listas, perfil y distribución Release todavía están pendientes. No se considera un producto completo ni una versión de producción.
+**Etapa actual: primera biblioteca Local-First integrada.** La navegación principal y una primera Biblioteca persistente con Room ya están en main. Permite añadir películas y series manualmente, marcar Vistas o Pendientes, valorar de 1 a 10 y registrar visionados repetidos. La búsqueda TMDB, ajustes de credenciales, Espectro, calendario, listas, perfil y distribución Release siguen pendientes. No se considera un producto completo ni una versión de producción.
 
 ## Objetivos del producto
 

@@ -35,7 +35,7 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - [x] Valoraciones enteras de 1 a 10.
 - [x] Eventos de visionado repetido.
 - [x] CI con pruebas instrumentadas de Room en emulador.
-- [ ] Esquema JSON de Room exportado y guardado en Git.
+- [x] Esquema JSON de Room exportado y versionado en Git.
 - [ ] Migraciones Room verificadas con datos existentes.
 - [ ] Búsqueda y selección TMDB desde Descubrir.
 - [ ] Listas personales y orden manual.
