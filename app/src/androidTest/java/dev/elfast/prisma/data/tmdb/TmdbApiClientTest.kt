@@ -8,6 +8,8 @@ import kotlinx.coroutines.runBlocking
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
 import okhttp3.OkHttpClient
+import okhttp3.tls.HandshakeCertificates
+import okhttp3.tls.HeldCertificate
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -23,9 +25,25 @@ class TmdbApiClientTest {
 
     @Before
     fun setUp() {
+        val serverCertificate = HeldCertificate.Builder()
+            .addSubjectAlternativeName("localhost")
+            .build()
+        val serverCertificates = HandshakeCertificates.Builder()
+            .heldCertificate(serverCertificate)
+            .build()
+        val clientCertificates = HandshakeCertificates.Builder()
+            .addTrustedCertificate(serverCertificate.certificate)
+            .build()
+
         server = MockWebServer()
+        server.useHttps(serverCertificates.sslSocketFactory())
         server.start()
-        client = OkHttpClient.Builder().build()
+        client = OkHttpClient.Builder()
+            .sslSocketFactory(
+                clientCertificates.sslSocketFactory(),
+                clientCertificates.trustManager,
+            )
+            .build()
     }
 
     @After
