@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # These form one compatibility set and must be upgraded together.
+      - dependency-name: "com.android.application"
+      - dependency-name: "org.jetbrains.kotlin.plugin.compose"
+      - dependency-name: "com.google.devtools.ksp"
 
   - package-ecosystem: github-actions
     directory: /
