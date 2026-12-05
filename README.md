@@ -6,7 +6,7 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 
 ## Estado
 
-**Etapa actual: biblioteca Local-First integrada y configuración segura de TMDB.** `main` incluye navegación, Biblioteca persistente con Room y Ajustes para guardar la credencial personal cifrada. El cliente inicial de catálogo TMDB usa OkHttp y soporta búsquedas de películas/series, listados populares y configuración de imágenes. La conexión con Room y la cuadrícula visual de Descubrir siguen en desarrollo. Espectro, calendario, listas, perfil y distribución Release siguen pendientes. Prisma todavía no es un producto completo ni una versión de producción.
+**Etapa actual: biblioteca Local-First integrada y configuración segura de TMDB.** `main` incluye navegación, Biblioteca persistente con Room y Ajustes para guardar la credencial personal cifrada. El cliente TMDB usa OkHttp y conecta búsquedas y listados populares con una caché de catálogo en Room. Descubrir muestra una cuadrícula de carteles con caché de imágenes en disco; las altas a Biblioteca conservan el historial y las valoraciones existentes. Espectro, calendario, listas, perfil y distribución Release siguen pendientes. Prisma todavía no es un producto completo ni una versión de producción.
 
 ## Objetivos del producto
 
@@ -50,8 +50,8 @@ Las versiones están centralizadas en `gradle/libs.versions.toml`. La compatibil
 
 - La UI lee desde repositorios locales.
 - Room conserva biblioteca, estados, puntuaciones, listas y eventos de visionado.
-- El esquema Room v1 está exportado y versionado para proteger las futuras migraciones.
-- Las respuestas de TMDB se validan y mapean; la integración con Room y el caché del catálogo se realizan en una capa separada.
+- Los esquemas Room v1 y v2 están exportados y versionados; la migración 1→2 conserva estados, valoraciones e historial.
+- Las respuestas de TMDB se validan, mapean y almacenan en Room junto con un índice de resultados por consulta, separado de los datos personales.
 - Las operaciones personales se confirman primero en local.
 - La red actualiza el catálogo cuando está disponible; no bloquea la biblioteca.
 - Las credenciales TMDB se introducen en Ajustes, se cifran con Android Keystore y no se guardan en código, recursos, repositorio o CI.
