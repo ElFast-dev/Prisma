@@ -1,5 +1,6 @@
 # Gradle
 .gradle/
+.kotlin/
 **/build/
 !gradle/wrapper/gradle-wrapper.jar
 !gradle/wrapper/gradle-wrapper.properties
@@ -10,6 +11,7 @@
 *.ipr
 *.iws
 .local/
+captures/
 
 # Android SDK and machine-local configuration
 local.properties
@@ -22,6 +24,10 @@ keystore.properties
 .env
 .env.*
 !.env.example
+
+# Native build outputs
+.externalNativeBuild/
+.cxx/
 
 # OS/editor files
 .DS_Store
