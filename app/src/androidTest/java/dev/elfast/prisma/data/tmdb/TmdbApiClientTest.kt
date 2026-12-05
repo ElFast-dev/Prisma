@@ -30,7 +30,7 @@ class TmdbApiClientTest {
 
     @After
     fun tearDown() {
-        server.shutdown()
+        server.close()
         client.connectionPool.evictAll()
     }
 

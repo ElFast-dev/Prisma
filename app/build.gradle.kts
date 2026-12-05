@@ -64,9 +64,9 @@ dependencies {
     implementation(libs.okhttp)
 
     testImplementation(libs.junit)
-    testImplementation(libs.okhttp.mockwebserver3)
 
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.okhttp.mockwebserver3)
 }
