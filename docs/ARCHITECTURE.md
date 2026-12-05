@@ -75,6 +75,16 @@ La pantalla no vuelve a leer el secreto para mostrarlo: solo presenta el tipo de
 
 La API Key v3 necesita viajar como parámetro de autenticación en la URL; el cliente HTTP deberá desactivar los logs de URL/cabeceras y sanear mensajes de error. El token Bearer se enviará en Authorization y es el método recomendado.
 
+## Cliente HTTP de TMDB
+
+El acceso al catálogo está encapsulado en `TmdbApiClient`, que utiliza OkHttp. No se incorpora un interceptor de logging HTTP. La aplicación envía el API Read Access Token como `Authorization: Bearer`; cuando el usuario selecciona API Key v3, se añade como parámetro `api_key` de la consulta. Los errores no conservan el texto de excepciones de red ni muestran la URL autenticada.
+
+Los endpoints iniciales son búsqueda y popular de películas y series, además de configuración de imágenes. Las consultas se localizan en español (`es-ES`) y la región inicial de presentación/disponibilidad es Panamá (`PA`); la región solo se envía en los endpoints que la admiten. La búsqueda de contenido adulto queda desactivada por defecto.
+
+El cliente distingue credenciales ausentes o rechazadas, límite HTTP 429 (incluyendo `Retry-After` cuando existe), errores HTTP, indisponibilidad temporal y fallos de conexión. No reintenta indefinidamente ni bloquea la lectura local. Las redirecciones HTTP están desactivadas para no arrastrar credenciales a otros hosts.
+
+Las rutas de imagen se construyen con el `secure_base_url` y los tamaños devueltos por `/configuration`, junto con `poster_path` o `backdrop_path` obtenidos de TMDB. La capa HTTP no escribe directamente en las entidades personales. La integración con Room y la cuadrícula de Descubrir se desarrollan por separado.
+
 ## Sincronización y conflictos
 
 No se necesita sincronización entre dispositivos en la primera versión. No se introduce un modelo de conflictos distribuido ni un servidor propio. Si en el futuro se añade sincronización, habrá que definir identidad, cifrado, resolución de conflictos y recuperación antes de implementarla.

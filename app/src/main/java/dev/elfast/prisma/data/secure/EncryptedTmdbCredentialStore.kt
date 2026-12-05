@@ -13,7 +13,7 @@ import javax.crypto.KeyGenerator
 import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.SecretKey
 
-class EncryptedTmdbCredentialStore(context: Context) {
+class EncryptedTmdbCredentialStore(context: Context) : TmdbCredentialProvider {
     private val preferences = context.applicationContext.getSharedPreferences(
         PREFERENCES_NAME,
         Context.MODE_PRIVATE,
@@ -51,7 +51,7 @@ class EncryptedTmdbCredentialStore(context: Context) {
     }
 
     @Synchronized
-    fun load(): TmdbCredential? {
+    override fun load(): TmdbCredential? {
         val storedValue = preferences.getString(STORAGE_KEY, null) ?: return null
         val parts = storedValue.split(SEPARATOR, limit = 2)
         check(parts.size == 2) { "El almacenamiento de la credencial está dañado." }
