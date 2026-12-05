@@ -1,0 +1,91 @@
+# Registro de decisiones técnicas
+
+Este documento registra decisiones que afectan a la arquitectura o al mantenimiento. Las decisiones pueden revisarse, pero no cambiarse silenciosamente.
+
+## ADR-001 — Android nativo con Kotlin y Compose
+
+**Estado:** aceptada.
+
+**Decisión:** Kotlin y Jetpack Compose como tecnologías principales de Android.
+
+**Motivo:** la plataforma objetivo es Android y la experiencia requiere integración nativa, UI declarativa y mantenimiento directo en el ecosistema oficial.
+
+## ADR-002 — Local-First
+
+**Estado:** aceptada.
+
+**Decisión:** Room es la fuente de verdad local para biblioteca e historial personal. Las pantallas leen desde repositorios locales; el catálogo remoto se incorpora y actualiza en segundo plano.
+
+**Motivo:** Prisma debe conservar utilidad, historial y valoraciones cuando TMDB o Internet no estén disponibles.
+
+## ADR-003 — Un módulo Gradle al inicio
+
+**Estado:** aceptada.
+
+**Decisión:** un módulo `:app` con paquetes por funcionalidad y responsabilidad. No se crean módulos separados sin un beneficio demostrado.
+
+**Motivo:** reduce configuración y fricción inicial; permite extraer módulos cuando los límites de dominio sean estables.
+
+## ADR-004 — Versiones de construcción iniciales
+
+**Estado:** aceptada para el arranque; revisar en actualizaciones coordinadas.
+
+| Componente | Versión |
+| --- | --- |
+| Android Gradle Plugin | 8.13.0 |
+| Gradle | 8.13 |
+| Kotlin | 2.4.21 |
+| Kotlin Compose Compiler plugin | 2.4.21 |
+| KSP | 2.3.14 |
+| Java | 17 |
+| Compile / Target SDK | 36 |
+| Compose BOM | 2026.11.01 |
+| Activity Compose | 1.13.0 |
+| Lifecycle | 2.11.1 |
+| Navigation Compose | 2.10.2 |
+| Room | 2.8.5 |
+| DataStore | 1.3.0 |
+
+**Motivo:** las versiones se seleccionaron con las matrices de compatibilidad de Kotlin, Android Gradle Plugin y KSP. No se intenta usar la última versión de cada componente si la combinación no está plenamente soportada.
+
+**Política:** Dependabot propone actualizaciones; CI debe validarlas. Las actualizaciones de AGP, Gradle, Kotlin, KSP y Compose se revisan como conjunto.
+
+## ADR-005 — Separación del catálogo y los datos personales
+
+**Estado:** aceptada.
+
+**Decisión:** metadatos de catálogo y estado personal se guardan en entidades distintas.
+
+**Motivo:** una actualización remota nunca debe sobrescribir valoraciones, notas, listas ni fechas de visionado.
+
+## ADR-006 — Espectro local, incremental y evaluable
+
+**Estado:** aceptada.
+
+**Decisión:** comenzar con un motor interpretable y ligero, y evaluar contra baselines. No se incorporan redes neuronales complejas ni servicios de inferencia remota sin evidencia de necesidad.
+
+**Motivo:** con pocos datos una arquitectura compleja puede producir una falsa impresión de precisión. La calidad se medirá con valoraciones reales no utilizadas durante el entrenamiento.
+
+## ADR-007 — Sin servidor propio en la primera versión
+
+**Estado:** aceptada.
+
+**Decisión:** no desplegar backend, autenticación de usuarios ni sincronización cloud en el alcance inicial.
+
+**Motivo:** el caso de uso es personal y Local-First; un backend añadiría coste, operación y exposición de datos sin necesidad actual.
+
+## ADR-008 — Identificador de paquete
+
+**Estado:** provisional.
+
+**Decisión:** `dev.elfast.prisma`.
+
+**Motivo:** identificador inicial derivado del espacio del proyecto. Debe confirmarse antes de la primera publicación de Release, ya que cambiar el applicationId después rompe la continuidad de instalación/actualización.
+
+## ADR-009 — Licencia de código
+
+**Estado:** pendiente.
+
+**Decisión:** no se añade una licencia hasta que el propietario seleccione expresamente sus condiciones de reutilización y redistribución.
+
+**Motivo:** un repositorio público no equivale a una licencia abierta. La licencia no se debe inferir de que las descargas sean gratuitas.
