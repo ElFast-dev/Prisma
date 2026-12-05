@@ -98,7 +98,6 @@ interface LibraryDao {
         queryKey: String,
         fetchedAt: Long,
     ) {
-        require(queryKey.isNotBlank() || queryKey.isEmpty())
         deleteCatalogQueryResults(mediaType, queryKey)
 
         val memberships = buildList {

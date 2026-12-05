@@ -7,6 +7,8 @@ import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
+import coil3.request.crossfade
+import okio.Path.Companion.toOkioPath
 import dev.elfast.prisma.ui.theme.PrismaTheme
 
 class MainActivity : ComponentActivity() {
@@ -23,7 +25,7 @@ class MainActivity : ComponentActivity() {
                 }
                 .diskCache {
                     DiskCache.Builder()
-                        .directory(context.cacheDir.resolve("prisma-poster-cache"))
+                        .directory(context.cacheDir.resolve("prisma-poster-cache").toOkioPath())
                         .maxSizePercent(0.05)
                         .build()
                 }
