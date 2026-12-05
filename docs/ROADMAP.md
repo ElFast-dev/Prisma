@@ -32,7 +32,7 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - [x] Eventos de visionado repetido.
 - [x] Snapshot JSON Room v1 exportado y versionado.
 - [x] CI con prueba instrumentada de ejecución del snapshot SQL en SQLite.
-- [ ] Migraciones Room con datos reales entre versiones.
+- [x] Migración incremental Room 1→2 validada con estado, valoración y visionados existentes.
 - [ ] Búsqueda y selección TMDB desde Descubrir.
 - [ ] Listas personales y orden manual.
 - [ ] Exportación e importación de respaldo.

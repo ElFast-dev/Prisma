@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
+import java.util.Locale
 
 interface TmdbCatalogRepository {
     val imageConfiguration: StateFlow<TmdbImageConfiguration?>
@@ -39,7 +40,7 @@ class TmdbCatalogRepositoryImpl(
         query: String,
     ): Flow<List<CatalogMedia>> = dao.observeCatalog(
         mediaType = mediaType,
-        query = query.trim().takeIf { it.isNotEmpty() },
+        queryKey = queryKey(query),
     ).map { media ->
         media.map { entity ->
             CatalogMedia(
@@ -68,8 +69,9 @@ class TmdbCatalogRepositoryImpl(
         }
 
         val now = System.currentTimeMillis()
-        dao.cacheCatalogMedia(
-            page.results.mapIndexed { index, summary ->
+        val key = queryKey(normalizedQuery)
+        dao.cacheCatalogResults(
+            items = page.results.mapIndexed { index, summary ->
                 MediaEntity(
                     tmdbId = summary.id,
                     mediaType = summary.mediaType,
@@ -83,6 +85,9 @@ class TmdbCatalogRepositoryImpl(
                     updatedAt = now - index,
                 )
             },
+            mediaType = mediaType,
+            queryKey = key,
+            fetchedAt = now,
         )
 
         if (imageConfigurationStore.shouldRefresh()) {
@@ -97,6 +102,11 @@ class TmdbCatalogRepositoryImpl(
             }
         }
     }
+
+    private fun queryKey(query: String): String =
+        query.trim()
+            .lowercase(Locale.ROOT)
+            .replace(Regex("\\s+"), " ")
 
     override suspend fun addToLibrary(
         media: CatalogMedia,

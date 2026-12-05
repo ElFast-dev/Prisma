@@ -41,6 +41,8 @@ La actualización es deliberadamente conservadora:
 - Si existe, actualiza sus columnas con \`UPDATE\` manteniendo la clave primaria interna.
 - Si no existe, inserta una fila nueva.
 - Nunca usa conflicto \`REPLACE\` para fichas del catálogo, porque éstas son padres de entradas personales con borrado en cascada.
+- Cada conjunto remoto reemplaza atómicamente sus vínculos query→resultados, no las fichas.
+- La clave vacía representa populares; las consultas de texto se mantienen separadas y respetan el orden remoto.
 - No elimina filas del catálogo al cambiar de consulta o tipo.
 
 La caché de metadatos es distinta de la biblioteca. Una búsqueda no crea entradas personales automáticamente y no toca estados, notas, valoraciones ni visionados.
@@ -81,5 +83,7 @@ Los timeouts iniciales son 10 s de conexión, 20 s de lectura y 30 s por llamada
 3. Filtros de género, año, puntuación y proveedores.
 4. Pruebas instrumentadas de la caché de imágenes y del comportamiento offline.
 5. Política avanzada de limpieza de catálogo huérfano, sin borrar datos personales.
+
+Room se elevó de v1 a v2 mediante una migración incremental que únicamente crea `catalog_query_results`. La prueba parte del snapshot v1 y demuestra que una ficha, una valoración personal y el evento de visionado sobreviven.
 
 La caché y la biblioteca son conceptos distintos: limpiar catálogo nunca debe borrar estados, valoraciones ni visionados.

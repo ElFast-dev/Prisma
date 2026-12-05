@@ -50,8 +50,8 @@ Las versiones están centralizadas en `gradle/libs.versions.toml`. La compatibil
 
 - La UI lee desde repositorios locales.
 - Room conserva biblioteca, estados, puntuaciones, listas y eventos de visionado.
-- El esquema Room v1 está exportado y versionado para proteger las futuras migraciones.
-- Las respuestas de TMDB se validan, mapean y almacenan en una caché de catálogo separada de los datos personales.
+- Los esquemas Room v1 y v2 están exportados y versionados; la migración 1→2 conserva estados, valoraciones e historial.
+- Las respuestas de TMDB se validan, mapean y almacenan en Room junto con un índice de resultados por consulta, separado de los datos personales.
 - Las operaciones personales se confirman primero en local.
 - La red actualiza el catálogo cuando está disponible; no bloquea la biblioteca.
 - Las credenciales TMDB se introducen en Ajustes, se cifran con Android Keystore y no se guardan en código, recursos, repositorio o CI.

@@ -5,6 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import dev.elfast.prisma.data.local.entity.CatalogQueryResultEntity
 import dev.elfast.prisma.data.local.entity.LibraryEntryEntity
 import dev.elfast.prisma.data.local.entity.MediaEntity
 import dev.elfast.prisma.data.local.entity.WatchEventEntity
@@ -14,8 +15,9 @@ import dev.elfast.prisma.data.local.entity.WatchEventEntity
         MediaEntity::class,
         LibraryEntryEntity::class,
         WatchEventEntity::class,
+        CatalogQueryResultEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 @TypeConverters(PrismaConverters::class)
@@ -34,7 +36,10 @@ abstract class PrismaDatabase : RoomDatabase() {
                     context.applicationContext,
                     PrismaDatabase::class.java,
                     DATABASE_NAME,
-                ).build().also { instance = it }
+                )
+                    .addMigrations(PrismaMigrations.MIGRATION_1_2)
+                    .build()
+                    .also { instance = it }
             }
     }
 }

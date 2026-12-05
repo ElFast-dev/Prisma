@@ -6,6 +6,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
+import dev.elfast.prisma.data.local.entity.CatalogQueryResultEntity
 import dev.elfast.prisma.data.local.entity.LibraryEntryEntity
 import dev.elfast.prisma.data.local.entity.MediaEntity
 import dev.elfast.prisma.data.local.entity.WatchEventEntity
@@ -64,33 +65,70 @@ interface LibraryDao {
 
     @Query(
         """
-        SELECT * FROM catalog_media
-        WHERE mediaType = :mediaType
-          AND (
-            :query IS NULL
-            OR LOWER(title) LIKE '%' || LOWER(:query) || '%'
-            OR LOWER(COALESCE(originalTitle, '')) LIKE '%' || LOWER(:query) || '%'
-          )
-        ORDER BY updatedAt DESC, id ASC
+        SELECT catalog_media.* FROM catalog_media
+        INNER JOIN catalog_query_results
+            ON catalog_query_results.mediaId = catalog_media.id
+        WHERE catalog_media.mediaType = :mediaType
+          AND catalog_query_results.queryKey = :queryKey
+        ORDER BY catalog_query_results.position ASC
         """,
     )
-    fun observeCatalog(mediaType: MediaType, query: String?): Flow<List<MediaEntity>>
+    fun observeCatalog(mediaType: MediaType, queryKey: String): Flow<List<MediaEntity>>
+
+    @Query(
+        """
+        DELETE FROM catalog_query_results
+        WHERE mediaType = :mediaType AND queryKey = :queryKey
+        """,
+    )
+    suspend fun deleteCatalogQueryResults(mediaType: MediaType, queryKey: String)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertCatalogQueryResults(results: List<CatalogQueryResultEntity>)
 
     /**
-     * Updates catalog rows in place. Never uses REPLACE: catalog_media is the
-     * parent of library_entries, whose FK uses ON DELETE CASCADE.
+     * Stores one exact remote result set (an empty queryKey represents popular).
+     * Catalog rows are updated in place, never REPLACED: library_entries uses
+     * ON DELETE CASCADE against catalog_media.
      */
     @Transaction
-    suspend fun cacheCatalogMedia(items: List<MediaEntity>) {
-        items.forEach { incoming ->
-            val tmdbId = incoming.tmdbId ?: return@forEach
-            val existing = findMediaByTmdbId(tmdbId, incoming.mediaType)
-            if (existing == null) {
-                insertMedia(incoming.copy(id = 0))
-            } else {
-                updateMedia(incoming.copy(id = existing.id))
+    suspend fun cacheCatalogResults(
+        items: List<MediaEntity>,
+        mediaType: MediaType,
+        queryKey: String,
+        fetchedAt: Long,
+    ) {
+        require(queryKey.isNotBlank() || queryKey.isEmpty())
+        deleteCatalogQueryResults(mediaType, queryKey)
+
+        val memberships = buildList {
+            items.forEachIndexed { position, incoming ->
+                require(incoming.mediaType == mediaType) {
+                    "La respuesta contiene un tipo de medio inesperado."
+                }
+                val tmdbId = incoming.tmdbId ?: return@forEachIndexed
+                require(tmdbId > 0L) { "El identificador TMDB debe ser positivo." }
+
+                val existing = findMediaByTmdbId(tmdbId, mediaType)
+                val mediaId = if (existing == null) {
+                    insertMedia(incoming.copy(id = 0))
+                } else {
+                    updateMedia(incoming.copy(id = existing.id))
+                    existing.id
+                }
+
+                add(
+                    CatalogQueryResultEntity(
+                        mediaId = mediaId,
+                        mediaType = mediaType,
+                        queryKey = queryKey,
+                        position = position,
+                        fetchedAt = fetchedAt,
+                    ),
+                )
             }
         }
+        insertCatalogQueryResults(memberships.distinctBy { it.mediaId })
     }
 
     /**

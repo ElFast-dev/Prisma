@@ -23,7 +23,7 @@ Prisma es una aplicación **Local-First**. Room constituye la fuente de verdad p
 
 ### Datos
 
-- Room / SQLite para catálogo persistido, biblioteca personal y visionados.
+- Room / SQLite para catálogo persistido, índices exactos de resultados por consulta, biblioteca personal y visionados.
 - DataStore para preferencias de interfaz no sensibles.
 - Android Keystore + AES-GCM para secretos locales como la credencial TMDB.
 - Cliente TMDB aislado detrás de un repositorio de catálogo.
@@ -34,9 +34,10 @@ Prisma es una aplicación **Local-First**. Room constituye la fuente de verdad p
 
 No se guarda la valoración dentro de la entidad que representa los metadatos de TMDB.
 
-El esquema Room v1 establece:
+El esquema Room v2 amplía el catálogo sin alterar las tablas personales. La migración 1→2 añade `catalog_query_results`, una relación que conserva el orden de cada búsqueda o lista popular y la fecha de descarga.
 
 - catalog_media: identidad interna, identificador TMDB opcional, tipo, título, sinopsis, referencias de imágenes, fecha y puntuación agregada remota.
+- catalog_query_results: relación entre ficha, tipo, clave normalizada de búsqueda (vacía para populares), posición y fecha de descarga.
 - library_entries: relación única entre un medio y la biblioteca personal, estado, valoración personal de 1 a 10, notas y marcas temporales.
 - watch_events: un evento por visionado, fecha propia, valoración opcional y notas. Una obra puede tener múltiples eventos.
 
@@ -102,11 +103,11 @@ No se necesita sincronización entre dispositivos en la primera versión. No se 
 
 ## Esquemas y migraciones
 
-Room exporta los esquemas JSON con el Room Gradle Plugin. El esquema inicial versionado está en `app/schemas/dev.elfast.prisma.data.local.PrismaDatabase/1.json` y se añade como asset de androidTest.
+Room exporta los esquemas JSON con el Room Gradle Plugin. Los esquemas versionados están en `app/schemas/dev.elfast.prisma.data.local.PrismaDatabase/` y se añaden como assets de androidTest. La migración 1→2 crea únicamente el índice relacional del catálogo; no modifica ni recrea `catalog_media`, `library_entries` o `watch_events`.
 
-`RoomSchemaTest` lee ese JSON con el parser JSON del sistema Android, ejecuta el SQL generado en una base SQLite en memoria y verifica las tablas, columnas, índices y claves foráneas con borrado en cascada. La prueba excluye únicamente las tablas internas que crea SQLite en Android (`android_metadata` y `sqlite_sequence`). Esta comprobación valida el snapshot v1, no una migración entre versiones.
+`RoomSchemaTest` lee los JSON exportados, ejecuta el SQL generado en SQLite en memoria y verifica tablas, columnas, índices y claves foráneas con borrado en cascada. `RoomMigrationTest` crea una base v1 a partir de su snapshot, inserta una película valorada y un evento de visionado, ejecuta Room con la migración 1→2 y comprueba que esos datos personales siguen intactos y que la nueva tabla está disponible.
 
-Cuando se introduzca v2, se deberá añadir una migración incremental y una prueba de recorrido con datos representativos que demuestre que las valoraciones, estados y eventos sobreviven. No se deben usar migraciones destructivas para datos personales reales.
+Toda evolución posterior debe añadir una migración incremental y una prueba de recorrido con datos representativos. No se deben usar migraciones destructivas para datos personales reales.
 
 ## Escala modular
 

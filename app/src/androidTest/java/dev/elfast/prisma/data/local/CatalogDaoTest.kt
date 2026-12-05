@@ -48,8 +48,8 @@ class CatalogDaoTest {
         )
         val originalMedia = requireNotNull(dao.findMediaByTmdbId(603, MediaType.MOVIE))
 
-        dao.cacheCatalogMedia(
-            listOf(
+        dao.cacheCatalogResults(
+            items = listOf(
                 originalMedia.copy(
                     title = "The Matrix (updated metadata)",
                     overview = "A refreshed synopsis",
@@ -57,6 +57,9 @@ class CatalogDaoTest {
                     updatedAt = 2_000L,
                 ),
             ),
+            mediaType = MediaType.MOVIE,
+            queryKey = "matrix",
+            fetchedAt = 2_000L,
         )
 
         val updatedMedia = requireNotNull(dao.findMediaByTmdbId(603, MediaType.MOVIE))
@@ -97,11 +100,17 @@ class CatalogDaoTest {
 
     @Test
     fun catalogCacheSeparatesMovieAndSeriesWithSameTmdbId() = runBlocking {
-        dao.cacheCatalogMedia(
-            listOf(
-                media(700, MediaType.MOVIE, "Same identifier movie"),
-                media(700, MediaType.SERIES, "Same identifier series"),
-            ),
+        dao.cacheCatalogResults(
+            items = listOf(media(700, MediaType.MOVIE, "Same identifier movie")),
+            mediaType = MediaType.MOVIE,
+            queryKey = "",
+            fetchedAt = 1_000L,
+        )
+        dao.cacheCatalogResults(
+            items = listOf(media(700, MediaType.SERIES, "Same identifier series")),
+            mediaType = MediaType.SERIES,
+            queryKey = "",
+            fetchedAt = 2_000L,
         )
 
         val movie = dao.findMediaByTmdbId(700, MediaType.MOVIE)
@@ -110,6 +119,31 @@ class CatalogDaoTest {
         assertTrue(movie != null)
         assertTrue(series != null)
         assertNotEquals(movie!!.id, series!!.id)
+    }
+
+    @Test
+    fun searchMembershipIsDistinctFromPopularMembershipAndKeepsRemoteRanking() = runBlocking {
+        val popular = media(801, MediaType.MOVIE, "A popular film")
+        val searchHit = media(802, MediaType.MOVIE, "Localised title")
+
+        dao.cacheCatalogResults(
+            items = listOf(popular),
+            mediaType = MediaType.MOVIE,
+            queryKey = "",
+            fetchedAt = 1_000L,
+        )
+        dao.cacheCatalogResults(
+            items = listOf(searchHit),
+            mediaType = MediaType.MOVIE,
+            queryKey = "original-language title",
+            fetchedAt = 2_000L,
+        )
+
+        val popularResults = dao.observeCatalog(MediaType.MOVIE, "").first()
+        val searchResults = dao.observeCatalog(MediaType.MOVIE, "original-language title").first()
+
+        assertEquals(listOf("A popular film"), popularResults.map { it.title })
+        assertEquals(listOf("Localised title"), searchResults.map { it.title })
     }
 
     private fun media(
