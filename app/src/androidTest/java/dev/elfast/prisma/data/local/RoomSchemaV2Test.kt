@@ -51,7 +51,7 @@ class RoomSchemaV2Test {
 
             val tables = mutableSetOf<String>()
             database.rawQuery(
-                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT IN ('sqlite_sequence', 'android_metadata')",
                 null,
             ).use { cursor ->
                 while (cursor.moveToNext()) tables += cursor.getString(0)

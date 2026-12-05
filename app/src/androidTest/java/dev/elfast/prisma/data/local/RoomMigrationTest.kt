@@ -34,11 +34,19 @@ class RoomMigrationTest {
                 assertEquals(2, cursor.getInt(0))
             }
             database.query(
-                "SELECT status, personalRating FROM library_entries WHERE id = 5",
+                "SELECT status, personalRating, notes FROM library_entries WHERE id = 5",
             ).use { cursor ->
                 cursor.moveToFirst()
                 assertEquals("WATCHED", cursor.getString(0))
                 assertEquals(9, cursor.getInt(1))
+                assertEquals("My note", cursor.getString(2))
+            }
+            database.query(
+                "SELECT title, posterPath FROM catalog_media WHERE id = 1",
+            ).use { cursor ->
+                cursor.moveToFirst()
+                assertEquals("The Matrix", cursor.getString(0))
+                assertEquals("/matrix.jpg", cursor.getString(1))
             }
             database.query(
                 "SELECT COUNT(*) FROM watch_events WHERE libraryEntryId = 5",
