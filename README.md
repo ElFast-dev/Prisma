@@ -6,7 +6,7 @@ Prisma es una aplicación **nativa para Android**, diseñada con un enfoque **Lo
 
 ## Estado
 
-**Etapa actual: biblioteca Local-First y configuración segura de TMDB.** La navegación principal, la biblioteca persistente con Room y la pantalla para guardar la credencial personal de TMDB están implementadas en sus respectivas ramas de desarrollo. La conexión de red con TMDB, búsqueda y catálogo visual siguen pendientes. Espectro, calendario, listas, perfil y distribución Release también siguen pendientes. Prisma todavía no es un producto completo ni una versión de producción.
+**Etapa actual: biblioteca Local-First integrada y configuración segura de TMDB.** `main` incluye navegación, Biblioteca persistente con Room y Ajustes para guardar la credencial personal cifrada. El cliente de catálogo TMDB y la conexión de búsqueda/descubrimiento están en desarrollo. Espectro, calendario, listas, perfil y distribución Release siguen pendientes. Prisma todavía no es un producto completo ni una versión de producción.
 
 ## Objetivos del producto
 
@@ -50,6 +50,7 @@ Las versiones están centralizadas en `gradle/libs.versions.toml`. La compatibil
 
 - La UI lee desde repositorios locales.
 - Room conserva biblioteca, estados, puntuaciones, listas y eventos de visionado.
+- El esquema Room v1 está exportado y versionado para proteger las futuras migraciones.
 - Las respuestas de TMDB se validan, mapean y almacenan localmente.
 - Las operaciones personales se confirman primero en local.
 - La red actualiza el catálogo cuando está disponible; no bloquea la biblioteca.
@@ -61,7 +62,7 @@ Consulta [la arquitectura](docs/ARCHITECTURE.md).
 
 Espectro modela preferencias individuales y estima cómo podría valorar el usuario una obra no valorada.
 
-La primera versión será incremental y explicable: perfil de preferencias, afinidad por atributos, similitud entre obras, predictor ligero y evaluación retrospectiva. Los títulos pendientes no se tratarán como gustos positivos o negativos; las valoraciones reales serán la señal principal.
+La primera versión será incremental y explicable: perfil de preferencias, afinidad por atributos, similitud entre títulos valorados, predictor ligero y evaluación retrospectiva. Los títulos pendientes no se tratarán como gustos positivos o negativos; las valoraciones reales serán la señal principal.
 
 Consulta [la especificación de Espectro](docs/SPECTRUM.md).
 
@@ -107,7 +108,7 @@ La integración continua ejecuta las mismas tareas con el Wrapper y valida el JA
 
 Cada instalación utiliza la credencial propia del usuario, introducida desde Ajustes. Prisma admite API Read Access Token (recomendado) y API Key v3. El secreto se cifra localmente con AES-GCM y una clave protegida por Android Keystore.
 
-Nunca añadas claves reales a `.env`, `local.properties`, archivos de Gradle, recursos, ejemplos o commits. La pantalla de credenciales no implica que la búsqueda de catálogo esté ya conectada; el cliente de TMDB se implementa en una fase separada.
+Nunca añadas claves reales a `.env`, `local.properties`, archivos de Gradle, recursos, ejemplos o commits. La configuración segura de credenciales y el cliente de catálogo se mantienen separados, de modo que la biblioteca funciona aunque TMDB no responda.
 
 La comunicación particular de autorización de TMDB facilitada al propietario del proyecto es privada y no se replica en este repositorio público. Los términos y credenciales no se infieren a partir de este README.
 

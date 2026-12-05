@@ -30,7 +30,8 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 - [x] Estados Pendiente y Vista.
 - [x] Valoraciones enteras de 1 a 10.
 - [x] Eventos de visionado repetido.
-- [x] Pruebas instrumentadas de persistencia y estructura SQL.
+- [x] Snapshot JSON Room v1 exportado y versionado.
+- [x] CI con prueba instrumentada de ejecución del snapshot SQL en SQLite.
 - [ ] Migraciones Room con datos reales entre versiones.
 - [ ] Búsqueda y selección TMDB desde Descubrir.
 - [ ] Listas personales y orden manual.
@@ -75,4 +76,4 @@ El plan es incremental. Una fase se considera completada cuando su entregable ex
 
 ## Prioridad actual
 
-Cerrar las pruebas del almacenamiento seguro y el flujo de Ajustes; después conectar el cliente TMDB y la búsqueda a la base de datos local.
+Mantener el snapshot Room v1 versionado y preparar el cliente/caché TMDB sin modificar estados, valoraciones ni historial personales.

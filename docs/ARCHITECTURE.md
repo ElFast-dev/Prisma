@@ -88,7 +88,11 @@ No se necesita sincronización entre dispositivos en la primera versión. No se 
 
 ## Esquemas y migraciones
 
-El esquema Room v1 se exporta y versiona mediante el Room Gradle Plugin. La prueba de SQLite en emulador valida el SQL del snapshot, las columnas, índices y claves foráneas. Al introducir v2, se debe añadir una migración incremental y una prueba de recorrido con datos representativos que demuestre que las valoraciones, estados y eventos sobreviven. No se deben usar migraciones destructivas para datos personales reales.
+Room exporta los esquemas JSON con el Room Gradle Plugin. El esquema inicial versionado está en `app/schemas/dev.elfast.prisma.data.local.PrismaDatabase/1.json` y se añade como asset de androidTest.
+
+`RoomSchemaTest` lee ese JSON con el parser JSON del sistema Android, ejecuta el SQL generado en una base SQLite en memoria y verifica las tablas, columnas, índices y claves foráneas con borrado en cascada. La prueba excluye únicamente las tablas internas que crea SQLite en Android (`android_metadata` y `sqlite_sequence`). Esta comprobación valida el snapshot v1, no una migración entre versiones.
+
+Cuando se introduzca v2, se deberá añadir una migración incremental y una prueba de recorrido con datos representativos que demuestre que las valoraciones, estados y eventos sobreviven. No se deben usar migraciones destructivas para datos personales reales.
 
 ## Escala modular
 
