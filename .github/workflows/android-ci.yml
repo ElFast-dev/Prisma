@@ -43,6 +43,17 @@ jobs:
       - name: Run lint, unit tests and assemble debug APK
         run: ./gradlew --no-daemon --stacktrace :app:lintDebug :app:testDebugUnitTest :app:assembleDebug
 
+      - name: Upload lint reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: Prisma-lint-reports
+          path: |
+            app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+            app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Upload debug APK
         if: success()
         uses: actions/upload-artifact@v6
