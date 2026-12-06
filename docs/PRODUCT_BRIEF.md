@@ -86,17 +86,25 @@ Inicio es el Feed principal y la pantalla de entrada de Prisma. Su dirección de
 - Ambos iconos forman parte de la misma superficie visual que el campo de búsqueda; no quedan flotando fuera de la barra.
 
 **Contenido central**
-- Mostrar únicamente carátulas de películas o series.
+- Mostrar únicamente carátulas del tipo de contenido seleccionado en Filtros: Películas o Series.
+- Películas y Series no se mezclarán en una misma cuadrícula por defecto.
 - No añadir títulos, años, puntuaciones, descripciones ni tarjetas de texto debajo de las carátulas en esta cuadrícula.
 - Las carátulas se organizan en una cuadrícula con varias columnas y desplazamiento vertical.
-- El número de columnas se adapta al ancho disponible. Tres carátulas en horizontal es una referencia para un teléfono; pantallas más anchas muestran más columnas.
+- El número de columnas se adapta al ancho disponible. Tres carátulas en horizontal es una referencia para un teléfono.
 - Al tocar una carátula se abre la ficha audiovisual correspondiente.
-- El tipo de contenido y los criterios del catálogo se controlan desde Filtros; Películas y Series no aparecen como botones permanentes separados.
+- El selector de tipo de contenido es global para Inicio y Descubrir, de selección única y persistente. Los demás filtros se adaptan al tipo activo.
 
 **Parte inferior**
 - La misma píldora con Personal, el icono de casa para Inicio y Descubrir, visible mientras se permanece en la sección raíz.
 
 La barra superior y la píldora deben reservar el espacio necesario para que no tapen las carátulas ni impidan alcanzar las últimas filas al desplazarse.
+
+### Selector global de tipo de contenido
+Dentro de Filtros habrá una selección única:
+- **Películas**
+- **Series**
+
+La selección se mantiene al pasar entre Inicio y Descubrir. No habrá una opción «Ambos» por defecto y las búsquedas, cuadrículas y recomendaciones respetarán el tipo activo. En Biblioteca, Películas y Series aparecen separadas antes de los estados Todo/Vistas/Pendientes. El diseño de este comportamiento se desarrolla en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
 
 ### Pendiente de definición
 - Orden y lógica de las recomendaciones de Inicio.
@@ -172,11 +180,13 @@ Al final de la ficha, sección **También podría gustarte**:
 
 ## 7. Funciones personales previstas
 
-- Biblioteca con estados Vistas y Pendientes; cada título aparece una vez en su estado correspondiente.
+- Biblioteca dividida en **Películas** y **Series**; dentro de cada tipo, estados Todo, Vistas y Pendientes.
 - Historial de visionados con eventos y fechas, incluyendo repeticiones.
-- Listas personalizadas creadas por el propietario, separadas de los estados Vistas/Pendientes.
-- Calendario de visionados y próximos estrenos de películas que estén en Pendientes y aún no se hayan estrenado.
-- Perfil audiovisual privado con logros, resumen de actividad e insights comprensibles de Espectro.
+- Listas personalizadas creadas por el propietario, independientes de los estados Vistas/Pendientes.
+- Calendario de visionados, próximos estrenos de películas que estén en Pendientes y todavía no se hayan estrenado, y planes de visionado programados por el propietario.
+- Perfil audiovisual privado con logros, resumen de actividad, tiempo de visionado e insights comprensibles de Espectro.
+- Indicador visual del conocimiento que Espectro ha reunido sobre los gustos, con áreas todavía por explorar y sugerencias opcionales.
+- Planificación de sagas y franquicias en orden de estreno, cronológico verificado, recomendado o personalizado.
 - Colecciones y sagas.
 - Clasificaciones personales.
 - Fichas de películas, series y profesionales.
@@ -185,7 +195,7 @@ Al final de la ficha, sección **También podría gustarte**:
 - Tráilers.
 - Recomendaciones de Espectro.
 
-La estructura principal de tres secciones está definida. La propuesta funcional de Personal está desarrollada en `PERSONAL_SECTION_DESIGN.md`, y el comportamiento de Calendario, logros y Perfil en `CALENDAR_PROFILE_DESIGN.md`; los detalles aún requieren revisión y aprobación.
+La estructura principal de tres secciones está definida. La propuesta funcional de Personal se encuentra en `PERSONAL_SECTION_DESIGN.md`; el Calendario y Perfil en `CALENDAR_PROFILE_DESIGN.md`; la separación Películas/Series y el progreso de Espectro en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`; y los planes de saga en `FRANCHISE_WATCH_PLANS.md`. Los detalles aún requieren revisión y aprobación.
 
 ## 8. TMDB
 
@@ -215,6 +225,7 @@ La estructura principal de tres secciones está definida. La propuesta funcional
 - Interfaz clara, consistente y adaptable específicamente a teléfonos Android.
 - Ausencia de telemetría o seguimiento innecesario.
 - Migraciones de base de datos controladas y copias de seguridad consideradas desde el diseño.
+- Entregas mediante GitHub Releases con APK firmado, notas de versión, changelog y SHA-256; proceso documentado en `RELEASE_PROCESS.md`.
 
 ## 11. Decisiones pendientes antes del desarrollo
 
@@ -226,5 +237,6 @@ La estructura principal de tres secciones está definida. La propuesta funcional
 6. Afinar los layouts de fichas para distintos tamaños y orientaciones de teléfonos Android.
 7. Modelo local de películas, series, listas, visionados, personas y señales de Espectro.
 8. Alcance y comportamiento de clasificación.
-9. Versión inicial de Espectro y método para medir su calidad.
-10. Detalles de organización y licencia del repositorio, sin convertir la aplicación en un producto comercial.
+9. Versión inicial de Espectro, indicador de conocimiento del perfil y método para medir su calidad.
+10. Órdenes narrativos de sagas verificadas y mantenimiento de las cronologías.
+11. Configuración real del proceso GitHub Releases cuando exista el proyecto Android compilable; primera publicación APK requiere aprobación.
