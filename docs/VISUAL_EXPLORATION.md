@@ -284,7 +284,7 @@ La propuesta define una Biblioteca que contiene Vistas y Pendientes, un Calendar
 
 ## 15. Selector global de Películas y Series
 
-Películas y Series se mantienen como dos tipos de contenido distintos en toda Prisma. El control principal se encuentra en Filtros y ofrece una selección única entre ambos tipos. La elección se conserva entre Inicio y Descubrir. Biblioteca primero permite seleccionar el tipo y después el estado Todo, Vistas o Pendientes. Las listas y el Calendario también respetan el tipo seleccionado para evitar cuadrículas mezcladas por defecto.
+Películas y Series se mantienen como dos tipos de contenido distintos en toda Prisma. La propuesta actual recomienda una única preferencia persistente `activeMediaType`, modificable desde Filtros y desde los controles visibles de Biblioteca/Perfil. De ese modo, el tipo activo permanece coherente entre Inicio, Descubrir y las áreas personales. La regla global sigue pendiente de aprobación y se explica en `FILTERS_LIBRARY_PROFILE_DESIGN.md`. Calendario mantiene su selector de acontecimiento independiente y puede ofrecer «Todo» como filtro local explícito.
 
 ### Presentación recomendada del panel Filtros
 
@@ -325,7 +325,7 @@ Al pulsar el icono de filtros se abre una hoja inferior sobre la pantalla actual
 - **Calendario:** selector de tipo independiente del selector de acontecimiento (Visionados, Estrenos, Planes). «Todo» puede combinar los tipos únicamente cuando el propietario lo elige de forma explícita.
 - **Espectro:** perfiles de gusto separados para películas y series.
 
-El diseño funcional, el modelo de preferencias y las reglas de aprendizaje están en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
+El diseño funcional, el modelo de preferencias y las reglas de aprendizaje están en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`. La especificación ampliada de Filtros, Biblioteca y Perfil se encuentra en `FILTERS_LIBRARY_PROFILE_DESIGN.md`; la propuesta algorítmica de Espectro v1 está en `SPECTRE_V1_DESIGN.md`.
 
 ## 16. Indicador del perfil de Espectro
 
@@ -348,6 +348,7 @@ El detalle está en `FRANCHISE_WATCH_PLANS.md`.
 5. Definir las ventanas o pantallas que abren Filtros y Ajustes.
 6. Afinar el ancho mínimo de carátula y la cuadrícula para distintos tamaños de teléfonos.
 7. Aprobar la barra de Conocimiento de Espectro y sus sugerencias.
+9. Resolver si el estado Películas/Series será global también en Biblioteca, Listas y Perfil, o si alguna de esas áreas debe mantener un selector independiente.
 8. Aprobar el flujo para crear planes de visionado de sagas.
 
 La dirección general Cine nocturno editorial y la navegación raíz de tres secciones ya están aprobadas. Películas y Series se separan a través de Filtros y Biblioteca; la página Perfil incorpora el indicador de conocimiento de Espectro y Calendario incluye planes de visionado. No iniciar todavía la implementación visual definitiva: faltan decisiones sobre la paleta completa, los acabados de la píldora y los detalles de distribución. Los requisitos confirmados se mantienen como base.
