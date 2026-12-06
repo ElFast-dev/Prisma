@@ -1,15 +1,15 @@
 # Prisma — propuesta de arquitectura inicial
 
 **Estado:** propuesta técnica; no es todavía una decisión de implementación.  
-**Restricciones principales:** aplicación Android nativa para teléfonos y tablets, de uso exclusivamente personal y no comercial, Local-First y con un repositorio de código público.
+**Restricciones principales:** aplicación Android nativa para teléfonos exclusivamente, de uso personal y no comercial, Local-First y con un repositorio de código público.
 
 ## 1. Plataforma confirmada
 
-La plataforma está decidida: **Android nativo exclusivamente**, con compatibilidad para **teléfonos y tablets Android**.
+La plataforma está decidida: **Android nativo exclusivamente para teléfonos**. Las tablets no forman parte del alcance.
 
 La implementación utilizará Kotlin y Jetpack Compose. No se incorporarán Kotlin Multiplatform, Compose Multiplatform ni objetivos iOS: no responden al alcance personal acordado y añadirían complejidad sin aportar valor al uso previsto.
 
-La adaptación a tablets se tratará como parte del diseño de producto y de la arquitectura de interfaz, no como una optimización posterior.
+La adaptación se centrará en distintos tamaños y orientaciones de teléfonos Android. No se crearán layouts ni navegación específicos para tablets.
 
 ## 2. Arquitectura de aplicación propuesta para Android
 
@@ -17,7 +17,7 @@ La adaptación a tablets se tratará como parte del diseño de producto y de la 
 - **Navegación:** tres destinos raíz (Personal, Inicio y Descubrir) mediante una píldora flotante inferior de ancho ajustado a su contenido; la píldora solo se representa en esos destinos y se oculta en destinos secundarios. Se implementará como componente propio de Compose, no como una barra de ancho completo, para respetar su forma y comportamiento.
 - **Elementos de navegación:** Personal y Descubrir muestran sus nombres; Inicio se representa solo con el icono de casa. Los tres destinos conservan objetivos táctiles accesibles y una descripción semántica para lectores de pantalla.
 - **Cuadrícula Descubrir:** cuadrícula vertical perezosa con número de columnas adaptable al ancho disponible; se evaluará `LazyVerticalGrid` con `GridCells.Adaptive` manteniendo proporción de póster y tamaño mínimo legible. Un ancho mínimo inicial cercano a 104 dp puede servir para probar la referencia de tres pósteres en teléfonos con márgenes compactos, pero no es una medida aprobada y debe validarse en varios anchos reales.
-- **Adaptación:** layouts basados en clases de tamaño de ventana, sin sustituir la píldora definida por una navegación lateral en tablets.
+- **Adaptación móvil:** layouts que se ajusten al ancho y alto reales de la ventana del teléfono, incluyendo orientación y ventanas redimensionadas, sin introducir navegación ni paneles diseñados para tablets.
 - **Barras e insets:** barra superior y píldora inferior deben respetar los insets del sistema y reservar espacio de contenido para evitar solapamientos.
 - **Presentación:** ViewModels por pantalla o área funcional.
 - **Dominio:** reglas de biblioteca, visionados, listas, recomendaciones y predicciones de Espectro.
@@ -34,7 +34,7 @@ La navegación debe distinguir destinos raíz y destinos secundarios. El estado 
 
 La cuadrícula Descubrir debe virtualizar los elementos para catálogos grandes y no componer todos los pósteres a la vez. Debe conservar la posición de desplazamiento y los filtros al entrar en una ficha y regresar, cuando corresponda al flujo de navegación.
 
-Las subsecciones de Personal se organizan como destinos secundarios: Biblioteca (conjunto de títulos vistos), Calendario (WatchEvent agrupados por fecha), Listas (PendingItem y listas del propietario) y Perfil (agregados de actividad y TasteProfile). El diseño y las responsabilidades están detallados en `PERSONAL_SECTION_DESIGN.md`. La fecha de un WatchEvent debe preservarse como fecha de calendario local cuando no se ha capturado una hora exacta; no tratarla como un instante UTC que pueda cambiar de día por conversión de zona horaria.
+Las subsecciones de Personal se organizan como destinos secundarios: Biblioteca (Vistas y Pendientes como estados del catálogo), Calendario (WatchEvent agrupados por fecha y estrenos futuros de películas Pendientes), Listas (solo listas personalizadas) y Perfil (logros, agregados de actividad y TasteProfile). El diseño está detallado en `PERSONAL_SECTION_DESIGN.md` y `CALENDAR_PROFILE_DESIGN.md`. La fecha de un WatchEvent debe preservarse como fecha de calendario local cuando no se ha capturado una hora exacta; no tratarla como un instante UTC que pueda cambiar de día por conversión de zona horaria.
 
 ## 3. Principio Local-First
 
@@ -81,10 +81,13 @@ Entidades conceptuales a considerar:
 - MediaCredit: relación entre contenido y persona, con rol y orden.
 - Collection: saga o colección.
 - UserList y UserListItem: listas personales y sus elementos.
-- PendingItem: pertenencia a la lista especial Pendientes, separada de las listas personalizadas.
+- PendingEntry: estado Pendiente de un título en Biblioteca; no es una lista personalizada.
 - WatchEvent: un evento por cada visionado, con fecha local preservada; varios eventos pueden pertenecer al mismo título.
 - Rating: calificación personal y fecha de modificación.
-- TasteProfile: preferencias inferidas por Espectro, derivadas de señales y clasificaciones.
+- PersonalList y PersonalListItem: listas creadas por el propietario, independientes de Vistas/Pendientes.
+- MovieReleaseDate: fechas de lanzamiento por región y tipo, con fecha de última actualización.
+- AchievementProgress: progreso de logros calculado localmente a partir de eventos y metadatos.
+- TasteProfile / TasteInsight: preferencias inferidas y explicaciones comprensibles de Espectro.
 - InteractionEvent: señales de actividad relevantes para Espectro.
 - UserPreference: preferencias e idioma de la aplicación.
 - CachedImage: referencia local y metadatos de imágenes descargadas.
@@ -155,7 +158,7 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 
 ## 10. Secuencia técnica recomendada
 
-1. Completar y aprobar el diseño visual detallado para teléfonos y tablets, respetando la dirección y navegación ya confirmadas.
+1. Completar y aprobar el diseño visual detallado para teléfonos Android, respetando la dirección y navegación ya confirmadas.
 2. Definir eventos de usuario, modelo de datos y límites de Espectro v1.
 3. Crear el proyecto Android nativo en Kotlin, configuración reproducible y CI básico.
 4. Implementar la estructura de navegación raíz, la píldora contextual y el esqueleto adaptable de Inicio y Descubrir.
@@ -175,7 +178,10 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 - Android: ejemplo de cifrado de valores de DataStore con Tink y Android Keystore — https://developer.android.com/agents/skills/migration/ios-to-android/references/preferences-datastore
 - TMDB: autenticación de aplicación — https://developer.themoviedb.org/docs/authentication-application
 - TMDB: introducción a la API — https://developer.themoviedb.org/docs/getting-started
-- Patrones de lista-detalle adaptables: https://developer.android.com/develop/adaptive-apps/guides/list-detail
+- Patrones de lista-detalle y comportamiento en ventanas compactas: https://developer.android.com/develop/adaptive-apps/guides/list-detail
+- Fechas de lanzamiento por película en TMDB: https://developer.themoviedb.org/reference/movie-release-dates
+- Soporte regional de fechas TMDB: https://developer.themoviedb.org/docs/region-support
+- Permiso de notificaciones Android 13+: https://developer.android.com/develop/ui/compose/notifications/notification-permission
 - Navigation bar en Jetpack Compose: https://developer.android.com/develop/ui/compose/components/navigation-bar
 - Lazy lists y lazy grids en Compose: https://developer.android.com/develop/ui/compose/lists
 - Window insets en Compose: https://developer.android.com/develop/ui/compose/system/insets-ui
