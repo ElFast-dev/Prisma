@@ -11,6 +11,7 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 - Diseño de referencia de Espectro v1: señales locales, recomendación, predicción y evaluación.
 - Propuesta de modelo de datos Local-First: catálogo, biblioteca, historial, listas, planes, Espectro y migraciones.
 - Registro central de decisiones confirmadas, propuestas, asuntos pendientes y aprobaciones obligatorias.
+- Estándar obligatorio de maquetas conceptuales renderizadas en el chat; se elimina ASCII como formato de diseño.
 
 ### Changed
 - Documentación maestra y arquitectura enlazadas con las nuevas especificaciones; la preferencia global Películas/Series queda expresamente pendiente de aprobación.
