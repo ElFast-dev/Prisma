@@ -21,6 +21,7 @@ Tipo de contenido
 - Seleccionar Películas muestra únicamente películas.
 - Seleccionar Series muestra únicamente series.
 - La selección se conserva al moverse entre Inicio y Descubrir para que el catálogo no cambie de tipo inesperadamente.
+- La especificación ampliada propone que esa misma preferencia sea global y persistente también en Biblioteca, Listas y Perfil, con controles visibles que la actualizan. Es una propuesta pendiente de aprobación, no una decisión cerrada. Los detalles de estado, filtros y excepciones están en `FILTERS_LIBRARY_PROFILE_DESIGN.md`.
 - Los filtros adicionales (género, año, país, idioma, etc.) se adaptan al tipo seleccionado. Las listas de géneros de películas y series se mantienen separadas, aunque sus nombres sean iguales.
 - La búsqueda utiliza el tipo activo; no mezcla resultados de ambos tipos en una sola lista.
 - Las fichas y recomendaciones respetan el tipo de origen: películas recomiendan películas; series recomiendan series.
@@ -185,7 +186,7 @@ La barra será un indicador de cobertura y calidad del perfil de Espectro, no un
 - Las señales, el conocimiento de Espectro, los logros y las métricas permanecen localmente.
 - No se enviará el perfil de gustos a un servidor para calcular el progreso.
 - Las explicaciones se pueden reconstruir a partir de eventos y metadatos locales.
-- El propietario deberá poder corregir una clasificación o eliminar un visionado y que el perfil se actualice en consecuencia.
+- El propietario deberá poder corregir una clasificación o eliminar un visionado y que el perfil se actualice en consecuencia. La línea base del algoritmo, las señales y la evaluación propuesta se detallan en `SPECTRE_V1_DESIGN.md`.
 
 ## 10. Investigación y referencias
 
