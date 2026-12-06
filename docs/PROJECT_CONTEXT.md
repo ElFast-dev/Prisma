@@ -51,7 +51,7 @@ Prisma tendrá tres destinos raíz en una píldora flotante inferior:
 La píldora aparece solamente en estas tres secciones raíz. Al abrir una subsección o pantalla secundaria desaparece; al regresar a la sección raíz vuelve a aparecer. Las subsecciones personales no son destinos adicionales de la píldora.
 
 ### Inicio
-Inicio contiene el Feed principal, orientado al descubrimiento personalizado y las recomendaciones de Espectro. Es diferente de Descubrir.
+Inicio contiene el Feed principal, orientado al descubrimiento personalizado y las recomendaciones de Espectro. Conserva la barra integrada de búsqueda, Filtros y Ajustes definida para el Feed principal y comparte ese componente con Descubrir. Es diferente de Descubrir, que muestra una cuadrícula pura de carátulas.
 
 ### Descubrir
 - Parte superior: una barra integrada en una única línea con la composición exacta `[Buscar... (Filtros)(Ajustes)]`.
