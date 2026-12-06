@@ -282,13 +282,33 @@ El diseño funcional de Personal, Biblioteca, Calendario, Listas y Perfil se doc
 
 La propuesta define una Biblioteca que contiene Vistas y Pendientes, un Calendario con visionados y próximos estrenos de películas pendientes, Listas reservadas a listas personalizadas y un Perfil privado con logros y explicaciones sencillas de Espectro. El detalle de logros, tiempo de visionado y estrenos por región se desarrolla en `CALENDAR_PROFILE_DESIGN.md`.
 
-## 15. Decisiones pendientes de aprobación
+## 15. Películas y Series en la experiencia global
+
+Películas y Series se mantienen como dos tipos de contenido distintos en toda Prisma. El control principal se encuentra en Filtros y ofrece una selección única entre Películas y Series. La elección se conserva entre Inicio y Descubrir. Biblioteca primero permite seleccionar el tipo y después el estado Todo, Vistas o Pendientes. Las listas y el Calendario también respetan el tipo seleccionado para evitar cuadrículas mezcladas por defecto.
+
+El diseño funcional y las reglas de perfil separado están en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
+
+## 16. Indicador del perfil de Espectro
+
+La página Perfil tendrá una barra visual denominada provisionalmente «Conocimiento de Espectro». Debe explicar cuánto conocimiento útil ha reunido Espectro a partir de la actividad real, no calificar al propietario ni representar un porcentaje falso de personalidad completa.
+
+El indicador se acompañará de un mensaje breve sobre qué dimensiones ha podido conocer y qué áreas están aún por explorar. Las sugerencias son opcionales y nunca se convierten en tareas de entrenamiento.
+
+## 17. Planes de visionado en Calendario
+
+La interfaz de Calendario incorporará una tercera clase de evento, **Plan de visionado**, además de Visionados y Estrenos. Para planificar una saga se podrá elegir orden de estreno, cronológico verificado, recomendado o personalizado y asignar fechas a cada película. Las series podrán programarse individualmente y, cuando haya seguimiento de episodios, por temporada o episodio. El orden narrativo no se inferirá de la lista devuelta por TMDB.
+
+El detalle está en `FRANCHISE_WATCH_PLANS.md`.
+
+## 18. Decisiones pendientes de aprobación
 
 1. Completar y aprobar la paleta, tipografía, espaciado, radios, estado de selección y acabados de la píldora.
 2. Revisar y aprobar el diseño funcional de Personal y sus subsecciones, según `PERSONAL_SECTION_DESIGN.md`.
-3. Concretar el contenido, la jerarquía y el orden del Feed de Inicio.
-4. Definir las ventanas o pantallas que abren Filtros y Ajustes.
-5. Afinar el ancho mínimo de carátula y las columnas de Descubrir en distintos tamaños de ventana.
-6. Afinar los layouts de fichas y pantallas secundarias para distintos tamaños y orientaciones de teléfonos.
+3. Revisar el selector global de Películas/Series y su comportamiento en Biblioteca, Inicio y Descubrir.
+4. Concretar el contenido, la jerarquía y el orden del Feed de Inicio.
+5. Definir las ventanas o pantallas que abren Filtros y Ajustes.
+6. Afinar el ancho mínimo de carátula y la cuadrícula para distintos tamaños de teléfonos.
+7. Aprobar la barra de Conocimiento de Espectro y sus sugerencias.
+8. Aprobar el flujo para crear planes de visionado de sagas.
 
-La dirección general Cine nocturno editorial y la navegación raíz de tres secciones ya están aprobadas. No iniciar todavía la implementación visual definitiva: faltan decisiones sobre la paleta completa, los acabados de la píldora, la página Personal y los detalles de distribución. Los requisitos confirmados se mantienen como base.
+La dirección general Cine nocturno editorial y la navegación raíz de tres secciones ya están aprobadas. Películas y Series se separan a través de Filtros y Biblioteca; la página Perfil incorpora el indicador de conocimiento de Espectro y Calendario incluye planes de visionado. No iniciar todavía la implementación visual definitiva: faltan decisiones sobre la paleta completa, los acabados de la píldora y los detalles de distribución. Los requisitos confirmados se mantienen como base.
