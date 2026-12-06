@@ -56,14 +56,15 @@ La página raíz debe ser un centro de acceso, no un segundo Feed ni un panel de
 Biblioteca contiene los títulos que el propietario ha marcado como **Vistos** o **Pendientes**. Pendientes no es una lista personalizada ni una subsección separada: es un estado de la biblioteca.
 
 ### Organización propuesta
-- Un único destino «Biblioteca».
-- Dentro, filtros o pestañas: **Todo**, **Vistas** y **Pendientes**.
-- Todo muestra ambos grupos.
-- Vistas muestra los títulos con al menos un registro de visionado.
-- Pendientes muestra los títulos guardados para ver más adelante y que todavía no están registrados como vistos.
+Biblioteca mantiene dos tipos de contenido separados:
+1. Selector superior: **Películas** / **Series**.
+2. Dentro del tipo elegido: **Todo** / **Vistas** / **Pendientes**.
+
+«Todo» muestra Vistas y Pendientes del tipo seleccionado, nunca mezcla películas y series. Los filtros y la ordenación se adaptan al tipo de contenido. La selección de tipo, estado, filtros y desplazamiento se conserva al abrir una ficha y regresar.
+
 - Los títulos se presentan en una cuadrícula de pósteres adaptada a teléfonos.
 - Debajo del póster se puede mostrar título y año; en Vistas también la fecha del último visionado y la nota personal, si existen.
-- Controles secundarios permiten filtrar Películas o Series y ordenar por actividad reciente, título, estreno o valoración.
+- Películas y Series no se combinan en la misma cuadrícula por defecto.
 
 ### Estado de biblioteca y visionados
 Un título se cuenta una sola vez en la Biblioteca, aunque se haya visto varias veces. Cada visionado se guarda como un evento separado. Por tanto:
@@ -81,9 +82,9 @@ Calendario combinará dos clases de actividad:
 - **Visionados:** días en los que se registraron películas o series vistas.
 - **Próximos estrenos:** fechas futuras de películas que están en Pendientes y todavía no se han estrenado en la región de referencia.
 
-La propuesta detallada se encuentra en `CALENDAR_PROFILE_DESIGN.md`. Incluye vista mensual, agenda, fechas regionales y originales, tipos de lanzamiento, películas pendientes sin fecha, actualización de datos y recordatorios opcionales.
+El Calendario muestra tres tipos de acontecimiento: Visionados, Estrenos y Planes de visionado. Las películas y series se mantienen diferenciadas mediante el selector de tipo de contenido. Los próximos estrenos externos se limitan inicialmente a películas que estén en Pendientes y aún no se hayan estrenado. Los planes pueden organizar películas o series y una saga puede tener un orden de estreno, cronológico verificado, recomendado o personalizado.
 
-Los estrenos de series o de episodios no se incorporan automáticamente en esta primera definición. Se pueden evaluar más adelante como una ampliación independiente.
+El diseño detallado de fechas regionales, agenda, actualización y recordatorios se encuentra en `CALENDAR_PROFILE_DESIGN.md`; la planificación de sagas y secuencias en `FRANCHISE_WATCH_PLANS.md`.
 
 ## 5. Listas
 
@@ -96,7 +97,7 @@ Funciones propuestas:
 - Retirar títulos de una lista sin alterar Biblioteca, clasificación ni historial.
 - Reordenar manualmente los elementos.
 - Eliminar una lista con confirmación, sin borrar los títulos ni sus datos personales.
-- Admitir películas y series en la misma lista, salvo que el propietario decida posteriormente otra regla.
+- Una lista puede guardar títulos de ambos tipos, pero su consulta utiliza el selector Películas/Series para no mezclar sus pósteres en una cuadrícula por defecto.
 
 Una pantalla puede mostrar cada lista con nombre, cantidad de títulos y un pequeño collage de pósteres. Al abrirla, muestra su contenido en una cuadrícula.
 
@@ -108,7 +109,7 @@ Perfil será un perfil audiovisual privado que reúne:
 - Tiempo dedicado a ver películas, calculado a partir de visionados registrados y duraciones conocidas.
 - Lo que Espectro ha aprendido sobre los gustos del propietario, expresado en frases claras y comprensibles.
 
-No es un perfil social, no tiene seguidores, publicaciones, clasificaciones públicas ni comparaciones con otros usuarios. El diseño detallado de logros, métricas y explicaciones de Espectro se encuentra en `CALENDAR_PROFILE_DESIGN.md`.
+No es un perfil social, no tiene seguidores, publicaciones, clasificaciones públicas ni comparaciones con otros usuarios. Perfil incorpora la barra «Conocimiento de Espectro» y sugerencias de áreas por explorar, tal como se desarrolla en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`. Los logros, métricas y tiempo de visionado se detallan en `CALENDAR_PROFILE_DESIGN.md`.
 
 ## 7. Navegación y comportamiento compartidos
 
@@ -146,12 +147,16 @@ No se crearán layouts, navegación lateral ni modos de dos paneles destinados a
 
 La Biblioteca combina títulos con un `PendingEntry` y títulos con al menos un `WatchEvent`. Un título visto se cuenta una vez en la Biblioteca; sus diferentes visionados permanecen separados para historial, Calendario, tiempo y logros.
 
+La página Perfil mostrará insights separados para películas y series y distinguirá datos observados de patrones e inferencias. El indicador no será una evaluación del usuario ni exigirá tareas de entrenamiento.
+
 ## 10. Decisiones que siguen abiertas
 
 1. Aprobar el diseño visual de la página raíz Personal.
-2. Aprobar el diseño y los filtros de Biblioteca.
-3. Confirmar el comportamiento exacto al pasar de Pendientes a Vistas (la propuesta es transición automática).
-4. Aprobar la combinación de actividad y próximos estrenos dentro de Calendario.
-5. Aprobar los tipos de estreno y la región de referencia del Calendario.
-6. Aprobar el conjunto inicial de logros y el cálculo de tiempo de películas.
-7. Decidir posteriormente si Prisma incorporará seguimiento de episodios para calcular tiempo y logros de series.
+2. Aprobar selector Películas/Series y estados Todo/Vistas/Pendientes en Biblioteca.
+3. Confirmar la transición de Pendientes a Vistas al marcar un título como visto.
+4. Aprobar la combinación de visionados, estrenos y planes de visionado en Calendario.
+5. Aprobar las reglas para cronologías verificadas y órdenes personalizados de sagas.
+6. Aprobar los tipos de estreno y la región de referencia del Calendario.
+7. Aprobar el indicador de Conocimiento de Espectro y sus dimensiones.
+8. Aprobar el conjunto inicial de logros y el cálculo de tiempo de películas.
+9. Decidir posteriormente el seguimiento de episodios para calcular horas y logros de series.
