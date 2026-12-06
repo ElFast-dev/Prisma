@@ -5,6 +5,8 @@
 **Dirección visual aprobada:** Cine nocturno editorial.  
 **Alcance:** Inicio, Descubrir y ficha de película/serie.
 
+Las maquetas visuales se rigen por `VISUAL_MOCKUP_STANDARD.md`. Las propuestas y asuntos aún no aprobados de este documento se mantienen registrados en `DECISIONS_AND_OPEN_ITEMS.md`; no asumir que una recomendación de UX ya fue aprobada.
+
 ## 1. Reglas que no deben cambiar
 
 - Prisma abre en **Inicio**.
