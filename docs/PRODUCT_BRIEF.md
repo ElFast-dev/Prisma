@@ -183,7 +183,7 @@ Al final de la ficha, sección **También podría gustarte**:
 - Tráilers.
 - Recomendaciones de Espectro.
 
-La estructura principal de tres secciones ya está definida. Quedan por diseñar con detalle la página Personal, sus subsecciones, los filtros, Ajustes y las distribuciones de Biblioteca, Calendario, Listas y Perfil.
+La estructura principal de tres secciones está definida. La propuesta funcional de Personal y sus subsecciones está desarrollada en `PERSONAL_SECTION_DESIGN.md`; su detalle visual y algunas reglas todavía requieren aprobación.
 
 ## 8. TMDB
 
