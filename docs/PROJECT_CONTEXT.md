@@ -34,28 +34,41 @@ TMDB es la fuente externa prevista para metadatos, imágenes, personas, coleccio
 
 El propietario ha comunicado que existe una autorización específica de TMDB para el uso previsto por Prisma, incluidas las condiciones particulares de almacenamiento de metadatos e imágenes y atribución. Esta afirmación es contexto proporcionado por el propietario; los detalles privados de la autorización no se publicarán en el repositorio.
 
-## 5. Diseño y comportamiento ya definidos
+## 5. Navegación y diseño confirmados
 
-### Feed
-- Fondo principal `#121212`, identidad azul.
-- Píldora flotante sin contenedor cuadrado visible.
-- Sin encabezado «Películas populares» ni botón de recarga.
-- Películas y Series se seleccionan desde Filtros, no mediante botones fijos del feed.
-- Búsqueda, Filtros y Ajustes forman una única barra integrada.
+### Dirección visual
+- Dirección seleccionada: **A. Cine nocturno editorial**.
+- Fondo principal: `#121212`.
+- Identidad azul; la paleta completa continúa en afinación.
+- El lenguaje visual debe ser cinematográfico, sobrio y editorial.
 
-### Ficha audiovisual
-- Imagen horizontal a ancho completo, flecha de regreso y menú de tres puntos superpuestos.
-- Menú con acceso a Listas y Colecciones.
-- Título localizado según el idioma de Ajustes, con título original debajo.
-- Línea compacta de fecha, país ISO 3166-1 alfa-2, duración y géneros; estado en una segunda línea.
-- Acciones Pendientes y Añadir a vistas. El registro de visionado admite fecha actual, fecha de estreno original o fecha manual.
-- Conservar cada visionado en el historial, no solo el último.
-- Sinopsis expandible cuando sea extensa.
-- Acciones como Clasificar, Dónde ver, Tráiler y Visionados.
-- Reparto y equipo con carrusel de personas y fichas individuales.
-- Recomendaciones del mismo tipo de contenido: películas para películas y series para series.
+### Tres secciones principales
+Prisma tendrá tres destinos raíz en una píldora flotante inferior:
+1. **Personal**, que agrupa subsecciones personales como Biblioteca, Calendario, Listas y Perfil.
+2. **Inicio**, pantalla principal y destino inicial al abrir Prisma. En la píldora se representa mediante el icono de una casa, sin el texto «Inicio».
+3. **Descubrir**, catálogo visual de carátulas.
 
-Los detalles completos se mantienen en `PRODUCT_BRIEF.md`.
+La píldora aparece solamente en estas tres secciones raíz. Al abrir una subsección o pantalla secundaria desaparece; al regresar a la sección raíz vuelve a aparecer. Las subsecciones personales no son destinos adicionales de la píldora.
+
+### Inicio
+Inicio contiene el Feed principal, orientado al descubrimiento personalizado y las recomendaciones de Espectro. Es diferente de Descubrir.
+
+### Descubrir
+- Parte superior: una barra integrada en una única línea con la composición exacta `[Buscar... (Filtros)(Ajustes)]`.
+- Placeholder de búsqueda exactamente: «Buscar...».
+- Filtros y Ajustes son iconos, integrados dentro de la misma superficie de búsqueda, sin rótulos de texto.
+- Contenido central: exclusivamente carátulas de películas y series, sin títulos ni metadatos bajo ellas.
+- Cuadrícula de varias columnas con desplazamiento vertical.
+- Las columnas se adaptan al ancho disponible. Tres pósteres en una fila son una referencia para teléfono; dispositivos más anchos muestran más.
+- Al tocar una carátula se abre su ficha audiovisual.
+- Películas y Series se seleccionan mediante Filtros, no con botones fijos en esta pantalla.
+
+### Personal y pantallas secundarias
+Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales.
+
+La acción o gesto de regreso retorna al destino raíz correspondiente y restablece la píldora. La presentación concreta de Filtros y Ajustes todavía debe definirse.
+
+Los detalles completos y los elementos todavía pendientes están en `PRODUCT_BRIEF.md` y `VISUAL_EXPLORATION.md`.
 
 ## 6. Contexto antes que ejecución aislada
 
@@ -77,7 +90,9 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - Plataforma Android nativa confirmada.
 - Kotlin y enfoque Local-First confirmados.
 - TMDB definido como fuente de catálogo, con clave personal configurada en Ajustes.
-- Diseño visual definitivo todavía pendiente de aprobación.
+- Dirección visual Cine nocturno editorial aprobada.
+- Navegación raíz de tres secciones aprobada.
+- Inicio como pantalla inicial y Descubrir como cuadrícula vertical de pósteres definidos.
 - Arquitectura propuesta, aún sujeta a definición detallada antes de codificar.
 - Espectro definido a nivel de objetivo, pero sus señales, modelo inicial y evaluación siguen pendientes.
 - Desarrollo de la aplicación todavía no iniciado.
@@ -87,6 +102,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `README.md`: resumen del proyecto y reglas del repositorio.
 - `docs/PROJECT_CONTEXT.md`: contexto maestro y decisiones estables.
 - `docs/PRODUCT_BRIEF.md`: alcance y comportamiento funcional.
+- `docs/VISUAL_EXPLORATION.md`: dirección visual, navegación y propuestas de layout.
 - `docs/ARCHITECTURE_PROPOSAL.md`: propuesta técnica y límites de arquitectura.
 
 Cuando se actualice un requisito, revisar estos documentos para evitar contradicciones entre ellos.
