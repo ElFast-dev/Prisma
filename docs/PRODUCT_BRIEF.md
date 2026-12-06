@@ -2,7 +2,7 @@
 
 **Estado:** borrador inicial basado en los requisitos comunicados por la dirección del proyecto.  
 **Producto:** aplicación audiovisual nativa para Android, de uso exclusivamente personal y no comercial.  
-**Dispositivos:** teléfonos y tablets Android.  
+**Dispositivos:** teléfonos Android exclusivamente.  
 **Lenguaje y UI:** Kotlin y Jetpack Compose.  
 **Motor diferencial:** Espectro.
 
@@ -22,9 +22,9 @@ Prisma debe convertirse en un espacio audiovisual personal que comprenda progres
 ## 3. Plataforma y alcance
 
 - Prisma será una aplicación **Android nativa**, desarrollada en Kotlin.
-- El alcance de dispositivos incluye **teléfonos y tablets Android**.
-- No se desarrollarán versiones para iOS, escritorio ni web como parte del alcance acordado.
-- La experiencia deberá ser adaptable: no basta con ampliar una interfaz de teléfono; las distribuciones deben aprovechar adecuadamente el espacio de una tablet.
+- El alcance de dispositivos incluye **teléfonos Android exclusivamente**.
+- Las tablets quedan fuera del alcance. Tampoco se desarrollarán versiones para iOS, escritorio ni web.
+- La interfaz debe adaptarse a distintos tamaños de teléfono, orientación, barras del sistema y escalado de texto, sin diseñar layouts específicos de tablet.
 - El uso previsto es exclusivamente personal y no comercial. Prisma no se diseñará como producto para terceros ni como servicio multiusuario; la visibilidad pública del código fuente en GitHub es independiente de ese uso personal. Cualquier distribución operativa a otras personas requeriría una decisión expresa.
 - El repositorio de código puede servir como espacio de desarrollo y documentación, pero no debe contener datos personales, historial, claves ni información privada del propietario.
 
@@ -135,7 +135,7 @@ En una sola línea:
 - **Añadir a vistas**
 - **Pendientes**
 
-**Pendientes:** agrega el título a la lista Pendientes.
+**Pendientes:** marca el título con estado Pendiente dentro de Biblioteca. No lo añade a una lista personalizada ni crea una lista independiente llamada Pendientes.
 
 **Añadir a vistas:** abre tres opciones:
 1. **Ahora:** registrar como visto en la fecha actual del dispositivo.
@@ -172,9 +172,11 @@ Al final de la ficha, sección **También podría gustarte**:
 
 ## 7. Funciones personales previstas
 
-- Biblioteca de visionados con historial y fechas.
-- Lista Pendientes.
-- Listas personalizadas.
+- Biblioteca con estados Vistas y Pendientes; cada título aparece una vez en su estado correspondiente.
+- Historial de visionados con eventos y fechas, incluyendo repeticiones.
+- Listas personalizadas creadas por el propietario, separadas de los estados Vistas/Pendientes.
+- Calendario de visionados y próximos estrenos de películas que estén en Pendientes y aún no se hayan estrenado.
+- Perfil audiovisual privado con logros, resumen de actividad e insights comprensibles de Espectro.
 - Colecciones y sagas.
 - Clasificaciones personales.
 - Fichas de películas, series y profesionales.
@@ -183,7 +185,7 @@ Al final de la ficha, sección **También podría gustarte**:
 - Tráilers.
 - Recomendaciones de Espectro.
 
-La estructura principal de tres secciones está definida. La propuesta funcional de Personal y sus subsecciones está desarrollada en `PERSONAL_SECTION_DESIGN.md`; su detalle visual y algunas reglas todavía requieren aprobación.
+La estructura principal de tres secciones está definida. La propuesta funcional de Personal está desarrollada en `PERSONAL_SECTION_DESIGN.md`, y el comportamiento de Calendario, logros y Perfil en `CALENDAR_PROFILE_DESIGN.md`; los detalles aún requieren revisión y aprobación.
 
 ## 8. TMDB
 
@@ -210,7 +212,7 @@ La estructura principal de tres secciones está definida. La propuesta funcional
 - Integridad del historial y de las listas.
 - Tolerancia a pérdida de conexión y errores de TMDB.
 - Carga eficiente de imágenes y contenido.
-- Interfaz clara, consistente y adaptable específicamente a teléfonos y tablets Android.
+- Interfaz clara, consistente y adaptable específicamente a teléfonos Android.
 - Ausencia de telemetría o seguimiento innecesario.
 - Migraciones de base de datos controladas y copias de seguridad consideradas desde el diseño.
 
@@ -221,7 +223,7 @@ La estructura principal de tres secciones está definida. La propuesta funcional
 3. Diseñar la página raíz Personal y el contenido de Biblioteca, Calendario, Listas y Perfil.
 4. Definir el funcionamiento y la presentación de Filtros y Ajustes.
 5. Determinar el ancho mínimo de pósteres, separación y densidad final de la cuadrícula Descubrir.
-6. Definir el layout detallado de fichas en tablets.
+6. Afinar los layouts de fichas para distintos tamaños y orientaciones de teléfonos Android.
 7. Modelo local de películas, series, listas, visionados, personas y señales de Espectro.
 8. Alcance y comportamiento de clasificación.
 9. Versión inicial de Espectro y método para medir su calidad.
