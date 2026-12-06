@@ -10,6 +10,7 @@
 - **Tareas completadas:** `testDebugUnitTest`, `lintDebug`, `assembleDebug`.
 - **Artefacto:** `prisma-debug-v0.1` (ZIP de 18.8 MB).
 - **APK dentro del ZIP:** `app-debug.apk` (19,365,933 bytes).
+- **SHA-256 del APK:** `1ee7018711aac155155dcc9df6a5df5cde5c682bdf5891461a73aa062c7d5d7f`.
 - **Artifact ID:** `16001845947`.
 - **Retención del artefacto:** hasta el 20 de diciembre de 2026.
 - **SHA-256 del ZIP de Actions:** `982d1a3635dee23c79ccc24744536bcd90abd822111ea181c230175c7966d3e8`.
