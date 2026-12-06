@@ -83,6 +83,14 @@
 | MODEL-05 | ¿Se conserva solo el rating vigente o también su historial de cambios? | Afecta trazabilidad y evaluación |
 | MODEL-06 | ¿Cómo se deshace la finalización de un ViewingPlan y qué sucede con el WatchEvent? | Evita inconsistencias entre plan e historial |
 | RELEASE-03 | La licencia de reutilización del código sigue sin decidirse. | Repositorio público no equivale a licencia |
+| HOME-01 | Orden y cantidad de carruseles secundarios del Feed de Inicio. | Ritmo visual, densidad y jerarquía del descubrimiento |
+| HOME-02 | Qué contenido editorial se muestra cuando Espectro todavía tiene pocas señales. | Evita fingir personalización y evita un Inicio vacío |
+| HOME-03 | Política de reaparición de títulos vistos o pendientes en Inicio y Descubrir. | Afecta duplicados, exploración y sensación de repetición |
+| DISC-03 | Ancho mínimo de póster y regla exacta para pasar de tres a dos columnas en móviles estrechos. | Legibilidad, densidad y consistencia de la cuadrícula |
+| DETAIL-01 | Al tocar «Añadido a vistas», ¿registrar otro visionado directamente o abrir una opción explícita? | Repeticiones sin sobrescribir historial |
+| DETAIL-02 | En series, ¿«Día de estreno» registra la primera emisión de la serie? | Evita una semántica distinta que sorprenda al usuario |
+| DETAIL-03 | Región de referencia para Dónde ver y frecuencia de actualización. | La disponibilidad de proveedores es regional y temporal |
+| DETAIL-04 | ¿La ficha de serie presenta créditos agregados de toda la serie, de temporada o ambos? | Los agregados pueden incluir equipos de distintas temporadas |
 
 ## 5. Pendiente técnico — resoluble durante desarrollo
 
@@ -121,5 +129,6 @@
 - \`MEDIA_TYPE_AND_SPECTRE_PROFILE.md\` y \`SPECTRE_V1_DESIGN.md\` — conocimiento y algoritmo Espectro.
 - \`DATA_MODEL_PROPOSAL.md\` — entidades, relaciones, reglas y transacciones.
 - \`FRANCHISE_WATCH_PLANS.md\` — programación de sagas.
+- \`CORE_DISCOVERY_AND_DETAIL_UX.md\` — Inicio, Descubrir, ficha audiovisual y estados de acción.
 - \`ARCHITECTURE_PROPOSAL.md\` — arquitectura técnica.
 - \`RELEASE_PROCESS.md\` — proceso de versiones.
