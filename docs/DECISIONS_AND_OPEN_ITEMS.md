@@ -27,11 +27,11 @@
 | NAV-02 | Píldora inferior flotante sin placa rectangular externa; visible solo en raíces, oculta en pantallas secundarias. | Confirmado |
 | NAV-03 | Inicio es la pantalla inicial. | Confirmado |
 | NAV-04 | Inicio y Descubrir no muestran un título de pantalla redundante ni cabecera de marca encima de la barra; la navegación ya identifica el destino. | Confirmado |
-| DISC-03 | Ningún botón «Ver película» o «Reproducir» en Prisma; tocar recomendación/carátula abre ficha. Prisma no es reproductor. | Confirmado |
+| PLAY-01 | Ningún botón «Ver película» o «Reproducir» en Prisma; tocar recomendación/carátula abre ficha. Prisma no es reproductor. | Confirmado |
 | DETAIL-00 | Ficha conserva el orden exacto: carátula panorámica con controles y títulos superpuestos; metadatos en una línea y estado debajo; acciones Biblioteca en una fila; sinopsis; cuatro acciones; Reparto y equipo; También podría gustarte. | Confirmado |
-| DETAIL-01 | Metadatos de ficha (fecha, código país, duración y géneros) se muestran en una sola línea; estado en letra pequeña debajo. | Confirmado |
-| DETAIL-02 | Acciones Clasificar, Dónde ver, Tráiler y Visionados permanecen en una sola fila. | Confirmado |
-| DETAIL-03 | El selector Clasificar no añade preguntas o texto introductorio como «¿Cuánto te ha gustado esta película?». | Confirmado |
+| UI-DETAIL-01 | Metadatos de ficha (fecha, código país, duración y géneros) se muestran en una sola línea; estado en letra pequeña debajo. | Confirmado |
+| UI-DETAIL-02 | Acciones Clasificar, Dónde ver, Tráiler y Visionados permanecen en una sola fila. | Confirmado |
+| UI-DETAIL-03 | El selector Clasificar no añade preguntas o texto introductorio como «¿Cuánto te ha gustado esta película?». | Confirmado |
 | DISC-01 | Barra integrada \`[Buscar... (Filtros)(Ajustes)]\`, placeholder «Buscar...» e iconos sin texto. | Confirmado |
 | DISC-02 | Descubrir muestra una cuadrícula vertical de pósteres sin metadatos debajo. | Confirmado |
 | MEDIA-01 | Películas y Series son tipos diferenciados y no se mezclan por defecto. | Confirmado |
