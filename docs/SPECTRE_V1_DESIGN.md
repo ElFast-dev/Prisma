@@ -256,7 +256,7 @@ Evitar:
 - «No te gusta…» solo porque nunca lo has visto;
 - una cifra de confianza como 93 % sin calibración probabilística.
 
-Cada explicación debe poder rastrearse hasta atributos concretos y señales locales, y desaparecer si esas señales se corrigen o eliminan.
+Cada explicación debe poder rastrearse hasta atributos concretos y señales locales, y desaparecer si esas señales se corrigen o eliminan. La jerarquía y el tratamiento visual de observaciones, inferencias y sugerencias están propuestos en `FILTERS_LIBRARY_PROFILE_DESIGN.md`.
 
 ## 11. Privacidad, rendimiento y operación
 
