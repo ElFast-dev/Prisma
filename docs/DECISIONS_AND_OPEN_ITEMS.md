@@ -4,6 +4,14 @@
 **Propósito:** distinguir lo confirmado de las propuestas y de los asuntos que requieren aprobación.  
 **Regla:** documentar una propuesta no la convierte en decisión aprobada.
 
+## Estado de implementación
+
+- El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
+- La compilación de GitHub Actions `47682463369` terminó con éxito: `testDebugUnitTest`, `lintDebug` y `assembleDebug`.
+- El artefacto `prisma-debug-v0.1` contiene `app-debug.apk`; es una compilación de depuración para evaluación, no un GitHub Release.
+- El prototipo utiliza catálogo y datos de demostración, mantiene cambios solo en memoria y todavía no integra TMDB/Room/Espectro real.
+- La validación en un teléfono físico corresponde ahora al propietario; todavía no se ha realizado.
+
 ## 1. Estados
 
 - **Confirmado:** decisión comunicada por el propietario.
@@ -117,14 +125,14 @@
 
 ## 7. Próxima secuencia recomendada
 
-1. Revisar las maquetas renderizadas ya presentadas: Filtros, Biblioteca, Perfil, Inicio, Descubrir y ficha audiovisual.
-2. Resolver el alcance de `activeMediaType` y su valor inicial.
-3. Afinar el Feed de Inicio: jerarquía del hero, carruseles, estado de poco historial y repetición de títulos.
-4. Afinar Descubrir: tamaño mínimo de póster y adaptación de columnas a teléfonos estrechos.
-5. Resolver estados de la ficha: repetición de visionados, Día de estreno para series, disponibilidad regional y créditos de series.
-6. Resolver la transición Pendientes → Vistas y qué ocurre al borrar el último visionado.
-7. Revisar el modelo de datos y las operaciones de Calendario/planes para cerrar las reglas dependientes.
-8. Solo después de la revisión visual y de las decisiones que afectan a datos, crear el proyecto Android e iniciar implementación y pruebas.
+1. Instalar y probar el APK v0.1.0 en un teléfono Android real; comunicar problemas funcionales y visuales para corregirlos.
+2. Mantener las maquetas conceptuales en el chat y ajustar las pantallas con las observaciones del prototipo real.
+3. Resolver las decisiones que afectan a datos: alcance de `activeMediaType`, transiciones Vistas/Pendientes y borrado de visionados.
+4. Implementar Room/DataStore y persistencia de datos para que Biblioteca, listas y visionados sobrevivan al cierre.
+5. Integrar TMDB con la clave personal protegida por Android Keystore y caché offline.
+6. Sustituir las imágenes vectoriales de demostración por imágenes reales de TMDB y validar carga/caché.
+7. Completar Calendario, planes de sagas y Espectro por iteraciones comprobables.
+8. Añadir pruebas de UI/instrumentación y validar cada iteración en teléfono antes de preparar Releases.
 
 ## 8. Documentos fuente
 
