@@ -36,6 +36,7 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - [Estándar de maquetas visuales](docs/VISUAL_MOCKUP_STANDARD.md)
 - [Planes de visionado de sagas y franquicias](docs/FRANCHISE_WATCH_PLANS.md)
 - [Proceso profesional de GitHub Releases](docs/RELEASE_PROCESS.md)
+- [Prototipo Android v0.1.0 y estado de compilación](https://github.com/ElFast-dev/Prisma/blob/feature/android-prototype-v0.1/docs/ANDROID_PROTOTYPE_V0.1.md)
 - [Changelog](CHANGELOG.md)
 
 ## Plataforma y tecnologías confirmadas
@@ -47,7 +48,7 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - **Persistencia local:** Room sobre SQLite.
 - **Preferencias:** DataStore.
 - **Integración audiovisual:** TMDB.
-- **Entregas:** GitHub Releases con APK firmado, changelog y SHA-256; la automatización se configurará una vez que exista el proyecto Android compilable.
+- **Entregas:** GitHub Releases será el canal de distribución; el prototipo Android v0.1.0 ya compila en GitHub Actions y produce un APK de depuración como artefacto, sin crear aún un Release.
 - **Modelo de uso:** exclusivamente personal y no comercial; no se desarrollará como producto para comercialización ni como servicio multiusuario.
 
 La interfaz se diseñará exclusivamente para teléfonos Android, contemplando distintos tamaños de móvil, orientación y espacio real de ventana. No se desarrollarán layouts destinados a tablets.
