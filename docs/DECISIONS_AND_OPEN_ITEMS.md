@@ -115,7 +115,8 @@
 - \`PROJECT_CONTEXT.md\` — contexto maestro.
 - \`PRODUCT_BRIEF.md\` — propósito y alcance.
 - \`VISUAL_EXPLORATION.md\` — dirección visual, navegación y conceptos.
-- \`FILTERS_LIBRARY_PROFILE_DESIGN.md\` — especificación funcional y wireframes.
+- \`FILTERS_LIBRARY_PROFILE_DESIGN.md\` — especificación funcional.
+- \`VISUAL_MOCKUP_STANDARD.md\` — requisito de presentación visual renderizada directamente en el chat, sin diagramas de caracteres.
 - \`PERSONAL_SECTION_DESIGN.md\` y \`CALENDAR_PROFILE_DESIGN.md\` — funciones personales.
 - \`MEDIA_TYPE_AND_SPECTRE_PROFILE.md\` y \`SPECTRE_V1_DESIGN.md\` — conocimiento y algoritmo Espectro.
 - \`DATA_MODEL_PROPOSAL.md\` — entidades, relaciones, reglas y transacciones.
