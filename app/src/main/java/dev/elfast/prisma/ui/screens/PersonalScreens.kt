@@ -1,0 +1,598 @@
+package dev.elfast.prisma.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.BookmarkAdd
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.elfast.prisma.model.LibraryTab
+import dev.elfast.prisma.model.MediaItem
+import dev.elfast.prisma.model.MediaType
+import dev.elfast.prisma.model.PersonCredit
+import dev.elfast.prisma.ui.components.PosterArtwork
+import dev.elfast.prisma.ui.components.ScreenHeader
+import dev.elfast.prisma.ui.components.SectionTitle
+import dev.elfast.prisma.ui.theme.PrismaBlue
+import dev.elfast.prisma.ui.theme.PrismaBlueBright
+import dev.elfast.prisma.ui.theme.PrismaGold
+import dev.elfast.prisma.ui.theme.PrismaGreen
+import dev.elfast.prisma.ui.theme.PrismaMuted
+import dev.elfast.prisma.ui.theme.PrismaSurface
+import dev.elfast.prisma.ui.theme.PrismaSurfaceVariant
+import dev.elfast.prisma.ui.theme.PrismaText
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+@Composable
+fun LibraryScreen(
+    items: List<MediaItem>,
+    activeType: MediaType,
+    onTypeChange: (MediaType) -> Unit,
+    tab: LibraryTab,
+    onTabChange: (LibraryTab) -> Unit,
+    watchedIds: Set<String>,
+    pendingIds: Set<String>,
+    onOpen: (MediaItem) -> Unit
+) {
+    val filtered = items.filter { item ->
+        item.type == activeType && when (tab) {
+            LibraryTab.ALL -> item.id in watchedIds || item.id in pendingIds
+            LibraryTab.WATCHED -> item.id in watchedIds
+            LibraryTab.PENDING -> item.id in pendingIds
+        }
+    }
+    Column(Modifier.fillMaxSize()) {
+        TypeSelector(activeType, onTypeChange)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            LibraryTab.values().forEach { current ->
+                val label = when (current) {
+                    LibraryTab.ALL -> "Todo"
+                    LibraryTab.WATCHED -> "Vistas"
+                    LibraryTab.PENDING -> "Pendientes"
+                }
+                FilterChip(
+                    selected = current == tab,
+                    onClick = { onTabChange(current) },
+                    label = { Text(label) }
+                )
+            }
+        }
+        if (filtered.isEmpty()) {
+            Box(
+                Modifier.fillMaxSize().padding(28.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(
+                        if (tab == LibraryTab.WATCHED) Icons.Filled.CheckCircle else Icons.Filled.Movie,
+                        contentDescription = null,
+                        tint = PrismaBlueBright,
+                        modifier = Modifier.size(40.dp)
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        when (tab) {
+                            LibraryTab.ALL -> "Tu biblioteca está lista para crecer."
+                            LibraryTab.WATCHED -> "Todavía no hay títulos vistos."
+                            LibraryTab.PENDING -> "No tienes títulos pendientes."
+                        },
+                        color = PrismaText,
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center
+                    )
+                    Text(
+                        "Añade títulos desde sus fichas.",
+                        color = PrismaMuted,
+                        fontSize = 13.sp
+                    )
+                }
+            }
+        } else {
+            LazyVerticalGrid(
+                columns = GridCells.Adaptive(minSize = 102.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 28.dp),
+                horizontalArrangement = Arrangement.spacedBy(9.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(filtered, key = { it.id }) { item ->
+                    Column(
+                        modifier = Modifier.clickable { onOpen(item) },
+                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                    ) {
+                        PosterArtwork(
+                            item,
+                            modifier = Modifier.fillMaxWidth().aspectRatio(0.68f)
+                        )
+                        Text(item.title, color = PrismaText, fontSize = 12.sp, maxLines = 1)
+                        Text(
+                            if (item.id in watchedIds) "Vista" else "Pendiente",
+                            color = if (item.id in watchedIds) PrismaGreen else PrismaMuted,
+                            fontSize = 10.sp
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun TypeSelector(
+    activeType: MediaType,
+    onTypeChange: (MediaType) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .clip(androidx.compose.foundation.shape.CircleShape)
+            .background(PrismaSurfaceVariant)
+            .padding(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        MediaType.values().forEach { type ->
+            val selected = activeType == type
+            Surface(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(42.dp)
+                    .clickable { onTypeChange(type) },
+                color = if (selected) PrismaBlue else Color.Transparent,
+                shape = androidx.compose.foundation.shape.CircleShape
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        if (type == MediaType.MOVIE) Icons.Filled.Movie else Icons.Filled.Tv,
+                        contentDescription = null,
+                        tint = if (selected) Color.White else PrismaMuted,
+                        modifier = Modifier.size(17.dp)
+                    )
+                    Text(
+                        type.label,
+                        color = if (selected) Color.White else PrismaMuted,
+                        fontSize = 13.sp,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        modifier = Modifier.padding(start = 6.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun CalendarScreen(
+    activeType: MediaType,
+    onTypeChange: (MediaType) -> Unit,
+    onCreatePlan: () -> Unit
+) {
+    var month by remember { mutableStateOf(YearMonth.now()) }
+    val today = LocalDate.now()
+    val firstDayOffset = month.atDay(1).dayOfWeek.value - 1
+    val days = month.lengthOfMonth()
+    val eventDays = setOf(4, 12, 19, 26)
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp)
+    ) {
+        TypeSelector(activeType, onTypeChange)
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 9.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                month.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale("es", "PA")))
+                    .replaceFirstChar { it.uppercase() },
+                color = PrismaText,
+                style = MaterialTheme.typography.titleLarge
+            )
+            Row {
+                Text("‹", color = PrismaText, fontSize = 27.sp, modifier = Modifier.clickable { month = month.minusMonths(1) }.padding(horizontal = 12.dp))
+                Text("›", color = PrismaText, fontSize = 27.sp, modifier = Modifier.clickable { month = month.plusMonths(1) }.padding(horizontal = 12.dp))
+            }
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            listOf("L", "M", "X", "J", "V", "S", "D").forEach {
+                Text(it, color = PrismaMuted, fontSize = 12.sp, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+            }
+        }
+        Spacer(Modifier.height(9.dp))
+        val cellCount = ((firstDayOffset + days + 6) / 7) * 7
+        val dayNumbers = (0 until cellCount).map { index ->
+            val day = index - firstDayOffset + 1
+            if (day in 1..days) day else null
+        }
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(7),
+            modifier = Modifier.height(270.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            verticalArrangement = Arrangement.spacedBy(7.dp)
+        ) {
+            items(dayNumbers.size) { index ->
+                val day = dayNumbers[index]
+                Box(
+                    modifier = Modifier
+                        .aspectRatio(0.9f)
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(
+                            when {
+                                day == today.dayOfMonth && month == YearMonth.from(today) -> PrismaBlue
+                                day != null && day in eventDays -> PrismaSurfaceVariant
+                                else -> Color.Transparent
+                            }
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
+                    if (day != null) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                day.toString(),
+                                color = if (day == today.dayOfMonth && month == YearMonth.from(today)) Color.White else PrismaText,
+                                fontSize = 12.sp
+                            )
+                            if (day in eventDays) {
+                                Box(Modifier.size(4.dp).background(PrismaBlueBright, androidx.compose.foundation.shape.CircleShape))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        SectionTitle("Próximos acontecimientos")
+        EventRow("Hoy", "Visionado registrado", "Historial")
+        EventRow("12", "Estreno en calendario", "Pendientes")
+        EventRow("19", "Plan de saga", "Rápidos y Furiosos")
+        Button(
+            onClick = onCreatePlan,
+            modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue),
+            shape = RoundedCornerShape(13.dp)
+        ) {
+            Text("Crear plan de visionado", color = Color.White)
+        }
+    }
+}
+
+@Composable
+private fun EventRow(
+    day: String,
+    title: String,
+    description: String
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Surface(color = PrismaSurfaceVariant, shape = RoundedCornerShape(10.dp)) {
+            Text(day, color = PrismaBlueBright, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp))
+        }
+        Column(Modifier.padding(start = 11.dp)) {
+            Text(title, color = PrismaText, fontSize = 13.sp)
+            Text(description, color = PrismaMuted, fontSize = 11.sp)
+        }
+    }
+}
+
+@Composable
+fun ListsScreen(
+    listNames: List<String>,
+    onCreateList: (String) -> Unit
+) {
+    var showCreate by remember { mutableStateOf(false) }
+    var name by remember { mutableStateOf("") }
+
+    Column(Modifier.fillMaxSize().padding(horizontal = 18.dp)) {
+        Button(
+            onClick = { showCreate = true },
+            colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue),
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Icon(Icons.Filled.Add, null)
+            Text("Crear lista", modifier = Modifier.padding(start = 7.dp))
+        }
+        if (listNames.isEmpty()) {
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Text("Tus listas aparecerán aquí.", color = PrismaMuted)
+            }
+        } else {
+            Column(
+                modifier = Modifier.padding(top = 13.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                listNames.forEach { title ->
+                    Surface(color = PrismaSurface, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
+                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Filled.BookmarkAdd, null, tint = PrismaBlueBright)
+                            Text(title, color = PrismaText, modifier = Modifier.padding(start = 12.dp).weight(1f))
+                            Text("›", color = PrismaMuted, fontSize = 24.sp)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showCreate) {
+        AlertDialog(
+            onDismissRequest = { showCreate = false },
+            title = { Text("Nueva lista") },
+            text = {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    singleLine = true,
+                    label = { Text("Nombre") }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    if (name.isNotBlank()) onCreateList(name.trim())
+                    name = ""
+                    showCreate = false
+                }) { Text("Crear") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCreate = false }) { Text("Cancelar") }
+            },
+            containerColor = PrismaSurface
+        )
+    }
+}
+
+@Composable
+fun ProfileScreen(
+    activeType: MediaType,
+    onTypeChange: (MediaType) -> Unit,
+    watchedCount: Int,
+    pendingCount: Int
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 32.dp)
+    ) {
+        item {
+            TypeSelector(activeType, onTypeChange)
+        }
+        item {
+            Surface(
+                color = PrismaSurface,
+                shape = RoundedCornerShape(18.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+            ) {
+                Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text("Conocimiento de Espectro", color = PrismaText, style = MaterialTheme.typography.titleLarge)
+                    Text("Perfil en desarrollo", color = PrismaBlueBright, fontSize = 12.sp)
+                    Text(
+                        "Espectro irá aprendiendo de tu actividad habitual. Estas dimensiones mostrarán evidencia, no una puntuación artificial.",
+                        color = PrismaMuted,
+                        fontSize = 13.sp
+                    )
+                    KnowledgeRow("Amplitud", "Géneros y estilos explorados")
+                    KnowledgeRow("Profundidad", "Valoraciones y visionados")
+                    KnowledgeRow("Consistencia", "Patrones que se repiten")
+                    KnowledgeRow("Evolución", "Intereses a lo largo del tiempo")
+                }
+            }
+        }
+        item {
+            SectionTitle("Tu actividad")
+            Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                MetricCard("Vistas", watchedCount.toString(), Modifier.weight(1f))
+                MetricCard("Pendientes", pendingCount.toString(), Modifier.weight(1f))
+            }
+        }
+        item {
+            SectionTitle("Tus logros")
+            Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                AchievementCard("Primera película", Modifier.weight(1f))
+                AchievementCard("100 películas", Modifier.weight(1f))
+                AchievementCard("Constancia", Modifier.weight(1f))
+            }
+        }
+        item {
+            Text(
+                "Datos de demostración. Espectro todavía no está conectado a tu historial real.",
+                color = PrismaMuted,
+                fontSize = 11.sp,
+                modifier = Modifier.padding(top = 14.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun KnowledgeRow(
+    title: String,
+    detail: String
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = PrismaText, fontWeight = FontWeight.Medium, fontSize = 13.sp)
+            Text(detail, color = PrismaMuted, fontSize = 11.sp)
+        }
+        Text("En desarrollo", color = PrismaBlueBright, fontSize = 11.sp)
+    }
+}
+
+@Composable
+private fun MetricCard(
+    title: String,
+    value: String,
+    modifier: Modifier = Modifier
+) {
+    Surface(color = PrismaSurface, shape = RoundedCornerShape(14.dp), modifier = modifier) {
+        Column(Modifier.padding(14.dp)) {
+            Text(value, color = PrismaText, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            Text(title, color = PrismaMuted, fontSize = 12.sp)
+        }
+    }
+}
+
+@Composable
+private fun AchievementCard(
+    title: String,
+    modifier: Modifier = Modifier
+) {
+    Surface(color = PrismaSurface, shape = RoundedCornerShape(14.dp), modifier = modifier) {
+        Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("✦", color = PrismaGold, fontSize = 26.sp)
+            Text(title, color = PrismaText, fontSize = 10.sp, textAlign = TextAlign.Center)
+        }
+    }
+}
+
+@Composable
+fun SettingsScreen() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 18.dp)
+    ) {
+        Surface(
+            color = PrismaSurface,
+            shape = RoundedCornerShape(18.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("TMDB", color = PrismaText, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    "La conexión con TMDB y el campo para guardar tu clave personal se habilitarán en la siguiente iteración, con almacenamiento protegido por Android Keystore.",
+                    color = PrismaMuted,
+                    fontSize = 13.sp
+                )
+            }
+        }
+        Surface(
+            color = PrismaSurface,
+            shape = RoundedCornerShape(18.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
+        ) {
+            Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text("Idioma de Prisma", color = PrismaText, fontWeight = FontWeight.SemiBold)
+                Text("Español latinoamericano", color = PrismaMuted, fontSize = 13.sp)
+            }
+        }
+        Text(
+            "Prototipo 0.1.0 · Los datos de demostración y los cambios de esta versión no se conservan al cerrar la aplicación.",
+            color = PrismaMuted,
+            fontSize = 11.sp,
+            modifier = Modifier.padding(top = 16.dp)
+        )
+    }
+}
+
+@Composable
+fun PersonDetailScreen(person: PersonCredit) {
+    Column(Modifier.fillMaxSize().padding(20.dp)) {
+        Box(
+            Modifier
+                .size(112.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(PrismaSurfaceVariant),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(person.initials, color = PrismaText, fontSize = 35.sp, fontWeight = FontWeight.Bold)
+        }
+        Text(person.name, color = PrismaText, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 16.dp))
+        Text(person.role, color = PrismaMuted, fontSize = 14.sp)
+        Text("La ficha completa de profesionales se conectará a los datos de TMDB.", color = PrismaMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 18.dp))
+    }
+}
+
+@Composable
+fun CreditsScreen(category: String) {
+    Column(Modifier.fillMaxSize().padding(18.dp)) {
+        listOf(
+            "$category principal",
+            "Equipo acreditado",
+            "Créditos adicionales"
+        ).forEach { credit ->
+            Text(credit, color = PrismaText, modifier = Modifier.padding(vertical = 13.dp))
+        }
+        Text("La lista completa se cargará desde los créditos de TMDB.", color = PrismaMuted, fontSize = 12.sp)
+    }
+}
+
+@Composable
+fun CollectionScreen(
+    name: String,
+    items: List<MediaItem>,
+    onOpen: (MediaItem) -> Unit
+) {
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(minSize = 104.dp),
+        contentPadding = PaddingValues(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(9.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        items(items, key = { it.id }) { item ->
+            Column(Modifier.clickable { onOpen(item) }) {
+                PosterArtwork(item, Modifier.fillMaxWidth().aspectRatio(0.68f))
+                Text(item.title, color = PrismaText, fontSize = 12.sp)
+            }
+        }
+    }
+}
