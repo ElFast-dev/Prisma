@@ -5,11 +5,7 @@ plugins {
 
 android {
     namespace = "dev.elfast.prisma"
-    compileSdk {
-        version = release(37) {
-            minorApiLevel = 2
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "dev.elfast.prisma"
