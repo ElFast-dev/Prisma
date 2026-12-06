@@ -1,7 +1,9 @@
 # Prisma — visión y requisitos del producto
 
 **Estado:** borrador inicial basado en los requisitos comunicados por la dirección del proyecto.  
-**Producto:** aplicación personal para descubrir, organizar, clasificar y seguir películas y series.  
+**Producto:** aplicación audiovisual nativa para Android, de uso exclusivamente personal y no comercial.  
+**Dispositivos:** teléfonos y tablets Android.  
+**Lenguaje y UI:** Kotlin y Jetpack Compose.  
 **Motor diferencial:** Espectro.
 
 ## 1. Visión
@@ -10,14 +12,23 @@ Prisma debe convertirse en un espacio audiovisual personal que comprenda progres
 
 ## 2. Principios del producto
 
-1. **Uso personal:** una persona usuaria principal; no incorporar funciones multiusuario, comerciales o administrativas sin necesidad concreta.
+1. **Uso personal y no comercial:** Prisma se construye para el uso privado de su propietario. No es un producto comercial ni una plataforma multiusuario; no añadir funciones de monetización, cuentas de terceros o administración comercial.
 2. **Local-First:** la biblioteca, listas, calificaciones, visionados, preferencias y aprendizaje personal deben residir localmente.
 3. **Aprendizaje pasivo:** Espectro mejora mientras el usuario utiliza Prisma. No debe exigir trabajo específico de entrenamiento.
 4. **Privacidad por defecto:** el historial audiovisual y el perfil de gustos son información personal.
 5. **Resiliencia:** la indisponibilidad de TMDB no debe impedir consultar ni gestionar los datos ya guardados.
 6. **Diseño coherente:** la interfaz tendrá un sistema visual propio, consistente entre pantallas.
 
-## 3. Espectro
+## 3. Plataforma y alcance
+
+- Prisma será una aplicación **Android nativa**, desarrollada en Kotlin.
+- El alcance de dispositivos incluye **teléfonos y tablets Android**.
+- No se desarrollarán versiones para iOS, escritorio ni web como parte del alcance acordado.
+- La experiencia deberá ser adaptable: no basta con ampliar una interfaz de teléfono; las distribuciones deben aprovechar adecuadamente el espacio de una tablet.
+- El uso es exclusivamente personal y no comercial. La publicación o comercialización de Prisma como producto queda fuera del alcance actual.
+- El repositorio de código puede servir como espacio de desarrollo y documentación, pero no debe contener datos personales, historial, claves ni información privada del propietario.
+
+## 4. Espectro
 
 ### Objetivo
 
@@ -45,7 +56,7 @@ La interpretación de las señales debe ser prudente. Por ejemplo, abrir una fic
 
 El algoritmo concreto, sus pesos, su estrategia de evaluación y el modelo de datos todavía no están definidos.
 
-## 4. Pantalla principal — Feed
+## 5. Pantalla principal — Feed
 
 ### Requisitos confirmados
 
@@ -64,7 +75,7 @@ El algoritmo concreto, sus pesos, su estrategia de evaluación y el modelo de da
 - Estados de carga, error, vacío y modo sin conexión.
 - Filtros disponibles y combinables.
 
-## 5. Ficha de película o serie
+## 6. Ficha de película o serie
 
 ### Cabecera visual
 
@@ -128,7 +139,7 @@ Al final de la ficha, sección **También podría gustarte**:
 - si la ficha es una película, recomendar películas;
 - si la ficha es una serie, recomendar series.
 
-## 6. Funciones personales previstas
+## 7. Funciones personales previstas
 
 - Biblioteca de visionados con historial y fechas.
 - Lista Pendientes.
@@ -143,7 +154,7 @@ Al final de la ficha, sección **También podría gustarte**:
 
 La organización de navegación general y las pantallas de biblioteca, listas, filtros y ajustes quedan pendientes de diseño.
 
-## 7. TMDB
+## 8. TMDB
 
 - TMDB será la fuente externa de metadatos audiovisuales, imágenes y datos de disponibilidad.
 - Cada instalación debe permitir introducir su propia clave API personal desde Ajustes.
@@ -153,32 +164,31 @@ La organización de navegación general y las pantallas de biblioteca, listas, f
 
 **Condiciones de uso comunicadas por la dirección del proyecto:** se ha confirmado una autorización específica de TMDB que permite la distribución pública gratuita prevista, la caché de metadatos e imágenes y las condiciones de atribución descritas por el propietario del proyecto. La documentación privada de esa autorización no debe publicarse en este repositorio.
 
-## 8. Identidad visual conocida
+## 9. Identidad visual conocida
 
 - Fondo principal: `#121212`.
 - Color de identidad: azul.
 - La paleta completa todavía debe diseñarse y aprobarse.
 - La identidad debe ser cinematográfica, cuidada y coherente, no una plantilla genérica.
 
-## 9. Requisitos no funcionales
+## 10. Requisitos no funcionales
 
 - Funcionamiento local de las funciones esenciales.
 - Conservación segura de los datos personales.
 - Integridad del historial y de las listas.
 - Tolerancia a pérdida de conexión y errores de TMDB.
 - Carga eficiente de imágenes y contenido.
-- Interfaz clara, consistente y adaptable a las pantallas objetivo.
+- Interfaz clara, consistente y adaptable específicamente a teléfonos y tablets Android.
 - Ausencia de telemetría o seguimiento innecesario.
 - Migraciones de base de datos controladas y copias de seguridad consideradas desde el diseño.
 
-## 10. Decisiones pendientes antes del desarrollo
+## 11. Decisiones pendientes antes del desarrollo
 
-1. Plataforma inicial: Android exclusivamente o estrategia multiplataforma.
-2. Concepto visual definitivo del Feed, navegación y ficha.
-3. Paleta azul completa y sistema tipográfico.
-4. Estructura de navegación y pantallas principales.
-5. Modelo local de películas, series, listas, visionados, personas y señales de Espectro.
-6. Alcance y comportamiento de clasificación.
-7. Diseño de filtros y ajustes.
-8. Versión inicial de Espectro y método para medir su calidad.
-9. Licencia de distribución del código público.
+1. Concepto visual definitivo del Feed, navegación y ficha.
+2. Paleta azul completa y sistema tipográfico.
+3. Estructura de navegación y adaptación entre teléfonos y tablets.
+4. Modelo local de películas, series, listas, visionados, personas y señales de Espectro.
+5. Alcance y comportamiento de clasificación.
+6. Diseño de filtros y ajustes.
+7. Versión inicial de Espectro y método para medir su calidad.
+8. Detalles de la organización y licencia del repositorio, sin convertir la aplicación en un producto comercial.
