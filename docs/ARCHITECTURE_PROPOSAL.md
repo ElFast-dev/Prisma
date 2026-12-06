@@ -14,8 +14,9 @@ La adaptación a tablets se tratará como parte del diseño de producto y de la 
 ## 2. Arquitectura de aplicación propuesta para Android
 
 - **UI:** Jetpack Compose, con estado observable y flujo unidireccional de datos.
-- **Navegación:** tres destinos raíz (Personal, Inicio y Descubrir) mediante una píldora flotante inferior; la píldora solo se representa en esos destinos y se oculta en destinos secundarios.
-- **Cuadrícula Descubrir:** cuadrícula vertical perezosa con número de columnas adaptable al ancho disponible; se evaluará `LazyVerticalGrid` con `GridCells.Adaptive` manteniendo proporción de póster y tamaño mínimo legible.
+- **Navegación:** tres destinos raíz (Personal, Inicio y Descubrir) mediante una píldora flotante inferior de ancho ajustado a su contenido; la píldora solo se representa en esos destinos y se oculta en destinos secundarios. Se implementará como componente propio de Compose, no como una barra de ancho completo, para respetar su forma y comportamiento.
+- **Elementos de navegación:** Personal y Descubrir muestran sus nombres; Inicio se representa solo con el icono de casa. Los tres destinos conservan objetivos táctiles accesibles y una descripción semántica para lectores de pantalla.
+- **Cuadrícula Descubrir:** cuadrícula vertical perezosa con número de columnas adaptable al ancho disponible; se evaluará `LazyVerticalGrid` con `GridCells.Adaptive` manteniendo proporción de póster y tamaño mínimo legible. Un ancho mínimo inicial cercano a 108 dp puede servir para probar la referencia de tres pósteres en teléfonos, pero no es una medida aprobada.
 - **Adaptación:** layouts basados en clases de tamaño de ventana, sin sustituir la píldora definida por una navegación lateral en tablets.
 - **Barras e insets:** barra superior y píldora inferior deben respetar los insets del sistema y reservar espacio de contenido para evitar solapamientos.
 - **Presentación:** ViewModels por pantalla o área funcional.
@@ -150,14 +151,15 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 
 ## 10. Secuencia técnica recomendada
 
-1. Diseñar y aprobar la dirección visual y la navegación para teléfonos y tablets.
+1. Completar y aprobar el diseño visual detallado para teléfonos y tablets, respetando la dirección y navegación ya confirmadas.
 2. Definir eventos de usuario, modelo de datos y límites de Espectro v1.
 3. Crear el proyecto Android nativo en Kotlin, configuración reproducible y CI básico.
+4. Implementar la estructura de navegación raíz, la píldora contextual y el esqueleto adaptable de Inicio y Descubrir.
 5. Implementar base de datos local y pruebas de persistencia.
 6. Implementar configuración protegida de TMDB y cliente remoto.
 7. Entregar una primera versión navegable y probarla.
-8. Desarrollar feed y ficha por iteraciones.
-9. Incorporar listas, visionados, clasificación y disponibilidad.
+8. Desarrollar Feed de Inicio, cuadrícula Descubrir y ficha audiovisual por iteraciones.
+9. Incorporar Biblioteca, Calendario, Listas, Perfil, visionados, clasificación y disponibilidad.
 10. Añadir Espectro por etapas, midiendo predicciones y calidad de recomendaciones.
 
 ## 11. Referencias técnicas oficiales
