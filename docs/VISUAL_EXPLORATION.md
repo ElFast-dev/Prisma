@@ -282,11 +282,50 @@ El diseño funcional de Personal, Biblioteca, Calendario, Listas y Perfil se doc
 
 La propuesta define una Biblioteca que contiene Vistas y Pendientes, un Calendario con visionados y próximos estrenos de películas pendientes, Listas reservadas a listas personalizadas y un Perfil privado con logros y explicaciones sencillas de Espectro. El detalle de logros, tiempo de visionado y estrenos por región se desarrolla en `CALENDAR_PROFILE_DESIGN.md`.
 
-## 15. Películas y Series en la experiencia global
+## 15. Selector global de Películas y Series
 
-Películas y Series se mantienen como dos tipos de contenido distintos en toda Prisma. El control principal se encuentra en Filtros y ofrece una selección única entre Películas y Series. La elección se conserva entre Inicio y Descubrir. Biblioteca primero permite seleccionar el tipo y después el estado Todo, Vistas o Pendientes. Las listas y el Calendario también respetan el tipo seleccionado para evitar cuadrículas mezcladas por defecto.
+Películas y Series se mantienen como dos tipos de contenido distintos en toda Prisma. El control principal se encuentra en Filtros y ofrece una selección única entre ambos tipos. La elección se conserva entre Inicio y Descubrir. Biblioteca primero permite seleccionar el tipo y después el estado Todo, Vistas o Pendientes. Las listas y el Calendario también respetan el tipo seleccionado para evitar cuadrículas mezcladas por defecto.
 
-El diseño funcional y las reglas de perfil separado están en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
+### Presentación recomendada del panel Filtros
+
+Al pulsar el icono de filtros se abre una hoja inferior sobre la pantalla actual. Su primera sección contiene el selector de tipo de contenido, para que sea la primera decisión visible:
+
+```text
+┌─────────────────────────────────────┐
+│                 Filtros             │
+│                                     │
+│ Tipo de contenido                   │
+│ [      Películas      ][   Series  ]│
+│                                     │
+│ Géneros                             │
+│ [Acción] [Drama] [Comedia] [+]      │
+│                                     │
+│ Año de estreno                      │
+│ País / región                       │
+│ Idioma original                     │
+│                                     │
+│ [Restablecer]       [Ver resultados]│
+└─────────────────────────────────────┘
+```
+
+- Películas y Series se presentan como un control segmentado de selección única, no como dos filtros independientes que puedan activarse a la vez.
+- No se añade «Ambos» por defecto: toda pantalla de catálogo tiene un tipo activo.
+- Al cambiar el tipo, la lista de géneros y los filtros dependientes cambian al catálogo correspondiente. No se arrastran identificadores de filtros incompatibles de Películas a Series.
+- Los filtros comunes (por ejemplo, idioma, año o región cuando tengan sentido para ambos tipos) pueden conservar sus valores.
+- «Ver resultados» confirma los cambios y actualiza las pantallas que utilicen el filtro global.
+- «Restablecer» limpia los filtros de la categoría activa sin modificar datos de Biblioteca, historial ni listas.
+- El diseño y las etiquetas deben seguir siendo táctiles y accesibles, incluso con fuentes ampliadas.
+
+### Alcance del selector
+
+- **Inicio:** el Feed muestra recomendaciones del tipo activo.
+- **Descubrir:** la cuadrícula muestra únicamente carátulas del tipo activo.
+- **Biblioteca:** selector Películas/Series y, debajo, Todo/Vistas/Pendientes. Todo incluye los dos estados solo dentro del tipo elegido.
+- **Listas:** una lista puede contener ambos tipos, pero su vista de pósteres respeta el filtro activo y no los mezcla por defecto.
+- **Calendario:** selector de tipo independiente del selector de acontecimiento (Visionados, Estrenos, Planes). «Todo» puede combinar los tipos únicamente cuando el propietario lo elige de forma explícita.
+- **Espectro:** perfiles de gusto separados para películas y series.
+
+El diseño funcional, el modelo de preferencias y las reglas de aprendizaje están en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
 
 ## 16. Indicador del perfil de Espectro
 
