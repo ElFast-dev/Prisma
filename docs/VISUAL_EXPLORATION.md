@@ -285,4 +285,4 @@ En la implementación se evaluará la navegación adaptativa de Material 3 para 
 5. Afinar el ancho mínimo de carátula y las columnas de Descubrir en distintos tamaños de ventana.
 6. Completar los layouts de fichas y otras pantallas secundarias para tablets.
 
-No se debe iniciar la implementación visual definitiva hasta que el propietario revise y apruebe la dirección. Los requisitos funcionales previos siguen vigentes independientemente de la dirección visual elegida.
+La dirección general Cine nocturno editorial y la navegación raíz de tres secciones ya están aprobadas. No iniciar todavía la implementación visual definitiva: faltan decisiones sobre la paleta completa, los acabados de la píldora, la página Personal y los detalles de distribución. Los requisitos confirmados se mantienen como base.
