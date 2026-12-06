@@ -11,7 +11,7 @@ Prisma debe llegar a comprender con precisión los gustos del propietario sin co
 ## 2. Alcance confirmado
 
 - Aplicación **Android nativa exclusivamente**.
-- Dispositivos objetivo: **teléfonos y tablets Android**.
+- Dispositivos objetivo: **teléfonos Android exclusivamente**. Las tablets quedan fuera del alcance.
 - Lenguaje: **Kotlin**.
 - Interfaz prevista: **Jetpack Compose**.
 - Uso: **personal y no comercial**, para su propietario.
@@ -25,7 +25,7 @@ Prisma debe llegar a comprender con precisión los gustos del propietario sin co
 - **Aprendizaje pasivo:** Espectro aprende durante el uso normal; no debe exigir cuestionarios ni tareas manuales de entrenamiento.
 - **Resiliencia:** los datos ya guardados deben seguir disponibles cuando TMDB no responda o no haya conexión.
 - **Coherencia:** toda función debe encajar con el propósito, las pantallas, el modelo de datos, el lenguaje visual y las decisiones ya confirmadas.
-- **Calidad multidispositivo:** teléfonos y tablets Android son objetivos reales de diseño; la tablet no debe ser solo una versión estirada del teléfono.
+- **Calidad móvil:** diseñar para distintos tamaños de teléfonos Android, orientación, insets y escalado de texto. No crear una experiencia para tablets.
 - **Simplicidad deliberada:** no introducir complejidad multiusuario, comercial, de sincronización o infraestructura remota sin una necesidad real y una decisión explícita.
 
 ## 4. Datos y catálogo
@@ -64,7 +64,7 @@ Inicio contiene el Feed principal, orientado al descubrimiento personalizado y l
 - Películas y Series se seleccionan mediante Filtros, no con botones fijos en esta pantalla.
 
 ### Personal y pantallas secundarias
-Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales. Cada subsección tiene una responsabilidad distinta: Biblioteca reúne títulos vistos, Calendario agrupa visionados por fecha, Listas gestiona Pendientes y listas personales, y Perfil resume actividad y gustos privados. El diseño funcional detallado permanece como propuesta en `PERSONAL_SECTION_DESIGN.md`.
+Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales. Cada subsección tiene una responsabilidad distinta: Biblioteca contiene Vistas y Pendientes como estados del catálogo; Calendario combina visionados y estrenos futuros de películas pendientes; Listas contiene únicamente listas personalizadas; y Perfil reúne logros e insights privados de Espectro. El diseño funcional permanece documentado como propuesta en `PERSONAL_SECTION_DESIGN.md` y `CALENDAR_PROFILE_DESIGN.md`.
 
 La acción o gesto de regreso retorna al destino raíz correspondiente y restablece la píldora. La presentación concreta de Filtros y Ajustes todavía debe definirse.
 
@@ -76,7 +76,7 @@ Antes de diseñar o implementar una tarea se debe:
 
 1. Identificar qué problema del producto resuelve.
 2. Consultar las decisiones confirmadas y los requisitos relacionados.
-3. Revisar cómo afecta a otras pantallas, datos, Espectro, privacidad y experiencia en teléfonos/tablets.
+3. Revisar cómo afecta a otras pantallas, datos, Espectro, privacidad y experiencia en teléfonos Android.
 4. Distinguir los hechos confirmados de las propuestas y de los asuntos pendientes.
 5. Elegir la solución más sencilla que mantenga la coherencia global.
 6. Actualizar la documentación cuando una decisión cambie o se confirme.
@@ -104,6 +104,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/PRODUCT_BRIEF.md`: alcance y comportamiento funcional.
 - `docs/VISUAL_EXPLORATION.md`: dirección visual, navegación y propuestas de layout.
 - `docs/PERSONAL_SECTION_DESIGN.md`: diseño funcional propuesto de Personal, Biblioteca, Calendario, Listas y Perfil.
+- `docs/CALENDAR_PROFILE_DESIGN.md`: diseño detallado de estrenos, historial, recordatorios, logros y explicaciones de Espectro.
 - `docs/ARCHITECTURE_PROPOSAL.md`: propuesta técnica y límites de arquitectura.
 
 Cuando se actualice un requisito, revisar estos documentos para evitar contradicciones entre ellos.
