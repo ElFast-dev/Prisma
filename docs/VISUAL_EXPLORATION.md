@@ -2,7 +2,7 @@
 
 **Estado:** dirección visual Cine nocturno editorial y navegación de tres secciones aprobadas por el propietario; paleta y detalles visuales aún en desarrollo. No es una especificación de implementación.  
 **Fecha de investigación:** 6 de diciembre de 2026.  
-**Alcance:** Android nativo, teléfonos y tablets, uso personal y no comercial.
+**Alcance:** Android nativo, teléfonos exclusivamente, uso personal y no comercial.
 
 Este documento traduce los requisitos funcionales existentes a posibles estructuras visuales. Las decisiones ya confirmadas se conservan. Los detalles de presentación que todavía no se han aprobado se marcan como propuestas.
 
@@ -168,15 +168,17 @@ Descubrir es un catálogo visual distinto del Feed de Inicio. Su contenido princ
 
 La maqueta muestra solo la estructura. Los iconos, el tamaño real de la barra y la forma final de la píldora se concretarán en el diseño de alta fidelidad.
 
-## 7. Adaptación a tablets y ventanas amplias
+## 7. Adaptación a distintos teléfonos
 
-La cuadrícula de Descubrir debe aumentar el número de columnas cuando aumenta el ancho disponible, manteniendo la proporción y un tamaño mínimo legible para cada póster. En Inicio, los carruseles y la recomendación principal aprovechan el espacio sin estirar las imágenes ni alargar excesivamente las líneas de texto.
+Prisma se diseña exclusivamente para teléfonos Android. La interfaz se adapta a los diferentes anchos y alturas móviles, pero no se crearán layouts específicos para tablets.
 
-En las fichas audiovisuales se mantiene la cabecera panorámica y se puede utilizar una composición de dos columnas debajo cuando exista espacio suficiente: contenido editorial en la columna principal y acciones personales en una columna secundaria.
-
-**La píldora de tres secciones permanece en la parte inferior también en tablets.** No se sustituye automáticamente por un rail o una barra lateral: esa decisión forma parte de la navegación elegida por el propietario. Las tablets muestran más pósteres por fila, no una navegación raíz distinta.
-
-El layout se adapta al espacio real de la ventana y a sus dimensiones actuales, incluidas orientación horizontal y ventanas divididas. La altura también importa: una ventana baja puede requerir una sola columna incluso si tiene bastante anchura.
+- Descubrir mantiene una cuadrícula vertical de pósteres; el número de columnas crece solo cuando el ancho real del teléfono lo permite sin hacer ilegibles las carátulas.
+- Inicio conserva la jerarquía de recomendación principal y carruseles, ajustando recortes, márgenes y densidad.
+- Personal conserva la estructura de cuatro accesos; se ajustan márgenes, tamaño y espacio vertical.
+- Biblioteca, Calendario, Listas y Perfil mantienen una sola columna.
+- En orientación horizontal se reorganizan controles y áreas de contenido para aprovechar el ancho, pero no se convierten automáticamente en un diseño de dos paneles.
+- El estado de navegación, filtros y desplazamiento se conserva cuando cambia la orientación o el tamaño de la ventana.
+- La píldora de tres destinos permanece en la parte inferior en Personal, Inicio y Descubrir.
 
 ## 8. Navegación principal — aprobada
 
@@ -194,10 +196,10 @@ La navegación superior de Prisma tiene tres destinos raíz y se representa medi
 - Las subsecciones personales no se añaden a la píldora principal.
 
 ### Personal
-La página raíz Personal agrupará el acceso a Biblioteca, Calendario, Listas, Perfil y otras subsecciones que se definan. El diseño de esa página y el detalle de cada destino continúan pendientes.
+La página raíz Personal agrupa Biblioteca, Calendario, Listas y Perfil en una retícula 2×2 para teléfono. Cada destino abre una pantalla secundaria y oculta la píldora principal.
 
 ### Apariencia y adaptación
-La cápsula mantiene su forma flotante y su composición en los tres destinos raíz. No tendrá una placa rectangular externa. En tablets permanece en el área inferior; el espacio extra se aprovecha en el contenido, especialmente en la cuadrícula de Descubrir.
+La cápsula mantiene su forma flotante y su composición en los tres destinos raíz. No tendrá una placa rectangular externa. En teléfonos se conserva en el área inferior y el contenido deja suficiente espacio para que no tape los controles ni las últimas filas.
 
 La forma visual concreta (relleno, borde, indicador de selección y animación) sigue en afinación, respetando la composición ya definida.
 
@@ -221,16 +223,16 @@ El menú de tres puntos conservará «Listas» y «Colecciones». El flujo «Añ
 
 Para la fila de acciones, propongo botones compactos con icono y texto, o una cuadrícula de dos columnas cuando el ancho sea insuficiente. No deben convertirse en iconos pequeños difíciles de identificar.
 
-## 10. Ficha — adaptación para tablet
+## 10. Ficha — ajuste para teléfonos
 
-No conviene comprimir la ficha en una columna estrecha al lado de otra pantalla. La ficha necesita espacio para su imagen, sinopsis y reparto.
+La ficha conserva una sola columna y la cabecera panorámica a ancho completo. En teléfonos de menor altura:
+- los metadatos pueden fluir a dos líneas sin reducir excesivamente su tamaño;
+- los botones de biblioteca y visionado conservan objetivos táctiles cómodos;
+- las acciones secundarias pueden colocarse en una cuadrícula compacta de dos columnas;
+- reparto, equipo y recomendaciones se mantienen como carruseles horizontales;
+- la sinopsis puede expandirse sin interrumpir el flujo vertical.
 
-Propuesta para ventanas amplias:
-- Cabecera panorámica en todo el ancho del área de contenido, respetando límites de altura y recorte.
-- Debajo, una columna principal para sinopsis, reparto, equipo y recomendaciones.
-- Una columna secundaria para acciones personales, estado de visionado, clasificación y disponibilidad.
-- Carruseles con más personas y pósteres visibles, sin ampliar las imágenes hasta perder su proporción.
-- En ventanas medianas o partidas, volver a una sola columna si los paneles quedan demasiado estrechos.
+No se diseña una composición específica de tablets ni una ficha de dos paneles.
 
 ## 11. Componentes y reglas de interacción
 
@@ -242,18 +244,17 @@ Propuesta para ventanas amplias:
 - Carga de imágenes con límites explícitos de tamaño y proporción; evitar decodificar fondos panorámicos completos para mostrarlos como miniaturas.
 - Estados visibles para carga, falta de conexión, datos no disponibles y error remoto, sin ocultar el contenido local existente.
 
-## 12. Consecuencias para la adaptación Android
+## 12. Consecuencias para el diseño móvil Android
 
-Las decisiones de layout deben basarse en el espacio real de la ventana, no en una comprobación rígida de «es tablet». Como referencia de diseño:
-- Compacto: menos de 600 dp de ancho.
-- Medio: desde 600 dp hasta menos de 840 dp.
-- Expandido: desde 840 dp hasta menos de 1200 dp.
-- Grande: desde 1200 dp hasta menos de 1600 dp.
-- Extra grande: desde 1600 dp.
+Las decisiones de layout deben basarse en el espacio real disponible en la ventana del teléfono, no en una comprobación rígida del modelo de dispositivo.
 
-También se debe considerar la altura disponible. Un teléfono en horizontal o una ventana dividida puede tener anchura mediana y altura compacta, por lo que no necesariamente debe mostrar dos paneles.
+- En anchura compacta, la navegación y el contenido mantienen una sola columna.
+- Si un teléfono en horizontal ofrece más anchura, la cuadrícula puede mostrar más pósteres, pero se conserva el flujo móvil.
+- La altura disponible también importa: los controles superiores y la píldora inferior deben respetar los insets del sistema.
+- El tamaño de texto del sistema no debe romper las tarjetas, los metadatos ni los botones.
+- No se implementarán navegación lateral permanente, diseños multi-panel ni layouts de tablet.
 
-En la implementación se evaluará la navegación adaptativa de Material 3 para Compose y una cuadrícula adaptativa de pósteres. Los componentes concretos y las dependencias se fijarán cuando se apruebe el diseño y se defina la versión de Android objetivo.
+Se utilizarán las herramientas de Compose para adaptar los componentes al espacio real de la ventana, sin ampliar el alcance más allá de los teléfonos Android.
 
 ## 13. Referencias de investigación
 
@@ -264,8 +265,6 @@ En la implementación se evaluará la navegación adaptativa de Material 3 para 
 - Window insets y edge-to-edge: https://developer.android.com/develop/ui/compose/system/insets-ui
 - Navegación adaptativa con Compose: https://developer.android.com/develop/adaptive-apps/guides/build-adaptive-navigation
 - Patrones de layout canónicos: https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts
-- Diseño de apps multimedia para pantallas grandes: https://developer.android.com/media/implement/surfaces/large_screens
-- Calidad de apps adaptativas: https://developer.android.com/develop/adaptive-apps/quality-guidelines/adaptive-app-quality
 - Material 3 en Compose y accesibilidad: https://developer.android.com/develop/ui/compose/designsystems/material3
 - Sistemas de diseño personalizados en Compose: https://developer.android.com/develop/ui/compose/designsystems/custom
 - Objetivos táctiles y accesibilidad: https://developer.android.com/codelabs/jetpack-compose-accessibility
@@ -279,9 +278,9 @@ En la implementación se evaluará la navegación adaptativa de Material 3 para 
 
 ## 14. Personal y subsecciones — propuesta funcional
 
-El diseño funcional propuesto para Personal, Biblioteca, Calendario, Listas y Perfil se documenta en `PERSONAL_SECTION_DESIGN.md`. La página raíz Personal se plantea como cuatro accesos en una retícula 2×2 para teléfono, con una distribución más amplia en tablet. Las pantallas secundarias ocultan la píldora principal y muestran su propia cabecera de regreso.
+El diseño funcional de Personal, Biblioteca, Calendario, Listas y Perfil se documenta en `PERSONAL_SECTION_DESIGN.md`. La página raíz Personal se plantea como cuatro accesos en una retícula 2×2 para teléfono. Las pantallas secundarias ocultan la píldora principal y muestran su propia cabecera de regreso.
 
-La propuesta prioriza una biblioteca de títulos vistos, un calendario de visionados fechados, Pendientes separado de listas personalizadas y un perfil audiovisual privado con métricas derivadas de datos reales. Estos detalles son propuestas de diseño, no aprobaciones funcionales definitivas.
+La propuesta define una Biblioteca que contiene Vistas y Pendientes, un Calendario con visionados y próximos estrenos de películas pendientes, Listas reservadas a listas personalizadas y un Perfil privado con logros y explicaciones sencillas de Espectro. El detalle de logros, tiempo de visionado y estrenos por región se desarrolla en `CALENDAR_PROFILE_DESIGN.md`.
 
 ## 15. Decisiones pendientes de aprobación
 
@@ -290,6 +289,6 @@ La propuesta prioriza una biblioteca de títulos vistos, un calendario de vision
 3. Concretar el contenido, la jerarquía y el orden del Feed de Inicio.
 4. Definir las ventanas o pantallas que abren Filtros y Ajustes.
 5. Afinar el ancho mínimo de carátula y las columnas de Descubrir en distintos tamaños de ventana.
-6. Completar los layouts de fichas y otras pantallas secundarias para tablets.
+6. Afinar los layouts de fichas y pantallas secundarias para distintos tamaños y orientaciones de teléfonos.
 
 La dirección general Cine nocturno editorial y la navegación raíz de tres secciones ya están aprobadas. No iniciar todavía la implementación visual definitiva: faltan decisiones sobre la paleta completa, los acabados de la píldora, la página Personal y los detalles de distribución. Los requisitos confirmados se mantienen como base.
