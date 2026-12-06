@@ -1,7 +1,20 @@
 # Prototipo Android 0.1.0
 
 **Rama:** \`feature/android-prototype-v0.1\`  
-**Estado:** primera versión navegable en construcción; aún no validada por CI ni probada en un teléfono real.
+**Estado:** primera versión Android compilada correctamente por GitHub Actions; artefacto APK de depuración disponible para prueba manual. Aún no probada por el propietario en un teléfono real.
+
+## Primera compilación verificada
+
+- **GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47682463369
+- **Resultado:** `BUILD SUCCESSFUL`.
+- **Tareas completadas:** `testDebugUnitTest`, `lintDebug`, `assembleDebug`.
+- **Artefacto:** `prisma-debug-v0.1` (ZIP de 18.8 MB).
+- **APK dentro del ZIP:** `app-debug.apk` (19,365,933 bytes).
+- **Artifact ID:** `16001845947`.
+- **Retención del artefacto:** hasta el 20 de diciembre de 2026.
+- **SHA-256 del ZIP de Actions:** `982d1a3635dee23c79ccc24744536bcd90abd822111ea181c230175c7966d3e8`.
+
+El APK es una compilación de depuración sin firma de publicación propia. No es un GitHub Release ni una versión firmada de distribución. El proyecto no ha sido probado todavía en un dispositivo físico; la compilación y las pruebas unitarias automatizadas sí pasaron.
 
 ## Qué incluye
 
