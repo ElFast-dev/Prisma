@@ -1,15 +1,15 @@
 # Prisma — propuesta de arquitectura inicial
 
 **Estado:** propuesta técnica; no es todavía una decisión de implementación.  
-**Restricción principal:** aplicación personal, Local-First y con un repositorio de código público.
+**Restricciones principales:** aplicación Android nativa para teléfonos y tablets, de uso exclusivamente personal y no comercial, Local-First y con un repositorio de código público.
 
-## 1. Recomendación de plataforma
+## 1. Plataforma confirmada
 
-Si el alcance inicial es Android, la opción recomendada es una aplicación nativa Kotlin con Jetpack Compose.
+La plataforma está decidida: **Android nativo exclusivamente**, con compatibilidad para **teléfonos y tablets Android**.
 
-Si se desea Android e iOS desde el inicio, debemos evaluar Kotlin Multiplatform y Compose Multiplatform antes de crear el proyecto. No conviene elegir esta ruta solo por anticipación: tiene valor cuando existe un objetivo multiplataforma real.
+La implementación utilizará Kotlin y Jetpack Compose. No se incorporarán Kotlin Multiplatform, Compose Multiplatform ni objetivos iOS: no responden al alcance personal acordado y añadirían complejidad sin aportar valor al uso previsto.
 
-**Decisión pendiente:** confirmar las plataformas de destino.
+La adaptación a tablets se tratará como parte del diseño de producto y de la arquitectura de interfaz, no como una optimización posterior.
 
 ## 2. Arquitectura de aplicación propuesta para Android
 
@@ -142,10 +142,9 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 
 ## 10. Secuencia técnica recomendada
 
-1. Confirmar plataforma y dispositivos objetivo.
-2. Aprobar dirección visual y navegación conceptual.
-3. Definir eventos de usuario, modelo de datos y límites de Espectro v1.
-4. Crear proyecto Kotlin, configuración reproducible y CI básico.
+1. Diseñar y aprobar la dirección visual y la navegación para teléfonos y tablets.
+2. Definir eventos de usuario, modelo de datos y límites de Espectro v1.
+3. Crear el proyecto Android nativo en Kotlin, configuración reproducible y CI básico.
 5. Implementar base de datos local y pruebas de persistencia.
 6. Implementar configuración protegida de TMDB y cliente remoto.
 7. Entregar una primera versión navegable y probarla.
@@ -160,6 +159,5 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 - Android: Room — https://developer.android.com/jetpack/androidx/releases/room
 - Android: trabajo persistente con WorkManager — https://developer.android.com/develop/background-work/background-tasks/persistent
 - Android: ejemplo de cifrado de valores de DataStore con Tink y Android Keystore — https://developer.android.com/agents/skills/migration/ios-to-android/references/preferences-datastore
-- Kotlin Multiplatform — https://kotlinlang.org/docs/multiplatform/kmp-overview.html
 - TMDB: autenticación de aplicación — https://developer.themoviedb.org/docs/authentication-application
 - TMDB: introducción a la API — https://developer.themoviedb.org/docs/getting-started
