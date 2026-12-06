@@ -309,7 +309,13 @@ La interfaz de Calendario incorporará una tercera clase de evento, **Plan de vi
 
 El detalle está en `FRANCHISE_WATCH_PLANS.md`.
 
-## 18. Decisiones pendientes de aprobación
+## 18. Siguiente bloque visual: Inicio, Descubrir y ficha audiovisual
+
+Las primeras composiciones visuales renderizadas para estas tres pantallas se presentaron en el chat como propuestas de revisión. El documento `CORE_DISCOVERY_AND_DETAIL_UX.md` conserva las reglas funcionales y técnicas correspondientes; no sustituye las maquetas renderizadas ni significa que el diseño esté aprobado.
+
+La ficha debe mantener exactamente la cabecera panorámica con regreso y menú superpuestos, título localizado y original, metadatos, acciones de Biblioteca, sinopsis expandible, cuatro acciones, reparto/equipo y recomendaciones del mismo tipo de contenido. Inicio conserva la recomendación destacada y carruseles; Descubrir conserva únicamente la cuadrícula de pósteres sin texto inferior.
+
+## 19. Decisiones pendientes de aprobación
 
 1. Completar y aprobar la paleta, tipografía, espaciado, radios, estado de selección y acabados de la píldora.
 2. Revisar y aprobar el diseño funcional de Personal y sus subsecciones, según `PERSONAL_SECTION_DESIGN.md`.
