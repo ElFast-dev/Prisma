@@ -103,7 +103,7 @@
 
 ## 7. Próxima secuencia recomendada
 
-1. Revisar en chat los wireframes de Filtros, Biblioteca y Perfil; no son diseños de alta fidelidad.
+1. Presentar y revisar en chat las maquetas visuales renderizadas de Filtros, Biblioteca y Perfil; no utilizar diagramas ASCII ni bloques de caracteres.
 2. Resolver el alcance de \`activeMediaType\` y su valor inicial.
 3. Resolver la transición Pendientes → Vistas y el borrado del último visionado.
 4. Revisar las operaciones de Calendario y planes junto al modelo de datos.
