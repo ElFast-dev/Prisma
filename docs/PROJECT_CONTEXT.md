@@ -57,14 +57,15 @@ Inicio contiene el Feed principal, orientado al descubrimiento personalizado y l
 - Parte superior: una barra integrada en una única línea con la composición exacta `[Buscar... (Filtros)(Ajustes)]`.
 - Placeholder de búsqueda exactamente: «Buscar...».
 - Filtros y Ajustes son iconos, integrados dentro de la misma superficie de búsqueda, sin rótulos de texto.
-- Contenido central: exclusivamente carátulas de películas y series, sin títulos ni metadatos bajo ellas.
+- Contenido central: exclusivamente carátulas del tipo de contenido seleccionado, sin títulos ni metadatos bajo ellas.
+- El selector global de Filtros separa Películas y Series; la selección persiste entre Inicio y Descubrir.
 - Cuadrícula de varias columnas con desplazamiento vertical.
 - Las columnas se adaptan al ancho disponible. Tres pósteres en una fila son una referencia para teléfono; dispositivos más anchos muestran más.
 - Al tocar una carátula se abre su ficha audiovisual.
 - Películas y Series se seleccionan mediante Filtros, no con botones fijos en esta pantalla.
 
 ### Personal y pantallas secundarias
-Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales. Cada subsección tiene una responsabilidad distinta: Biblioteca contiene Vistas y Pendientes como estados del catálogo; Calendario combina visionados y estrenos futuros de películas pendientes; Listas contiene únicamente listas personalizadas; y Perfil reúne logros e insights privados de Espectro. El diseño funcional permanece documentado como propuesta en `PERSONAL_SECTION_DESIGN.md` y `CALENDAR_PROFILE_DESIGN.md`.
+Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales. Biblioteca separa Películas y Series, y dentro de cada tipo ofrece Todo, Vistas y Pendientes. Calendario combina visionados reales, estrenos de películas pendientes y planes de visionado. Listas contiene únicamente listas personalizadas. Perfil reúne logros, métricas sencillas e insights privados de Espectro, además de un indicador de cuánto conocimiento útil ha reunido sobre los gustos del propietario. Los diseños se documentan en `PERSONAL_SECTION_DESIGN.md`, `CALENDAR_PROFILE_DESIGN.md`, `MEDIA_TYPE_AND_SPECTRE_PROFILE.md` y `FRANCHISE_WATCH_PLANS.md`.
 
 La acción o gesto de regreso retorna al destino raíz correspondiente y restablece la píldora. La presentación concreta de Filtros y Ajustes todavía debe definirse.
 
@@ -92,6 +93,11 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - TMDB definido como fuente de catálogo, con clave personal configurada en Ajustes.
 - Dirección visual Cine nocturno editorial aprobada.
 - Navegación raíz de tres secciones aprobada.
+- Separación global de Películas y Series acordada; selector único desde Filtros.
+- Biblioteca separada por tipo y estados Todo/Vistas/Pendientes.
+- Calendario con visionados, estrenos pendientes y planes de visionado definidos a nivel funcional.
+- Perfil con logros e indicador de conocimiento de Espectro en diseño.
+- GitHub Releases elegido como canal de versiones; aún no hay aplicación compilable ni APK publicado.
 - Inicio como pantalla inicial y Descubrir como cuadrícula vertical de pósteres definidos.
 - Arquitectura propuesta, aún sujeta a definición detallada antes de codificar.
 - Espectro definido a nivel de objetivo, pero sus señales, modelo inicial y evaluación siguen pendientes.
@@ -105,6 +111,9 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/VISUAL_EXPLORATION.md`: dirección visual, navegación y propuestas de layout.
 - `docs/PERSONAL_SECTION_DESIGN.md`: diseño funcional propuesto de Personal, Biblioteca, Calendario, Listas y Perfil.
 - `docs/CALENDAR_PROFILE_DESIGN.md`: diseño detallado de estrenos, historial, recordatorios, logros y explicaciones de Espectro.
+- `docs/MEDIA_TYPE_AND_SPECTRE_PROFILE.md`: separación de Películas/Series e indicador de conocimiento del perfil.
+- `docs/FRANCHISE_WATCH_PLANS.md`: cronologías y planes de visionado de sagas en Calendario.
+- `docs/RELEASE_PROCESS.md`: proceso profesional de versiones con GitHub Releases.
 - `docs/ARCHITECTURE_PROPOSAL.md`: propuesta técnica y límites de arquitectura.
 
 Cuando se actualice un requisito, revisar estos documentos para evitar contradicciones entre ellos.
