@@ -1,6 +1,6 @@
 # Prisma — exploración visual y de experiencia
 
-**Estado:** propuesta preliminar para revisión; no es un diseño aprobado ni una especificación de implementación.  
+**Estado:** dirección visual Cine nocturno editorial y navegación de tres secciones aprobadas por el propietario; paleta y detalles visuales aún en desarrollo. No es una especificación de implementación.  
 **Fecha de investigación:** 6 de diciembre de 2026.  
 **Alcance:** Android nativo, teléfonos y tablets, uso personal y no comercial.
 
@@ -32,7 +32,7 @@ La oportunidad de Prisma no es acumular todas esas funciones: es conectar una fi
 
 ## 3. Tres direcciones visuales posibles
 
-### A. Cine nocturno editorial — recomendada
+### A. Cine nocturno editorial — seleccionada por el propietario
 
 - Fondo casi negro, fotografía protagonista y tipografía limpia.
 - Azul concentrado en selección, acciones principales e indicaciones de Espectro.
@@ -40,7 +40,7 @@ La oportunidad de Prisma no es acumular todas esas funciones: es conectar una fi
 - Fichas con cabecera panorámica, degradado inferior y jerarquía clara.
 - Animaciones breves y discretas; nada de brillos permanentes ni efectos que compitan con las imágenes.
 
-Es la que mejor equilibra la identidad ya definida (`#121212` y azul), la presentación audiovisual y el uso cotidiano de una biblioteca personal.
+Esta es la dirección visual confirmada para Prisma. Equilibra la identidad ya definida (`#121212` y azul), la presentación audiovisual y el uso cotidiano de una biblioteca personal. Las direcciones B y C quedan como referencias secundarias para áreas concretas, no como alternativas pendientes.
 
 ### B. Biblioteca de autor
 
@@ -101,84 +101,106 @@ Propuesta inicial:
 
 La implementación podrá aprovechar Material 3 en Compose, personalizando el tema y los componentes para mantener la identidad de Prisma en lugar de aceptar sin cambios la apariencia predeterminada.
 
-## 5. Feed — propuesta para teléfono
+## 5. Inicio — Feed principal
 
-El Feed debe sentirse personal, visual y fácil de recorrer. No debe volver a introducir el encabezado «Películas populares», un botón de recarga ni botones fijos para alternar Películas y Series.
+Inicio es la pantalla principal de Prisma y la que aparece al entrar en la aplicación. Debe sentirse personal, cinematográfica y orientada al descubrimiento, en lugar de ser un catálogo genérico.
 
-Esquema de distribución:
+Propuesta estructural:
+- Encabezado de Prisma discreto.
+- Recomendación principal de Espectro, con imagen protagonista, título y explicación breve de afinidad.
+- Secciones horizontales de pósteres, por ejemplo «Selecciones de Espectro», «Cerca de tus gustos» y «Descubrimientos».
+- No reintroducir el encabezado «Películas populares» ni un botón de recarga.
+- Píldora principal inferior con tres destinos: Personal, icono de casa para Inicio y Descubrir.
+
+La composición de contenido de Inicio toma como base el Feed conceptual ya mostrado. El orden, cantidad de carruseles, lógica de recomendación y tratamiento de los estados de poco historial todavía deben detallarse.
+
+### Reglas de Espectro en Inicio
+Espectro debe estar presente de manera discreta. Las explicaciones de afinidad solo se muestran cuando se apoyan en señales reales. La valoración estimada debe diferenciarse inequívocamente de la nota de TMDB y de la clasificación personal; se omite cuando el modelo no disponga de suficiente información.
+
+## 6. Descubrir — cuadrícula de carátulas
+
+Descubrir es un catálogo visual distinto del Feed de Inicio. Su contenido principal no utiliza tarjetas editoriales, carruseles ni filas de texto: muestra únicamente las carátulas de películas y series.
+
+### Composición vertical
+1. **Barra superior fija:** una única pieza horizontal e integrada con la composición exacta `[Buscar... (Filtros)(Ajustes)]`.
+   - El placeholder del buscador es exactamente «Buscar...».
+   - Filtros y Ajustes se muestran solo mediante sus iconos, sin palabras visibles.
+   - Los dos iconos se encuentran dentro de la misma superficie visual que el buscador.
+2. **Zona central:** cuadrícula de pósteres.
+   - Solo se muestran carátulas: sin título, año, nota, descripción ni metadatos debajo.
+   - La cuadrícula se desplaza verticalmente y permite seguir descubriendo filas sucesivas.
+   - Cada póster abre la ficha de su película o serie.
+   - Películas, Series y otros criterios de selección se gestionan desde Filtros.
+3. **Zona inferior:** la píldora flotante de navegación principal.
+
+### Cuadrícula adaptable
+- Tres carátulas en horizontal son una referencia inicial para un teléfono.
+- En pantallas más amplias se muestran más columnas; no se fija el mismo número para todos los dispositivos.
+- Se conserva la proporción de póster vertical aproximada 2:3.
+- Las columnas se calculan en función del ancho real de la ventana, el ancho mínimo legible del póster y los márgenes.
+- La última fila debe poder desplazarse completamente por encima de la píldora, sin quedar tapada.
+- La barra superior se mantiene accesible mientras se desplaza la cuadrícula.
+
+### Interacción
+- La búsqueda filtra el catálogo sin alterar el diseño limpio de la cuadrícula.
+- El icono Filtros abre los criterios de contenido, incluyendo Películas y Series.
+- El icono Ajustes abre la configuración de Prisma.
+- La forma exacta de presentar los paneles de Filtros y Ajustes (hoja modal, diálogo o pantalla secundaria) queda pendiente. Si se navega a una pantalla secundaria, la píldora se oculta según la regla global.
+
+### Maqueta de estructura
 
 ```text
-┌────────────────────────────────────┐
-│ Prisma                             │
-│                                    │
-│ ┌───────────────────────────────┐  │
-│ │ Buscar…             [Filtros][⚙]│ │
-│ └───────────────────────────────┘  │
-│                                    │
-│ Para ti                            │
-│ ┌────────────────────────────────┐ │
-│ │       Imagen de recomendación  │ │
-│ │                                │ │
-│ │       Título                   │ │
-│ │       Motivo de afinidad       │ │
-│ └────────────────────────────────┘ │
-│                                    │
-│ Selecciones de Espectro            │
-│ [Póster] [Póster] [Póster] →       │
-│                                    │
-│ Cerca de tus gustos                │
-│ [Póster] [Póster] [Póster] →       │
-│                                    │
-│ Descubrimientos                    │
-│ [Póster] [Póster] [Póster] →       │
-│                                    │
-│          [píldora flotante]        │
-└────────────────────────────────────┘
+┌──────────────────────────────────────┐
+│ Buscar...                 [≡] [⚙]    │
+├──────────────────────────────────────┤
+│ [Póster]  [Póster]  [Póster]          │
+│                                      │
+│ [Póster]  [Póster]  [Póster]          │
+│                                      │
+│ [Póster]  [Póster]  [Póster]          │
+│                                      │
+│ [Póster]  [Póster]  [Póster]          │
+│                                      │
+│          [Personal  ⌂  Descubrir]     │
+└──────────────────────────────────────┘
 ```
 
-### Comportamiento
+La maqueta muestra solo la estructura. Los iconos, el tamaño real de la barra y la forma final de la píldora se concretarán en el diseño de alta fidelidad.
 
-- **Búsqueda integrada:** campo, botón Filtros y botón Ajustes forman una sola superficie. Los iconos quedan dentro del extremo derecho del mismo control, no flotando fuera.
-- **Filtros:** Películas, Series y los demás criterios se eligen dentro del panel de filtros. No se duplican como botones fijos en el Feed.
-- **Píldora flotante:** se mantiene como elemento independiente y sin una placa rectangular adicional debajo, según el requisito visual existente.
-- **Recomendaciones:** cada carrusel tiene una razón de existir y no debe repetir continuamente el mismo contenido.
-- **Pósteres:** título y año con jerarquía contenida; los metadatos no deben competir con la imagen.
-- **Estados vacíos:** cuando Espectro aún tenga poca información, el Feed podrá mostrar descubrimientos generales claramente diferenciados de las recomendaciones personalizadas.
+## 7. Adaptación a tablets y ventanas amplias
 
-### Espectro en el Feed
+La cuadrícula de Descubrir debe aumentar el número de columnas cuando aumenta el ancho disponible, manteniendo la proporción y un tamaño mínimo legible para cada póster. En Inicio, los carruseles y la recomendación principal aprovechan el espacio sin estirar las imágenes ni alargar excesivamente las líneas de texto.
 
-Espectro debe sentirse presente, no invasivo. Puede explicar una recomendación con frases breves cuando la explicación esté respaldada por señales reales, por ejemplo: «Por tu interés en la ciencia ficción» o «Afinidad con películas de este director».
+En las fichas audiovisuales se mantiene la cabecera panorámica y se puede utilizar una composición de dos columnas debajo cuando exista espacio suficiente: contenido editorial en la columna principal y acciones personales en una columna secundaria.
 
-La posible valoración futura debe etiquetarse explícitamente como estimación de Espectro, nunca confundirse con la puntuación de TMDB ni con la nota personal. Solo se mostrará cuando el modelo tenga datos suficientes y una estimación utilizable; de lo contrario, se omite.
+**La píldora de tres secciones permanece en la parte inferior también en tablets.** No se sustituye automáticamente por un rail o una barra lateral: esa decisión forma parte de la navegación elegida por el propietario. Las tablets muestran más pósteres por fila, no una navegación raíz distinta.
 
-## 6. Feed — adaptación para tablet
+El layout se adapta al espacio real de la ventana y a sus dimensiones actuales, incluidas orientación horizontal y ventanas divididas. La altura también importa: una ventana baja puede requerir una sola columna incluso si tiene bastante anchura.
 
-En una ventana mediana o expandida, el Feed debe aprovechar el ancho sin estirar cada póster ni convertir las filas en carruseles excesivamente largos.
+## 8. Navegación principal — aprobada
 
-Propuesta:
-- Navegación vertical en el lateral.
-- Barra integrada de búsqueda, filtros y ajustes en la zona superior del contenido.
-- Rejillas adaptativas con tarjetas de anchura controlada.
-- Más pósteres visibles a la vez y carruseles más variados cuando aporten valor.
-- En ventanas muy amplias, limitar el ancho de lectura y distribuir el contenido en columnas; no dejar que las líneas de texto ocupen toda la pantalla.
-- Mantener selección, búsqueda, scroll y estado de filtros al cambiar orientación o tamaño de ventana.
+La navegación superior de Prisma tiene tres destinos raíz y se representa mediante una única píldora flotante en la parte inferior:
 
-## 7. Navegación global — propuesta inicial
+1. **Personal:** área que agrupa subsecciones personales, como Biblioteca, Calendario, Listas y Perfil.
+2. **Inicio:** destino inicial de la aplicación. En la píldora se representa mediante un icono de casa, sin el texto «Inicio».
+3. **Descubrir:** acceso a la cuadrícula vertical de carátulas.
 
-Para evitar duplicidades, propongo cuatro destinos principales:
+### Reglas de visibilidad
+- La píldora aparece únicamente en Personal, Inicio y Descubrir.
+- Al navegar a una subsección o pantalla secundaria, desaparece.
+- La acción de volver o el gesto Atrás lleva al destino raíz y vuelve a mostrar la píldora.
+- La aplicación entra en Inicio al arrancar.
+- Las subsecciones personales no se añaden a la píldora principal.
 
-1. **Inicio:** Feed y recomendaciones de Espectro.
-2. **Biblioteca:** títulos vistos, historial, clasificaciones y estadísticas personales.
-3. **Pendientes:** contenido guardado para ver más adelante.
-4. **Listas:** listas personales creadas por el propietario.
+### Personal
+La página raíz Personal agrupará el acceso a Biblioteca, Calendario, Listas, Perfil y otras subsecciones que se definan. El diseño de esa página y el detalle de cada destino continúan pendientes.
 
-La búsqueda permanece disponible desde la barra integrada y Ajustes se abre desde el icono de engranaje, como ya se especificó. Colecciones y sagas se consultan desde la ficha del título. Las fichas de personas se abren desde reparto y equipo.
+### Apariencia y adaptación
+La cápsula mantiene su forma flotante y su composición en los tres destinos raíz. No tendrá una placa rectangular externa. En tablets permanece en el área inferior; el espacio extra se aprovecha en el contenido, especialmente en la cuadrícula de Descubrir.
 
-Esta estructura es una propuesta, no una decisión aprobada. Espectro no necesita convertirse en una pestaña independiente: es el motor transversal que ordena y enriquece Inicio y las recomendaciones.
+La forma visual concreta (relleno, borde, indicador de selección y animación) sigue en afinación, respetando la composición ya definida.
 
-En teléfonos, los destinos pueden ocupar una navegación inferior compacta. En tablets, esa navegación se transforma en una barra lateral o rail. Los controles y rótulos conservan la misma jerarquía en ambos tamaños.
-
-## 8. Ficha de película o serie — teléfono
+## 9. Ficha de película o serie — teléfono
 
 La ficha debe respetar la estructura ya definida por el propietario. El orden de lectura será:
 
@@ -198,7 +220,7 @@ El menú de tres puntos conservará «Listas» y «Colecciones». El flujo «Añ
 
 Para la fila de acciones, propongo botones compactos con icono y texto, o una cuadrícula de dos columnas cuando el ancho sea insuficiente. No deben convertirse en iconos pequeños difíciles de identificar.
 
-## 9. Ficha — adaptación para tablet
+## 10. Ficha — adaptación para tablet
 
 No conviene comprimir la ficha en una columna estrecha al lado de otra pantalla. La ficha necesita espacio para su imagen, sinopsis y reparto.
 
@@ -209,7 +231,7 @@ Propuesta para ventanas amplias:
 - Carruseles con más personas y pósteres visibles, sin ampliar las imágenes hasta perder su proporción.
 - En ventanas medianas o partidas, volver a una sola columna si los paneles quedan demasiado estrechos.
 
-## 10. Componentes y reglas de interacción
+## 11. Componentes y reglas de interacción
 
 - Objetivos táctiles de al menos 48 dp para controles interactivos, incluidos los iconos de Filtros y Ajustes.
 - Iconos con descripciones accesibles; los iconos poco universales deben tener texto visible.
@@ -219,7 +241,7 @@ Propuesta para ventanas amplias:
 - Carga de imágenes con límites explícitos de tamaño y proporción; evitar decodificar fondos panorámicos completos para mostrarlos como miniaturas.
 - Estados visibles para carga, falta de conexión, datos no disponibles y error remoto, sin ocultar el contenido local existente.
 
-## 11. Consecuencias para la adaptación Android
+## 12. Consecuencias para la adaptación Android
 
 Las decisiones de layout deben basarse en el espacio real de la ventana, no en una comprobación rígida de «es tablet». Como referencia de diseño:
 - Compacto: menos de 600 dp de ancho.
@@ -232,10 +254,13 @@ También se debe considerar la altura disponible. Un teléfono en horizontal o u
 
 En la implementación se evaluará la navegación adaptativa de Material 3 para Compose y una cuadrícula adaptativa de pósteres. Los componentes concretos y las dependencias se fijarán cuando se apruebe el diseño y se defina la versión de Android objetivo.
 
-## 12. Referencias de investigación
+## 13. Referencias de investigación
 
 ### Android y Jetpack Compose
 - Window size classes: https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes
+- Navigation bar en Jetpack Compose: https://developer.android.com/develop/ui/compose/components/navigation-bar
+- Lazy lists y lazy grids en Compose: https://developer.android.com/develop/ui/compose/lists
+- Window insets y edge-to-edge: https://developer.android.com/develop/ui/compose/system/insets-ui
 - Navegación adaptativa con Compose: https://developer.android.com/develop/adaptive-apps/guides/build-adaptive-navigation
 - Patrones de layout canónicos: https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts
 - Diseño de apps multimedia para pantallas grandes: https://developer.android.com/media/implement/surfaces/large_screens
@@ -251,12 +276,13 @@ En la implementación se evaluará la navegación adaptativa de Material 3 para 
 - Trakt — ficha de la aplicación Android: https://play.google.com/store/apps/details?id=tv.trakt.trakt
 - IMDb — FAQ de la aplicación Android: https://help.imdb.com/article/imdb/mobile-web-apps/android-app-faq/G8LZ824YMXLJ8URG
 
-## 13. Decisiones pendientes de aprobación
+## 14. Decisiones pendientes de aprobación
 
-1. Dirección general: Cine nocturno editorial, Biblioteca de autor o una combinación.
-2. Paleta completa derivada del fondo `#121212` y el azul de identidad.
-3. Navegación global propuesta: Inicio, Biblioteca, Pendientes y Listas.
-4. Composición exacta del Feed, especialmente el tamaño de la recomendación principal y la posición de la píldora flotante.
-5. Composición en dos columnas de la ficha para tablets.
+1. Completar y aprobar la paleta, tipografía, espaciado, radios, estado de selección y acabados de la píldora.
+2. Detallar la página raíz Personal y sus subsecciones.
+3. Concretar el contenido, la jerarquía y el orden del Feed de Inicio.
+4. Definir las ventanas o pantallas que abren Filtros y Ajustes.
+5. Afinar el ancho mínimo de carátula y las columnas de Descubrir en distintos tamaños de ventana.
+6. Completar los layouts de fichas y otras pantallas secundarias para tablets.
 
 No se debe iniciar la implementación visual definitiva hasta que el propietario revise y apruebe la dirección. Los requisitos funcionales previos siguen vigentes independientemente de la dirección visual elegida.
