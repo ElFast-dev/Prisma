@@ -398,6 +398,8 @@ Android documenta el patrón Paging + RemoteMediator para cargar desde red hacia
 
 No iniciar el diseño visual de alta fidelidad ni la implementación de estos paneles hasta revisar los wireframes y resolver las decisiones que afecten al comportamiento global.
 
+El modelo local de entidades y relaciones que sustenta estos flujos está propuesto en `DATA_MODEL_PROPOSAL.md`; el estado de aprobación de cada regla se concentra en `DECISIONS_AND_OPEN_ITEMS.md`.
+
 ## 11. Fuentes técnicas y de producto
 
 ### Android oficial
