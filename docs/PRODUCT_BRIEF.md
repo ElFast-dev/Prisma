@@ -114,6 +114,8 @@ La selección se mantiene al pasar entre Inicio y Descubrir. No habrá una opci�
 - Ancho mínimo final de cada carátula, separación entre columnas y límites de densidad de la cuadrícula.
 - Estados de carga, vacío, error y modo sin conexión.
 
+El comportamiento detallado de Inicio, Descubrir y la ficha audiovisual, incluyendo estados de interfaz, diferencias entre películas y series, rendimiento y criterios de aceptación, se amplía en `CORE_DISCOVERY_AND_DETAIL_UX.md`.
+
 ## 6. Ficha de película o serie
 
 ### Cabecera visual
