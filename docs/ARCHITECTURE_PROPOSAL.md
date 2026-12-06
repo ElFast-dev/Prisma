@@ -16,7 +16,7 @@ La adaptación se centrará en distintos tamaños y orientaciones de teléfonos 
 - **UI:** Jetpack Compose, con estado observable y flujo unidireccional de datos.
 - **Navegación:** tres destinos raíz (Personal, Inicio y Descubrir) mediante una píldora flotante inferior de ancho ajustado a su contenido; la píldora solo se representa en esos destinos y se oculta en destinos secundarios. Se implementará como componente propio de Compose, no como una barra de ancho completo, para respetar su forma y comportamiento.
 - **Elementos de navegación:** Personal y Descubrir muestran sus nombres; Inicio se representa solo con el icono de casa. Los tres destinos conservan objetivos táctiles accesibles y una descripción semántica para lectores de pantalla.
-- **Tipo de contenido:** selector único global Películas/Series dentro de Filtros; selección persistente entre Inicio y Descubrir. Los repositorios y consultas se mantienen separados por endpoint y tipo de contenido.
+- **Tipo de contenido:** preferencia única `activeMediaType` (MOVIE/TV), propuesta como estado persistente compartido entre Filtros, Inicio, Descubrir, Biblioteca, Listas y Perfil. Los selectores visibles de las áreas personales deben modificar esa misma preferencia, no mantener copias independientes. Calendario conserva una ampliación local «Todo» explícita. Esta extensión global está pendiente de aprobación y se especifica en `FILTERS_LIBRARY_PROFILE_DESIGN.md`. Los repositorios y consultas TMDB siguen separados por endpoint y tipo.
 - **Biblioteca:** separada por tipo (Películas o Series) y después por estado (Todo, Vistas o Pendientes); «Todo» solo afecta al tipo actualmente elegido.
 - **Cuadrícula Descubrir:** cuadrícula vertical perezosa con número de columnas adaptable al ancho disponible; se evaluará `LazyVerticalGrid` con `GridCells.Adaptive` manteniendo proporción de póster y tamaño mínimo legible. Un ancho mínimo inicial cercano a 104 dp puede servir para probar la referencia de tres pósteres en teléfonos con márgenes compactos, pero no es una medida aprobada y debe validarse en varios anchos reales.
 - **Adaptación móvil:** layouts que se ajusten al ancho y alto reales de la ventana del teléfono, incluyendo orientación y ventanas redimensionadas, sin introducir navegación ni paneles diseñados para tablets.
@@ -25,6 +25,7 @@ La adaptación se centrará en distintos tamaños y orientaciones de teléfonos 
 - **Dominio:** reglas de biblioteca, visionados, listas, recomendaciones y predicciones de Espectro.
 - **Datos:** repositorios que separan la interfaz de las fuentes de datos.
 - **Persistencia:** Room sobre SQLite como fuente local de verdad.
+- **Preferencias duraderas:** DataStore para `activeMediaType`, filtros aplicados, idioma y preferencias no secretas; el borrador temporal de Filtros y el estado de navegación se restauran mediante el mecanismo adecuado de estado de UI.
 - **Preferencias:** DataStore para ajustes no secretos.
 - **Clave API:** cifrado local con una clave protegida por Android Keystore; guardar únicamente el texto cifrado en almacenamiento privado.
 - **Concurrencia:** Kotlin Coroutines y Flow.
@@ -35,6 +36,8 @@ La UI no debe consultar directamente TMDB ni acceder directamente a DAOs. Debe c
 La navegación debe distinguir destinos raíz y destinos secundarios. El estado de selección de la píldora pertenece al nivel raíz; al navegar a una ficha o subsección se oculta la píldora sin perder el destino al que debe regresar la acción Atrás. La visibilidad de la píldora debe derivarse del destino actual, no gestionarse con estados visuales independientes que puedan desincronizarse.
 
 La cuadrícula Descubrir debe virtualizar los elementos para catálogos grandes y no componer todos los pósteres a la vez. Debe conservar la posición de desplazamiento y los filtros al entrar en una ficha y regresar, cuando corresponda al flujo de navegación.
+
+Para listas de catálogo paginadas, evaluar Paging + RemoteMediator: la red introduce páginas en Room y la UI consume el origen local. La clave de caché debe distinguir tipo, filtros, ordenación, idioma/región y página para evitar mezclar resultados de consultas diferentes.
 
 Las subsecciones de Personal se organizan como destinos secundarios: Biblioteca (Vistas y Pendientes como estados del catálogo), Calendario (WatchEvent agrupados por fecha y estrenos futuros de películas Pendientes), Listas (solo listas personalizadas) y Perfil (logros, agregados de actividad y TasteProfile). El diseño está detallado en `PERSONAL_SECTION_DESIGN.md` y `CALENDAR_PROFILE_DESIGN.md`. La fecha de un WatchEvent debe preservarse como fecha de calendario local cuando no se ha capturado una hora exacta; no tratarla como un instante UTC que pueda cambiar de día por conversión de zona horaria.
 
@@ -119,7 +122,7 @@ No se debe entrenar con cualquier interacción indiscriminadamente. Una apertura
 
 La primera versión de Espectro debe ser explicable, evaluable y suficientemente simple para constituir una línea base. No se seleccionará un modelo avanzado antes de definir los eventos y los criterios de evaluación.
 
-Espectro mantendrá perfiles diferenciados para Películas y Series. El Perfil mostrará un indicador de conocimiento útil (amplitud, profundidad de señales, consistencia y evolución temporal), sin afirmar que un gusto no explorado sea un gusto negativo ni exigir tareas de entrenamiento. El diseño está documentado en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
+Espectro mantendrá perfiles diferenciados para Películas y Series. El Perfil mostrará un indicador de conocimiento útil (amplitud, profundidad de señales, consistencia y evolución temporal), sin afirmar que un gusto no explorado sea un gusto negativo ni exigir tareas de entrenamiento. El diseño está documentado en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`; la propuesta de señales, línea base, ranking y evaluación local se detalla en `SPECTRE_V1_DESIGN.md`.
 
 Las conclusiones del perfil deben distinguir datos observados, patrones calculados, inferencias de gusto y predicciones. «Más visto» no equivale a «favorito». Una apertura de ficha es una señal débil y no debe incrementar por sí sola una afinidad positiva.
 
@@ -181,6 +184,8 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 
 - Android: recomendaciones de arquitectura — https://developer.android.com/topic/architecture/recommendations
 - Android: arquitectura offline-first — https://developer.android.com/topic/architecture/data-layer/offline-first
+- Android: paginación combinada de red y Room — https://developer.android.com/topic/libraries/architecture/paging/v3-network-db
+- Android: guardar estado de UI en Compose — https://developer.android.com/develop/ui/compose/state-saving
 - Android: Room — https://developer.android.com/jetpack/androidx/releases/room
 - Android: trabajo persistente con WorkManager — https://developer.android.com/develop/background-work/background-tasks/persistent
 - Android: ejemplo de cifrado de valores de DataStore con Tink y Android Keystore — https://developer.android.com/agents/skills/migration/ios-to-android/references/preferences-datastore
