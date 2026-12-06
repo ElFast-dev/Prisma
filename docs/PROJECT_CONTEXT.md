@@ -69,6 +69,8 @@ Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, L
 
 La acción o gesto de regreso retorna al destino raíz correspondiente y restablece la píldora. La presentación concreta de Filtros y Ajustes todavía debe definirse.
 
+La propuesta más reciente establece un único estado persistente Películas/Series compartido entre las áreas que muestran contenido. Biblioteca y Perfil muestran controles visibles conectados a ese mismo estado; Calendario conserva, además, un filtro de tipo local con «Todo» como elección explícita de agenda. Esta regla está documentada como propuesta pendiente de aprobación en `FILTERS_LIBRARY_PROFILE_DESIGN.md`; no debe considerarse ya confirmada.
+
 Los detalles completos y los elementos todavía pendientes están en `PRODUCT_BRIEF.md` y `VISUAL_EXPLORATION.md`.
 
 ## 6. Contexto antes que ejecución aislada
@@ -100,7 +102,8 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - GitHub Releases elegido como canal de versiones; aún no hay aplicación compilable ni APK publicado.
 - Inicio como pantalla inicial y Descubrir como cuadrícula vertical de pósteres definidos.
 - Arquitectura propuesta, aún sujeta a definición detallada antes de codificar.
-- Espectro definido a nivel de objetivo, pero sus señales, modelo inicial y evaluación siguen pendientes.
+- Espectro definido a nivel de objetivo, pero sus señales, modelo inicial y evaluación siguen pendientes; existe una propuesta de línea base y evaluación local en `SPECTRE_V1_DESIGN.md`.
+- Los detalles de Filtros, Biblioteca y Perfil se han ampliado como especificación funcional propuesta; los wireframes y reglas globales aún requieren revisión.
 - Desarrollo de la aplicación todavía no iniciado.
 
 ## 8. Fuente de verdad documental
@@ -112,6 +115,8 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/PERSONAL_SECTION_DESIGN.md`: diseño funcional propuesto de Personal, Biblioteca, Calendario, Listas y Perfil.
 - `docs/CALENDAR_PROFILE_DESIGN.md`: diseño detallado de estrenos, historial, recordatorios, logros y explicaciones de Espectro.
 - `docs/MEDIA_TYPE_AND_SPECTRE_PROFILE.md`: separación de Películas/Series e indicador de conocimiento del perfil.
+- `docs/FILTERS_LIBRARY_PROFILE_DESIGN.md`: comportamiento de Filtros, estado global de tipo, Biblioteca y jerarquía propuesta de Perfil.
+- `docs/SPECTRE_V1_DESIGN.md`: señales, perfilado, recomendaciones y evaluación local de Espectro v1.
 - `docs/FRANCHISE_WATCH_PLANS.md`: cronologías y planes de visionado de sagas en Calendario.
 - `docs/RELEASE_PROCESS.md`: proceso profesional de versiones con GitHub Releases.
 - `docs/ARCHITECTURE_PROPOSAL.md`: propuesta técnica y límites de arquitectura.
