@@ -76,7 +76,7 @@ Prisma tendrá exactamente tres secciones principales, accesibles mediante una �
 Personal es una sección raíz que permite entrar a destinos personales separados. Entre los ejemplos confirmados están Biblioteca, Calendario, Listas y Perfil. La lista no es exhaustiva. Cada subsección se abre como una pantalla secundaria y oculta la píldora principal.
 
 ### Inicio
-Inicio es el Feed principal y la pantalla de entrada de Prisma. Su dirección de contenido sigue la propuesta de Feed descrita en la exploración visual: una recomendación destacada de Espectro y secciones de descubrimiento personalizadas. Mantiene la barra integrada de búsqueda, Filtros y Ajustes que ya se había definido para el Feed principal, compartiendo el mismo componente visual con Descubrir. No debe confundirse con Descubrir, que presenta una cuadrícula pura de carátulas sin títulos ni metadatos bajo las imágenes.
+Inicio es el Feed principal y la pantalla de entrada de Prisma. Presenta una recomendación destacada de Espectro y secciones de descubrimiento personalizadas. Comienza directamente con la barra integrada de búsqueda, Filtros y Ajustes compartida con Descubrir; no muestra el título redundante «Inicio» ni una cabecera de marca por encima. No incluye controles de reproducción ni un botón «Ver película»: al pulsar una recomendación se abre su ficha. Descubrir, en cambio, presenta una cuadrícula pura de carátulas sin títulos ni metadatos debajo, y tampoco muestra un encabezado redundante «Descubrir».
 
 ### Descubrir
 **Parte superior**
@@ -137,7 +137,7 @@ Debajo de la imagen, mostrar en una línea:
 - duración o duración del episodio cuando corresponda;
 - géneros.
 
-En una segunda línea, con menor jerarquía, mostrar el estado del contenido (estrenada, en postproducción, planificada, etc.).
+Justo debajo, en letra pequeña, mostrar el estado del contenido (estrenada, en postproducción, planificada, etc.).
 
 ### Acciones de biblioteca y visionado
 
