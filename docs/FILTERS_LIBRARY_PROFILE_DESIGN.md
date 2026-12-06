@@ -33,29 +33,7 @@ El botón de Filtros vive dentro de la barra superior integrada ya aprobada: `[B
 
 ### Wireframe propuesto
 
-```text
-┌─────────────────────────────────────┐
-│                 Filtros          ×  │
-│                                     │
-│ Tipo de contenido                   │
-│ [       Películas       |  Series ] │
-│                                     │
-│ Géneros                             │
-│ [Acción] [Drama] [Misterio] [+]     │
-│                                     │
-│ Año de estreno                      │
-│ [Desde ______ ] [Hasta ______ ]     │
-│                                     │
-│ País de origen                      │
-│ [Seleccionar países             ›] │
-│                                     │
-│ Idioma original                     │
-│ [Seleccionar idiomas            ›] │
-│                                     │
-│                                     │
-│ [Restablecer]      [Ver resultados] │
-└─────────────────────────────────────┘
-```
+**Maqueta visual pendiente de presentar en el chat.** La hoja inferior se diseñará como una pantalla renderizada de Cine nocturno editorial, no mediante bloques ASCII. Debe mostrar el selector Películas/Series, los filtros activos, una jerarquía clara y acciones inferiores visibles.
 
 El panel debe desplazarse verticalmente cuando no quepa en la altura disponible. La acción principal permanece accesible en una zona inferior segura, sin quedar tapada por el teclado ni por los insets del sistema.
 
@@ -150,24 +128,7 @@ La guía de Android diferencia estado de UI temporal, `rememberSaveable`/`SavedS
 
 ### Wireframe propuesto
 
-```text
-┌─────────────────────────────────────┐
-│ ‹  Biblioteca                       │
-│                                     │
-│ [       Películas       |  Series ] │
-│                                     │
-│ [ Todo ]    [ Vistas ] [ Pendientes]│
-│                                     │
-│ Ordenar: Última actividad        ⇅  │
-│                                     │
-│ [Póster]       [Póster]       [Póster]│
-│ Título         Título         Título │
-│ Año            Año            Año    │
-│                                     │
-│ [Póster]       [Póster]       [Póster]│
-│ ...                                 │
-└─────────────────────────────────────┘
-```
+**Maqueta visual pendiente de presentar en el chat.** Biblioteca se representará como una pantalla Android real, con selector de tipo, estados, ordenación y una cuadrícula de carátulas. No se utilizará un esquema de caracteres como sustituto del diseño.
 
 La composición mantiene una sola columna de navegación. En teléfonos compactos, la cuadrícula reduce columnas para mantener pósteres legibles. No se convierte en un diseño de dos paneles.
 
@@ -253,33 +214,7 @@ El tipo de acontecimiento no debe confundirse con Películas/Series. Los estreno
 
 ### Wireframe conceptual
 
-```text
-┌─────────────────────────────────────┐
-│ ‹  Perfil                            │
-│                                     │
-│ [       Películas       |  Series ] │
-│                                     │
-│ Conocimiento de Espectro            │
-│ Perfil en desarrollo                │
-│                                     │
-│ AMPLITUD     PROFUNDIDAD             │
-│ [████░░]     [███░░░]                │
-│ CONSISTENCIA EVOLUCIÓN               │
-│ [██░░░░]     [████░░]                │
-│                                     │
-│ Lo que Espectro ha observado        │
-│ • Has visto ...                     │
-│                                     │
-│ Lo que parece gustarte              │
-│ • ... (con evidencia explicada)     │
-│                                     │
-│ Aún por explorar                    │
-│ • ... (sugerencia opcional)         │
-│                                     │
-│ Tus logros                          │
-│ [Insignia] [Insignia] [Insignia]    │
-└─────────────────────────────────────┘
-```
+**Maqueta visual pendiente de presentar en el chat.** Perfil se mostrará como una composición gráfica con la evolución de Espectro, indicadores cualitativos, insights y logros; no como un wireframe tipográfico.
 
 La barra superior es ilustrativa: no debe rellenarse con un porcentaje ni con valores ficticios. Se recomienda que la primera versión visual desglosada muestre las cuatro dimensiones cualitativas, en lugar de dar una puntuación matemática total no validada. La composición exacta se revisará antes de implementar.
 
