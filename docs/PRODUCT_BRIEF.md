@@ -241,3 +241,4 @@ La estructura principal de tres secciones está definida. La propuesta funcional
 10. Órdenes narrativos de sagas verificadas y mantenimiento de las cronologías.
 11. Configuración real del proceso GitHub Releases cuando exista el proyecto Android compilable; primera publicación APK requiere aprobación.
 12. Revisar las especificaciones propuestas de Filtros, Biblioteca y Perfil (`FILTERS_LIBRARY_PROFILE_DESIGN.md`) y la línea base de Espectro (`SPECTRE_V1_DESIGN.md`) antes de cerrar la interfaz y el algoritmo.
+13. Revisar el modelo local de datos (`DATA_MODEL_PROPOSAL.md`) y cerrar sus reglas pendientes antes de crear entidades Room y migraciones.
