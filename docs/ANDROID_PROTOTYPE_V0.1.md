@@ -43,7 +43,7 @@ El APK es una compilación de depuración sin firma de publicación propia. No e
 
 ## Compilación
 
-Requiere JDK 17 y Android SDK 36.
+Requiere JDK 17 y Android SDK 37 (Android 17) para compilar; `targetSdk` permanece en 36 en esta versión.
 
 \`\`\`bash
 ./gradlew testDebugUnitTest lintDebug assembleDebug
@@ -53,14 +53,15 @@ El APK de depuración se genera en:
 
 \`app/build/outputs/apk/debug/app-debug.apk\`
 
-GitHub Actions intenta compilar, ejecutar pruebas y adjuntar el APK como artefacto de CI. No se crea ningún GitHub Release ni se publica un APK público sin autorización expresa.
+GitHub Actions completó correctamente la compilación, las pruebas unitarias, lint y el ensamblado. El artefacto de CI está disponible en la ejecución enlazada arriba. No se creó ningún GitHub Release; no se publicó una versión de distribución.
 
 ## Próximas iteraciones
 
-1. Conseguir una compilación verde y corregir errores del compilador/lint.
-2. Sustituir el arte vectorial de demostración por imágenes de TMDB y metadatos reales.
-3. Implementar Room y persistencia real de Biblioteca, Visionados, Listas y preferencias.
-4. Añadir almacenamiento de la clave TMDB cifrado con Android Keystore y un cliente que pueda fallar sin bloquear la aplicación.
-5. Implementar la pantalla Filtros completa y el comportamiento de fecha de estreno global.
-6. Conectar los flujos reales de crédito, colección, vídeo, disponibilidad y recomendaciones.
-7. Implementar Espectro incrementalmente y validar sus predicciones.
+1. Probar el APK en un teléfono Android real y registrar observaciones de interfaz y comportamiento.
+2. Sustituir el arte vectorial de demostración por imágenes y metadatos reales de TMDB.
+3. Implementar Room y persistencia real de Biblioteca, Visionados, Listas y preferencias, con migraciones probadas.
+4. Añadir almacenamiento de la clave TMDB protegido mediante Android Keystore y un cliente resistente a fallos/offline.
+5. Completar los controles de Filtros (géneros, años, país, idioma) respetando el tipo de contenido.
+6. Conectar créditos, colecciones, vídeos, disponibilidad regional y recomendaciones.
+7. Implementar y evaluar Espectro incrementalmente.
+8. Añadir pruebas de UI/instrumentación en emulador y pruebas manuales en teléfono.
