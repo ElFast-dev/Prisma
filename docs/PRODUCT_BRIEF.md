@@ -76,7 +76,7 @@ Prisma tendrá exactamente tres secciones principales, accesibles mediante una �
 Personal es una sección raíz que permite entrar a destinos personales separados. Entre los ejemplos confirmados están Biblioteca, Calendario, Listas y Perfil. La lista no es exhaustiva. Cada subsección se abre como una pantalla secundaria y oculta la píldora principal.
 
 ### Inicio
-Inicio es el Feed principal y la pantalla de entrada de Prisma. Su dirección de contenido sigue la propuesta de Feed descrita en la exploración visual: una recomendación destacada de Espectro y secciones de descubrimiento personalizadas. No debe confundirse con la pantalla Descubrir, que tiene una cuadrícula pura de carátulas.
+Inicio es el Feed principal y la pantalla de entrada de Prisma. Su dirección de contenido sigue la propuesta de Feed descrita en la exploración visual: una recomendación destacada de Espectro y secciones de descubrimiento personalizadas. Mantiene la barra integrada de búsqueda, Filtros y Ajustes que ya se había definido para el Feed principal, compartiendo el mismo componente visual con Descubrir. No debe confundirse con Descubrir, que presenta una cuadrícula pura de carátulas sin títulos ni metadatos bajo las imágenes.
 
 ### Descubrir
 **Parte superior**
