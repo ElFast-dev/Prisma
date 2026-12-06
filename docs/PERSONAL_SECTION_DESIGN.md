@@ -78,11 +78,12 @@ Los títulos pueden pertenecer simultáneamente a una o varias Listas personaliz
 
 ## 4. Calendario
 
-Calendario combinará dos clases de actividad:
+Calendario combinará tres tipos de acontecimiento:
 - **Visionados:** días en los que se registraron películas o series vistas.
-- **Próximos estrenos:** fechas futuras de películas que están en Pendientes y todavía no se han estrenado en la región de referencia.
+- **Estrenos:** fechas futuras de películas que están en Pendientes y todavía no se han estrenado en la región de referencia.
+- **Planes de visionado:** fechas elegidas por el propietario para organizar películas o series, por ejemplo como parte de una saga.
 
-El Calendario muestra tres tipos de acontecimiento: Visionados, Estrenos y Planes de visionado. Las películas y series se mantienen diferenciadas mediante el selector de tipo de contenido. Los próximos estrenos externos se limitan inicialmente a películas que estén en Pendientes y aún no se hayan estrenado. Los planes pueden organizar películas o series y una saga puede tener un orden de estreno, cronológico verificado, recomendado o personalizado.
+Las películas y series se mantienen diferenciadas mediante el selector de tipo de contenido. Los próximos estrenos externos se limitan inicialmente a películas que estén en Pendientes y aún no se hayan estrenado. Los planes pueden organizar películas o series y una saga puede tener un orden de estreno, cronológico verificado, recomendado o personalizado.
 
 El diseño detallado de fechas regionales, agenda, actualización y recordatorios se encuentra en `CALENDAR_PROFILE_DESIGN.md`; la planificación de sagas y secuencias en `FRANCHISE_WATCH_PLANS.md`.
 
