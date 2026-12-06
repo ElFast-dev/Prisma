@@ -44,6 +44,14 @@ Una maqueta renderizada en el chat sirve para evaluar la dirección visual y la 
 
 La implementación deberá reproducir el diseño aprobado en Jetpack Compose y someterse a pruebas en teléfonos Android.
 
+## 6. Restricciones de contenido y navegación
+
+- No agregar títulos de pantalla redundantes «Inicio» o «Descubrir»; la selección de la navegación principal ya indica el destino.
+- No añadir una cabecera de marca encima de la barra de búsqueda en esas pantallas.
+- Prisma no es un reproductor: no presentar CTA «Ver película», «Ver serie», «Reproducir» ni equivalentes.
+- Las maquetas de la ficha deben conservar literalmente el orden y la disposición indicados por el propietario. No mover acciones, no convertir filas en cuadrículas y no insertar preguntas o textos explicativos sin necesidad.
+- El diálogo Clasificar no lleva la frase «¿Cuánto te ha gustado esta película?» ni otras preguntas introductorias.
+
 ## 5. Identidad
 
 - Fondo base: `#121212`.
