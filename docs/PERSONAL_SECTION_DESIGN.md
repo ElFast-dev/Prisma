@@ -148,6 +148,8 @@ No se crearán layouts, navegación lateral ni modos de dos paneles destinados a
 - `AchievementProgress`: progreso derivado de la actividad local.
 - `TasteInsight`: resumen o inferencia comprensible derivada de señales y valoraciones de Espectro.
 
+Las entidades, claves, relaciones e invariantes se desarrollan en `DATA_MODEL_PROPOSAL.md`; este mapa conceptual no constituye todavía el esquema Room definitivo.
+
 La Biblioteca combina títulos con un `PendingEntry` y títulos con al menos un `WatchEvent`. Un título visto se cuenta una vez en la Biblioteca; sus diferentes visionados permanecen separados para historial, Calendario, tiempo y logros.
 
 La página Perfil mostrará insights separados para películas y series y distinguirá datos observados de patrones e inferencias. El indicador no será una evaluación del usuario ni exigirá tareas de entrenamiento.
