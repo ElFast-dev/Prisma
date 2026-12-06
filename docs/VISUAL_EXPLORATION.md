@@ -107,6 +107,7 @@ Inicio es la pantalla principal de Prisma y la que aparece al entrar en la aplic
 
 Propuesta estructural:
 - Encabezado de Prisma discreto.
+- Barra integrada de búsqueda, Filtros y Ajustes, siguiendo la composición ya definida para el Feed principal y compartiendo componente con Descubrir: `[Buscar... (Filtros)(Ajustes)]`.
 - Recomendación principal de Espectro, con imagen protagonista, título y explicación breve de afinidad.
 - Secciones horizontales de pósteres, por ejemplo «Selecciones de Espectro», «Cerca de tus gustos» y «Descubrimientos».
 - No reintroducir el encabezado «Películas populares» ni un botón de recarga.
