@@ -145,6 +145,9 @@ La ficha es una pantalla secundaria: la píldora principal desaparece. Atrás de
 - El título localizado aparece en la zona inferior izquierda de la imagen.
 - Debajo del título localizado se muestra el título original con jerarquía tipográfica menor.
 - La parte inferior de la imagen necesita un degradado oscuro suficiente para que título y subtítulo se lean sobre fondos claros u oscuros.
+- En Compose, construir la cabecera como una composición por capas: `Box` como contenedor, `AsyncImage` a tamaño completo, degradado con `Brush.verticalGradient`, controles en una fila superior y título en una columna inferior. No implementar la cabecera como imagen seguida de una barra de controles separada.
+- La zona superior respeta `WindowInsets.statusBars`; los controles superpuestos mantienen objetivos táctiles accesibles y no quedan debajo de la barra de estado.
+- Usar proporción panorámica cercana a 16:9 y altura de referencia validada en teléfono; recortar con `ContentScale.Crop` sin deformar la imagen.
 - No colocar una barra sólida separada que oculte gran parte del fondo.
 
 ### Menú de tres puntos
