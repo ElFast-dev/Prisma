@@ -1,0 +1,45 @@
+# Prisma
+
+Prisma es una aplicación personal de descubrimiento y gestión audiovisual para películas y series. Su motor de personalización, **Espectro**, aprende de forma progresiva los gustos de la persona usuaria y busca recomendar contenido, ordenar descubrimientos y predecir su posible calificación.
+
+## Estado del proyecto
+
+**Fase:** definición del producto y arquitectura inicial.  
+**Desarrollo de la aplicación:** todavía no iniciado.  
+**Repositorio:** público; no debe contener datos personales ni secretos.
+
+## Principios
+
+- **Personal:** diseñada alrededor de una persona usuaria principal, sin complejidad multiusuario innecesaria.
+- **Local-First:** los datos personales y las funciones esenciales se conservan y operan localmente.
+- **Aprendizaje pasivo:** Espectro aprende de la actividad normal dentro de Prisma, sin exigir sesiones de entrenamiento o cuestionarios.
+- **Privacidad:** cada instalación utiliza la clave API personal de TMDB que su propietario configura en Ajustes. Las claves nunca se versionan.
+- **Resiliencia:** el catálogo ya guardado y la biblioteca personal deben seguir disponibles cuando TMDB no responda.
+- **Evolución gradual:** las decisiones confirmadas se conservan; las decisiones todavía abiertas se registran como tales.
+
+## Documentación
+
+- [Visión y requisitos del producto](docs/PRODUCT_BRIEF.md)
+- [Propuesta de arquitectura inicial](docs/ARCHITECTURE_PROPOSAL.md)
+
+## Tecnologías previstas
+
+- Kotlin.
+- Plataforma de destino pendiente de confirmación.
+- Interfaz Android con Jetpack Compose si el alcance inicial es exclusivamente Android.
+- Persistencia local con Room si se confirma Android.
+- TMDB como fuente externa de metadatos, imágenes y disponibilidad.
+
+## Seguridad del repositorio
+
+Este repositorio es público. No incluir:
+- claves API, tokens, contraseñas o credenciales;
+- datos de visionados, calificaciones o listas personales;
+- bases de datos locales, copias de seguridad o archivos privados;
+- registros o capturas que identifiquen a la persona usuaria.
+
+La clave personal de TMDB debe introducirse en la aplicación y protegerse en el dispositivo. No debe almacenarse en código fuente, archivos de configuración versionados ni registros.
+
+## Licencia
+
+La licencia de distribución del código está pendiente de decisión. La visibilidad pública del repositorio no implica por sí sola que el código pueda reutilizarse bajo una licencia concreta.
