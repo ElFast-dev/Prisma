@@ -14,6 +14,10 @@ La adaptación a tablets se tratará como parte del diseño de producto y de la 
 ## 2. Arquitectura de aplicación propuesta para Android
 
 - **UI:** Jetpack Compose, con estado observable y flujo unidireccional de datos.
+- **Navegación:** tres destinos raíz (Personal, Inicio y Descubrir) mediante una píldora flotante inferior; la píldora solo se representa en esos destinos y se oculta en destinos secundarios.
+- **Cuadrícula Descubrir:** cuadrícula vertical perezosa con número de columnas adaptable al ancho disponible; se evaluará `LazyVerticalGrid` con `GridCells.Adaptive` manteniendo proporción de póster y tamaño mínimo legible.
+- **Adaptación:** layouts basados en clases de tamaño de ventana, sin sustituir la píldora definida por una navegación lateral en tablets.
+- **Barras e insets:** barra superior y píldora inferior deben respetar los insets del sistema y reservar espacio de contenido para evitar solapamientos.
 - **Presentación:** ViewModels por pantalla o área funcional.
 - **Dominio:** reglas de biblioteca, visionados, listas, recomendaciones y predicciones de Espectro.
 - **Datos:** repositorios que separan la interfaz de las fuentes de datos.
@@ -24,6 +28,10 @@ La adaptación a tablets se tratará como parte del diseño de producto y de la 
 - **Trabajo diferido:** WorkManager solo para tareas que deban sobrevivir al cierre de la app o al reinicio del dispositivo.
 
 La UI no debe consultar directamente TMDB ni acceder directamente a DAOs. Debe consumir estado publicado por la capa de presentación, que a su vez utiliza repositorios.
+
+La navegación debe distinguir destinos raíz y destinos secundarios. El estado de selección de la píldora pertenece al nivel raíz; al navegar a una ficha o subsección se oculta la píldora sin perder el destino al que debe regresar la acción Atrás. La visibilidad de la píldora debe derivarse del destino actual, no gestionarse con estados visuales independientes que puedan desincronizarse.
+
+La cuadrícula Descubrir debe virtualizar los elementos para catálogos grandes y no componer todos los pósteres a la vez. Debe conservar la posición de desplazamiento y los filtros al entrar en una ficha y regresar, cuando corresponda al flujo de navegación.
 
 ## 3. Principio Local-First
 
@@ -161,3 +169,6 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 - Android: ejemplo de cifrado de valores de DataStore con Tink y Android Keystore — https://developer.android.com/agents/skills/migration/ios-to-android/references/preferences-datastore
 - TMDB: autenticación de aplicación — https://developer.themoviedb.org/docs/authentication-application
 - TMDB: introducción a la API — https://developer.themoviedb.org/docs/getting-started
+- Navigation bar en Jetpack Compose: https://developer.android.com/develop/ui/compose/components/navigation-bar
+- Lazy lists y lazy grids en Compose: https://developer.android.com/develop/ui/compose/lists
+- Window insets en Compose: https://developer.android.com/develop/ui/compose/system/insets-ui
