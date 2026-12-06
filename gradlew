@@ -1,5 +1,5 @@
 #!/bin/sh
-set -eu
+set -e
 APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 if [ -n "$JAVA_HOME" ]; then
     JAVACMD="$JAVA_HOME/bin/java"
