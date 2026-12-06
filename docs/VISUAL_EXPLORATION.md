@@ -148,11 +148,11 @@ Descubrir es un catálogo visual distinto del Feed de Inicio. Su contenido princ
 - El icono Ajustes abre la configuración de Prisma.
 - La forma exacta de presentar los paneles de Filtros y Ajustes (hoja modal, diálogo o pantalla secundaria) queda pendiente. Si se navega a una pantalla secundaria, la píldora se oculta según la regla global.
 
-### Maqueta de estructura
+### Entrega visual de Descubrir
 
-**Regla de entrega visual:** la maqueta de Descubrir debe presentarse como una pantalla visual renderizada directamente en el chat. No se acepta una caja ASCII como entrega conceptual.
+**Regla de entrega visual:** la maqueta de Descubrir debe presentarse como una pantalla visual renderizada directamente en el chat. No se aceptan diagramas ASCII, wireframes de caracteres ni descripciones textuales como entrega conceptual.
 
-La maqueta muestra solo la estructura. Los iconos, el tamaño real de la barra y la forma final de la píldora se concretarán en el diseño de alta fidelidad.
+La propuesta visual de Descubrir debe mostrarse como una maqueta de interfaz renderizada en el chat. La revisión debe poder evaluar la barra integrada, las proporciones de carátulas, la cuadrícula y la píldora flotante, no solo su estructura textual.
 
 ## 7. Adaptación a distintos teléfonos
 
