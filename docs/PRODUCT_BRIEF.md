@@ -25,7 +25,7 @@ Prisma debe convertirse en un espacio audiovisual personal que comprenda progres
 - El alcance de dispositivos incluye **teléfonos y tablets Android**.
 - No se desarrollarán versiones para iOS, escritorio ni web como parte del alcance acordado.
 - La experiencia deberá ser adaptable: no basta con ampliar una interfaz de teléfono; las distribuciones deben aprovechar adecuadamente el espacio de una tablet.
-- El uso es exclusivamente personal y no comercial. La publicación o comercialización de Prisma como producto queda fuera del alcance actual.
+- El uso previsto es exclusivamente personal y no comercial. Prisma no se diseñará como producto para terceros ni como servicio multiusuario; la visibilidad pública del código fuente en GitHub es independiente de ese uso personal. Cualquier distribución operativa a otras personas requeriría una decisión expresa.
 - El repositorio de código puede servir como espacio de desarrollo y documentación, pero no debe contener datos personales, historial, claves ni información privada del propietario.
 
 ## 4. Espectro
