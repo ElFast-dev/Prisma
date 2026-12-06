@@ -106,9 +106,8 @@ La implementación podrá aprovechar Material 3 en Compose, personalizando el te
 Inicio es la pantalla principal de Prisma y la que aparece al entrar en la aplicación. Debe sentirse personal, cinematográfica y orientada al descubrimiento, en lugar de ser un catálogo genérico.
 
 Propuesta estructural:
-- Encabezado de Prisma discreto.
-- Barra integrada de búsqueda, Filtros y Ajustes, siguiendo la composición ya definida para el Feed principal y compartiendo componente con Descubrir: `[Buscar... (Filtros)(Ajustes)]`.
-- Recomendación principal de Espectro, con imagen protagonista, título y explicación breve de afinidad.
+- Barra integrada de búsqueda, Filtros y Ajustes como primer elemento: `[Buscar... (Filtros)(Ajustes)]`. No colocar encima el título «Inicio» ni una cabecera de marca «PRISMA»; la navegación ya identifica la sección.
+- Recomendación principal de Espectro, con imagen protagonista, título y explicación breve de afinidad. Se abre la ficha al pulsar la carátula/superficie; no se muestra botón «Ver película», «Reproducir» ni CTA equivalente.
 - Secciones horizontales de pósteres, por ejemplo «Selecciones de Espectro», «Cerca de tus gustos» y «Descubrimientos».
 - No reintroducir el encabezado «Películas populares» ni un botón de recarga.
 - Píldora principal inferior con tres destinos: Personal, icono de casa para Inicio y Descubrir.
@@ -123,7 +122,7 @@ Espectro debe estar presente de manera discreta. Las explicaciones de afinidad s
 Descubrir es un catálogo visual distinto del Feed de Inicio. Su contenido principal no utiliza tarjetas editoriales, carruseles ni filas de texto: muestra únicamente las carátulas de películas y series.
 
 ### Composición vertical
-1. **Barra superior fija:** una única pieza horizontal e integrada con la composición exacta `[Buscar... (Filtros)(Ajustes)]`.
+1. **Barra superior fija:** la pantalla comienza directamente con una única pieza horizontal e integrada con la composición exacta `[Buscar... (Filtros)(Ajustes)]`. No se coloca un encabezado «Descubrir» por encima.
    - El placeholder del buscador es exactamente «Buscar...».
    - Filtros y Ajustes se muestran solo mediante sus iconos, sin palabras visibles.
    - Los dos iconos se encuentran dentro de la misma superficie visual que el buscador.
@@ -196,7 +195,7 @@ La ficha debe respetar la estructura ya definida por el propietario. El orden de
 1. Imagen panorámica a ancho completo.
 2. Flecha de regreso semitransparente arriba a la izquierda y menú vertical de tres puntos arriba a la derecha.
 3. Título localizado en la parte inferior izquierda de la imagen; título original debajo, en menor tamaño.
-4. Línea de fecha, país ISO, duración y géneros. Si no cabe, debe fluir a una segunda línea sin reducir el texto hasta hacerlo ilegible.
+4. Línea única de fecha, país ISO, duración y géneros; conservar todos estos datos en la misma línea.
 5. Estado del título en una línea secundaria.
 6. Botones «Añadir a vistas» y «Pendientes».
 7. Fecha del último visionado cuando corresponda.
@@ -207,14 +206,14 @@ La ficha debe respetar la estructura ya definida por el propietario. El orden de
 
 El menú de tres puntos conservará «Listas» y «Colecciones». El flujo «Añadir a vistas» mantiene las opciones Ahora, Día de estreno y Seleccionar fecha, junto a Cancelar sin cambios.
 
-Para la fila de acciones, propongo botones compactos con icono y texto, o una cuadrícula de dos columnas cuando el ancho sea insuficiente. No deben convertirse en iconos pequeños difíciles de identificar.
+Las cuatro acciones permanecen en una sola fila, con icono y texto. Si el ancho es insuficiente, la fila permite desplazamiento horizontal; no se convierte en una cuadrícula ni se parte en dos filas.
 
 ## 10. Ficha — ajuste para teléfonos
 
 La ficha conserva una sola columna y la cabecera panorámica a ancho completo. En teléfonos de menor altura:
-- los metadatos pueden fluir a dos líneas sin reducir excesivamente su tamaño;
-- los botones de biblioteca y visionado conservan objetivos táctiles cómodos;
-- las acciones secundarias pueden colocarse en una cuadrícula compacta de dos columnas;
+- la información de fecha, país, duración y géneros conserva una sola línea;
+- los botones Añadir a vistas/Pendientes permanecen en una fila;
+- las cuatro acciones conservan una sola fila desplazable horizontalmente si es necesario;
 - reparto, equipo y recomendaciones se mantienen como carruseles horizontales;
 - la sinopsis puede expandirse sin interrumpir el flujo vertical.
 
