@@ -18,7 +18,9 @@ Las maquetas visuales se rigen por `VISUAL_MOCKUP_STANDARD.md`. Las propuestas y
 - No aparece el encabezado «Películas populares», un botón de recargar ni botones permanentes «Películas»/«Series» en el Feed.
 - El tipo Películas/Series se controla mediante Filtros, no ocupando espacio fijo en Inicio o Descubrir.
 - Descubrir es una cuadrícula pura de pósteres; no hay títulos ni metadatos debajo de las carátulas.
-- La ficha mantiene el orden y las acciones definidos por el propietario.
+- No se muestran encabezados de pantalla «Inicio» o «Descubrir», ni una cabecera de marca «PRISMA» que ocupe espacio: la navegación ya identifica el destino seleccionado.
+- No se muestran controles «Ver película», «Reproducir» ni equivalentes. Prisma organiza, recomienda y registra; no reproduce películas ni series. La única acción de vídeo definida en la ficha es «Tráiler».
+- La ficha mantiene estrictamente el orden, la distribución y las acciones definidos por el propietario.
 - Las fichas de películas recomiendan películas; las de series recomiendan series.
 
 ## 2. Inicio — Feed principal
@@ -29,7 +31,7 @@ Inicio es la pantalla que se abre al entrar en Prisma. Debe presentar descubrimi
 
 ### Jerarquía propuesta
 
-1. Barra integrada de búsqueda, Filtros y Ajustes.
+1. Barra integrada de búsqueda, Filtros y Ajustes, sin encabezado de pantalla encima.
 2. Recomendación principal destacada de Espectro.
 3. Carruseles editoriales de recomendaciones.
 4. Píldora flotante inferior de tres destinos.
@@ -42,7 +44,7 @@ Contenido posible:
 - etiqueta breve como «Selección de Espectro»;
 - título localizado;
 - una sola explicación de afinidad, cuando exista evidencia;
-- acción principal para abrir la ficha;
+- la carátula y la superficie de recomendación abren directamente la ficha al pulsarlas; no añadir un botón de reproducción ni un CTA «Ver película»;
 - predicción personal 1–10 solo si Espectro dispone de evidencia suficiente; se identifica siempre como **estimación de Espectro**, nunca como nota personal ni puntuación TMDB.
 
 No mostrar simultáneamente varias razones redundantes, porcentajes de confianza no calibrados y etiquetas decorativas. La recomendación debe comprenderse en pocos segundos.
@@ -67,6 +69,8 @@ La falta de historial tampoco debe producir una pantalla vacía. Se necesita un 
 ### Reglas de contenido
 
 - El tipo activo Películas/Series se respeta en todas las filas.
+- La pantalla no muestra el título redundante «Inicio» ni una cabecera de marca antes de la barra de búsqueda.
+- No hay botones «Ver película», «Reproducir» ni acciones que sugieran reproducción integrada.
 - No reintroducir «Películas populares», controles de recarga ni botones Películas/Series en el Feed.
 - No duplicar de forma inmediata la recomendación protagonista en el primer carrusel.
 - La popularidad de TMDB es una señal del catálogo, no una preferencia personal.
@@ -83,7 +87,7 @@ La falta de historial tampoco debe producir una pantalla vacía. Se necesita un 
 
 ## 3. Barra compartida de Inicio y Descubrir
 
-La barra es una única superficie horizontal con tres zonas integradas:
+La barra es el primer elemento de contenido de Inicio y Descubrir, sin títulos de pantalla ni cabecera de marca por encima. Es una única superficie horizontal con tres zonas integradas:
 - campo de búsqueda expansible;
 - icono de Filtros;
 - icono de Ajustes.
@@ -103,7 +107,7 @@ Filtros abre la hoja modal definida en `FILTERS_LIBRARY_PROFILE_DESIGN.md`. Ajus
 
 ### Propósito y composición
 
-Descubrir es el catálogo visual de exploración. Se diferencia deliberadamente del Feed:
+Descubrir es el catálogo visual de exploración. No se añade un encabezado «Descubrir» encima: la selección en la píldora ya identifica el destino. Se diferencia deliberadamente del Feed:
 - no hay hero ni recomendación editorial;
 - no hay carruseles;
 - no hay títulos, años, puntuaciones ni descripciones debajo;
@@ -162,7 +166,7 @@ El menú mantiene etiquetas visibles junto a iconos reconocibles; no depender ú
 
 Debajo de la cabecera, presentar fecha, país(es) de origen mediante códigos ISO 3166-1 alfa-2, duración y géneros. El estado del título aparece debajo con menor jerarquía.
 
-En móviles estrechos, los metadatos pueden fluir a una segunda línea. No reducir la tipografía hasta volver ilegible el contenido ni truncar géneros de manera que parezca faltar información.
+La línea de metadatos conserva una sola línea, tal como especificó el propietario. Ajustar la tipografía y el espacio disponible para mantener fecha, país, duración y géneros en la misma línea; no convertirla en dos filas. La línea de estado aparece inmediatamente debajo, en letra más pequeña.
 
 Las películas utilizan fecha de estreno y duración de la película. Las series utilizan primera fecha de emisión, países de origen y datos apropiados de duración/episodios; no se debe mostrar la duración de una serie como si fuera una película.
 
@@ -170,7 +174,7 @@ Los valores ausentes se omiten o se indican como no disponibles; nunca inventar 
 
 ## 6. Biblioteca y registro de visionado desde la ficha
 
-Los dos botones principales aparecen juntos en una sola fila:
+Los dos botones principales aparecen juntos, en una sola fila y en este orden exacto, de izquierda a derecha:
 - **Añadir a vistas**
 - **Pendientes**
 
@@ -205,7 +209,7 @@ Debajo aparecen las cuatro acciones:
 - **Tráiler:** abre el vídeo/tráiler disponible, cuando exista.
 - **Visionados:** consulta y permite gestionar el historial de ese título.
 
-Las acciones deben tener un objetivo táctil cómodo y etiqueta visible. En un ancho pequeño se puede compactar la presentación o habilitar desplazamiento horizontal, pero no convertirlas en iconos diminutos sin texto.
+Las cuatro acciones permanecen en una sola fila, en este orden: Clasificar, Dónde ver, Tráiler y Visionados. Deben conservar etiquetas visibles y áreas táctiles de al menos 48 dp. Si el ancho no alcanza, usar desplazamiento horizontal de la fila; no cambiarla a dos filas o una cuadrícula.
 
 La predicción de Espectro nunca debe mostrarse como clasificación personal ya asignada. La acción Clasificar conserva la nota del propietario y las predicciones guardadas se muestran como estimaciones separadas.
 
@@ -242,7 +246,8 @@ El botón «Añadido a vistas» debe seguir siendo una acción útil. La propues
 
 ### Clasificar
 
-- Presentar una escala personal de 1 a 10 estrellas.
+- La ventana muestra el título **Clasificar** y la escala personal de 1 a 10 estrellas.
+- No añadir preguntas o textos introductorios como «¿Cuánto te ha gustado esta película?»; el control debe ser directo y sin texto innecesario.
 - No precargar la nota TMDB como si fuera la nota personal.
 - La predicción de Espectro, si existe, aparece separada con la etiqueta «Estimación».
 - Guardar la nota localmente y actualizar las señales del perfil.
@@ -284,7 +289,7 @@ Se conserva el título **Reparto y equipo**.
 
 - Carrusel horizontal de intérpretes con fotografía, nombre y, cuando corresponda, personaje.
 - Cada persona abre una ficha propia.
-- Debajo aparecen accesos a **Dirección**, **Escritores** y **Música**.
+- Debajo del carrusel aparecen, en una fila, los tres botones **Dirección**, **Escritores** y **Música**, en ese orden.
 - Cada acceso abre una hoja o pantalla con la lista completa de créditos de esa categoría.
 - Cada integrante de la lista abre su propia ficha.
 - Si no hay créditos para una categoría, mostrar un estado vacío breve o no mostrar esa categoría.
@@ -360,6 +365,8 @@ Todas las secciones deben poder funcionar aunque TMDB esté temporalmente fuera 
 
 ### Inicio
 - [ ] Se abre al iniciar la aplicación.
+- [ ] No aparece el título redundante «Inicio» ni la cabecera de marca «PRISMA».
+- [ ] No aparece ningún botón «Ver película» o «Reproducir».
 - [ ] Barra de búsqueda, Filtros y Ajustes es una sola superficie integrada.
 - [ ] No aparece «Películas populares».
 - [ ] No hay botón de recarga en el Feed.
@@ -370,6 +377,7 @@ Todas las secciones deben poder funcionar aunque TMDB esté temporalmente fuera 
 - [ ] Píldora flotante visible, sin placa rectangular externa.
 
 ### Descubrir
+- [ ] No aparece el título redundante «Descubrir».
 - [ ] Barra integrada idéntica a Inicio.
 - [ ] Solo pósteres en el cuerpo; sin texto debajo.
 - [ ] La cuadrícula se desplaza verticalmente.
@@ -382,12 +390,15 @@ Todas las secciones deben poder funcionar aunque TMDB esté temporalmente fuera 
 - [ ] Backdrop horizontal a ancho completo.
 - [ ] Regreso y menú de tres puntos superpuestos sobre la cabecera.
 - [ ] Título localizado y original visibles en la imagen.
-- [ ] Metadatos correctos para el tipo de contenido.
+- [ ] Metadatos correctos para el tipo de contenido, en una sola línea, y estado debajo en letra pequeña.
+- [ ] Acciones y botones de Biblioteca conservan las filas y el orden especificados.
 - [ ] Acciones Pendientes/Añadir a vistas conservan los estados definidos.
 - [ ] Cancelar no cambia datos.
 - [ ] Repeticiones no sobrescriben eventos previos.
 - [ ] Sinopsis expandible.
-- [ ] Clasificar, Dónde ver, Tráiler y Visionados funcionan.
+- [ ] Clasificar, Dónde ver, Tráiler y Visionados funcionan en una sola fila.
+- [ ] La ventana Clasificar no contiene preguntas o frases introductorias innecesarias.
+- [ ] No hay CTA de reproducción ni botón «Ver película».
 - [ ] Créditos y fichas de personas navegan correctamente.
 - [ ] Recomendaciones no mezclan películas y series.
 - [ ] Atrás recupera el contexto desde el que se abrió la ficha.
