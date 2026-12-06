@@ -56,24 +56,55 @@ La interpretación de las señales debe ser prudente. Por ejemplo, abrir una fic
 
 El algoritmo concreto, sus pesos, su estrategia de evaluación y el modelo de datos todavía no están definidos.
 
-## 5. Pantalla principal — Feed
+## 5. Navegación principal y secciones raíz
 
-### Requisitos confirmados
+Prisma tendrá exactamente tres secciones principales, accesibles mediante una única píldora flotante en la parte inferior:
 
-- La píldora de navegación o selección debe flotar visualmente, sin un cuadrado o contenedor visible debajo.
-- No mostrar el encabezado «Películas populares».
-- No mostrar un botón de recarga en el feed.
-- No mostrar botones fijos «Películas» y «Series» en el feed; estos controles se trasladan a los filtros.
-- Búsqueda, filtros y ajustes deben formar una única barra integrada: campo de búsqueda seguido de los controles de filtros y ajustes.
-- El feed debe priorizar el descubrimiento y las recomendaciones.
+1. **Personal:** espacio que agrupa las subsecciones personales, como Biblioteca, Calendario, Listas y Perfil, entre otras que se definan.
+2. **Inicio:** pantalla principal y destino que se muestra al entrar en Prisma. En la píldora se representa exclusivamente mediante el icono de una casa; no debe aparecer el texto «Inicio».
+3. **Descubrir:** catálogo visual de películas y series mediante una cuadrícula de carátulas.
+
+### Comportamiento de la píldora
+- La píldora está visible únicamente en las tres secciones raíz: Personal, Inicio y Descubrir.
+- Se presenta en la parte inferior y no debe tener un rectángulo o placa externa adicional detrás de su forma de píldora.
+- Al entrar en cualquier subsección o pantalla secundaria, la píldora desaparece.
+- La navegación de regreso debe devolver a la sección raíz correspondiente; al regresar, la píldora vuelve a mostrarse.
+- La aplicación abre inicialmente en **Inicio**.
+- Las subsecciones no se añaden como destinos de la píldora principal.
+
+### Personal
+Personal es una sección raíz que permite entrar a destinos personales separados. Entre los ejemplos confirmados están Biblioteca, Calendario, Listas y Perfil. La lista no es exhaustiva. Cada subsección se abre como una pantalla secundaria y oculta la píldora principal.
+
+### Inicio
+Inicio es el Feed principal y la pantalla de entrada de Prisma. Su dirección de contenido sigue la propuesta de Feed descrita en la exploración visual: una recomendación destacada de Espectro y secciones de descubrimiento personalizadas. No debe confundirse con la pantalla Descubrir, que tiene una cuadrícula pura de carátulas.
+
+### Descubrir
+**Parte superior**
+- Una única pieza horizontal e integrada con el orden exacto: `[Buscar... (Filtros)(Ajustes)]`.
+- El texto del campo de búsqueda debe ser exactamente **«Buscar...»**.
+- Filtros y Ajustes se representan mediante iconos, sin rótulos de texto.
+- Ambos iconos forman parte de la misma superficie visual que el campo de búsqueda; no quedan flotando fuera de la barra.
+
+**Contenido central**
+- Mostrar únicamente carátulas de películas o series.
+- No añadir títulos, años, puntuaciones, descripciones ni tarjetas de texto debajo de las carátulas en esta cuadrícula.
+- Las carátulas se organizan en una cuadrícula con varias columnas y desplazamiento vertical.
+- El número de columnas se adapta al ancho disponible. Tres carátulas en horizontal es una referencia para un teléfono; pantallas más anchas muestran más columnas.
+- Al tocar una carátula se abre la ficha audiovisual correspondiente.
+- El tipo de contenido y los criterios del catálogo se controlan desde Filtros; Películas y Series no aparecen como botones permanentes separados.
+
+**Parte inferior**
+- La misma píldora con Personal, el icono de casa para Inicio y Descubrir, visible mientras se permanece en la sección raíz.
+
+La barra superior y la píldora deben reservar el espacio necesario para que no tapen las carátulas ni impidan alcanzar las últimas filas al desplazarse.
 
 ### Pendiente de definición
-
-- Diseño exacto de la tarjeta de contenido.
-- Comportamiento de desplazamiento y paginación.
-- Criterios de ordenación y diversidad de Espectro.
-- Estados de carga, error, vacío y modo sin conexión.
-- Filtros disponibles y combinables.
+- Orden y lógica de las recomendaciones de Inicio.
+- Diseño detallado de la página raíz Personal.
+- Contenido y organización completos de sus subsecciones.
+- Presentación interna de Filtros y Ajustes.
+- Ancho mínimo final de cada carátula, separación entre columnas y límites de densidad de la cuadrícula.
+- Estados de carga, vacío, error y modo sin conexión.
 
 ## 6. Ficha de película o serie
 
@@ -152,7 +183,7 @@ Al final de la ficha, sección **También podría gustarte**:
 - Tráilers.
 - Recomendaciones de Espectro.
 
-La organización de navegación general y las pantallas de biblioteca, listas, filtros y ajustes quedan pendientes de diseño.
+La estructura principal de tres secciones ya está definida. Quedan por diseñar con detalle la página Personal, sus subsecciones, los filtros, Ajustes y las distribuciones de Biblioteca, Calendario, Listas y Perfil.
 
 ## 8. TMDB
 
@@ -168,7 +199,8 @@ La organización de navegación general y las pantallas de biblioteca, listas, f
 
 - Fondo principal: `#121212`.
 - Color de identidad: azul.
-- La paleta completa todavía debe diseñarse y aprobarse.
+- La dirección visual aprobada es **A. Cine nocturno editorial**.
+- La paleta azul completa y el sistema tipográfico todavía deben afinarse y aprobarse.
 - La identidad debe ser cinematográfica, cuidada y coherente, no una plantilla genérica.
 
 ## 10. Requisitos no funcionales
@@ -184,11 +216,13 @@ La organización de navegación general y las pantallas de biblioteca, listas, f
 
 ## 11. Decisiones pendientes antes del desarrollo
 
-1. Concepto visual definitivo del Feed, navegación y ficha.
-2. Paleta azul completa y sistema tipográfico.
-3. Estructura de navegación y adaptación entre teléfonos y tablets.
-4. Modelo local de películas, series, listas, visionados, personas y señales de Espectro.
-5. Alcance y comportamiento de clasificación.
-6. Diseño de filtros y ajustes.
-7. Versión inicial de Espectro y método para medir su calidad.
-8. Detalles de la organización y licencia del repositorio, sin convertir la aplicación en un producto comercial.
+1. Afinar la paleta azul completa, tipografía, proporciones, espaciado y acabados del sistema visual.
+2. Definir el contenido exacto del Feed de Inicio y su algoritmo de ordenación.
+3. Diseñar la página raíz Personal y el contenido de Biblioteca, Calendario, Listas y Perfil.
+4. Definir el funcionamiento y la presentación de Filtros y Ajustes.
+5. Determinar el ancho mínimo de pósteres, separación y densidad final de la cuadrícula Descubrir.
+6. Definir el layout detallado de fichas en tablets.
+7. Modelo local de películas, series, listas, visionados, personas y señales de Espectro.
+8. Alcance y comportamiento de clasificación.
+9. Versión inicial de Espectro y método para medir su calidad.
+10. Detalles de organización y licencia del repositorio, sin convertir la aplicación en un producto comercial.
