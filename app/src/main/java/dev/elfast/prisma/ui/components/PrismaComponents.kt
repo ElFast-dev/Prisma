@@ -62,13 +62,13 @@ fun IntegratedSearchBar(value: String, onValueChange: (String) -> Unit, onFilter
                 modifier = Modifier.weight(1f)
             )
             Box {
-                IconButton(onClick = onFiltersClick, modifier = Modifier.size(44.dp).semantics { contentDescription = "Filtros" }) {
+                IconButton(onClick = onFiltersClick, modifier = Modifier.size(48.dp).semantics { contentDescription = "Filtros" }) {
                     Icon(Icons.Filled.Tune, contentDescription = null, tint = if (hasActiveFilters) PrismaBlue else PrismaText)
                 }
                 if (hasActiveFilters) Box(Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp).size(6.dp).background(PrismaBlue, CircleShape))
             }
             Box(Modifier.width(1.dp).height(23.dp).background(PrismaMuted.copy(alpha = 0.28f)))
-            IconButton(onClick = onSettingsClick, modifier = Modifier.size(44.dp).semantics { contentDescription = "Ajustes" }) {
+            IconButton(onClick = onSettingsClick, modifier = Modifier.size(48.dp).semantics { contentDescription = "Ajustes" }) {
                 Icon(Icons.Filled.Settings, contentDescription = null, tint = PrismaText)
             }
         }
@@ -88,7 +88,7 @@ fun RootNavigationPill(selected: RootDestination, onSelect: (RootDestination) ->
 
 @Composable
 private fun RootPillItem(label: String?, icon: androidx.compose.ui.graphics.vector.ImageVector, selected: Boolean, onClick: () -> Unit) {
-    Surface(modifier = Modifier.height(46.dp).clickable(onClick = onClick), shape = CircleShape, color = if (selected) PrismaBlue.copy(alpha = 0.92f) else androidx.compose.ui.graphics.Color.Transparent) {
+    Surface(modifier = Modifier.height(48.dp).clickable(onClick = onClick), shape = CircleShape, color = if (selected) PrismaBlue.copy(alpha = 0.92f) else androidx.compose.ui.graphics.Color.Transparent) {
         Row(Modifier.padding(horizontal = if (label == null) 17.dp else 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
             Icon(icon, contentDescription = label ?: "Inicio", tint = if (selected) androidx.compose.ui.graphics.Color.White else PrismaText, modifier = Modifier.size(21.dp))
             if (label != null) {
