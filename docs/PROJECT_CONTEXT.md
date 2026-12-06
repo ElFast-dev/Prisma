@@ -117,6 +117,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/MEDIA_TYPE_AND_SPECTRE_PROFILE.md`: separación de Películas/Series e indicador de conocimiento del perfil.
 - `docs/FILTERS_LIBRARY_PROFILE_DESIGN.md`: comportamiento de Filtros, estado global de tipo, Biblioteca y jerarquía propuesta de Perfil.
 - `docs/SPECTRE_V1_DESIGN.md`: señales, perfilado, recomendaciones y evaluación local de Espectro v1.
+- `docs/DATA_MODEL_PROPOSAL.md`: entidades locales, relaciones, operaciones atómicas, restricciones y migraciones propuestas.
 - `docs/FRANCHISE_WATCH_PLANS.md`: cronologías y planes de visionado de sagas en Calendario.
 - `docs/RELEASE_PROCESS.md`: proceso profesional de versiones con GitHub Releases.
 - `docs/ARCHITECTURE_PROPOSAL.md`: propuesta técnica y límites de arquitectura.
