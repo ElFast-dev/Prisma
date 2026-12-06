@@ -4,7 +4,7 @@
 **Plataforma:** Android nativo, Kotlin, Room/SQLite y DataStore.  
 **Principios:** Local-First, datos personales locales, catálogo TMDB como metadatos externos y preservación del historial.
 
-El objetivo de este documento es definir las entidades, relaciones, invariantes y operaciones atómicas necesarias para que Biblioteca, Listas, Calendario, Perfil y Espectro trabajen sobre los mismos datos sin duplicar estados ni borrar accidentalmente información personal.
+El objetivo de este documento es definir las entidades, relaciones, invariantes y operaciones atómicas necesarias para que Biblioteca, Listas, Calendario, Perfil y Espectro trabajen sobre los mismos datos sin duplicar estados ni borrar accidentalmente información personal. Los flujos de pantalla relacionados están en `FILTERS_LIBRARY_PROFILE_DESIGN.md`; las señales y el cálculo local de Espectro se desarrollan en `SPECTRE_V1_DESIGN.md`; las decisiones aprobadas y las pendientes se registran en `DECISIONS_AND_OPEN_ITEMS.md`.
 
 ## 1. Principios del modelo
 
