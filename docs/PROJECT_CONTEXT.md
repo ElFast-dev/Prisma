@@ -120,6 +120,8 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/SPECTRE_V1_DESIGN.md`: señales, perfilado, recomendaciones y evaluación local de Espectro v1.
 - `docs/DATA_MODEL_PROPOSAL.md`: entidades locales, relaciones, operaciones atómicas, restricciones y migraciones propuestas.
 - `docs/DECISIONS_AND_OPEN_ITEMS.md`: registro central de decisiones confirmadas, propuestas y asuntos pendientes de aprobación.
+- `docs/CORE_DISCOVERY_AND_DETAIL_UX.md`: especificación de Inicio, Descubrir y la ficha audiovisual, con estados, rendimiento y criterios de aceptación.
+- `docs/VISUAL_MOCKUP_STANDARD.md`: requisito de maquetas renderizadas directamente en el chat, sin ASCII ni sustitutos textuales.
 - `docs/FRANCHISE_WATCH_PLANS.md`: cronologías y planes de visionado de sagas en Calendario.
 - `docs/RELEASE_PROCESS.md`: proceso profesional de versiones con GitHub Releases.
 - `docs/ARCHITECTURE_PROPOSAL.md`: propuesta técnica y límites de arquitectura.
