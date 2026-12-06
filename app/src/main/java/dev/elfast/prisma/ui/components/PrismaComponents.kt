@@ -1,0 +1,117 @@
+package dev.elfast.prisma.ui.components
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.PersonOutline
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.elfast.prisma.model.RootDestination
+import dev.elfast.prisma.ui.theme.PrismaBlue
+import dev.elfast.prisma.ui.theme.PrismaMuted
+import dev.elfast.prisma.ui.theme.PrismaSurface
+import dev.elfast.prisma.ui.theme.PrismaSurfaceVariant
+import dev.elfast.prisma.ui.theme.PrismaText
+
+@Composable
+fun IntegratedSearchBar(value: String, onValueChange: (String) -> Unit, onFiltersClick: () -> Unit, onSettingsClick: () -> Unit, modifier: Modifier = Modifier, hasActiveFilters: Boolean = false) {
+    Surface(modifier = modifier.fillMaxWidth().height(56.dp), color = PrismaSurfaceVariant, shape = CircleShape) {
+        Row(Modifier.padding(start = 16.dp, end = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Search, contentDescription = "Buscar", tint = PrismaMuted, modifier = Modifier.size(21.dp))
+            Spacer(Modifier.width(10.dp))
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                singleLine = true,
+                textStyle = TextStyle(color = PrismaText, fontSize = 15.sp),
+                cursorBrush = SolidColor(PrismaBlue),
+                decorationBox = { inner ->
+                    Box(Modifier.weight(1f)) {
+                        if (value.isEmpty()) Text("Buscar...", color = PrismaMuted, fontSize = 15.sp)
+                        inner()
+                    }
+                },
+                modifier = Modifier.weight(1f)
+            )
+            Box {
+                IconButton(onClick = onFiltersClick, modifier = Modifier.size(44.dp).semantics { contentDescription = "Filtros" }) {
+                    Icon(Icons.Filled.Tune, contentDescription = null, tint = if (hasActiveFilters) PrismaBlue else PrismaText)
+                }
+                if (hasActiveFilters) Box(Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp).size(6.dp).background(PrismaBlue, CircleShape))
+            }
+            Box(Modifier.width(1.dp).height(23.dp).background(PrismaMuted.copy(alpha = 0.28f)))
+            IconButton(onClick = onSettingsClick, modifier = Modifier.size(44.dp).semantics { contentDescription = "Ajustes" }) {
+                Icon(Icons.Filled.Settings, contentDescription = null, tint = PrismaText)
+            }
+        }
+    }
+}
+
+@Composable
+fun RootNavigationPill(selected: RootDestination, onSelect: (RootDestination) -> Unit, modifier: Modifier = Modifier) {
+    Surface(modifier = modifier, shape = CircleShape, color = PrismaSurface.copy(alpha = 0.96f), shadowElevation = 12.dp, tonalElevation = 4.dp) {
+        Row(Modifier.padding(horizontal = 7.dp, vertical = 7.dp), horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {
+            RootPillItem("Personal", Icons.Filled.PersonOutline, selected == RootDestination.PERSONAL) { onSelect(RootDestination.PERSONAL) }
+            RootPillItem(null, Icons.Filled.Home, selected == RootDestination.HOME) { onSelect(RootDestination.HOME) }
+            RootPillItem("Descubrir", Icons.Filled.Explore, selected == RootDestination.DISCOVER) { onSelect(RootDestination.DISCOVER) }
+        }
+    }
+}
+
+@Composable
+private fun RootPillItem(label: String?, icon: androidx.compose.ui.graphics.vector.ImageVector, selected: Boolean, onClick: () -> Unit) {
+    Surface(modifier = Modifier.height(46.dp).clickable(onClick = onClick), shape = CircleShape, color = if (selected) PrismaBlue.copy(alpha = 0.92f) else androidx.compose.ui.graphics.Color.Transparent) {
+        Row(Modifier.padding(horizontal = if (label == null) 17.dp else 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
+            Icon(icon, contentDescription = label ?: "Inicio", tint = if (selected) androidx.compose.ui.graphics.Color.White else PrismaText, modifier = Modifier.size(21.dp))
+            if (label != null) {
+                Spacer(Modifier.width(7.dp))
+                Text(label, color = if (selected) androidx.compose.ui.graphics.Color.White else PrismaText, style = MaterialTheme.typography.labelLarge)
+            }
+        }
+    }
+}
+
+@Composable
+fun ScreenHeader(title: String, onBack: () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text("‹", color = PrismaText, fontSize = 34.sp, modifier = Modifier.clickable(onClick = onBack).padding(end = 12.dp))
+        Text(title, color = PrismaText, style = MaterialTheme.typography.titleLarge)
+    }
+}
+
+@Composable
+fun SectionTitle(title: String, trailing: String? = null, onTrailingClick: (() -> Unit)? = null) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(title, color = PrismaText, style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.weight(1f))
+        if (trailing != null) Text(trailing, color = PrismaBlue, style = MaterialTheme.typography.labelLarge, modifier = if (onTrailingClick != null) Modifier.clickable(onClick = onTrailingClick) else Modifier)
+    }
+}
