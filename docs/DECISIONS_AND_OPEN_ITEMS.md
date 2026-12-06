@@ -111,12 +111,14 @@
 
 ## 7. Próxima secuencia recomendada
 
-1. Presentar y revisar en chat las maquetas visuales renderizadas de Filtros, Biblioteca y Perfil; no utilizar diagramas ASCII ni bloques de caracteres.
-2. Resolver el alcance de \`activeMediaType\` y su valor inicial.
-3. Resolver la transición Pendientes → Vistas y el borrado del último visionado.
-4. Revisar las operaciones de Calendario y planes junto al modelo de datos.
-5. Afinar el aspecto visual y acordar la paleta completa.
-6. Solo después, crear el proyecto Android e iniciar implementación y pruebas.
+1. Revisar las maquetas renderizadas ya presentadas: Filtros, Biblioteca, Perfil, Inicio, Descubrir y ficha audiovisual.
+2. Resolver el alcance de `activeMediaType` y su valor inicial.
+3. Afinar el Feed de Inicio: jerarquía del hero, carruseles, estado de poco historial y repetición de títulos.
+4. Afinar Descubrir: tamaño mínimo de póster y adaptación de columnas a teléfonos estrechos.
+5. Resolver estados de la ficha: repetición de visionados, Día de estreno para series, disponibilidad regional y créditos de series.
+6. Resolver la transición Pendientes → Vistas y qué ocurre al borrar el último visionado.
+7. Revisar el modelo de datos y las operaciones de Calendario/planes para cerrar las reglas dependientes.
+8. Solo después de la revisión visual y de las decisiones que afectan a datos, crear el proyecto Android e iniciar implementación y pruebas.
 
 ## 8. Documentos fuente
 
