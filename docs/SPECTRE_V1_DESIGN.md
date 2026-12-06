@@ -289,6 +289,8 @@ Cada explicación debe poder rastrearse hasta atributos concretos y señales loc
 5. Definir el conjunto de pruebas locales y los umbrales de calidad después de conocer el volumen real de ratings.
 6. Decidir si la explicación de recomendación será una frase única o varias razones ordenadas.
 
+Las entidades de eventos, perfiles, predicciones y datos derivados se integran con el modelo de Room descrito en `DATA_MODEL_PROPOSAL.md`. El estado de aprobación de las señales y demás decisiones se mantiene en `DECISIONS_AND_OPEN_ITEMS.md`.
+
 ## 14. Investigación y referencias
 
 ### Recomendación y evaluación
