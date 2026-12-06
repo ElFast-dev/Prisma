@@ -9,6 +9,7 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 ### Added
 - Especificación funcional propuesta de Filtros, Biblioteca y Perfil.
 - Diseño de referencia de Espectro v1: señales locales, recomendación, predicción y evaluación.
+- Propuesta de modelo de datos Local-First: catálogo, biblioteca, historial, listas, planes, Espectro y migraciones.
 
 ### Changed
 - Documentación maestra y arquitectura enlazadas con las nuevas especificaciones; la preferencia global Películas/Series queda expresamente pendiente de aprobación.
