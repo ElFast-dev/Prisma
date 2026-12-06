@@ -227,7 +227,7 @@ Es importante distinguir:
 - No confundir una predicción de futura valoración con una nota que el propietario ya dio.
 - No confundir valoración TMDB con clasificación personal.
 
-El indicador y sus dimensiones deben separar Películas y Series y evitar confundir ausencia de exploración con rechazo. Su diseño y las reglas de lenguaje se desarrollan en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
+El indicador y sus dimensiones deben separar Películas y Series y evitar confundir ausencia de exploración con rechazo. Su diseño y las reglas de lenguaje se desarrollan en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`; la jerarquía visual y la distinción de métricas están ampliadas en `FILTERS_LIBRARY_PROFILE_DESIGN.md`, y el algoritmo local en `SPECTRE_V1_DESIGN.md`.
 
 ## 10. Fuentes técnicas y de producto
 
