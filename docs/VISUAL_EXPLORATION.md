@@ -150,21 +150,7 @@ Descubrir es un catálogo visual distinto del Feed de Inicio. Su contenido princ
 
 ### Maqueta de estructura
 
-```text
-┌──────────────────────────────────────┐
-│ Buscar...                 [≡] [⚙]    │
-├──────────────────────────────────────┤
-│ [Póster]  [Póster]  [Póster]          │
-│                                      │
-│ [Póster]  [Póster]  [Póster]          │
-│                                      │
-│ [Póster]  [Póster]  [Póster]          │
-│                                      │
-│ [Póster]  [Póster]  [Póster]          │
-│                                      │
-│          [Personal  ⌂  Descubrir]     │
-└──────────────────────────────────────┘
-```
+**Regla de entrega visual:** la maqueta de Descubrir debe presentarse como una pantalla visual renderizada directamente en el chat. No se acepta una caja ASCII como entrega conceptual.
 
 La maqueta muestra solo la estructura. Los iconos, el tamaño real de la barra y la forma final de la píldora se concretarán en el diseño de alta fidelidad.
 
@@ -290,23 +276,7 @@ Películas y Series se mantienen como dos tipos de contenido distintos en toda P
 
 Al pulsar el icono de filtros se abre una hoja inferior sobre la pantalla actual. Su primera sección contiene el selector de tipo de contenido, para que sea la primera decisión visible:
 
-```text
-┌─────────────────────────────────────┐
-│                 Filtros             │
-│                                     │
-│ Tipo de contenido                   │
-│ [      Películas      ][   Series  ]│
-│                                     │
-│ Géneros                             │
-│ [Acción] [Drama] [Comedia] [+]      │
-│                                     │
-│ Año de estreno                      │
-│ País / región                       │
-│ Idioma original                     │
-│                                     │
-│ [Restablecer]       [Ver resultados]│
-└─────────────────────────────────────┘
-```
+**Regla de entrega visual:** la hoja de Filtros debe presentarse como una interfaz visual renderizada en el chat. Sus componentes, jerarquía, estados y proporciones se valoran mediante la maqueta visible, no mediante una representación de caracteres.
 
 - Películas y Series se presentan como un control segmentado de selección única, no como dos filtros independientes que puedan activarse a la vez.
 - No se añade «Ambos» por defecto: toda pantalla de catálogo tiene un tipo activo.
