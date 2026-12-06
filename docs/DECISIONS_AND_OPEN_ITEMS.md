@@ -1,0 +1,124 @@
+# Prisma — registro de decisiones y asuntos pendientes
+
+**Última revisión:** 6 de diciembre de 2026.  
+**Propósito:** distinguir lo confirmado de las propuestas y de los asuntos que requieren aprobación.  
+**Regla:** documentar una propuesta no la convierte en decisión aprobada.
+
+## 1. Estados
+
+- **Confirmado:** decisión comunicada por el propietario.
+- **Propuesta:** recomendación que puede cambiar.
+- **Pendiente de decisión:** requiere una elección del propietario antes de cerrar comportamiento o datos.
+- **Pendiente técnico:** puede resolverse durante el desarrollo sin cambiar el producto.
+- **Aprobación de publicación:** operación pública o irreversible que requiere autorización expresa.
+
+## 2. Confirmado — no volver a preguntar salvo contradicción
+
+| ID | Decisión | Estado |
+|---|---|---|
+| SCOPE-01 | Uso personal y no comercial; no multiusuario ni monetización. | Confirmado |
+| SCOPE-02 | Android nativo exclusivamente; teléfonos, no tablets, iOS, web o escritorio. | Confirmado |
+| TECH-01 | Kotlin y Jetpack Compose. | Confirmado |
+| DATA-01 | Local-First; biblioteca, historial, listas, ratings y perfil personal locales. | Confirmado |
+| CATALOG-01 | TMDB como catálogo; clave personal introducida en Ajustes, protegida en el dispositivo y nunca en Git. | Confirmado por el propietario |
+| VIS-01 | Dirección visual A: Cine nocturno editorial. | Confirmado |
+| VIS-02 | Fondo principal \`#121212\` y acento azul. | Confirmado; paleta completa por afinar |
+| NAV-01 | Tres raíces: Personal, Inicio (solo icono de casa) y Descubrir. | Confirmado |
+| NAV-02 | Píldora inferior flotante sin placa rectangular externa; visible solo en raíces, oculta en pantallas secundarias. | Confirmado |
+| NAV-03 | Inicio es la pantalla inicial. | Confirmado |
+| DISC-01 | Barra integrada \`[Buscar... (Filtros)(Ajustes)]\`, placeholder «Buscar...» e iconos sin texto. | Confirmado |
+| DISC-02 | Descubrir muestra una cuadrícula vertical de pósteres sin metadatos debajo. | Confirmado |
+| MEDIA-01 | Películas y Series son tipos diferenciados y no se mezclan por defecto. | Confirmado |
+| LIB-01 | Biblioteca contiene Vistas y Pendientes; Pendientes no es una lista personalizada. | Confirmado |
+| LIB-02 | Listas contiene solo listas personalizadas creadas por el propietario. | Confirmado |
+| LIB-03 | Un título aparece una vez en Biblioteca; cada visionado/repetición es un evento separado. | Confirmado |
+| CAL-01 | Calendario combina Visionados, Estrenos y Planes de visionado. | Confirmado |
+| CAL-02 | Un plan no es visionado real; completarlo debe registrar un evento. | Confirmado |
+| CAL-03 | No inferir cronología narrativa desde el orden de TMDB. | Confirmado |
+| SPEC-01 | Perfil audiovisual privado, sin funciones sociales, comparativas ni clasificaciones públicas. | Confirmado |
+| SPEC-02 | Espectro aprende pasivamente; sin cuestionarios o tareas obligatorias. | Confirmado |
+| SPEC-03 | Perfiles de películas y series separados. | Confirmado |
+| SPEC-04 | Área no explorada significa desconocida, no negativa. | Confirmado |
+| SPEC-05 | No estimar horas de series sin seguimiento real de episodios. | Confirmado |
+| RELEASE-01 | GitHub Releases, SemVer, changelog, APK firmado y SHA-256. | Confirmado |
+| RELEASE-02 | La primera publicación de APK requiere aprobación expresa. | Confirmado |
+
+## 3. Propuestas recomendadas — revisar antes de implementar
+
+| ID | Propuesta | Motivo |
+|---|---|---|
+| FILTER-01 | Filtros abre una hoja inferior modal con selector segmentado único Películas/Series. | Control secundario contextual |
+| FILTER-02 | Los cambios quedan como borrador hasta «Ver resultados»; cerrar descarta. | Evita cambios accidentales |
+| FILTER-03 | Filtros iniciales: géneros, rango de año, país/origen e idioma original; campos adaptados al tipo. | Descubrimiento suficiente sin saturar |
+| FILTER-04 | OR entre valores del mismo campo y AND entre campos distintos. | Semántica clara para usuario y consulta TMDB |
+| TYPE-01 | Una preferencia persistente \`activeMediaType\` compartida entre Filtros, Inicio, Descubrir, Biblioteca, Listas y Perfil. | Evita estados contradictorios; requiere aprobación |
+| TYPE-02 | Calendario conserva un filtro local de tipo de contenido que puede incluir «Todo», independiente del tipo de acontecimiento. | Separa dos dimensiones distintas |
+| LIB-04 | Biblioteca organiza primero por tipo y después por Todo/Vistas/Pendientes. | Mantiene los universos separados |
+| LIB-05 | Pendientes pasa a Vistas al registrar el primer WatchEvent. | Encaja con la ficha; falta definir la reversión |
+| PROFILE-01 | «Conocimiento de Espectro» muestra inicialmente cuatro dimensiones cualitativas. | Evita un porcentaje no calibrado |
+| PROFILE-02 | Cobertura del perfil y confianza de una inferencia son conceptos distintos. | Evita declarar gustos con evidencia insuficiente |
+| SPECTRE-01 | Empezar con una línea base local y explicable, separada por tipo. | Evaluación y corrección más sencillas |
+| SPECTRE-02 | Evaluar predicción de rating y ranking por separado, con validación temporal. | No confundir precisión de nota con calidad de recomendaciones |
+| MODEL-01 | \`MediaItem\` usa clave única \`(mediaType, tmdbId)\`; datos personales separados del catálogo. | Evita colisiones y mezcla de fuentes |
+| MODEL-02 | Cada visionado es un \`WatchEvent\`; listas usan una relación muchos-a-muchos. | Preserva repeticiones e independencia de estados |
+| MODEL-03 | Completar un plan crea o vincula un WatchEvent en una operación atómica e idempotente. | Evita eventos duplicados |
+| MODEL-04 | Room para datos relacionales, DataStore para preferencias pequeñas y APIs de estado UI para estado efímero. | Separa responsabilidades |
+| SYNC-01 | Evaluar Paging + RemoteMediator para catálogo, con Room como origen de lectura para UI. | Escalabilidad y uso sin conexión |
+
+## 4. Pendiente de decisión del propietario
+
+| ID | Asunto | Por qué importa |
+|---|---|---|
+| TYPE-03 | ¿El selector Películas/Series es global también desde Biblioteca, Listas y Perfil, o solo en Inicio/Descubrir? | Define una única fuente de verdad o selectores locales |
+| TYPE-04 | ¿Qué tipo queda activo al instalar o restablecer Prisma? | No asumir preferencia inicial |
+| LIB-06 | Al borrar el último WatchEvent de un título visto, ¿vuelve a Pendientes, sale de Biblioteca o se pide elegir? | Evita pérdida o reaparición inesperada de datos |
+| CAL-04 | ¿Qué tipos de fecha de lanzamiento se muestran por defecto? | Premiere, salas, digital, físico y TV no significan lo mismo |
+| CAL-05 | ¿Qué región usa Calendario para estrenos y disponibilidad? | Fechas regionales; elegir región explícitamente, nunca GPS |
+| CAL-06 | ¿Recordatorios forman parte de la primera versión o se dejan para después? | Permisos y diseño de notificaciones |
+| PROFILE-03 | ¿Qué logros y umbrales exactos entran en la primera versión? | Delimita alcance |
+| PROFILE-04 | ¿Seguimiento de episodios se reserva para una versión posterior? | Necesario para horas/logros por episodio |
+| SPECTRE-03 | ¿Se registran aperturas de fichas y búsquedas como señales débiles? ¿Durante cuánto tiempo? | Privacidad, almacenamiento y algoritmo |
+| SPECTRE-04 | ¿Qué evidencia permite mostrar una predicción numérica 1–10? | Requiere calibración y criterio de abstención |
+| SPECTRE-05 | ¿Cómo reaparecen títulos ya vistos, pendientes o descartados en recomendaciones? | Define exclusiones y reaparición |
+| MODEL-05 | ¿Se conserva solo el rating vigente o también su historial de cambios? | Afecta trazabilidad y evaluación |
+| MODEL-06 | ¿Cómo se deshace la finalización de un ViewingPlan y qué sucede con el WatchEvent? | Evita inconsistencias entre plan e historial |
+| RELEASE-03 | La licencia de reutilización del código sigue sin decidirse. | Repositorio público no equivale a licencia |
+
+## 5. Pendiente técnico — resoluble durante desarrollo
+
+- Fijar versiones exactas de AGP, Kotlin, Compose BOM y bibliotecas cuando exista el proyecto Android.
+- Diseñar tema Material 3 personalizado, tokens tipográficos, contraste, estados y animaciones.
+- Validar tamaños mínimos de póster y columnas en teléfonos reales.
+- Definir caché de imágenes, límites y política de refresco.
+- Preparar pruebas de repositorios, transacciones, migraciones Room y navegación.
+- Configurar CI cuando exista el proyecto Android compilable.
+- Implementar cifrado de la clave TMDB con Android Keystore; no guardar secretos en Git ni logs.
+
+## 6. Aprobaciones obligatorias antes de acciones sensibles
+
+- No publicar un APK en GitHub sin aprobación expresa.
+- No publicar ni guardar una clave de firma o secretos en el repositorio.
+- No cambiar el alcance confirmado (plataformas, uso comercial, sincronización multiusuario o telemetría) sin aprobación.
+- No implementar una decisión pendiente que afecte datos personales o implique borrar/reinterpretar historial antes de resolverla.
+
+## 7. Próxima secuencia recomendada
+
+1. Revisar en chat los wireframes de Filtros, Biblioteca y Perfil; no son diseños de alta fidelidad.
+2. Resolver el alcance de \`activeMediaType\` y su valor inicial.
+3. Resolver la transición Pendientes → Vistas y el borrado del último visionado.
+4. Revisar las operaciones de Calendario y planes junto al modelo de datos.
+5. Afinar el aspecto visual y acordar la paleta completa.
+6. Solo después, crear el proyecto Android e iniciar implementación y pruebas.
+
+## 8. Documentos fuente
+
+- \`PROJECT_CONTEXT.md\` — contexto maestro.
+- \`PRODUCT_BRIEF.md\` — propósito y alcance.
+- \`VISUAL_EXPLORATION.md\` — dirección visual, navegación y conceptos.
+- \`FILTERS_LIBRARY_PROFILE_DESIGN.md\` — especificación funcional y wireframes.
+- \`PERSONAL_SECTION_DESIGN.md\` y \`CALENDAR_PROFILE_DESIGN.md\` — funciones personales.
+- \`MEDIA_TYPE_AND_SPECTRE_PROFILE.md\` y \`SPECTRE_V1_DESIGN.md\` — conocimiento y algoritmo Espectro.
+- \`DATA_MODEL_PROPOSAL.md\` — entidades, relaciones, reglas y transacciones.
+- \`FRANCHISE_WATCH_PLANS.md\` — programación de sagas.
+- \`ARCHITECTURE_PROPOSAL.md\` — arquitectura técnica.
+- \`RELEASE_PROCESS.md\` — proceso de versiones.
