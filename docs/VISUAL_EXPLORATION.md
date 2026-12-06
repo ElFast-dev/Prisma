@@ -277,10 +277,16 @@ En la implementación se evaluará la navegación adaptativa de Material 3 para 
 - Trakt — ficha de la aplicación Android: https://play.google.com/store/apps/details?id=tv.trakt.trakt
 - IMDb — FAQ de la aplicación Android: https://help.imdb.com/article/imdb/mobile-web-apps/android-app-faq/G8LZ824YMXLJ8URG
 
-## 14. Decisiones pendientes de aprobación
+## 14. Personal y subsecciones — propuesta funcional
+
+El diseño funcional propuesto para Personal, Biblioteca, Calendario, Listas y Perfil se documenta en `PERSONAL_SECTION_DESIGN.md`. La página raíz Personal se plantea como cuatro accesos en una retícula 2×2 para teléfono, con una distribución más amplia en tablet. Las pantallas secundarias ocultan la píldora principal y muestran su propia cabecera de regreso.
+
+La propuesta prioriza una biblioteca de títulos vistos, un calendario de visionados fechados, Pendientes separado de listas personalizadas y un perfil audiovisual privado con métricas derivadas de datos reales. Estos detalles son propuestas de diseño, no aprobaciones funcionales definitivas.
+
+## 15. Decisiones pendientes de aprobación
 
 1. Completar y aprobar la paleta, tipografía, espaciado, radios, estado de selección y acabados de la píldora.
-2. Detallar la página raíz Personal y sus subsecciones.
+2. Revisar y aprobar el diseño funcional de Personal y sus subsecciones, según `PERSONAL_SECTION_DESIGN.md`.
 3. Concretar el contenido, la jerarquía y el orden del Feed de Inicio.
 4. Definir las ventanas o pantallas que abren Filtros y Ajustes.
 5. Afinar el ancho mínimo de carátula y las columnas de Descubrir en distintos tamaños de ventana.
