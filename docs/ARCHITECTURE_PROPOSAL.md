@@ -34,6 +34,8 @@ La navegación debe distinguir destinos raíz y destinos secundarios. El estado 
 
 La cuadrícula Descubrir debe virtualizar los elementos para catálogos grandes y no componer todos los pósteres a la vez. Debe conservar la posición de desplazamiento y los filtros al entrar en una ficha y regresar, cuando corresponda al flujo de navegación.
 
+Las subsecciones de Personal se organizan como destinos secundarios: Biblioteca (conjunto de títulos vistos), Calendario (WatchEvent agrupados por fecha), Listas (PendingItem y listas del propietario) y Perfil (agregados de actividad y TasteProfile). El diseño y las responsabilidades están detallados en `PERSONAL_SECTION_DESIGN.md`. La fecha de un WatchEvent debe preservarse como fecha de calendario local cuando no se ha capturado una hora exacta; no tratarla como un instante UTC que pueda cambiar de día por conversión de zona horaria.
+
 ## 3. Principio Local-First
 
 Para las entidades gestionadas por el usuario, la operación local debe ser inmediata:
@@ -79,8 +81,10 @@ Entidades conceptuales a considerar:
 - MediaCredit: relación entre contenido y persona, con rol y orden.
 - Collection: saga o colección.
 - UserList y UserListItem: listas personales y sus elementos.
-- WatchEvent: un evento por cada visionado, con fecha y tipo de registro.
+- PendingItem: pertenencia a la lista especial Pendientes, separada de las listas personalizadas.
+- WatchEvent: un evento por cada visionado, con fecha local preservada; varios eventos pueden pertenecer al mismo título.
 - Rating: calificación personal y fecha de modificación.
+- TasteProfile: preferencias inferidas por Espectro, derivadas de señales y clasificaciones.
 - InteractionEvent: señales de actividad relevantes para Espectro.
 - UserPreference: preferencias e idioma de la aplicación.
 - CachedImage: referencia local y metadatos de imágenes descargadas.
@@ -171,6 +175,7 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 - Android: ejemplo de cifrado de valores de DataStore con Tink y Android Keystore — https://developer.android.com/agents/skills/migration/ios-to-android/references/preferences-datastore
 - TMDB: autenticación de aplicación — https://developer.themoviedb.org/docs/authentication-application
 - TMDB: introducción a la API — https://developer.themoviedb.org/docs/getting-started
+- Patrones de lista-detalle adaptables: https://developer.android.com/develop/adaptive-apps/guides/list-detail
 - Navigation bar en Jetpack Compose: https://developer.android.com/develop/ui/compose/components/navigation-bar
 - Lazy lists y lazy grids en Compose: https://developer.android.com/develop/ui/compose/lists
 - Window insets en Compose: https://developer.android.com/develop/ui/compose/system/insets-ui
