@@ -1,0 +1,165 @@
+# Prisma — propuesta de arquitectura inicial
+
+**Estado:** propuesta técnica; no es todavía una decisión de implementación.  
+**Restricción principal:** aplicación personal, Local-First y con un repositorio de código público.
+
+## 1. Recomendación de plataforma
+
+Si el alcance inicial es Android, la opción recomendada es una aplicación nativa Kotlin con Jetpack Compose.
+
+Si se desea Android e iOS desde el inicio, debemos evaluar Kotlin Multiplatform y Compose Multiplatform antes de crear el proyecto. No conviene elegir esta ruta solo por anticipación: tiene valor cuando existe un objetivo multiplataforma real.
+
+**Decisión pendiente:** confirmar las plataformas de destino.
+
+## 2. Arquitectura de aplicación propuesta para Android
+
+- **UI:** Jetpack Compose, con estado observable y flujo unidireccional de datos.
+- **Presentación:** ViewModels por pantalla o área funcional.
+- **Dominio:** reglas de biblioteca, visionados, listas, recomendaciones y predicciones de Espectro.
+- **Datos:** repositorios que separan la interfaz de las fuentes de datos.
+- **Persistencia:** Room sobre SQLite como fuente local de verdad.
+- **Preferencias:** DataStore para ajustes no secretos.
+- **Clave API:** cifrado local con una clave protegida por Android Keystore; guardar únicamente el texto cifrado en almacenamiento privado.
+- **Concurrencia:** Kotlin Coroutines y Flow.
+- **Trabajo diferido:** WorkManager solo para tareas que deban sobrevivir al cierre de la app o al reinicio del dispositivo.
+
+La UI no debe consultar directamente TMDB ni acceder directamente a DAOs. Debe consumir estado publicado por la capa de presentación, que a su vez utiliza repositorios.
+
+## 3. Principio Local-First
+
+Para las entidades gestionadas por el usuario, la operación local debe ser inmediata:
+- guardar o modificar listas;
+- registrar o corregir visionados;
+- clasificar;
+- consultar historial;
+- modificar preferencias;
+- actualizar el perfil local de Espectro.
+
+Para metadatos remotos:
+1. consultar lo ya guardado localmente;
+2. mostrar los datos disponibles;
+3. solicitar actualización a TMDB cuando exista conexión y sea conveniente;
+4. persistir la respuesta;
+5. publicar la actualización desde el repositorio local.
+
+Una caída de TMDB no debe borrar ni invalidar el contenido ya almacenado.
+
+## 4. Integración TMDB
+
+Encapsular la API en una fuente remota independiente del resto de la aplicación.
+
+Responsabilidades:
+- autenticación con la clave configurada por el usuario;
+- selección del idioma de metadatos;
+- consulta de películas, series, personas, créditos, colecciones e imágenes;
+- consulta de proveedores de disponibilidad;
+- interpretación de respuestas incompletas y errores HTTP;
+- respeto a límites de consultas y reintentos prudentes;
+- persistencia local de los resultados.
+
+Los modelos de respuesta de TMDB no deben convertirse directamente en modelos de dominio. Una capa de mapeo evita que cambios en la API contaminen la lógica personal o la base de datos.
+
+La disponibilidad de streaming es información regional y temporal: debe conservarse su fecha de consulta y refrescarse cuando haya conexión, sin tratarla como verdad permanente.
+
+## 5. Diseño de datos inicial
+
+Entidades conceptuales a considerar:
+- MediaItem: identidad interna, tipo (película/serie) y vínculo con TMDB.
+- MovieDetails / SeriesDetails: atributos específicos.
+- Person: persona del reparto o equipo.
+- MediaCredit: relación entre contenido y persona, con rol y orden.
+- Collection: saga o colección.
+- UserList y UserListItem: listas personales y sus elementos.
+- WatchEvent: un evento por cada visionado, con fecha y tipo de registro.
+- Rating: calificación personal y fecha de modificación.
+- InteractionEvent: señales de actividad relevantes para Espectro.
+- UserPreference: preferencias e idioma de la aplicación.
+- CachedImage: referencia local y metadatos de imágenes descargadas.
+
+Este es un mapa conceptual. El esquema final debe normalizarse y revisarse antes de implementar migraciones.
+
+## 6. Espectro como módulo desacoplado
+
+Espectro debe depender de interfaces y modelos propios, no de pantallas ni de clases de red de TMDB.
+
+Flujo propuesto:
+1. La aplicación registra eventos relevantes de uso.
+2. Un normalizador convierte esos eventos en señales con significado.
+3. Un extractor combina señales del usuario y características del catálogo.
+4. Un modelo local estima afinidades y calificaciones probables.
+5. Un ranker genera recomendaciones considerando relevancia, diversidad y contenido ya visto.
+6. El resultado se evalúa frente a calificaciones reales posteriores.
+
+Separar:
+- señales observadas;
+- preferencias inferidas;
+- predicciones;
+- decisiones de ranking.
+
+No se debe entrenar con cualquier interacción indiscriminadamente. Una apertura de ficha, por ejemplo, es una señal débil de interés, no una calificación positiva.
+
+La primera versión de Espectro debe ser explicable, evaluable y suficientemente simple para constituir una línea base. No se seleccionará un modelo avanzado antes de definir los eventos y los criterios de evaluación.
+
+## 7. Protección de datos y repositorio público
+
+- La clave personal de TMDB nunca entra en Git.
+- No guardar claves en BuildConfig, recursos, ejemplos reales o archivos de entorno versionados.
+- No registrar la clave en logs, errores ni analítica.
+- Excluir bases de datos, respaldos, exportaciones personales y archivos privados mediante `.gitignore`.
+- Utilizar un mecanismo cifrado respaldado por Android Keystore para secretos locales.
+- DataStore puede guardar ajustes no secretos; no debe suponerse que por sí solo cifra un token.
+- No incorporar telemetría por defecto.
+- Mantener la documentación pública libre de datos de usuario y de comunicaciones privadas de autorización.
+
+## 8. Resiliencia y almacenamiento
+
+- Room es la fuente de verdad para la biblioteca y los datos locales.
+- Las respuestas remotas se actualizan en transacciones apropiadas.
+- Los errores remotos no deben sobrescribir datos válidos con valores vacíos.
+- Distinguir explícitamente entre dato desconocido, no disponible y valor vacío.
+- Las imágenes deben almacenarse en caché local, con gestión de espacio en disco separada de la política de retención autorizada.
+- Las actualizaciones diferidas deben ser cancelables, reintentables y respetar las condiciones de conectividad.
+
+## 9. Organización inicial sugerida
+
+Mantener un proyecto sencillo al principio; separar módulos Gradle solo cuando el tamaño o los límites de dominio lo justifiquen.
+
+Posible organización lógica:
+- app
+- core/model
+- core/database
+- core/network
+- core/designsystem
+- feature/feed
+- feature/details
+- feature/library
+- feature/lists
+- feature/settings
+- feature/search
+- feature/spectre
+
+No es necesario crear todos estos módulos en la primera iteración. La estructura final dependerá del alcance confirmado y del prototipo visual aprobado.
+
+## 10. Secuencia técnica recomendada
+
+1. Confirmar plataforma y dispositivos objetivo.
+2. Aprobar dirección visual y navegación conceptual.
+3. Definir eventos de usuario, modelo de datos y límites de Espectro v1.
+4. Crear proyecto Kotlin, configuración reproducible y CI básico.
+5. Implementar base de datos local y pruebas de persistencia.
+6. Implementar configuración protegida de TMDB y cliente remoto.
+7. Entregar una primera versión navegable y probarla.
+8. Desarrollar feed y ficha por iteraciones.
+9. Incorporar listas, visionados, clasificación y disponibilidad.
+10. Añadir Espectro por etapas, midiendo predicciones y calidad de recomendaciones.
+
+## 11. Referencias técnicas oficiales
+
+- Android: recomendaciones de arquitectura — https://developer.android.com/topic/architecture/recommendations
+- Android: arquitectura offline-first — https://developer.android.com/topic/architecture/data-layer/offline-first
+- Android: Room — https://developer.android.com/jetpack/androidx/releases/room
+- Android: trabajo persistente con WorkManager — https://developer.android.com/develop/background-work/background-tasks/persistent
+- Android: ejemplo de cifrado de valores de DataStore con Tink y Android Keystore — https://developer.android.com/agents/skills/migration/ios-to-android/references/preferences-datastore
+- Kotlin Multiplatform — https://kotlinlang.org/docs/multiplatform/kmp-overview.html
+- TMDB: autenticación de aplicación — https://developer.themoviedb.org/docs/authentication-application
+- TMDB: introducción a la API — https://developer.themoviedb.org/docs/getting-started
