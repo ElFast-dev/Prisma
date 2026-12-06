@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
@@ -61,6 +62,7 @@ import dev.elfast.prisma.ui.screens.TypeSelector
 import dev.elfast.prisma.ui.theme.PrismaBackground
 import dev.elfast.prisma.ui.theme.PrismaBlue
 import dev.elfast.prisma.ui.theme.PrismaMuted
+import dev.elfast.prisma.ui.theme.PrismaText
 import dev.elfast.prisma.ui.theme.PrismaSurface
 
 @Composable
@@ -283,7 +285,7 @@ fun PrismaApp() {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun FiltersSheet(
     activeType: MediaType,
