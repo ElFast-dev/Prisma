@@ -64,7 +64,7 @@ Inicio contiene el Feed principal, orientado al descubrimiento personalizado y l
 - Películas y Series se seleccionan mediante Filtros, no con botones fijos en esta pantalla.
 
 ### Personal y pantallas secundarias
-Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales.
+Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales. Cada subsección tiene una responsabilidad distinta: Biblioteca reúne títulos vistos, Calendario agrupa visionados por fecha, Listas gestiona Pendientes y listas personales, y Perfil resume actividad y gustos privados. El diseño funcional detallado permanece como propuesta en `PERSONAL_SECTION_DESIGN.md`.
 
 La acción o gesto de regreso retorna al destino raíz correspondiente y restablece la píldora. La presentación concreta de Filtros y Ajustes todavía debe definirse.
 
@@ -103,6 +103,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/PROJECT_CONTEXT.md`: contexto maestro y decisiones estables.
 - `docs/PRODUCT_BRIEF.md`: alcance y comportamiento funcional.
 - `docs/VISUAL_EXPLORATION.md`: dirección visual, navegación y propuestas de layout.
+- `docs/PERSONAL_SECTION_DESIGN.md`: diseño funcional propuesto de Personal, Biblioteca, Calendario, Listas y Perfil.
 - `docs/ARCHITECTURE_PROPOSAL.md`: propuesta técnica y límites de arquitectura.
 
 Cuando se actualice un requisito, revisar estos documentos para evitar contradicciones entre ellos.
