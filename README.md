@@ -29,6 +29,7 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - [Especificación de Filtros, Biblioteca y Perfil](docs/FILTERS_LIBRARY_PROFILE_DESIGN.md)
 - [Espectro v1: señales, recomendaciones y evaluación local](docs/SPECTRE_V1_DESIGN.md)
 - [Propuesta de modelo de datos local](docs/DATA_MODEL_PROPOSAL.md)
+- [Registro de decisiones y asuntos pendientes](docs/DECISIONS_AND_OPEN_ITEMS.md)
 - [Planes de visionado de sagas y franquicias](docs/FRANCHISE_WATCH_PLANS.md)
 - [Proceso profesional de GitHub Releases](docs/RELEASE_PROCESS.md)
 - [Changelog](CHANGELOG.md)
