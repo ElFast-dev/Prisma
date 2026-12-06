@@ -204,6 +204,75 @@ Las acciones deben tener un objetivo táctil cómodo y etiqueta visible. En un a
 
 La predicción de Espectro nunca debe mostrarse como clasificación personal ya asignada. La acción Clasificar conserva la nota del propietario y las predicciones guardadas se muestran como estimaciones separadas.
 
+## 7.1 Estados de interacción de la ficha
+
+### Menú contextual de tres puntos
+
+La acción abre una hoja contextual compacta con:
+- **Listas:** selector de listas personales. El título puede añadirse a una o varias listas existentes; si no hay listas, ofrecer crear la primera sin mezclar esta operación con Pendientes.
+- **Colecciones:** abre la colección relacionada cuando existe. Si no hay colección conocida, el elemento no se muestra.
+
+No abrir una nueva pantalla solo para ejecutar una acción simple; la hoja contextual mantiene la ficha visible detrás y permite cancelarla sin cambios.
+
+### Añadir a vistas — selector de fecha
+
+El diálogo ofrece tres opciones de igual importancia visual:
+1. **Ahora**, con la fecha local actual del dispositivo.
+2. **Día de estreno**, utilizando la fecha original de lanzamiento, sin imponer la región del calendario. El diálogo debe mostrar qué fecha va a registrar para evitar errores.
+3. **Seleccionar fecha**, que abre el selector de calendario del dispositivo o un componente Compose equivalente.
+
+**Cancelar** cierra el diálogo sin insertar ningún evento ni cambiar Pendientes/Vistas. El diálogo debe mostrar la fecha resultante antes de confirmar si la opción de estreno carece de una fecha inequívoca.
+
+Para una serie, «Día de estreno» necesita una regla distinta de la película: la opción más razonable sería la primera fecha de emisión de la serie, pero se mantiene pendiente de aprobación. Una serie en curso no debe generar automáticamente un evento por cada episodio al marcar el título como visto; el seguimiento de episodios es una función distinta.
+
+### Estado ya visto
+
+Cuando el título ya tiene al menos un WatchEvent:
+- mostrar **Añadido a vistas**;
+- debajo, la fecha del último visionado;
+- no mostrar Pendientes si ya no tiene ese estado;
+- permitir registrar una repetición sin sobrescribir la fecha/evento previo.
+
+El botón «Añadido a vistas» debe seguir siendo una acción útil. La propuesta es que al tocarlo abra el mismo selector para registrar otro visionado, o una opción explícita «Registrar otro visionado». Elegir entre ambos patrones se hará en el prototipo.
+
+### Clasificar
+
+- Presentar una escala personal de 1 a 10 estrellas.
+- No precargar la nota TMDB como si fuera la nota personal.
+- La predicción de Espectro, si existe, aparece separada con la etiqueta «Estimación».
+- Guardar la nota localmente y actualizar las señales del perfil.
+- Cambiar una nota reemplaza la nota personal vigente según la regla de datos aprobada; no genera un segundo título en Biblioteca.
+
+### Dónde ver
+
+- Mostrar proveedores por región, diferenciando suscripción, alquiler y compra cuando el origen de datos lo permita.
+- Mostrar región utilizada y fecha/hora de actualización.
+- No asegurar que el propietario tiene suscripción al proveedor.
+- Si no hay resultados, decir que no hay datos disponibles para la región y consulta actuales, no que el título no se puede ver en ningún lugar.
+- No bloquear el resto de la ficha si falla esta consulta.
+
+### Tráiler
+
+- Abrir el vídeo disponible con prioridad a un tráiler oficial cuando la fuente lo identifique claramente.
+- Seleccionar el idioma preferido cuando exista una versión adecuada.
+- Si el contenido no tiene vídeo disponible, mostrar un estado vacío discreto; no dejar un botón roto.
+
+### Visionados
+
+El historial del título muestra cada evento por separado, de más reciente a más antiguo:
+- fecha del visionado;
+- posibilidad de corregir o borrar el evento;
+- indicador de repetición cuando corresponda;
+- vínculo a un ViewingPlan si el evento nació de un plan.
+
+Corregir o borrar un evento recalcula estadísticas y señales dependientes. La confirmación para borrar debe explicar que el registro de historial se eliminará, sin sugerir que se borrará el título de TMDB.
+
+## 7.2 Coherencia y fallos parciales de datos
+
+La ficha debe poder dibujarse progresivamente. La información principal (título, imagen principal, sinopsis y metadatos básicos) no debe esperar a la carga de vídeos, créditos, proveedores o recomendaciones. Cada sección secundaria puede cargar y fallar de manera independiente.
+
+TMDB admite `append_to_response` en los detalles de películas y series para reunir subrecursos del mismo namespace en una solicitud. Debe utilizarse para reducir llamadas cuando las secciones se necesiten juntas, sin pedir por defecto recursos costosos o que el propietario todavía no ha abierto. La carga diferida de proveedores, vídeos o recomendaciones se decide con pruebas de latencia y uso; no es obligatorio traer todo al primer render.
+
 ## 8. Reparto y equipo
 
 Se conserva el título **Reparto y equipo**.
