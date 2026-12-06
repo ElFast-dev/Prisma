@@ -16,6 +16,9 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 
 ### Changed
 - Documentación maestra y arquitectura enlazadas con las nuevas especificaciones; la preferencia global Películas/Series queda expresamente pendiente de aprobación.
+- Inicio y Descubrir comienzan directamente con la barra integrada, sin encabezados redundantes ni cabecera de marca; no existe CTA de reproducción.
+- Se reafirma el orden exacto de la ficha: metadatos en una sola línea, acciones de Biblioteca en una fila, sinopsis, cuatro acciones en una fila, Reparto y equipo y recomendaciones.
+- El diálogo Clasificar queda sin pregunta introductoria ni texto innecesario.
 
 ### Fixed
 - 
