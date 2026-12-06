@@ -22,7 +22,8 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - [Visión y requisitos del producto](docs/PRODUCT_BRIEF.md)
 - [Propuesta de arquitectura inicial](docs/ARCHITECTURE_PROPOSAL.md)
 - [Contexto maestro del proyecto](docs/PROJECT_CONTEXT.md)
-- [Exploración visual y de experiencia (dirección y navegación seleccionadas)](docs/VISUAL_EXPLORATION.md)
+- [Exploración visual y de experiencia](docs/VISUAL_EXPLORATION.md)
+- [Diseño de Personal y subsecciones](docs/PERSONAL_SECTION_DESIGN.md)
 
 ## Plataforma y tecnologías confirmadas
 
