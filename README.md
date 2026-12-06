@@ -22,13 +22,18 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - [Visión y requisitos del producto](docs/PRODUCT_BRIEF.md)
 - [Propuesta de arquitectura inicial](docs/ARCHITECTURE_PROPOSAL.md)
 
-## Tecnologías previstas
+## Plataforma y tecnologías confirmadas
 
-- Kotlin.
-- Plataforma de destino pendiente de confirmación.
-- Interfaz Android con Jetpack Compose si el alcance inicial es exclusivamente Android.
-- Persistencia local con Room si se confirma Android.
-- TMDB como fuente externa de metadatos, imágenes y disponibilidad.
+- **Plataforma:** Android nativo exclusivamente.
+- **Dispositivos:** teléfonos y tablets Android.
+- **Lenguaje:** Kotlin.
+- **Interfaz:** Jetpack Compose.
+- **Persistencia local:** Room sobre SQLite.
+- **Preferencias:** DataStore.
+- **Integración audiovisual:** TMDB.
+- **Modelo de uso:** exclusivamente personal y no comercial; no se desarrollará como producto para comercialización ni como servicio multiusuario.
+
+La interfaz deberá adaptarse de forma coherente a teléfonos y tablets. Las decisiones de diseño y arquitectura se evaluarán teniendo en cuenta ambos tamaños de dispositivo.
 
 ## Seguridad del repositorio
 
