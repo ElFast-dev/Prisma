@@ -62,6 +62,8 @@ Biblioteca mantiene dos tipos de contenido separados:
 
 «Todo» muestra Vistas y Pendientes del tipo seleccionado, nunca mezcla películas y series. Los filtros y la ordenación se adaptan al tipo de contenido. La selección de tipo, estado, filtros y desplazamiento se conserva al abrir una ficha y regresar.
 
+La propuesta ampliada conecta el primer selector con el estado persistente global `activeMediaType`: cambiar el tipo en Biblioteca también cambia el tipo activo al volver a Inicio, Descubrir, Listas o Perfil. Esta decisión aún requiere aprobación; no crear estados duplicados que se contradigan. El estado Todo/Vistas/Pendientes sí pertenece exclusivamente a Biblioteca y puede conservarse por tipo.
+
 - Los títulos se presentan en una cuadrícula de pósteres adaptada a teléfonos.
 - Debajo del póster se puede mostrar título y año; en Vistas también la fecha del último visionado y la nota personal, si existen.
 - Películas y Series no se combinan en la misma cuadrícula por defecto.
@@ -85,7 +87,7 @@ Calendario combinará tres tipos de acontecimiento:
 
 Las películas y series se mantienen diferenciadas mediante el selector de tipo de contenido. Los próximos estrenos externos se limitan inicialmente a películas que estén en Pendientes y aún no se hayan estrenado. Los planes pueden organizar películas o series y una saga puede tener un orden de estreno, cronológico verificado, recomendado o personalizado.
 
-El diseño detallado de fechas regionales, agenda, actualización y recordatorios se encuentra en `CALENDAR_PROFILE_DESIGN.md`; la planificación de sagas y secuencias en `FRANCHISE_WATCH_PLANS.md`.
+El diseño detallado de fechas regionales, agenda, actualización y recordatorios se encuentra en `CALENDAR_PROFILE_DESIGN.md`; la planificación de sagas y secuencias en `FRANCHISE_WATCH_PLANS.md`. El filtro de tipo de contenido y el de tipo de acontecimiento son independientes; el Calendario puede ofrecer «Todo» como selección local explícita sin cambiar la preferencia global.
 
 ## 5. Listas
 
@@ -110,7 +112,7 @@ Perfil será un perfil audiovisual privado que reúne:
 - Tiempo dedicado a ver películas, calculado a partir de visionados registrados y duraciones conocidas.
 - Lo que Espectro ha aprendido sobre los gustos del propietario, expresado en frases claras y comprensibles.
 
-No es un perfil social, no tiene seguidores, publicaciones, clasificaciones públicas ni comparaciones con otros usuarios. Perfil incorpora la barra «Conocimiento de Espectro» y sugerencias de áreas por explorar, tal como se desarrolla en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`. Los logros, métricas y tiempo de visionado se detallan en `CALENDAR_PROFILE_DESIGN.md`.
+No es un perfil social, no tiene seguidores, publicaciones, clasificaciones públicas ni comparaciones con otros usuarios. Perfil incorpora el indicador «Conocimiento de Espectro» y sugerencias de áreas por explorar, tal como se desarrolla en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`. La jerarquía visual, las métricas y las reglas de presentación se amplían en `FILTERS_LIBRARY_PROFILE_DESIGN.md`; las señales y el método de evaluación del algoritmo se desarrollan en `SPECTRE_V1_DESIGN.md`. Los logros, métricas y tiempo de visionado se detallan en `CALENDAR_PROFILE_DESIGN.md`.
 
 ## 7. Navegación y comportamiento compartidos
 
