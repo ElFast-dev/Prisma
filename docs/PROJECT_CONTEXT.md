@@ -103,7 +103,8 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - Inicio como pantalla inicial y Descubrir como cuadrícula vertical de pósteres definidos.
 - Arquitectura propuesta, aún sujeta a definición detallada antes de codificar.
 - Espectro definido a nivel de objetivo, pero sus señales, modelo inicial y evaluación siguen pendientes; existe una propuesta de línea base y evaluación local en `SPECTRE_V1_DESIGN.md`.
-- Los detalles de Filtros, Biblioteca y Perfil se han ampliado como especificación funcional propuesta; los wireframes y reglas globales aún requieren revisión.
+- Los detalles de Filtros, Biblioteca y Perfil se han ampliado como especificación funcional propuesta; sus maquetas visuales renderizadas y reglas globales aún requieren revisión.
+- Las propuestas visuales se presentan directamente en el chat como interfaces renderizadas; no se usan diagramas ASCII ni bloques de caracteres como diseño conceptual. Regla documentada en `VISUAL_MOCKUP_STANDARD.md`.
 - Desarrollo de la aplicación todavía no iniciado.
 
 ## 8. Fuente de verdad documental
