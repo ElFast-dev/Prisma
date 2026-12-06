@@ -7,10 +7,11 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 ## Unreleased
 
 ### Added
-- 
+- Especificación funcional propuesta de Filtros, Biblioteca y Perfil.
+- Diseño de referencia de Espectro v1: señales locales, recomendación, predicción y evaluación.
 
 ### Changed
-- 
+- Documentación maestra y arquitectura enlazadas con las nuevas especificaciones; la preferencia global Películas/Series queda expresamente pendiente de aprobación.
 
 ### Fixed
 - 
