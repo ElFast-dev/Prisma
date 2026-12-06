@@ -24,11 +24,12 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - [Contexto maestro del proyecto](docs/PROJECT_CONTEXT.md)
 - [Exploración visual y de experiencia](docs/VISUAL_EXPLORATION.md)
 - [Diseño de Personal y subsecciones](docs/PERSONAL_SECTION_DESIGN.md)
+- [Diseño del Calendario, logros y Perfil](docs/CALENDAR_PROFILE_DESIGN.md)
 
 ## Plataforma y tecnologías confirmadas
 
 - **Plataforma:** Android nativo exclusivamente.
-- **Dispositivos:** teléfonos y tablets Android.
+- **Dispositivos:** teléfonos Android exclusivamente; tablets fuera del alcance.
 - **Lenguaje:** Kotlin.
 - **Interfaz:** Jetpack Compose.
 - **Persistencia local:** Room sobre SQLite.
@@ -36,7 +37,7 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - **Integración audiovisual:** TMDB.
 - **Modelo de uso:** exclusivamente personal y no comercial; no se desarrollará como producto para comercialización ni como servicio multiusuario.
 
-La interfaz deberá adaptarse de forma coherente a teléfonos y tablets. Las decisiones de diseño y arquitectura se evaluarán teniendo en cuenta ambos tamaños de dispositivo.
+La interfaz se diseñará exclusivamente para teléfonos Android, contemplando distintos tamaños de móvil, orientación y espacio real de ventana. No se desarrollarán layouts destinados a tablets.
 
 ## Seguridad del repositorio
 
