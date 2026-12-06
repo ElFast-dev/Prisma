@@ -33,7 +33,7 @@ El botón de Filtros vive dentro de la barra superior integrada ya aprobada: `[B
 
 ### Entrega visual de la pantalla
 
-**Maqueta visual pendiente de presentar en el chat.** La hoja inferior se diseñará como una pantalla renderizada de Cine nocturno editorial, no mediante bloques ASCII. Debe mostrar el selector Películas/Series, los filtros activos, una jerarquía clara y acciones inferiores visibles.
+**Primera revisión visual presentada en el chat:** hoja inferior de Cine nocturno editorial con selector Películas/Series, filtros y acciones inferiores. La composición todavía es conceptual y requiere la revisión del propietario.
 
 El panel debe desplazarse verticalmente cuando no quepa en la altura disponible. La acción principal permanece accesible en una zona inferior segura, sin quedar tapada por el teclado ni por los insets del sistema.
 
@@ -126,9 +126,9 @@ La guía de Android diferencia estado de UI temporal, `rememberSaveable`/`SavedS
 
 ## 4. Biblioteca — composición conceptual
 
-### Wireframe propuesto
+### Composición visual renderizada
 
-**Maqueta visual pendiente de presentar en el chat.** Biblioteca se representará como una pantalla Android real, con selector de tipo, estados, ordenación y una cuadrícula de carátulas. No se utilizará un esquema de caracteres como sustituto del diseño.
+**Primera revisión visual presentada en el chat:** pantalla de Biblioteca con selector de tipo, estados, ordenación y cuadrícula de carátulas de referencia. La composición todavía es conceptual y requiere la revisión del propietario.
 
 La composición mantiene una sola columna de navegación. En teléfonos compactos, la cuadrícula reduce columnas para mantener pósteres legibles. No se convierte en un diseño de dos paneles.
 
@@ -214,7 +214,7 @@ El tipo de acontecimiento no debe confundirse con Películas/Series. Los estreno
 
 ### Entrega visual del Perfil
 
-**Maqueta visual pendiente de presentar en el chat.** Perfil se mostrará como una composición gráfica con la evolución de Espectro, indicadores cualitativos, insights y logros; no como un wireframe tipográfico.
+**Primera revisión visual presentada en el chat:** Perfil con indicadores cualitativos de Espectro, métricas, insights, áreas por explorar y logros. Las barras mostradas son ilustrativas y no constituyen una fórmula aprobada.
 
 La barra superior es ilustrativa: no debe rellenarse con un porcentaje ni con valores ficticios. Se recomienda que la primera versión visual desglosada muestre las cuatro dimensiones cualitativas, en lugar de dar una puntuación matemática total no validada. La composición exacta se revisará antes de implementar.
 
