@@ -19,7 +19,10 @@ Por ello combinará actividad personal y próximos estrenos. No será únicament
 - Cabecera secundaria: Atrás y «Calendario».
 - Mes y año seleccionados, con controles anterior/siguiente.
 - Acción «Hoy» para volver a la fecha actual.
-- Selector compacto de contenido: **Todo**, **Visionados** y **Estrenos**.
+- Selector de tipo de contenido: **Películas** / **Series**.
+- Selector de evento: **Todo**, **Visionados**, **Estrenos** y **Planes**.
+- «Todo» significa todos los tipos de evento del tipo de contenido elegido; no mezcla películas y series por defecto.
+- Los estrenos externos siguen siendo fechas de lanzamiento de películas pendientes. Los planes pueden incluir una película o una serie.
 - Acceso a una vista de agenda cronológica, además de la cuadrícula mensual.
 
 ### Cuadrícula mensual
@@ -37,7 +40,7 @@ La agenda es una lista cronológica útil para fechas cercanas:
 - Un grupo opcional «Pendientes ya estrenadas», para títulos que siguen en Pendientes pero cuya fecha regional ya pasó.
 - «Sin fecha conocida», para películas pendientes sin una fecha fiable en TMDB.
 
-La agenda debe permitir abrir la ficha del título desde cada evento. Los eventos de visionado muestran la fecha registrada; los de estreno muestran fecha y tipo de lanzamiento.
+La agenda debe permitir abrir la ficha del título desde cada evento. Los eventos de visionado muestran la fecha registrada; los de estreno muestran fecha y tipo de lanzamiento; los planes muestran la fecha que el propietario eligió y su posición dentro de la secuencia.
 
 ## 3. Calendario — eventos de visionado
 
@@ -47,6 +50,8 @@ Cada `WatchEvent` registrado desde la ficha se representa en el día elegido:
 - Seleccionar fecha: fecha elegida manualmente.
 
 Cada repetición crea un evento nuevo. Dos visionados del mismo título en fechas distintas aparecen en ambos días. Dos visionados el mismo día se conservan como dos eventos, aunque la interfaz puede agruparlos bajo el título y mostrar el contador.
+
+Los planes de visionado son una tercera clase de acontecimiento, independiente de los visionados reales y de las fechas de estreno. Su secuencia, los órdenes disponibles y las reglas para asignar fechas están definidas en `FRANCHISE_WATCH_PLANS.md`.
 
 La fecha de calendario debe conservarse como fecha local sin hora si eso es lo que el propietario registró. No se debe convertir a UTC y desplazarla al día anterior o siguiente. Si en el futuro se guarda hora exacta, se añadirá como campo separado y opcional.
 
@@ -125,6 +130,7 @@ Composición propuesta:
 2. **Logros:** insignias conseguidas y próximos hitos.
 3. **Lo que Espectro sabe de ti:** descripciones sencillas de los gustos observados e inferidos.
 4. **Tus favoritos:** géneros, películas, series u otros elementos destacados cuando existan datos suficientes.
+5. **Conocimiento de Espectro:** indicador visual de cuánto conocimiento útil se ha reunido sobre los gustos y qué dimensiones siguen por explorar, sin convertirlo en una obligación para el propietario.
 
 ## 7. Perfil — resumen personal
 
@@ -221,6 +227,8 @@ Es importante distinguir:
 - No confundir una predicción de futura valoración con una nota que el propietario ya dio.
 - No confundir valoración TMDB con clasificación personal.
 
+El indicador y sus dimensiones deben separar Películas y Series y evitar confundir ausencia de exploración con rechazo. Su diseño y las reglas de lenguaje se desarrollan en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
+
 ## 10. Fuentes técnicas y de producto
 
 ### TMDB
@@ -246,3 +254,4 @@ Es importante distinguir:
 3. Si los recordatorios serán parte de la primera versión o una mejora posterior.
 4. Qué logros se incluirán en la primera versión y sus umbrales exactos.
 5. Si se incorporará seguimiento de episodios para calcular horas de series y logros por temporada.
+6. Cómo se mantendrán y verificarán los órdenes narrativos de franquicias y los órdenes recomendados.
