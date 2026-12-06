@@ -6,7 +6,7 @@
 **Dirección visual:** Cine nocturno editorial.  
 **Principios:** Local-First, privacidad, separación Películas/Series y aprendizaje pasivo.
 
-Este documento concreta tres áreas que ya existen en la visión de Prisma. Se ha escrito para resolver reglas de comportamiento y estados antes de diseñar la interfaz definitiva. Las estructuras ASCII son wireframes conceptuales, no diseños de alta fidelidad.
+Este documento concreta las reglas funcionales y los estados de tres áreas de Prisma. La composición visual se evalúa mediante maquetas de interfaz renderizadas directamente en el chat, no mediante diagramas ASCII, bloques de caracteres o descripciones que sustituyan una pantalla.
 
 ## 1. Resumen de las decisiones propuestas
 
@@ -31,7 +31,7 @@ Esta preferencia global no significa que todos los demás filtros de catálogo d
 
 El botón de Filtros vive dentro de la barra superior integrada ya aprobada: `[Buscar... (Filtros)(Ajustes)]`. Al pulsarlo, se propone abrir una hoja inferior modal; no una nueva sección raíz ni una pantalla con navegación independiente.
 
-### Wireframe propuesto
+### Entrega visual de la pantalla
 
 **Maqueta visual pendiente de presentar en el chat.** La hoja inferior se diseñará como una pantalla renderizada de Cine nocturno editorial, no mediante bloques ASCII. Debe mostrar el selector Películas/Series, los filtros activos, una jerarquía clara y acciones inferiores visibles.
 
@@ -212,7 +212,7 @@ El tipo de acontecimiento no debe confundirse con Películas/Series. Los estreno
 
 ## 6. Perfil — jerarquía propuesta
 
-### Wireframe conceptual
+### Entrega visual del Perfil
 
 **Maqueta visual pendiente de presentar en el chat.** Perfil se mostrará como una composición gráfica con la evolución de Espectro, indicadores cualitativos, insights y logros; no como un wireframe tipográfico.
 
@@ -331,7 +331,7 @@ Android documenta el patrón Paging + RemoteMediator para cargar desde red hacia
 6. Decidir si los filtros de proveedor de streaming se incorporarán después, y con qué región.
 7. Decidir qué logros exactos estarán en la primera versión.
 
-No iniciar el diseño visual de alta fidelidad ni la implementación de estos paneles hasta revisar los wireframes y resolver las decisiones que afecten al comportamiento global.
+No implementar estos paneles hasta revisar las maquetas visuales renderizadas y resolver las decisiones que afecten al comportamiento global.
 
 El modelo local de entidades y relaciones que sustenta estos flujos está propuesto en `DATA_MODEL_PROPOSAL.md`; el estado de aprobación de cada regla se concentra en `DECISIONS_AND_OPEN_ITEMS.md`.
 
