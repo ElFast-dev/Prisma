@@ -26,7 +26,6 @@ La adaptación se centrará en distintos tamaños y orientaciones de teléfonos 
 - **Datos:** repositorios que separan la interfaz de las fuentes de datos.
 - **Persistencia:** Room sobre SQLite como fuente local de verdad.
 - **Preferencias duraderas:** DataStore para `activeMediaType`, filtros aplicados, idioma y preferencias no secretas; el borrador temporal de Filtros y el estado de navegación se restauran mediante el mecanismo adecuado de estado de UI.
-- **Preferencias:** DataStore para ajustes no secretos.
 - **Clave API:** cifrado local con una clave protegida por Android Keystore; guardar únicamente el texto cifrado en almacenamiento privado.
 - **Concurrencia:** Kotlin Coroutines y Flow.
 - **Trabajo diferido:** WorkManager solo para tareas que deban sobrevivir al cierre de la app o al reinicio del dispositivo.
@@ -98,7 +97,7 @@ Entidades conceptuales a considerar:
 - UserPreference: preferencias e idioma de la aplicación.
 - CachedImage: referencia local y metadatos de imágenes descargadas.
 
-Este es un mapa conceptual. El esquema final debe normalizarse y revisarse antes de implementar migraciones.
+Este es un mapa conceptual. El modelo detallado de entidades, relaciones, restricciones, transacciones y migraciones se documenta en `DATA_MODEL_PROPOSAL.md`. El esquema final debe normalizarse y revisarse antes de implementar migraciones.
 
 ## 6. Espectro como módulo desacoplado
 
@@ -187,6 +186,9 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 - Android: paginación combinada de red y Room — https://developer.android.com/topic/libraries/architecture/paging/v3-network-db
 - Android: guardar estado de UI en Compose — https://developer.android.com/develop/ui/compose/state-saving
 - Android: Room — https://developer.android.com/jetpack/androidx/releases/room
+- Android: relaciones Room — https://developer.android.com/training/data-storage/room/relationships
+- Android: migraciones Room — https://developer.android.com/training/data-storage/room/migrating-db-versions
+- Android: DataStore — https://developer.android.com/topic/libraries/architecture/datastore
 - Android: trabajo persistente con WorkManager — https://developer.android.com/develop/background-work/background-tasks/persistent
 - Android: ejemplo de cifrado de valores de DataStore con Tink y Android Keystore — https://developer.android.com/agents/skills/migration/ios-to-android/references/preferences-datastore
 - TMDB: autenticación de aplicación — https://developer.themoviedb.org/docs/authentication-application
