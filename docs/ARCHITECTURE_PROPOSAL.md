@@ -16,6 +16,8 @@ La adaptación se centrará en distintos tamaños y orientaciones de teléfonos 
 - **UI:** Jetpack Compose, con estado observable y flujo unidireccional de datos.
 - **Navegación:** tres destinos raíz (Personal, Inicio y Descubrir) mediante una píldora flotante inferior de ancho ajustado a su contenido; la píldora solo se representa en esos destinos y se oculta en destinos secundarios. Se implementará como componente propio de Compose, no como una barra de ancho completo, para respetar su forma y comportamiento.
 - **Elementos de navegación:** Personal y Descubrir muestran sus nombres; Inicio se representa solo con el icono de casa. Los tres destinos conservan objetivos táctiles accesibles y una descripción semántica para lectores de pantalla.
+- **Tipo de contenido:** selector único global Películas/Series dentro de Filtros; selección persistente entre Inicio y Descubrir. Los repositorios y consultas se mantienen separados por endpoint y tipo de contenido.
+- **Biblioteca:** separada por tipo (Películas o Series) y después por estado (Todo, Vistas o Pendientes); «Todo» solo afecta al tipo actualmente elegido.
 - **Cuadrícula Descubrir:** cuadrícula vertical perezosa con número de columnas adaptable al ancho disponible; se evaluará `LazyVerticalGrid` con `GridCells.Adaptive` manteniendo proporción de póster y tamaño mínimo legible. Un ancho mínimo inicial cercano a 104 dp puede servir para probar la referencia de tres pósteres en teléfonos con márgenes compactos, pero no es una medida aprobada y debe validarse en varios anchos reales.
 - **Adaptación móvil:** layouts que se ajusten al ancho y alto reales de la ventana del teléfono, incluyendo orientación y ventanas redimensionadas, sin introducir navegación ni paneles diseñados para tablets.
 - **Barras e insets:** barra superior y píldora inferior deben respetar los insets del sistema y reservar espacio de contenido para evitar solapamientos.
@@ -80,14 +82,15 @@ Entidades conceptuales a considerar:
 - Person: persona del reparto o equipo.
 - MediaCredit: relación entre contenido y persona, con rol y orden.
 - Collection: saga o colección.
-- UserList y UserListItem: listas personales y sus elementos.
 - PendingEntry: estado Pendiente de un título en Biblioteca; no es una lista personalizada.
 - WatchEvent: un evento por cada visionado, con fecha local preservada; varios eventos pueden pertenecer al mismo título.
 - Rating: calificación personal y fecha de modificación.
-- PersonalList y PersonalListItem: listas creadas por el propietario, independientes de Vistas/Pendientes.
+- PersonalList y PersonalListItem: listas creadas por el propietario, independientes de Vistas/Pendientes; la presentación respeta el filtro de Películas/Series.
 - MovieReleaseDate: fechas de lanzamiento por región y tipo, con fecha de última actualización.
+- Franchise y FranchiseEntry: saga/continuidad y elementos con orden de estreno, orden narrativo verificado y procedencia del dato.
+- ViewingPlan y ViewingPlanItem: plan de visionado creado por el propietario, con título, secuencia, fecha local y estado.
 - AchievementProgress: progreso de logros calculado localmente a partir de eventos y metadatos.
-- TasteProfile / TasteInsight: preferencias inferidas y explicaciones comprensibles de Espectro.
+- TasteProfile / TasteInsight / ProfileKnowledge: preferencias diferenciadas para películas y series, explicaciones y dimensiones de conocimiento de Espectro.
 - InteractionEvent: señales de actividad relevantes para Espectro.
 - UserPreference: preferencias e idioma de la aplicación.
 - CachedImage: referencia local y metadatos de imágenes descargadas.
@@ -115,6 +118,10 @@ Separar:
 No se debe entrenar con cualquier interacción indiscriminadamente. Una apertura de ficha, por ejemplo, es una señal débil de interés, no una calificación positiva.
 
 La primera versión de Espectro debe ser explicable, evaluable y suficientemente simple para constituir una línea base. No se seleccionará un modelo avanzado antes de definir los eventos y los criterios de evaluación.
+
+Espectro mantendrá perfiles diferenciados para Películas y Series. El Perfil mostrará un indicador de conocimiento útil (amplitud, profundidad de señales, consistencia y evolución temporal), sin afirmar que un gusto no explorado sea un gusto negativo ni exigir tareas de entrenamiento. El diseño está documentado en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
+
+Las conclusiones del perfil deben distinguir datos observados, patrones calculados, inferencias de gusto y predicciones. «Más visto» no equivale a «favorito». Una apertura de ficha es una señal débil y no debe incrementar por sí sola una afinidad positiva.
 
 ## 7. Protección de datos y repositorio público
 
@@ -168,6 +175,7 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 8. Desarrollar Feed de Inicio, cuadrícula Descubrir y ficha audiovisual por iteraciones.
 9. Incorporar Biblioteca, Calendario, Listas, Perfil, visionados, clasificación y disponibilidad.
 10. Añadir Espectro por etapas, midiendo predicciones y calidad de recomendaciones.
+11. Automatizar la compilación Release, firma, verificación, checksum y borrador de GitHub Release cuando exista un proyecto compilable, según `RELEASE_PROCESS.md`.
 
 ## 11. Referencias técnicas oficiales
 
@@ -182,6 +190,11 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 - Fechas de lanzamiento por película en TMDB: https://developer.themoviedb.org/reference/movie-release-dates
 - Soporte regional de fechas TMDB: https://developer.themoviedb.org/docs/region-support
 - Permiso de notificaciones Android 13+: https://developer.android.com/develop/ui/compose/notifications/notification-permission
+- Fechas y tipos de lanzamiento por región: https://developer.themoviedb.org/docs/region-support
+- Colecciones de películas: https://developer.themoviedb.org/reference/collection-details
+- GitHub Releases y notas de versión: https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases
+- Firma de APK: https://developer.android.com/studio/publish/app-signing
+- Verificación de APK: https://developer.android.com/tools/apksigner
 - Navigation bar en Jetpack Compose: https://developer.android.com/develop/ui/compose/components/navigation-bar
 - Lazy lists y lazy grids en Compose: https://developer.android.com/develop/ui/compose/lists
 - Window insets en Compose: https://developer.android.com/develop/ui/compose/system/insets-ui
