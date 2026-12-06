@@ -348,7 +348,7 @@ El detalle está en `FRANCHISE_WATCH_PLANS.md`.
 5. Definir las ventanas o pantallas que abren Filtros y Ajustes.
 6. Afinar el ancho mínimo de carátula y la cuadrícula para distintos tamaños de teléfonos.
 7. Aprobar la barra de Conocimiento de Espectro y sus sugerencias.
-9. Resolver si el estado Películas/Series será global también en Biblioteca, Listas y Perfil, o si alguna de esas áreas debe mantener un selector independiente.
 8. Aprobar el flujo para crear planes de visionado de sagas.
+9. Resolver si el estado Películas/Series será global también en Biblioteca, Listas y Perfil, o si alguna de esas áreas debe mantener un selector independiente.
 
 La dirección general Cine nocturno editorial y la navegación raíz de tres secciones ya están aprobadas. Películas y Series se separan a través de Filtros y Biblioteca; la página Perfil incorpora el indicador de conocimiento de Espectro y Calendario incluye planes de visionado. No iniciar todavía la implementación visual definitiva: faltan decisiones sobre la paleta completa, los acabados de la píldora y los detalles de distribución. Los requisitos confirmados se mantienen como base.
