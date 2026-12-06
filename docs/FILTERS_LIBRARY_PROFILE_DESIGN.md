@@ -261,7 +261,6 @@ El tipo de acontecimiento no debe confundirse con Películas/Series. Los estreno
 │                                     │
 │ Conocimiento de Espectro            │
 │ Perfil en desarrollo                │
-│ [███████░░░░░░░░]                   │
 │                                     │
 │ AMPLITUD     PROFUNDIDAD             │
 │ [████░░]     [███░░░]                │
@@ -305,7 +304,7 @@ El orden puede cambiar tras el prototipo, pero Espectro debe distinguir claramen
 - **Consistencia:** repetición de patrones en distintos títulos y contextos; un único título no declara un favorito.
 - **Evolución:** capacidad de reconocer intereses recientes sin borrar la preferencia de largo plazo ni penalizar periodos sin actividad.
 
-No mezclar la cobertura del perfil con la confianza en una inferencia concreta. Espectro puede conocer bastantes áreas y, aun así, no tener datos suficientes para afirmar un género favorito.
+No mezclar la cobertura del perfil con la confianza en una inferencia concreta. Espectro puede conocer bastantes áreas y, aun así, no tener datos suficientes para afirmar un género favorito. La lógica de señales, afinidades, predicción y evaluación se desarrolla en `SPECTRE_V1_DESIGN.md`.
 
 ### 6.4 Lenguaje de los insights
 
