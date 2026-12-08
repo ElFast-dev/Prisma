@@ -38,7 +38,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.model.MediaItem
@@ -66,15 +65,7 @@ fun HomeFeed(items: List<MediaItem>, onOpen: (MediaItem) -> Unit) {
 @Composable
 private fun HomeHero(item: MediaItem, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth().height(286.dp).clip(RoundedCornerShape(20.dp)).background(Brush.linearGradient(item.palette.map { Color(it) })).clickable(onClick = onClick)) {
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.84f)))))
-        Box(Modifier.align(Alignment.TopEnd).padding(18.dp).size(68.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.08f)))
-        Column(Modifier.align(Alignment.BottomStart).padding(18.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-            Surface(color = PrismaBlue.copy(alpha = 0.94f), shape = CircleShape) {
-                Text("ESPECTRO", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.1.sp, modifier = Modifier.padding(horizontal = 11.dp, vertical = 6.dp))
-            }
-            Text(item.title, color = Color.White, fontSize = 27.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold, maxLines = 2)
-            Text("Una recomendación basada en las señales de tus gustos.", color = Color.White.copy(alpha = 0.82f), fontSize = 13.sp, maxLines = 2)
-        }
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.18f)))))
     }
 }
 
@@ -82,10 +73,8 @@ private fun HomeHero(item: MediaItem, onClick: () -> Unit) {
 private fun PosterRail(items: List<MediaItem>, onOpen: (MediaItem) -> Unit) {
     Row(Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         items.forEach { item ->
-            Column(Modifier.width(116.dp).clickable { onOpen(item) }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                PosterArtwork(item, Modifier.fillMaxWidth().aspectRatio(0.68f))
-                Text(item.title, color = PrismaText, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(item.releaseDate.takeLast(4), color = PrismaMuted, fontSize = 11.sp)
+            Column(Modifier.width(116.dp).clip(RoundedCornerShape(8.dp)).clickable { onOpen(item) }) {
+                PosterArtwork(item, Modifier.fillMaxWidth().aspectRatio(0.68f), showTitle = false)
             }
         }
     }
@@ -118,7 +107,7 @@ fun PersonalDashboard(onOpenLibrary: () -> Unit, onOpenCalendar: () -> Unit, onO
         item { PersonalDestinationCard("Biblioteca", "Películas y series vistas o pendientes", { Icon(Icons.Filled.LibraryBooks, null, tint = PrismaBlue) }, onOpenLibrary) }
         item { PersonalDestinationCard("Calendario", "Visionados, estrenos y planes", { Icon(Icons.Filled.CalendarMonth, null, tint = PrismaBlue) }, onOpenCalendar) }
         item { PersonalDestinationCard("Listas", "Tus colecciones personalizadas", { Icon(Icons.Filled.BookmarkBorder, null, tint = PrismaBlue) }, onOpenLists) }
-        item { PersonalDestinationCard("Perfil", "Tus logros y lo que Espectro conoce de ti", { Icon(Icons.Filled.Person, null, tint = PrismaBlue) }, onOpenProfile) }
+        item { PersonalDestinationCard("Perfil", "Tu recorrido y tus tendencias", { Icon(Icons.Filled.Person, null, tint = PrismaBlue) }, onOpenProfile) }
     }
 }
 
