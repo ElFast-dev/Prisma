@@ -16,6 +16,14 @@ Este documento registra observaciones del propietario obtenidas al probar builds
 | UX-008 | En «También podría gustarte» se repite el título dentro y fuera del póster. | Póster limpio sin título dentro ni debajo; el comportamiento se aplica también por defecto a otros usos de PosterArtwork. | Código corregido; pendiente evaluación visual. |
 | UX-009 | El nombre de cada actor aparece fuera de la fotografía. | Nombre y rol se integran en la parte inferior de la imagen con degradado de contraste. La imagen sigue siendo un placeholder de iniciales hasta integrar TMDB. | Posición del texto corregida; falta foto real y evaluación visual. |
 
+| UX-010 | El selector Películas/Series podría ser una sola píldora con un + central. | Se documentaron tres interpretaciones posibles: el + activa ambos tipos, etiqueta «Ambas» o abre un menú; no se eligió todavía porque Biblioteca/Perfil deben seguir separados. | Exploración visual pendiente de aprobación. |
+| UX-011 | El Calendario ocupa demasiada altura. | Se cambió a franja semanal compacta y agenda; el mes completo se abre en hoja modal. | Implementado en rama; pendiente validación visual. |
+| UX-012 | Añadir a una lista no debe crear un visionado. | La ruta de lista permanece separada de watchedIds; el PRD y el modelo de datos ahora prohíben que PersonalListItem cree/modifique WatchEvent, Pendientes o ratings. | Regla documentada; asegurarla también en Room y pruebas de repositorio. |
+| UX-013 | Clasificar obliga a desplazar horizontalmente para ver las diez estrellas. | Se reemplazaron diez botones que ocupaban 480 dp por una escala única de diez posiciones, todas visibles y con número centrado encima. | Implementado en rama; pendiente prueba de interacción. |
+| UX-014 | Biblioteca repite título y estado debajo de la portada. | Cuadrícula ahora contiene solo carátulas; se añade alternativa de lista compacta con miniatura y título lateral, sin estado debajo. | Implementado en rama; pendiente revisión del diseño de lista. |
+| UX-015 | La barra de búsqueda es demasiado alta, no demasiado estrecha. | Se restauró el ancho completo y se redujo la altura a 48 dp en Inicio y Descubrir. | Implementado en rama; pendiente evaluación visual. |
+
+
 ## Regla de seguimiento
 
 1. Cada feedback confirmado se registra en el PRD y se enlaza aquí.
