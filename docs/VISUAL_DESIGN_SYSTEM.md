@@ -185,10 +185,12 @@ Revisar pantallas de 320–360 dp y móviles más amplios; escalado de fuente; c
 ## 9. Investigación y referencias
 
 1. Android Developers — Theming in Compose with Material 3: roles de color, tipografía, formas y elevación tonal. https://developer.android.com/codelabs/jetpack-compose-theming
-2. Android Developers — Material 3 in Compose: roles Primary, Secondary, Tertiary, neutros, énfasis y elevación tonal. https://developer.android.com/develop/ui/compose/designsystems/material3
-3. Android Accessibility Help — Touch target size: referencia mínima táctil de 48 dp y recomendaciones para Compose. https://support.google.com/accessibility/android/answer/7101858
-4. Android Developers — Handling user interactions: estados y feedback de interacción. https://developer.android.com/develop/ui/compose/touch-input/user-interactions/handling-interactions
-5. Android Developers — Semantics: roles, estados y descripciones para accesibilidad y pruebas. https://developer.android.com/develop/ui/compose/accessibility/semantics
-6. Apple Human Interface Guidelines — Icons: simplicidad, metáforas reconocibles y consistencia visual de pesos y formas. https://developer.apple.com/design/human-interface-guidelines/icons
-7. WAI/WCAG 2.2 — Target Size: criterio de tamaño mínimo y separación para objetivos de puntero. https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum
-8. Minnesota IT Services — Data Visualization Basics: usar etiquetas, formas y texto alternativo; no depender solo del color. https://mn.gov/mnit/about-mnit/accessibility/data-visualization/basics.jsp
+2. Google Fonts — Material Symbols guide: estilos Outlined, Rounded y Sharp; ejes variables Fill, Weight, Grade y Optical Size. https://developers.google.com/fonts/docs/material_symbols?hl=en
+3. Android Developers — Material 3 in Compose: roles Primary, Secondary, Tertiary, neutros, énfasis y elevación tonal. https://developer.android.com/develop/ui/compose/designsystems/material3
+4. Android Accessibility Help — Touch target size: referencia mínima táctil de 48 dp y recomendaciones para Compose. https://support.google.com/accessibility/android/answer/7101858
+5. Android Developers — Handling user interactions: estados y feedback de interacción. https://developer.android.com/develop/ui/compose/touch-input/user-interactions/handling-interactions
+6. Android Developers — Semantics: roles, estados y descripciones para accesibilidad y pruebas. https://developer.android.com/develop/ui/compose/accessibility/semantics
+7. W3C — WCAG 2.2: no depender solo del color; contraste mínimo de texto 4.5:1 y contraste no textual 3:1 para componentes/gráficos relevantes. https://www.w3.org/TR/WCAG/
+8. WAI — Non-text contrast: los indicadores de controles y estados importantes necesitan contraste perceptible. https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast
+9. Apple Human Interface Guidelines — Icons: simplicidad, metáforas reconocibles y consistencia visual de pesos y formas. https://developer.apple.com/design/human-interface-guidelines/icons
+10. Minnesota IT Services — Data Visualization Basics: usar etiquetas, formas y texto alternativo; no depender solo del color. https://mn.gov/mnit/about-mnit/accessibility/data-visualization/basics.jsp
