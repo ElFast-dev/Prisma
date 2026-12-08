@@ -1,6 +1,6 @@
 # Prisma — Product Requirements Document (PRD)
 
-**Documento central del producto · v0.2**  
+**Documento central del producto · v0.3**  
 **Estado:** base consolidada y documento vivo  
 **Última actualización:** 7 de diciembre de 2026  
 **Propietario y decisión final:** propietario de Prisma  
@@ -206,7 +206,9 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | DET-10 | Menú contextual: Listas añade a listas existentes; Colecciones abre la saga si hay asociación válida. No mostrar acciones vacías. | P1 | Confirmado | Parcial |
 | DET-11 | Reparto y equipo después de las acciones, carrusel de personas y accesos Dirección, Escritores y Música. | P1 | Confirmado | Prototipo |
 | DET-12 | También podría gustarte al final; películas recomiendan películas y series recomiendan series. | P1 | Confirmado | Prototipo |
-| DET-13 | Clasificar usa nota personal 1–10; sin preguntas introductorias; independiente de TMDB y de Espectro. | P0 | Confirmado | Parcial |
+| DET-13 | Clasificar usa nota personal 1–10; muestra todas las diez estrellas en una única línea visible, con valor numérico centrado encima. Sin desplazamiento horizontal ni preguntas introductorias. | P0 | Confirmado | Parcial |
+| DET-19 | La nota global de un título es independiente del historial; clasificar no crea visionados ni cambia Biblioteca. | P0 | Confirmado | Parcial |
+| DET-20 | Cada WatchEvent puede tener su propia clasificación opcional 1–10; un evento sin nota es válido y su nota no afecta a otros eventos ni a la nota global. | P0 | Confirmado | No iniciado |
 | DET-14 | Visionados abre historial real y permite gestionar eventos individuales. | P0 | Confirmado | No iniciado |
 | DET-15 | Cada repetición crea un WatchEvent nuevo; nunca sobrescribe los anteriores. | P0 | Confirmado | No iniciado |
 | DET-16 | Acción exacta al tocar «Añadido a vistas» por segunda vez: registro directo u opciones/historial. | P1 | Por decidir | Provisional |
@@ -221,8 +223,10 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | LIB-03 | Pendientes es un estado de Biblioteca, no una lista personalizada. | P0 | Confirmado | Prototipo |
 | LIB-04 | Al registrar el primer visionado, el título deja Pendientes y pasa a Vistas. | P0 | Confirmado | Prototipo |
 | LIB-05 | Qué ocurre si se elimina el último WatchEvent: salir de Biblioteca, volver a Pendientes o pedir elegir. | P1 | Por decidir | No iniciado |
+| LIB-06 | Biblioteca dispone de modo cuadrícula (solo carátulas) y modo lista compacto. La cuadrícula no muestra título ni estado debajo; la lista propuesta muestra miniatura y título al lado, sin estado redundante. | P1 | Necesidad confirmada; detalle visual propuesto | Parcial |
 | LIST-01 | Listas contiene colecciones personalizadas, separadas de Vistas y Pendientes. | P1 | Confirmado | Parcial |
 | LIST-02 | Añadir títulos a listas existentes y consultar el contenido de cada lista. | P1 | Confirmado | Parcial |
+| LIST-03 | Añadir o quitar un título de una lista modifica únicamente la relación con esa lista; nunca crea un WatchEvent, no marca Vistas/Pendientes y no crea ni cambia clasificaciones. | P0 | Confirmado | Parcial |
 | CAL-01 | Calendario distingue Visionados reales, Estrenos y Planes de visionado. | P1 | Confirmado | Prototipo |
 | CAL-02 | Próximos estrenos inicialmente para películas Pendientes, según la región configurada. | P1 | Confirmado | No iniciado |
 | CAL-03 | Un plan no es un visionado. Completarlo registra un WatchEvent; no se asume que se vio por llegar la fecha. | P1 | Confirmado | Prototipo |
@@ -254,7 +258,8 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | TMDB-04 | Fallos de red no impiden consultar ni gestionar los datos guardados. | P0 | Confirmado | No iniciado |
 | TMDB-05 | Metadatos TMDB separados de ratings, eventos y preferencias personales. | P0 | Confirmado | Parcial |
 | UI-ESP-01 | «Espectro» es el nombre interno del algoritmo: no aparece como etiqueta, logotipo, sección, encabezado, CTA ni explicación técnica en ninguna pantalla de Prisma. | P0 | Confirmado | Parcial |
-| UI-SEARCH-01 | La barra integrada de Inicio y Descubrir debe ocupar menos ancho, centrarse y conservar los tres controles en una misma superficie. La referencia provisional de implementación es 88% de ancho, con máximo 360 dp. | P0 | Propuesta | Parcial |
+| UI-SEARCH-01 | La barra integrada de Inicio y Descubrir ocupa todo el ancho disponible con márgenes laterales normales; su reducción es vertical, no horizontal. Altura de referencia: 48 dp; conserva Búsqueda, Filtros y Ajustes en una sola superficie. | P0 | Confirmado | Parcial |
+| UI-TYPE-01 | Explorar una píldora de tres segmentos Películas / + / Series. La función candidata del «+» es activar la vista combinada «Ambos tipos», solo en superficies que admitan mezclar contenido. No aplicarlo en Biblioteca ni Perfil mientras sus tipos deban mantenerse separados. | P1 | Por decidir | No iniciado |
 | UI-ICON-01 | Píldoras y superficies redondeadas deben mostrar interacción pulsada/foco con la misma forma; no debe aparecer un contorno rectangular al mantener pulsado. El foco de teclado debe seguir siendo visible. | P0 | Confirmado | Parcial |
 | UI-VIS-01 | Iconos, paleta, geometría, espaciado y estados deben seguir un sistema visual común documentado; no se asignan colores ni estilos distintos de forma arbitraria por pantalla. | P0 | Confirmado | Parcial |
 | CAL-UX-01 | Rediseñar Calendario para separar visual y funcionalmente Visionados, Estrenos y Planes y permitir vistas Mes y Agenda. No mostrar acontecimientos ficticios. | P1 | Confirmado como necesidad; solución propuesta | Parcial |
@@ -262,6 +267,7 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | CAL-UX-02 | La vista Mes permite cambiar de mes, saltar a Hoy, seleccionar un día y consultar su agenda. | P1 | Propuesta | Parcial |
 | CAL-UX-03 | La vista Agenda presenta acontecimientos cronológicos y permite distinguir Visionados, Estrenos y Planes por icono y etiqueta, no solo color. | P1 | Propuesta | No iniciado |
 | CAL-UX-04 | Calendario mantiene separados el filtro de clase de acontecimiento y el tipo Películas/Series; no inventa horas ni fechas, y no convierte planes en visionados por sí solo. | P0 | Confirmado + propuesta de UI | Parcial |
+| CAL-UX-05 | En teléfono, Calendario prioriza una franja semanal compacta y la agenda de la fecha elegida; el mes completo se abre como selector modal, no permanece ocupando gran parte de la pantalla. | P1 | Propuesta por validar | Parcial |
 | PROF-UX-02 | El Perfil muestra cobertura de exploración por dimensiones con numerador, denominador y barras explícitas; no calcula una puntuación global arbitraria. | P1 | Confirmado como objetivo; fórmula en exploración | No iniciado |
 | PROF-UX-03 | El Perfil diferencia títulos únicos vistos, eventos de visionado, pendientes y clasificaciones personales; frecuencia y satisfacción no se confunden. | P0 | Confirmado | Parcial |
 | PROF-UX-04 | Las tendencias por frecuencia se separan de las tendencias de valoraciones personales y solo aparecen cuando hay datos suficientes. | P1 | Propuesta | No iniciado |
@@ -270,8 +276,11 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 
 - Película y serie son identidades distintas aunque coincida un ID remoto.
 - Un título aparece una vez en Biblioteca.
-- Cada visionado es un evento separado con su propia fecha.
-- Rating personal, voto TMDB y predicción de Espectro son datos distintos.
+- Cada visionado es un evento separado con su propia fecha y una nota opcional independiente.
+- La nota global del título no es la nota de un visionado específico.
+- Clasificar un título no implica haberlo visto; registrarlo como visto no obliga a clasificarlo.
+- Añadir o quitar un título de una lista solo cambia la relación con esa lista; nunca crea o modifica visionados, Pendientes o clasificaciones.
+- Rating personal, voto TMDB y predicción interna son datos distintos.
 - Pendientes, Vistas y listas personales son conceptos separados.
 - Planes y estrenos no son visionados.
 - Las fechas elegidas por el propietario son fechas locales de calendario; no deben desplazarse por conversión UTC.
@@ -405,7 +414,8 @@ Prioridad funcional inmediata: persistencia local para Biblioteca, WatchEvent, R
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 7 dic 2026 | Primera consolidación: visión, alcance, requisitos, certeza, aceptación y ciclo móvil GitHub. |
-| 0.2 | 7 dic 2026 | Feedback del primer APK: algoritmo invisible, carátulas limpias, reparto superpuesto, barra compacta, interacción por forma y rediseño inicial de Calendario/Perfil. |
+| 0.2 | 7 dic 2026 | Primer ciclo de feedback: algoritmo invisible, carátulas limpias, reparto superpuesto, interacción por forma y rediseño inicial de Calendario/Perfil. |
+| 0.3 | 7 dic 2026 | Segundo ciclo: selector de tipo en exploración, calendario semanal compacto, Biblioteca con lista/cuadrícula, clasificación horizontal sin scroll y reglas independientes para listas, visionados y ratings. |
 
 ## 17. Referencias de investigación y fundamentos
 
