@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -117,6 +118,6 @@ fun SectionTitle(title: String, trailing: String? = null, onTrailingClick: (() -
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(title, color = PrismaText, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.weight(1f))
-        if (trailing != null) Text(trailing, color = PrismaBlue, style = MaterialTheme.typography.labelLarge, modifier = if (onTrailingClick != null) Modifier.clickable(onClick = onTrailingClick) else Modifier)
+        if (trailing != null) Text(trailing, color = PrismaBlue, style = MaterialTheme.typography.labelLarge, modifier = if (onTrailingClick != null) Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onTrailingClick) else Modifier)
     }
 }
