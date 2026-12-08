@@ -79,7 +79,7 @@ Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, L
 
 La acción o gesto de regreso retorna al destino raíz correspondiente y restablece la píldora. La presentación concreta de Filtros y Ajustes todavía debe definirse.
 
-La propuesta más reciente establece un único estado persistente Películas/Series compartido entre las áreas que muestran contenido. Biblioteca y Perfil muestran controles visibles conectados a ese mismo estado; Calendario conserva, además, un filtro de tipo local con «Todo» como elección explícita de agenda. Esta regla está documentada como propuesta pendiente de aprobación en `FILTERS_LIBRARY_PROFILE_DESIGN.md`; no debe considerarse ya confirmada.
+El PRD v0.6 confirma que Inicio, Descubrir, Biblioteca, Calendario y Perfil mantienen selecciones Películas/Series independientes (FIL-06). Cambiar el tipo en un destino no modifica los demás. La búsqueda de Inicio y Descubrir sí encuentra ambos tipos (NAV-03), y el detalle de cada lista muestra todos sus títulos, películas y series (LIST-04). Las propuestas antiguas de un selector global compartido quedan supersedidas por estas decisiones confirmadas.
 
 Los detalles completos y los elementos todavía pendientes están en `PRODUCT_BRIEF.md` y `VISUAL_EXPLORATION.md`.
 
