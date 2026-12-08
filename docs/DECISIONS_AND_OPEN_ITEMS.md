@@ -102,7 +102,6 @@
 |---|---|---|
 | TYPE-04 | ¿Qué tipo queda activo al instalar o restablecer Prisma? | No asumir preferencia inicial |
 | LIB-05 | Al borrar el último WatchEvent de un título visto, ¿vuelve a Pendientes, sale de Biblioteca o se pide elegir? | Evita pérdida o reaparición inesperada de datos |
-
 | CAL-04 | ¿Qué tipos de fecha de lanzamiento se muestran por defecto? | Premiere, salas, digital, físico y TV no significan lo mismo |
 | CAL-05 | ¿Qué región usa Calendario para estrenos y disponibilidad? | Fechas regionales; elegir región explícitamente, nunca GPS |
 | CAL-06 | ¿Recordatorios forman parte de la primera versión o se dejan para después? | Permisos y diseño de notificaciones |
