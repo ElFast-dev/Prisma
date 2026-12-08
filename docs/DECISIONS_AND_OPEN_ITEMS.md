@@ -1,8 +1,21 @@
 # Prisma — registro de decisiones y asuntos pendientes
 
-**Última revisión:** 6 de diciembre de 2026.  
+**Última revisión:** 7 de diciembre de 2026.  
 **Propósito:** distinguir lo confirmado de las propuestas y de los asuntos que requieren aprobación.  
+**Documento central:** `PRD.md`; este registro mantiene el detalle operativo de decisiones y asuntos pendientes.  
 **Regla:** documentar una propuesta no la convierte en decisión aprobada.
+
+## Estado de implementación
+
+- El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
+- La ejecución de GitHub Actions #43 (`47965178502`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
+- El artefacto actual `Prisma-android-debug` (ID `16124588833`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el 8 de marzo de 2027.
+- SHA-256 del ZIP: `a31d369ee2aab9228f3293b1dcdebbe9ebc011614b4f137be9fcff02231e6e1e`.
+- [Descargar APK corregido desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47965178502/artifacts/16124588833). Es un APK debug de evaluación, no un GitHub Release estable.
+- El commit Android probado es `816f83e6f5fad9a83b92956f51bbf59823311906`; incluye las correcciones de carátulas, nombre interno oculto, reparto superpuesto, barra más compacta, feedback táctil y estructuras preliminares de Calendario/Perfil.
+- El prototipo utiliza catálogo y datos de demostración, mantiene cambios solo en memoria y todavía no integra TMDB/Room/Espectro real.
+- El siguiente feedback de producto corresponde al propietario tras descargar e instalar el APK desde su teléfono. El procedimiento está en `GITHUB_MOBILE_WORKFLOW.md`.
+- GitHub es el único entorno de desarrollo y entrega; no se requiere PC ni compilación local.
 
 ## 1. Estados
 
@@ -61,7 +74,7 @@
 | TYPE-02 | Calendario conserva un filtro local de tipo de contenido que puede incluir «Todo», independiente del tipo de acontecimiento. | Separa dos dimensiones distintas |
 | LIB-04 | Biblioteca organiza primero por tipo y después por Todo/Vistas/Pendientes. | Mantiene los universos separados |
 | LIB-05 | Pendientes pasa a Vistas al registrar el primer WatchEvent. | Encaja con la ficha; falta definir la reversión |
-| PROFILE-01 | «Conocimiento de Espectro» muestra inicialmente cuatro dimensiones cualitativas. | Evita un porcentaje no calibrado |
+| PROFILE-01 | El Perfil muestra cobertura de exploración por categorías como géneros, décadas y países; no muestra conocimiento ni progreso del algoritmo. | Hace visible el recorrido cinematográfico sin confundirlo con el estado interno del modelo |
 | PROFILE-02 | Cobertura del perfil y confianza de una inferencia son conceptos distintos. | Evita declarar gustos con evidencia insuficiente |
 | SPECTRE-01 | Empezar con una línea base local y explicable, separada por tipo. | Evaluación y corrección más sencillas |
 | SPECTRE-02 | Evaluar predicción de rating y ranking por separado, con validación temporal. | No confundir precisión de nota con calidad de recomendaciones |
@@ -100,34 +113,40 @@
 
 ## 5. Pendiente técnico — resoluble durante desarrollo
 
-- Fijar versiones exactas de AGP, Kotlin, Compose BOM y bibliotecas cuando exista el proyecto Android.
+- Revisar versiones exactas de AGP, Kotlin, Compose BOM y bibliotecas durante la evolución del proyecto Android.
 - Diseñar tema Material 3 personalizado, tokens tipográficos, contraste, estados y animaciones.
 - Validar tamaños mínimos de póster y columnas en teléfonos reales.
 - Definir caché de imágenes, límites y política de refresco.
 - Preparar pruebas de repositorios, transacciones, migraciones Room y navegación.
-- Configurar CI cuando exista el proyecto Android compilable.
+- Ampliar CI conforme aparezcan nuevas capas y pruebas; la compilación debug, unit tests y lint ya funcionan en la rama Android.
 - Implementar cifrado de la clave TMDB con Android Keystore; no guardar secretos en Git ni logs.
 
 ## 6. Aprobaciones obligatorias antes de acciones sensibles
 
-- No publicar un APK en GitHub sin aprobación expresa.
+- No publicar un GitHub Release público de distribución sin aprobación expresa; la generación de APKs de evaluación mediante Actions está autorizada por la solicitud del propietario de descargar y probar Prisma.
 - No publicar ni guardar una clave de firma o secretos en el repositorio.
 - No cambiar el alcance confirmado (plataformas, uso comercial, sincronización multiusuario o telemetría) sin aprobación.
 - No implementar una decisión pendiente que afecte datos personales o implique borrar/reinterpretar historial antes de resolverla.
 
 ## 7. Próxima secuencia recomendada
 
-1. Revisar las maquetas renderizadas ya presentadas: Filtros, Biblioteca, Perfil, Inicio, Descubrir y ficha audiovisual.
-2. Resolver el alcance de `activeMediaType` y su valor inicial.
-3. Afinar el Feed de Inicio: jerarquía del hero, carruseles, estado de poco historial y repetición de títulos.
-4. Afinar Descubrir: tamaño mínimo de póster y adaptación de columnas a teléfonos estrechos.
-5. Resolver estados de la ficha: repetición de visionados, Día de estreno para series, disponibilidad regional y créditos de series.
-6. Resolver la transición Pendientes → Vistas y qué ocurre al borrar el último visionado.
-7. Revisar el modelo de datos y las operaciones de Calendario/planes para cerrar las reglas dependientes.
-8. Solo después de la revisión visual y de las decisiones que afectan a datos, crear el proyecto Android e iniciar implementación y pruebas.
+1. Consultar `PRD.md` antes de toda tarea y mantener los IDs y el documento actualizados.
+2. Entregar el APK debug del prototipo mediante Actions y recoger la primera evaluación del propietario en su teléfono.
+3. Priorizar Room/DataStore y persistencia para Biblioteca, WatchEvent, Rating y Listas.
+4. Resolver cada decisión de datos justo antes de implementar el comportamiento que depende de ella; no bloquear tareas independientes.
+5. Integrar TMDB con la clave personal protegida mediante Android Keystore y caché offline.
+6. Sustituir el arte vectorial de demostración por imágenes y metadatos reales de TMDB.
+7. Completar Calendario, planes de sagas y Espectro mediante hitos pequeños y evaluables.
+8. Realizar pruebas proporcionales y entregar APK cuando un hito funcional esté listo para probar.
 
 ## 8. Documentos fuente
 
+- `PRD.md` — documento central de requisitos y aceptación.
+- `PRODUCT_DISCOVERY_REGISTER.md` — clasificación de aspectos claros, exploraciones y decisiones futuras.
+- `GITHUB_MOBILE_WORKFLOW.md` — desarrollo y entrega mediante GitHub desde el teléfono.
+- `VISUAL_DESIGN_SYSTEM.md` — paleta e iconografía.
+- `CALENDAR_PROFILE_REDESIGN.md` — arquitectura de las dos secciones.
+- `UX_FEEDBACK_LOG.md` — observaciones de la primera prueba y cambios.
 - \`PROJECT_CONTEXT.md\` — contexto maestro.
 - \`PRODUCT_BRIEF.md\` — propósito y alcance.
 - \`VISUAL_EXPLORATION.md\` — dirección visual, navegación y conceptos.
