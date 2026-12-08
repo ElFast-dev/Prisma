@@ -3,7 +3,9 @@
 **Estado:** propuesta de producto para revisión; recoge las correcciones más recientes del propietario.  
 **Plataforma:** teléfonos Android exclusivamente.  
 **Fuente de catálogo:** TMDB.  
-**Principios:** Local-First, privacidad, lenguaje simple y aprendizaje pasivo de Espectro.
+**Principios:** Local-First, privacidad y lenguaje simple.
+
+> **Documento de diseño anterior.** Para los nuevos layouts y la jerarquía visual vigentes, consulta [CALENDAR_PROFILE_REDESIGN.md](CALENDAR_PROFILE_REDESIGN.md). En particular, el Perfil ya no presenta «Conocimiento de Espectro», niveles internos ni progreso del algoritmo. El nombre Espectro no aparece en la interfaz. Este archivo conserva antecedentes y detalles funcionales útiles, pero cualquier contradicción visual queda supersedida por el documento nuevo y por el PRD.
 
 ## 1. Calendario — propósito
 
