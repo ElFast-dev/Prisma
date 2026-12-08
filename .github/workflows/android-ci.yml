@@ -64,11 +64,14 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk dist/Prisma-v0.1.0-debug.apk
           cd dist
           sha256sum Prisma-v0.1.0-debug.apk > SHA256SUMS.txt
+          test -d ../app/schemas
+          mkdir -p schemas
+          cp -R ../app/schemas/. schemas/
           cat > INSTALL.txt <<'EOF'
           PRISMA — APK DE EVALUACIÓN ANDROID
 
           Archivo: Prisma-v0.1.0-debug.apk
-          Variante: debug (evaluación del prototipo; no es un Release estable).
+          Variante: debug (candidata de evaluación; no es un Release estable).
 
           INSTALACIÓN DESDE UN TELÉFONO ANDROID
           1. Extrae el APK de este artefacto ZIP.
@@ -76,11 +79,19 @@ jobs:
           3. Si Android lo solicita, autoriza temporalmente la instalación desde esa fuente de confianza.
           4. Instala y abre Prisma.
 
-          IMPORTANTE
-          Esta versión utiliza datos de demostración que se pierden al desinstalar o cerrar según el estado del prototipo.
-          Una clave de firma debug de CI puede variar entre ejecuciones. Si Android no permite actualizar sobre otra build,
-          desinstala la versión anterior antes de instalar esta. No utilizar builds debug como instalación estable con datos personales.
-          El SHA-256 del APK está en SHA256SUMS.txt.
+          DATOS Y LÍMITES DE ESTA ITERACIÓN
+          La Biblioteca, los visionados, las valoraciones y las listas del entorno normal ya utilizan almacenamiento local Room.
+          Las preferencias por destino y la presentación de Biblioteca se guardan en DataStore.
+          El sandbox de demostración Debug continúa aislado y es temporal: sus títulos y eventos se pierden al cerrar el proceso.
+          El catálogo normal todavía está vacío: la integración TMDB y la pantalla para guardar tu clave personal aún no se han incorporado.
+          Los datos locales no están incluidos en el APK ni en la copia de seguridad de este artefacto.
+
+          PRECAUCIÓN DE ACTUALIZACIÓN
+          La firma debug generada por CI puede cambiar entre ejecuciones. Una build posterior podría no instalarse encima de esta.
+          Desinstalar la app elimina su base de datos local. No guardes datos personales importantes en una build debug hasta disponer
+          de una firma de evaluación estable y un mecanismo de copia/exportación verificado.
+
+          El SHA-256 del APK está en SHA256SUMS.txt. El esquema Room versionado se incluye en schemas/.
           EOF
 
       - name: Upload phone-installable APK package

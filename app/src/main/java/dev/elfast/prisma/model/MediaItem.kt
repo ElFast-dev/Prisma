@@ -19,7 +19,14 @@ data class MediaItem(
     val palette: List<Long>,
     val collection: String? = null,
     val people: List<PersonCredit> = emptyList(),
-    val recommendationIds: List<String> = emptyList()
+    val recommendationIds: List<String> = emptyList(),
+    // Remote catalogue fields are optional so local/test-only content remains valid.
+    val tmdbId: Long? = null,
+    val posterPath: String? = null,
+    val backdropPath: String? = null,
+    val originalLanguage: String? = null,
+    val voteAverage: Double? = null,
+    val voteCount: Long? = null
 )
 data class PersonCredit(val name: String, val role: String, val initials: String)
 enum class RootDestination { PERSONAL, HOME, DISCOVER }
