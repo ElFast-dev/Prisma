@@ -4,6 +4,7 @@ import dev.elfast.prisma.data.DemoCatalog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
 
 class MediaCatalogTest {
     @Test
@@ -58,6 +59,27 @@ class MediaCatalogTest {
         val result = sortWatchEventsByWatchedDate(events)
 
         assertEquals(listOf("second", "first"), result.map { it.id })
+    }
+
+    @Test
+    fun calendarDatesAcceptIsoAndLegacyLocalizedFormats() {
+        assertEquals(LocalDate.of(2026, 12, 8), parseCalendarDate("2026-12-08"))
+        assertEquals(LocalDate.of(2025, 12, 2), parseCalendarDate("2 Dec 2025"))
+        assertEquals(LocalDate.of(2026, 12, 8), parseCalendarDate("8 dic 2026"))
+    }
+
+    @Test
+    fun movieAndSeriesGenresAreCollectedIndependently() {
+        val movieGenres = availableGenres(DemoCatalog.items, MediaType.MOVIE)
+        val seriesGenres = availableGenres(DemoCatalog.items, MediaType.TV)
+        assertTrue("Acción" in movieGenres)
+        assertTrue("Acción" !in seriesGenres)
+        assertTrue("Drama" in seriesGenres)
+    }
+
+    @Test
+    fun customListNamesNormalizeWhitespaceAndCase() {
+        assertEquals(normalizeListName("  Favoritas   de   ciencia "), normalizeListName("favoritas de ciencia"))
     }
 
     @Test
