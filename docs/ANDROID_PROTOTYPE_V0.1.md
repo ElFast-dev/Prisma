@@ -13,18 +13,21 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 
 ## Último APK empaquetado para prueba móvil
 
-- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47957886236
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47964876971
 - **Resultado:** éxito; unit tests, lint, ensamblado, empaquetado y subida completados.
-- **Commit:** e836d14538769365ca8a57f1a1c503290b4cccd7
+- **Commit de la app:** 85fcf4eda8803a202581f2e47c24e8b3c9f7683c
 - **Artefacto:** Prisma-android-debug
-- **Artifact ID:** 16122390874
-- **Descarga directa del artefacto:** https://github.com/ElFast-dev/Prisma/actions/runs/47957886236/artifacts/16122390874
+- **Artifact ID:** 16125072098
+- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47964876971/artifacts/16125072098
 - **Contenido del ZIP:** Prisma-v0.1.0-debug.apk, SHA256SUMS.txt e INSTALL.txt
-- **Tamaño del ZIP:** 18,828,852 bytes.
-- **SHA-256 del ZIP:** 7f1804e2015d76d8881136f2956b8d2a7321eb38c949cfb92cf846b6f1246d8c
+- **Tamaño del ZIP:** 18,825,506 bytes.
+- **SHA-256 del ZIP:** ea4719b0668dbe70e0b8a9d9c380e509128c233df49d5c615030c0d7dbaebc0a
 - **Caducidad:** 8 de marzo de 2027.
 
-El checksum específico del APK está dentro de SHA256SUMS.txt. El artefacto debe descargarse con la sesión de GitHub iniciada. En Android se extrae el ZIP y se abre el archivo APK. Esta build empaqueta el mismo código de demostración del prototipo 0.1.0; el cambio de esta entrega mejora el empaquetado, la descarga y las instrucciones, no añade funciones de producto.
+Incluye las primeras correcciones del feedback móvil: barra de búsqueda más compacta, carátulas sin título superpuesto o duplicado, reparto con nombre/rol dentro del marco de imagen, nombre del algoritmo oculto, recorte de interacción acorde a la forma, Calendario Mes/Agenda sin acontecimientos ficticios y Perfil sin datos internos o logros inventados.
+
+El checksum específico del APK está dentro de SHA256SUMS.txt. Descarga el artefacto con sesión iniciada en GitHub, extrae el ZIP y abre el APK desde el gestor de archivos de Android. Esta sigue siendo una build debug de demostración: no contiene TMDB, Room ni persistencia; las imágenes de reparto son placeholders y los eventos reales todavía no están conectados.
+
 
 ## Primera compilación verificada
 
