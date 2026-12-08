@@ -375,13 +375,16 @@ fun PrismaApp() {
                     }
                 }
                 nestedRoute == "COLLECTION" -> {
+                    saveableStateHolder.SaveableStateProvider(key = "nested-COLLECTION") {
                     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                         ScreenHeader(collectionName ?: "Colección") { goBack() }
                         val collectionItems = catalog.filter { it.collection == collectionName && it.type == MediaType.MOVIE }
                         CollectionScreen(collectionName.orEmpty(), collectionItems) { openMedia(it) }
                     }
+                    }
                 }
                 selectedItem != null -> {
+                    saveableStateHolder.SaveableStateProvider(key = "detail-${selectedItem.id}") {
                     DetailScreen(
                         item = selectedItem,
                         recommendations = selectedRecommendations,
@@ -435,6 +438,7 @@ fun PrismaApp() {
                         onOpenCredits = { creditsCategory = it },
                         onOpenRecommendation = { openMedia(it) }
                     )
+                    }
                 }
                 nestedRoute != null -> Box(Modifier.fillMaxSize().background(PrismaBackground))
                 else -> {
