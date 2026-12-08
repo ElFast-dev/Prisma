@@ -113,7 +113,7 @@ fun PersonalDashboard(onOpenLibrary: () -> Unit, onOpenCalendar: () -> Unit, onO
 
 @Composable
 private fun PersonalDestinationCard(title: String, subtitle: String, icon: @Composable () -> Unit, onClick: () -> Unit) {
-    Surface(color = PrismaSurface, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
+    Surface(color = PrismaSurface, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).clickable(onClick = onClick)) {
         Row(Modifier.padding(horizontal = 17.dp, vertical = 18.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(PrismaSurfaceVariant), contentAlignment = Alignment.Center) { icon() }
             Column(Modifier.weight(1f).padding(start = 14.dp)) {
