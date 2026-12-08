@@ -29,3 +29,13 @@ fun filterCatalog(items: List<MediaItem>, mediaType: MediaType, query: String, g
             (genres.isEmpty() || item.genres.any(genres::contains))
     }
 }
+
+/**
+ * One real viewing of a movie or series. The optional rating belongs only
+ * to this occurrence and is independent of the title's global rating.
+ */
+data class WatchEvent(
+    val id: String,
+    val watchedOn: String,
+    val ratingScore: Int? = null
+)
