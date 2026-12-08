@@ -40,7 +40,7 @@ fun availableGenres(items: List<MediaItem>, mediaType: MediaType): List<String> 
         .filter { it.type == mediaType }
         .flatMap { it.genres.asSequence() }
         .distinct()
-        .sortedWith(String.CASE_INSENSITIVE_ORDER)
+        .sortedBy { it.lowercase(Locale.ROOT) }
         .toList()
 
 /** Stable comparison key for custom-list names; preserves the owner's display name elsewhere. */
