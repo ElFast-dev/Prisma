@@ -155,7 +155,25 @@ Cada componente debe diseñar y revisar al menos estos estados: Normal, Seleccio
 - La selección debe anunciarse con estado semántico, no solo con color.
 - En elementos personalizados, usar role, stateDescription y acciones semánticas apropiadas.
 
-## 7. Reglas de consistencia para carátulas y personas
+## 7. Reglas para búsqueda, clasificación y Biblioteca
+
+### Barra de búsqueda
+- Utiliza todo el ancho disponible dentro de los márgenes laterales habituales.
+- La corrección solicitada es vertical: altura de referencia 48 dp; no estrechar horizontalmente.
+- Búsqueda, Filtros y Ajustes permanecen en una superficie integrada.
+
+### Clasificación 1–10
+- Las diez estrellas aparecen simultáneamente en una sola línea, sin desplazamiento horizontal.
+- El número elegido aparece centrado encima de la escala.
+- Se presenta como un único deslizador discreto para accesibilidad; la zona interactiva tiene altura suficiente.
+- El número cambia al tocar cada posición; no depender solo del color.
+
+### Biblioteca
+- En cuadrícula se muestran exclusivamente carátulas.
+- La lista compacta usa miniatura a la izquierda y, como propuesta, título al lado; no repite el estado «Vista/Pendiente» debajo.
+- Ambas presentaciones abren la misma ficha y no cambian el estado del título.
+
+## 8. Reglas de consistencia para carátulas y personas
 
 ### Descubrimiento e Inicio
 - Carátula sin título, fecha, nota, género ni descripción superpuestos o debajo.
@@ -178,11 +196,11 @@ Cada componente debe diseñar y revisar al menos estos estados: Normal, Seleccio
 ### Biblioteca
 La Biblioteca puede mostrar título y estado fuera de la carátula porque tiene función de gestión, pero no debe imprimir el mismo título dentro del póster y repetirlo fuera. El estado Vistas/Pendientes es metadato de biblioteca, no texto superpuesto a la imagen.
 
-## 8. Cómo revisar el sistema
+## 9. Cómo revisar el sistema
 
 Revisar pantallas de 320–360 dp y móviles más amplios; escalado de fuente; contraste; coherencia de familia de iconos; silueta correcta durante pulsación y foco; lectura con TalkBack; consistencia de pósteres y personas; y que el color no sea el único indicador de estado.
 
-## 9. Investigación y referencias
+## 10. Investigación y referencias
 
 1. Android Developers — Theming in Compose with Material 3: roles de color, tipografía, formas y elevación tonal. https://developer.android.com/codelabs/jetpack-compose-theming
 2. Google Fonts — Material Symbols guide: estilos Outlined, Rounded y Sharp; ejes variables Fill, Weight, Grade y Optical Size. https://developers.google.com/fonts/docs/material_symbols?hl=en
