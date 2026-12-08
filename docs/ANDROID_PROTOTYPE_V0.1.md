@@ -1,7 +1,15 @@
 # Prototipo Android 0.1.0
 
 **Rama:** \`feature/android-prototype-v0.1\`  
-**Estado:** primera versión Android compilada correctamente por GitHub Actions; artefacto APK de depuración disponible para prueba manual. Aún no probada por el propietario en un teléfono real.
+**Estado:** prototipo Android compilable y descargable mediante GitHub Actions. Los datos y el catálogo son de demostración; no equivale a una primera versión útil con persistencia/TMDB.
+
+## PRD y proceso obligatorio
+
+- **PRD central:** https://github.com/ElFast-dev/Prisma/blob/main/docs/PRD.md
+- **Registro de descubrimiento:** https://github.com/ElFast-dev/Prisma/blob/main/docs/PRODUCT_DISCOVERY_REGISTER.md
+- **Desarrollo y pruebas desde el teléfono:** https://github.com/ElFast-dev/Prisma/blob/main/docs/GITHUB_MOBILE_WORKFLOW.md
+
+Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados.
 
 ## Primera compilación verificada
 
@@ -15,7 +23,7 @@
 - **Retención del artefacto:** hasta el 20 de diciembre de 2026.
 - **SHA-256 del ZIP de Actions:** `982d1a3635dee23c79ccc24744536bcd90abd822111ea181c230175c7966d3e8`.
 
-El APK es una compilación de depuración sin firma de publicación propia. No es un GitHub Release ni una versión firmada de distribución. El proyecto no ha sido probado todavía en un dispositivo físico; la compilación y las pruebas unitarias automatizadas sí pasaron.
+El APK es una compilación debug firmada con la clave debug de CI. No es un GitHub Release ni una versión de distribución estable. El propietario debe instalarla y evaluarla desde su teléfono; ese feedback se recoge en este chat.
 
 ## Qué incluye
 
@@ -49,19 +57,17 @@ Requiere JDK 17 y Android SDK 37 (Android 17) para compilar; `targetSdk` permane
 ./gradlew testDebugUnitTest lintDebug assembleDebug
 \`\`\`
 
-El APK de depuración se genera en:
-
-\`app/build/outputs/apk/debug/app-debug.apk\`
+El APK de depuración se empaqueta para el teléfono como Prisma-v0.1.0-debug.apk, junto con SHA256SUMS.txt e INSTALL.txt. GitHub Actions publica el conjunto como artefacto ZIP Prisma-android-debug con retención de 90 días.
 
 GitHub Actions completó correctamente la compilación, las pruebas unitarias, lint y el ensamblado. El artefacto de CI está disponible en la ejecución enlazada arriba. No se creó ningún GitHub Release; no se publicó una versión de distribución.
 
 ## Próximas iteraciones
 
-1. Probar el APK en un teléfono Android real y registrar observaciones de interfaz y comportamiento.
+1. Instalar el artefacto Prisma-android-debug desde GitHub en el teléfono y compartir las observaciones de interfaz y comportamiento en este chat.
 2. Sustituir el arte vectorial de demostración por imágenes y metadatos reales de TMDB.
 3. Implementar Room y persistencia real de Biblioteca, Visionados, Listas y preferencias, con migraciones probadas.
 4. Añadir almacenamiento de la clave TMDB protegido mediante Android Keystore y un cliente resistente a fallos/offline.
 5. Completar los controles de Filtros (géneros, años, país, idioma) respetando el tipo de contenido.
 6. Conectar créditos, colecciones, vídeos, disponibilidad regional y recomendaciones.
 7. Implementar y evaluar Espectro incrementalmente.
-8. Añadir pruebas de UI/instrumentación en emulador y pruebas manuales en teléfono.
+8. Añadir pruebas de UI/instrumentación cuando aporten cobertura a flujos críticos y validar manualmente en teléfono los hitos relevantes.
