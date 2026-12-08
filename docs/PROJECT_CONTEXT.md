@@ -1,10 +1,10 @@
 # Prisma — contexto maestro del proyecto
 
-Este documento recoge el contexto estable que debe orientar las decisiones, el diseño, la implementación y las revisiones de Prisma. Si una tarea aislada parece entrar en conflicto con estos principios, se debe revisar el contexto completo antes de actuar.
+Este documento recoge el contexto estable que debe orientar las decisiones, el diseño, la implementación y las revisiones de Prisma. El documento rector de requisitos es `docs/PRD.md`; debe consultarse antes de cada tarea. Si una tarea aislada parece entrar en conflicto con estos principios, se revisa el PRD y los documentos relacionados antes de actuar.
 
 ## 1. Propósito
 
-Prisma es una aplicación audiovisual para descubrir, organizar, clasificar y registrar películas y series. Su elemento diferencial es **Espectro**, un sistema de personalización que aprende pasivamente de la actividad normal del propietario, estima sus posibles valoraciones de 1 a 10 estrellas y mejora las recomendaciones con el tiempo.
+Prisma es una aplicación audiovisual para descubrir, organizar, clasificar y registrar películas y series. Su elemento diferencial es un algoritmo de personalización interno que aprende pasivamente de la actividad normal del propietario, estima posibles valoraciones de 1 a 10 y mejora recomendaciones. El nombre técnico interno es Espectro; no debe aparecer en la interfaz, donde solo se muestran resultados útiles en lenguaje natural.
 
 Prisma debe llegar a comprender con precisión los gustos del propietario sin convertir el uso cotidiano en trabajo de entrenamiento.
 
@@ -114,6 +114,9 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 ## 8. Fuente de verdad documental
 
 - `docs/PRD.md`: fuente de verdad del producto; requisitos, alcance, criterios de aceptación y estado.
+- `docs/VISUAL_DESIGN_SYSTEM.md`: sistema visual propuesto, paleta, iconografía, espaciado y estados de interacción.
+- `docs/CALENDAR_PROFILE_REDESIGN.md`: rediseño propuesto de Calendario y Perfil, sin exponer el algoritmo.
+- `docs/UX_FEEDBACK_LOG.md`: observaciones reales de la prueba móvil y su resolución.
 - `docs/PRODUCT_DISCOVERY_REGISTER.md`: qué está claro, qué se debe explorar y qué decidir después.
 - `docs/GITHUB_MOBILE_WORKFLOW.md`: trabajo, construcción y pruebas utilizando GitHub desde el teléfono.
 - `README.md`: resumen del proyecto y reglas del repositorio.
