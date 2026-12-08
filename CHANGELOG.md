@@ -7,6 +7,7 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 ## Unreleased
 
 ### Added
+- Segundo ciclo de feedback móvil: Biblioteca en cuadrícula/lista, Calendario semanal compacto, escala de diez estrellas visible y clasificación opcional por visionado definida en el modelo.
 - Segundo ciclo de feedback: selector de biblioteca de cuadrícula/lista compacta, calendario semanal compacto y escala de clasificación de diez estrellas visible sin desplazamiento.
 - Modelo de clasificación separado: nota global del título y nota opcional por WatchEvent; listas independientes del historial.
 - Sistema visual propuesto para paleta por roles, iconografía coherente, geometría, estados táctiles y reglas comunes de póster/personas.
@@ -24,6 +25,9 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 - Estándar obligatorio de maquetas conceptuales renderizadas en el chat; se elimina ASCII como formato de diseño.
 
 ### Changed
+- Barra integrada corregida a ancho completo y altura de 48 dp; se reduce verticalmente en lugar de estrecharse.
+- Las listas personales quedan explícitamente independientes de visionados, estados de Biblioteca y clasificaciones.
+- Calendario usa semana compacta y selector modal del mes completo.
 - Barra de búsqueda restaurada a ancho completo y reducida verticalmente a 48 dp; Inicio y Descubrir comparten el mismo tamaño.
 - Biblioteca elimina el nombre/estado debajo de los pósteres en cuadrícula y añade lista compacta con título lateral.
 - Calendario pasa de cuadrícula mensual permanente a semana compacta + agenda y selector mensual modal.
