@@ -127,14 +127,14 @@
 
 ## 7. Próxima secuencia recomendada
 
-1. Instalar y probar el APK v0.1.0 en un teléfono Android real; comunicar problemas funcionales y visuales para corregirlos.
-2. Mantener las maquetas conceptuales en el chat y ajustar las pantallas con las observaciones del prototipo real.
-3. Resolver las decisiones que afectan a datos: alcance de `activeMediaType`, transiciones Vistas/Pendientes y borrado de visionados.
-4. Implementar Room/DataStore y persistencia de datos para que Biblioteca, listas y visionados sobrevivan al cierre.
-5. Integrar TMDB con la clave personal protegida por Android Keystore y caché offline.
-6. Sustituir las imágenes vectoriales de demostración por imágenes reales de TMDB y validar carga/caché.
-7. Completar Calendario, planes de sagas y Espectro por iteraciones comprobables.
-8. Añadir pruebas de UI/instrumentación y validar cada iteración en teléfono antes de preparar Releases.
+1. Consultar `PRD.md` antes de toda tarea y mantener los IDs y el documento actualizados.
+2. Entregar el APK debug del prototipo mediante Actions y recoger la primera evaluación del propietario en su teléfono.
+3. Priorizar Room/DataStore y persistencia para Biblioteca, WatchEvent, Rating y Listas.
+4. Resolver cada decisión de datos justo antes de implementar el comportamiento que depende de ella; no bloquear tareas independientes.
+5. Integrar TMDB con la clave personal protegida mediante Android Keystore y caché offline.
+6. Sustituir el arte vectorial de demostración por imágenes y metadatos reales de TMDB.
+7. Completar Calendario, planes de sagas y Espectro mediante hitos pequeños y evaluables.
+8. Realizar pruebas proporcionales y entregar APK cuando un hito funcional esté listo para probar.
 
 ## 8. Documentos fuente
 
