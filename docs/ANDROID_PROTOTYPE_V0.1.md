@@ -11,7 +11,7 @@
 
 Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados.
 
-## Último APK empaquetado para prueba móvil
+## Build estable de referencia — rama base `feature/android-prototype-v0.1`
 
 - **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/48015707578
 - **Resultado:** éxito; `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida completados.
