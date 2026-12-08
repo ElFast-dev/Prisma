@@ -436,10 +436,9 @@ Todas las secciones deben poder funcionar aunque TMDB esté temporalmente fuera 
 3. Qué criterio define la recomendación protagonista y cuándo se muestra una predicción numérica.
 4. Política sobre si títulos ya vistos/pedientes pueden aparecer en Inicio y Descubrir.
 5. Ancho mínimo definitivo de póster y separación en Descubrir.
-6. Decidir cómo se registra un visionado adicional desde el estado «Añadido a vistas».
-7. Confirmar cómo se interpreta «Día de estreno» en una serie completa.
-8. Política inicial de proveedores de streaming y región.
-9. Alcance de créditos agregados de series frente a créditos por temporada.
-10. Aprobar las composiciones visuales antes de implementar pantallas.
+6. Confirmar cómo se interpreta «Día de estreno» en una serie completa.
+7. Política inicial de proveedores de streaming y región.
+8. Alcance de créditos agregados de series frente a créditos por temporada.
+9. Aprobar las composiciones visuales antes de implementar pantallas.
 
 Este documento no autoriza a implementar una dirección visual definitiva sin revisión del propietario. Mantiene las decisiones ya confirmadas y concreta lo que debe comprobarse en la maqueta y en las pruebas de uso.

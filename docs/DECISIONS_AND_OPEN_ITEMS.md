@@ -120,7 +120,6 @@
 | HOME-02 | Qué contenido editorial se muestra cuando Espectro todavía tiene pocas señales. | Evita fingir personalización y evita un Inicio vacío |
 | HOME-03 | Política de reaparición de títulos vistos o pendientes en Inicio y Descubrir. | Afecta duplicados, exploración y sensación de repetición |
 | DISC-03 | Ancho mínimo de póster y regla exacta para pasar de tres a dos columnas en móviles estrechos. | Legibilidad, densidad y consistencia de la cuadrícula |
-| DETAIL-01 | Al tocar «Añadido a vistas», ¿registrar otro visionado directamente o abrir una opción explícita? | Repeticiones sin sobrescribir historial |
 | DETAIL-02 | En series, ¿«Día de estreno» registra la primera emisión de la serie? | Evita una semántica distinta que sorprenda al usuario |
 | DETAIL-03 | Región de referencia para Dónde ver y frecuencia de actualización. | La disponibilidad de proveedores es regional y temporal |
 | DETAIL-04 | ¿La ficha de serie presenta créditos agregados de toda la serie, de temporada o ambos? | Los agregados pueden incluir equipos de distintas temporadas |

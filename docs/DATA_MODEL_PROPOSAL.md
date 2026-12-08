@@ -267,7 +267,7 @@ Las métricas deben diferenciar:
 ### DataStore
 
 Adecuado para preferencias pequeñas no relacionales:
-- `activeMediaType` (si se aprueba como global);
+- selecciones independientes por destino para Inicio, Descubrir, Biblioteca, Calendario y Perfil (por ejemplo, `homeMediaType`, `discoverMediaType`, `libraryMediaType`, `calendarMediaType`, `profileMediaType`);
 - idioma de interfaz y de metadatos;
 - región configurada del Calendario/estrenos;
 - filtros aplicados por tipo cuando se representen como una preferencia pequeña y tipada;
@@ -380,7 +380,7 @@ Android recomienda conservar los datos mediante migraciones incrementales y prob
 
 ## 12. Decisiones pendientes antes del esquema Room v1
 
-1. Confirmar el alcance global de `activeMediaType`.
+1. Definir las claves y migraciones de las preferencias independientes de tipo por sección.
 2. Confirmar la transición PendingEntry → Vistas al registrar el primer WatchEvent.
 3. Decidir qué ocurre al borrar el último WatchEvent de un título visto.
 4. Decidir si Ratings conserva solo la nota vigente o también el historial de cambios.
@@ -389,7 +389,7 @@ Android recomienda conservar los datos mediante migraciones incrementales y prob
 7. Confirmar el alcance de seguimiento de episodios de series.
 8. Confirmar qué preferencias de filtros se conservan entre sesiones.
 
-No generar todavía entidades Kotlin ni migraciones definitivas. El objetivo es revisar primero las reglas semánticas que afectarían a los datos personales.
+El prototipo actual incluye un modelo temporal `WatchEvent` para probar el flujo, pero no equivale a una entidad Room ni a persistencia duradera. La implementación final requiere entidad con clave propia, rating nullable, DAO/Repository y migraciones probadas.
 
 ## 13. Referencias técnicas
 
