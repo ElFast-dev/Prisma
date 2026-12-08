@@ -23,6 +23,19 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 - **Tamaño ZIP:** 18,961,926 bytes.
 - **Caducidad:** 8 de marzo de 2027.
 
+## Build candidata disponible para revisión — PR #1
+
+- **Estado:** compilada correctamente; pendiente de evaluación táctil y visual del propietario.
+- **Pull Request:** https://github.com/ElFast-dev/Prisma/pull/1
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/48124282891
+- **Resultado:** éxito; `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida completados.
+- **Commit candidato:** `b2e2cdf02e5c2b36b8ebb35882fe6d598b534ace`
+- **Artifact ID:** `16197137886`
+- **Descarga:** https://github.com/ElFast-dev/Prisma/actions/runs/48124282891/artifacts/16197137886
+- **Tamaño ZIP:** 18,971,296 bytes.
+- **Caducidad:** 8 de marzo de 2027.
+
+Esta APK contiene correcciones de navegación y conservación de estado, historial cronológico y carruseles perezosos. Es una build de evaluación procedente de un PR aún no integrado; no sustituye la APK estable #63 ni constituye un GitHub Release.
 Incluye el sexto ciclo de correcciones y separación del entorno de pruebas:
 - **Búsqueda:** «¿Qué estás buscando?» solo aparece cuando el campo está vacío y no existen búsquedas recientes. Si hay recientes, se muestran directamente.
 - **Biblioteca:** Cuadrícula/Lista queda guardada a nivel de aplicación mediante `rememberSaveable`; se mantiene al abrir una ficha, volver y salir/regresar a Biblioteca.
