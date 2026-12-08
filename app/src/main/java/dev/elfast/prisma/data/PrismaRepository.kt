@@ -17,6 +17,9 @@ import dev.elfast.prisma.data.local.RecentSearchEntity
 import dev.elfast.prisma.data.local.WatchEventEntity
 import dev.elfast.prisma.data.local.toDomain
 import dev.elfast.prisma.data.local.toEntity
+import dev.elfast.prisma.data.tmdb.TmdbApi
+import dev.elfast.prisma.data.tmdb.TmdbApiException
+import dev.elfast.prisma.data.tmdb.TmdbTokenStore
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.MediaType
 import dev.elfast.prisma.model.WatchEvent
@@ -71,6 +74,10 @@ class PrismaRepository(context: Context) {
     private val database = PrismaDatabase.getInstance(context)
     private val dao = database.prismaDao()
     private val preferencesStore = context.applicationContext.prismaPreferences
+    private val tmdbTokenStore = TmdbTokenStore(context.applicationContext)
+    private val tmdbApi = TmdbApi()
+
+    val tmdbConfigured: Flow<Boolean> = tmdbTokenStore.isConfigured
 
     private object Keys {
         val HOME_TYPE = stringPreferencesKey("home_media_type")
@@ -146,6 +153,36 @@ class PrismaRepository(context: Context) {
             recentSearches = secondary.recentSearches
         )
     }
+
+    suspend fun configureTmdbToken(token: String) {
+        val clean = token.trim()
+        require(clean.isNotBlank()) { "Introduce tu API Read Access Token." }
+        tmdbApi.validateToken(clean)
+        tmdbTokenStore.save(clean)
+    }
+
+    suspend fun removeTmdbToken() {
+        tmdbTokenStore.clear()
+    }
+
+    suspend fun searchTmdb(query: String): List<MediaItem> {
+        val token = configuredTmdbToken()
+        return tmdbApi.searchAcrossTypes(token, query).also { cacheCatalog(it) }
+    }
+
+    suspend fun loadTmdbTrending(): List<MediaItem> {
+        val token = configuredTmdbToken()
+        return tmdbApi.trending(token).also { cacheCatalog(it) }
+    }
+
+    suspend fun loadTmdbDiscover(type: MediaType, genres: Set<String>): List<MediaItem> {
+        val token = configuredTmdbToken()
+        return tmdbApi.discover(token, type, genres).also { cacheCatalog(it) }
+    }
+
+    private suspend fun configuredTmdbToken(): String =
+        tmdbTokenStore.read()?.takeIf { it.isNotBlank() }
+            ?: throw TmdbApiException("Configura primero tu token de TMDB en Ajustes.")
 
     suspend fun cacheCatalog(items: List<MediaItem>) {
         if (items.isNotEmpty()) dao.upsertMedia(items.map(MediaItem::toEntity))

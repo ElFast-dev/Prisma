@@ -101,12 +101,18 @@ import dev.elfast.prisma.ui.theme.PrismaMuted
 import dev.elfast.prisma.ui.theme.PrismaText
 import dev.elfast.prisma.ui.theme.PrismaSurface
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 
 @Composable
 fun PrismaApp(repository: PrismaRepository) {
     val scope = rememberCoroutineScope()
     val persistedUserData by repository.userData.collectAsState(initial = UserDataSnapshot())
     val persistedPreferences by repository.preferences.collectAsState(initial = AppPreferences())
+    val tmdbConfigured by repository.tmdbConfigured.collectAsState(initial = false)
+    var tmdbBusy by remember { mutableStateOf(false) }
+    var tmdbStatus by remember { mutableStateOf<String?>(null) }
+    var tmdbSearchBusy by remember { mutableStateOf(false) }
+    var tmdbSearchError by remember { mutableStateOf<String?>(null) }
     val saveableStateHolder = rememberSaveableStateHolder()
     var root by remember { mutableStateOf(RootDestination.HOME) }
     // Each destination remembers its own media type.
@@ -315,6 +321,38 @@ fun PrismaApp(repository: PrismaRepository) {
                 }
                 return Offset.Zero
             }
+        }
+    }
+
+    LaunchedEffect(tmdbConfigured, testEnvironmentAvailable) {
+        if (tmdbConfigured && !testEnvironmentAvailable) {
+            runCatching { repository.loadTmdbTrending() }
+        }
+    }
+
+    LaunchedEffect(tmdbConfigured, root, discoverType, discoverGenres, testEnvironmentAvailable) {
+        if (tmdbConfigured && root == RootDestination.DISCOVER && !testEnvironmentAvailable) {
+            runCatching { repository.loadTmdbDiscover(discoverType, discoverGenres) }
+        }
+    }
+
+    LaunchedEffect(isSearchActive, searchQuery, tmdbConfigured, testEnvironmentAvailable) {
+        val query = searchQuery.trim()
+        tmdbSearchError = null
+        if (!isSearchActive || !tmdbConfigured || testEnvironmentAvailable || query.length < 2) {
+            tmdbSearchBusy = false
+            return@LaunchedEffect
+        }
+        delay(400)
+        tmdbSearchBusy = true
+        try {
+            repository.searchTmdb(query)
+        } catch (error: kotlinx.coroutines.CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            tmdbSearchError = error.message ?: "No se pudo consultar TMDB."
+        } finally {
+            tmdbSearchBusy = false
         }
     }
 
@@ -530,6 +568,8 @@ fun PrismaApp(repository: PrismaRepository) {
                                             catalogRevision = catalogRevision + catalog.hashCode(),
                                             query = searchQuery,
                                             recentSearches = activeRecentSearches.toList(),
+                                            loading = tmdbSearchBusy,
+                                            errorMessage = tmdbSearchError,
                                             onRecentSearchClick = { searchQuery = it; addRecentSearch(it) },
                                             onRemoveRecentSearch = { removeRecentSearch(it) },
                                             onClearRecentSearches = { clearRecentSearches() },
@@ -628,6 +668,29 @@ fun PrismaApp(repository: PrismaRepository) {
                             SettingsScreen(
                                 showDeveloperTools = BuildConfig.PRISMA_DEV_TOOLS,
                                 developerModeEnabled = developerModeEnabled,
+                                tmdbConfigured = tmdbConfigured,
+                                tmdbBusy = tmdbBusy,
+                                tmdbStatus = tmdbStatus,
+                                onConfigureTmdb = { token ->
+                                    scope.launch {
+                                        tmdbBusy = true
+                                        tmdbStatus = "Comprobando el token con TMDB…"
+                                        try {
+                                            repository.configureTmdbToken(token)
+                                            tmdbStatus = "Conexión verificada. El token se guardó cifrado."
+                                        } catch (error: Exception) {
+                                            tmdbStatus = error.message ?: "No se pudo guardar el token."
+                                        } finally {
+                                            tmdbBusy = false
+                                        }
+                                    }
+                                },
+                                onRemoveTmdb = {
+                                    scope.launch {
+                                        repository.removeTmdbToken()
+                                        tmdbStatus = "Token eliminado del almacenamiento local."
+                                    }
+                                },
                                 onDeveloperModeChange = { enabled ->
                                     developerModeEnabled = enabled
                                     if (!enabled && nestedRoute == "DEV_TOOLS") nestedRoute = "SETTINGS"

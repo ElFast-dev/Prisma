@@ -51,6 +51,28 @@ jobs:
       - name: Install Android 17 SDK
         run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
 
+      - name: Restore development signing key cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: prisma-debug-signing-pr${{ github.event.pull_request.number || 'branch' }}-v1
+
+      - name: Ensure development signing key exists
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore "$HOME/.android/debug.keystore" \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Prisma Development,O=Prisma,C=PA"
+          fi
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -80,16 +102,22 @@ jobs:
           4. Instala y abre Prisma.
 
           DATOS Y LÍMITES DE ESTA ITERACIÓN
-          La Biblioteca, los visionados, las valoraciones y las listas del entorno normal ya utilizan almacenamiento local Room.
+          La Biblioteca, los visionados, las valoraciones y las listas del entorno normal utilizan almacenamiento local Room.
           Las preferencias por destino y la presentación de Biblioteca se guardan en DataStore.
-          El sandbox de demostración Debug continúa aislado y es temporal: sus títulos y eventos se pierden al cerrar el proceso.
-          El catálogo normal todavía está vacío: la integración TMDB y la pantalla para guardar tu clave personal aún no se han incorporado.
+          El sandbox de demostración Debug permanece aislado y es temporal; sus títulos y eventos no se conservan al cerrar el proceso.
+          El catálogo normal consulta TMDB cuando configuras tu API Read Access Token en Ajustes. Prisma valida el token y lo guarda cifrado
+          en este teléfono mediante Android Keystore; el token no se incluye en el APK ni en este artefacto.
+          La búsqueda consulta películas y series; Inicio/Descubrir cargan tendencias y resultados por tipo, y los metadatos e imágenes
+          descargados se guardan en la caché local. Sin un token propio, no habrá catálogo remoto.
           Los datos locales no están incluidos en el APK ni en la copia de seguridad de este artefacto.
+          Las fichas todavía no recuperan todos los créditos, detalles extendidos ni disponibilidad regional; Espectro y Calendario
+          siguen en desarrollo.
 
           PRECAUCIÓN DE ACTUALIZACIÓN
-          La firma debug generada por CI puede cambiar entre ejecuciones. Una build posterior podría no instalarse encima de esta.
-          Desinstalar la app elimina su base de datos local. No guardes datos personales importantes en una build debug hasta disponer
-          de una firma de evaluación estable y un mecanismo de copia/exportación verificado.
+          Las builds de este mismo PR reutilizan una clave de desarrollo guardada en la caché de GitHub Actions para facilitar
+          las actualizaciones. GitHub puede eliminar esa caché; no es una firma de producción ni una garantía de firma permanente.
+          La primera instalación puede requerir desinstalar una build anterior, lo cual borra su base de datos local.
+          No guardes datos personales importantes hasta disponer de una firma duradera y un mecanismo de copia/exportación verificado.
 
           El SHA-256 del APK está en SHA256SUMS.txt. El esquema Room versionado se incluye en schemas/.
           EOF

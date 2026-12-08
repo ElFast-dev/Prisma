@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
@@ -58,6 +59,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import coil3.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -698,8 +705,18 @@ fun SettingsScreen(
     showDeveloperTools: Boolean = false,
     developerModeEnabled: Boolean = false,
     onDeveloperModeChange: (Boolean) -> Unit = {},
-    onOpenDeveloperTools: () -> Unit = {}
+    onOpenDeveloperTools: () -> Unit = {},
+    tmdbConfigured: Boolean = false,
+    tmdbBusy: Boolean = false,
+    tmdbStatus: String? = null,
+    onConfigureTmdb: (String) -> Unit = {},
+    onRemoveTmdb: () -> Unit = {}
 ) {
+    var tokenDraft by remember { mutableStateOf("") }
+    val uriHandler = LocalUriHandler.current
+    androidx.compose.runtime.LaunchedEffect(tmdbConfigured) {
+        if (tmdbConfigured) tokenDraft = ""
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -712,12 +729,67 @@ fun SettingsScreen(
             shape = RoundedCornerShape(18.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
-            Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text("TMDB", color = PrismaText, style = MaterialTheme.typography.titleLarge)
                 Text(
-                    "La conexión con TMDB y el campo para guardar tu clave personal se habilitarán en la siguiente iteración, con almacenamiento protegido por Android Keystore.",
+                    "Introduce tu API Read Access Token de TMDB. Prisma lo comprueba antes de guardarlo cifrado en este teléfono.",
                     color = PrismaMuted,
                     fontSize = 13.sp
+                )
+                OutlinedTextField(
+                    value = tokenDraft,
+                    onValueChange = { tokenDraft = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !tmdbBusy && !tmdbConfigured,
+                    singleLine = true,
+                    label = { Text("API Read Access Token") },
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    placeholder = { Text("Pega aquí tu token") }
+                )
+                Button(
+                    onClick = { onConfigureTmdb(tokenDraft) },
+                    enabled = !tmdbBusy && tokenDraft.isNotBlank(),
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
+                ) {
+                    Text(if (tmdbBusy) "Comprobando conexión…" else "Comprobar y guardar")
+                }
+                if (tmdbConfigured) {
+                    Text("Token configurado y guardado de forma cifrada.", color = PrismaGreen, fontSize = 13.sp)
+                    TextButton(
+                        onClick = onRemoveTmdb,
+                        enabled = !tmdbBusy
+                    ) { Text("Eliminar token", color = PrismaMuted) }
+                }
+                tmdbStatus?.let {
+                    Text(it, color = PrismaMuted, fontSize = 12.sp)
+                }
+            }
+        }
+        Surface(
+            color = PrismaSurface,
+            shape = RoundedCornerShape(18.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
+        ) {
+            Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Fuentes y créditos", color = PrismaText, fontWeight = FontWeight.SemiBold)
+                AsyncImage(
+                    model = "https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg",
+                    contentDescription = "Logotipo oficial de TMDB",
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.width(112.dp).height(54.dp)
+                        .clickable { uriHandler.openUri("https://www.themoviedb.org") }
+                )
+                Text(
+                    "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+                    color = PrismaMuted,
+                    fontSize = 12.sp
+                )
+                Text(
+                    "Los datos y las imágenes del catálogo se obtienen de The Movie Database (TMDB).",
+                    color = PrismaMuted,
+                    fontSize = 12.sp
                 )
             }
         }
@@ -740,7 +812,7 @@ fun SettingsScreen(
             )
         }
         Text(
-            "Prisma 0.1.0 · Tu actividad personal se guarda en este teléfono. El modo de demostración es temporal; la conexión con TMDB aún está pendiente.",
+            "Prisma 0.1.0 · Tu actividad personal y tu token cifrado se guardan en este teléfono. El modo de demostración es temporal.",
             color = PrismaMuted,
             fontSize = 11.sp,
             modifier = Modifier.padding(top = 16.dp, bottom = 24.dp)

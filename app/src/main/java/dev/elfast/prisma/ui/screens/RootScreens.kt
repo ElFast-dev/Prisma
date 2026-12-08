@@ -35,6 +35,7 @@ import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
@@ -196,6 +197,8 @@ fun SearchContent(
     catalogRevision: Int,
     query: String,
     recentSearches: List<String>,
+    loading: Boolean = false,
+    errorMessage: String? = null,
     onRecentSearchClick: (String) -> Unit,
     onRemoveRecentSearch: (String) -> Unit,
     onClearRecentSearches: () -> Unit,
@@ -266,10 +269,25 @@ fun SearchContent(
                     }
                 }
             }
+        } else if (results.isEmpty() && loading) {
+            item {
+                Column(
+                    Modifier.fillMaxWidth().padding(vertical = 32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    CircularProgressIndicator(color = PrismaBlue)
+                    Text("Buscando en el catálogo…", color = PrismaMuted, fontSize = 13.sp)
+                }
+            }
         } else if (results.isEmpty()) {
             item {
                 Text(
-                    "No encontramos resultados para «$normalized».",
+                    errorMessage ?: if (normalized.length < 2) {
+                        "Escribe al menos dos caracteres para buscar en películas y series."
+                    } else {
+                        "No encontramos resultados para «$normalized»."
+                    },
                     color = PrismaMuted,
                     fontSize = 14.sp,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 26.dp)
