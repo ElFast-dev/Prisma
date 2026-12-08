@@ -194,7 +194,7 @@ fun PrismaApp() {
                                     onValueChange = { searchQuery = it },
                                     onFiltersClick = { showFilters = true },
                                     onSettingsClick = { nestedRoute = "SETTINGS" },
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    modifier = Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(0.88f).widthIn(max = 360.dp).padding(vertical = 8.dp),
                                     hasActiveFilters = appliedGenres.isNotEmpty()
                                 )
                                 DiscoverGrid(filteredCatalog) { openMedia(it) }
