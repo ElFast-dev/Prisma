@@ -52,6 +52,7 @@ import dev.elfast.prisma.model.LibraryTab
 import dev.elfast.prisma.model.MediaType
 import dev.elfast.prisma.model.PersonCredit
 import dev.elfast.prisma.model.RootDestination
+import dev.elfast.prisma.model.WatchEvent
 import dev.elfast.prisma.model.filterCatalog
 import dev.elfast.prisma.ui.components.IntegratedSearchBar
 import dev.elfast.prisma.ui.components.ContentTypePill
@@ -90,6 +91,8 @@ fun PrismaApp() {
     var nestedRoute by remember { mutableStateOf<String?>(null) }
     var selectedMediaId by remember { mutableStateOf<String?>(null) }
     var previousDetailContext by remember { mutableStateOf<String?>(null) }
+    val mediaBackStack = remember { mutableStateListOf<String>() }
+    var collectionParentMediaId by remember { mutableStateOf<String?>(null) }
     var personToShow by remember { mutableStateOf<PersonCredit?>(null) }
     var creditsCategory by remember { mutableStateOf<String?>(null) }
     var collectionName by remember { mutableStateOf<String?>(null) }
@@ -105,7 +108,7 @@ fun PrismaApp() {
 
     val watchedIds = remember { mutableStateListOf<String>() }
     val pendingIds = remember { mutableStateListOf<String>() }
-    val lastWatched = remember { mutableStateMapOf<String, String>() }
+    val watchEventsByMediaId = remember { mutableStateMapOf<String, List<WatchEvent>>() }
     val ratingById = remember { mutableStateMapOf<String, Int>() }
     val listNames = remember { mutableStateListOf<String>() }
     val listItems = remember { mutableStateMapOf<String, MutableList<String>>() }
@@ -136,7 +139,11 @@ fun PrismaApp() {
     LaunchedEffect(root, nestedRoute, selectedMediaId, isSearchActive) { showChrome = true }
 
     fun openMedia(item: dev.elfast.prisma.model.MediaItem) {
-        previousDetailContext = nestedRoute
+        if (selectedMediaId != null) {
+            mediaBackStack.add(selectedMediaId!!)
+        } else {
+            previousDetailContext = nestedRoute
+        }
         selectedMediaId = item.id
         nestedRoute = null
         isSearchActive = false
@@ -146,7 +153,14 @@ fun PrismaApp() {
         when {
             personToShow != null -> personToShow = null
             creditsCategory != null -> creditsCategory = null
-            nestedRoute == "COLLECTION" -> nestedRoute = null
+            nestedRoute == "COLLECTION" -> {
+                nestedRoute = null
+                selectedMediaId = collectionParentMediaId
+                collectionParentMediaId = null
+            }
+            selectedMediaId != null && mediaBackStack.isNotEmpty() -> {
+                selectedMediaId = mediaBackStack.removeAt(mediaBackStack.lastIndex)
+            }
             selectedMediaId != null -> {
                 selectedMediaId = null
                 nestedRoute = previousDetailContext
@@ -190,20 +204,39 @@ fun PrismaApp() {
                         item = selectedItem,
                         recommendations = DemoCatalog.recommendations(selectedItem),
                         lists = listNames.toList(),
-                        watched = selectedItem.id in watchedIds,
+                        watchEvents = watchEventsByMediaId[selectedItem.id].orEmpty(),
                         pending = selectedItem.id in pendingIds,
-                        lastWatched = lastWatched[selectedItem.id],
                         rating = ratingById[selectedItem.id],
                         onBack = { goBack() },
                         onAddWatched = { date ->
+                            val events = watchEventsByMediaId[selectedItem.id].orEmpty()
+                            watchEventsByMediaId[selectedItem.id] = events + WatchEvent(
+                                id = java.util.UUID.randomUUID().toString(),
+                                watchedOn = date
+                            )
                             if (selectedItem.id !in watchedIds) watchedIds.add(selectedItem.id)
                             pendingIds.remove(selectedItem.id)
-                            lastWatched[selectedItem.id] = date
                         },
-                        onAddPending = {
-                            if (selectedItem.id !in watchedIds && selectedItem.id !in pendingIds) pendingIds.add(selectedItem.id)
+                        onDeleteWatchEvent = { eventId ->
+                            val remaining = watchEventsByMediaId[selectedItem.id].orEmpty().filterNot { it.id == eventId }
+                            if (remaining.isEmpty()) {
+                                watchEventsByMediaId.remove(selectedItem.id)
+                                watchedIds.remove(selectedItem.id)
+                            } else {
+                                watchEventsByMediaId[selectedItem.id] = remaining
+                            }
+                        },
+                        onRateWatchEvent = { eventId, score ->
+                            watchEventsByMediaId[selectedItem.id] = watchEventsByMediaId[selectedItem.id].orEmpty().map { event ->
+                                if (event.id == eventId) event.copy(ratingScore = score) else event
+                            }
+                        },
+                        onTogglePending = {
+                            if (selectedItem.id in pendingIds) pendingIds.remove(selectedItem.id)
+                            else if (watchEventsByMediaId[selectedItem.id].orEmpty().isEmpty()) pendingIds.add(selectedItem.id)
                         },
                         onSaveRating = { ratingById[selectedItem.id] = it },
+                        onClearRating = { ratingById.remove(selectedItem.id) },
                         onAddToList = { name ->
                             // Adding a title to a list never creates or edits a viewing.
                             val current = listItems[name] ?: mutableListOf()
@@ -212,6 +245,8 @@ fun PrismaApp() {
                         },
                         onOpenCollection = { name ->
                             collectionName = name
+                            collectionParentMediaId = selectedMediaId
+                            selectedMediaId = null
                             nestedRoute = "COLLECTION"
                         },
                         onOpenPerson = { personToShow = it },

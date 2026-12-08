@@ -146,17 +146,30 @@ fun SearchContent(
 ) {
     val normalized = query.trim()
     val results = if (normalized.isBlank()) emptyList() else items.filter { item ->
-        item.title.contains(normalized, true) ||
-            item.originalTitle.contains(normalized, true) ||
-            item.overview.contains(normalized, true)
+        item.title.contains(normalized, ignoreCase = true) ||
+            item.originalTitle.contains(normalized, ignoreCase = true) ||
+            item.overview.contains(normalized, ignoreCase = true)
     }.sortedBy { item ->
         when {
-            item.title.startsWith(normalized, true) -> 0
-            item.originalTitle.startsWith(normalized, true) -> 1
-            item.title.contains(normalized, true) -> 2
+            item.title.startsWith(normalized, ignoreCase = true) -> 0
+            item.originalTitle.startsWith(normalized, ignoreCase = true) -> 1
+            item.title.contains(normalized, ignoreCase = true) -> 2
             else -> 3
         }
     }
+
+    if (normalized.isBlank() && recentSearches.isEmpty()) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(
+                "¿Qué estás buscando?",
+                color = PrismaText,
+                fontSize = 21.sp,
+                fontWeight = FontWeight.SemiBold
+            )
+        }
+        return
+    }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
@@ -164,46 +177,55 @@ fun SearchContent(
     ) {
         if (normalized.isBlank()) {
             item {
-                Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp)) {
-                    Text("¿Qué estás buscando?", color = PrismaText, fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
-                    Text("Encuentra una película o una serie por su título.", color = PrismaMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 5.dp))
+                Row(
+                    Modifier.fillMaxWidth().padding(top = 5.dp, bottom = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Búsquedas recientes", color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.weight(1f))
+                    TextButton(onClick = onClearRecentSearches) { Text("Borrar todo", color = PrismaBlue) }
                 }
             }
-            if (recentSearches.isNotEmpty()) {
-                item {
-                    Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("Búsquedas recientes", color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                        Spacer(Modifier.weight(1f))
-                        TextButton(onClick = onClearRecentSearches) { Text("Borrar", color = PrismaBlue) }
-                    }
-                }
-                items(recentSearches, key = { it }) { recent ->
-                    Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { onRecentSearchClick(recent) }
-                            .padding(start = 10.dp, end = 2.dp, top = 3.dp, bottom = 3.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(Icons.Filled.History, contentDescription = null, tint = PrismaMuted, modifier = Modifier.size(20.dp))
-                        Text(recent, color = PrismaText, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
-                        IconButton(onClick = { onRemoveRecentSearch(recent) }, modifier = Modifier.size(44.dp)) {
-                            Icon(Icons.Filled.Close, contentDescription = "Eliminar búsqueda $recent", tint = PrismaMuted, modifier = Modifier.size(18.dp))
-                        }
+            items(recentSearches, key = { it }) { recent ->
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                        .clickable { onRecentSearchClick(recent) }
+                        .padding(start = 10.dp, end = 2.dp, top = 3.dp, bottom = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Icons.Filled.History, contentDescription = null, tint = PrismaMuted, modifier = Modifier.size(20.dp))
+                    Text(recent, color = PrismaText, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
+                    IconButton(onClick = { onRemoveRecentSearch(recent) }, modifier = Modifier.size(44.dp)) {
+                        Icon(Icons.Filled.Close, contentDescription = "Eliminar búsqueda $recent", tint = PrismaMuted, modifier = Modifier.size(18.dp))
                     }
                 }
             }
         } else if (results.isEmpty()) {
             item {
-                Text("No encontramos resultados para «$normalized».", color = PrismaMuted, fontSize = 14.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 26.dp))
+                Text(
+                    "No encontramos resultados para «$normalized».",
+                    color = PrismaMuted,
+                    fontSize = 14.sp,
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 26.dp)
+                )
             }
         } else {
-            item { Text("Resultados", color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)) }
+            item {
+                Text(
+                    "Resultados",
+                    color = PrismaText,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
+                )
+            }
             items(results, key = { it.id }) { item ->
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { onResultClick(item) }.padding(vertical = 7.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                        .clickable { onResultClick(item) }.padding(vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    PosterArtwork(item, modifier = Modifier.size(width = 68.dp, height = 100.dp).clip(RoundedCornerShape(7.dp)), showTitle = false)
-                    Column(Modifier.weight(1f).padding(start = 13.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         val (icon, typeLabel) = when (item.type) {
                             MediaType.MOVIE -> Icons.Filled.Movie to "Película"
                             MediaType.TV -> Icons.Filled.Tv to "Serie"
@@ -214,8 +236,13 @@ fun SearchContent(
                             Text("$typeLabel · $year", color = PrismaMuted, fontSize = 11.sp, modifier = Modifier.padding(start = 6.dp))
                         }
                         Text(item.title, color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Text(item.overview, color = PrismaMuted, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(item.overview, color = PrismaMuted, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
                     }
+                    PosterArtwork(
+                        item,
+                        modifier = Modifier.size(width = 68.dp, height = 100.dp).clip(RoundedCornerShape(7.dp)),
+                        showTitle = false
+                    )
                 }
             }
         }

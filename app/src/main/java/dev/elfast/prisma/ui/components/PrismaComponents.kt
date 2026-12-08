@@ -83,7 +83,20 @@ fun IntegratedSearchBar(
         }
     }
     Surface(modifier = modifier.fillMaxWidth().height(48.dp), color = PrismaSurfaceVariant, shape = CircleShape) {
-        Row(Modifier.padding(start = 14.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(start = 5.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(
+                onClick = { if (active) onClose() else onActivate() },
+                modifier = Modifier.size(44.dp).semantics {
+                    contentDescription = if (active) "Cerrar búsqueda" else "Buscar"
+                }
+            ) {
+                Icon(
+                    if (active) Icons.Filled.Close else Icons.Filled.Search,
+                    contentDescription = null,
+                    tint = if (active) PrismaText else PrismaMuted,
+                    modifier = Modifier.size(21.dp)
+                )
+            }
             Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
                 if (active) {
                     BasicTextField(
@@ -114,16 +127,7 @@ fun IntegratedSearchBar(
                     )
                 }
             }
-            if (active) {
-                IconButton(
-                    onClick = onClose,
-                    modifier = Modifier.size(48.dp).semantics { contentDescription = "Cerrar búsqueda" }
-                ) { Icon(Icons.Filled.Close, contentDescription = null, tint = PrismaText) }
-            } else {
-                IconButton(
-                    onClick = onActivate,
-                    modifier = Modifier.size(48.dp).semantics { contentDescription = "Iniciar búsqueda" }
-                ) { Icon(Icons.Filled.Search, contentDescription = null, tint = PrismaText) }
+            if (!active) {
                 Box {
                     IconButton(
                         onClick = onFiltersClick,
@@ -131,15 +135,20 @@ fun IntegratedSearchBar(
                     ) {
                         Icon(Icons.Filled.Tune, contentDescription = null, tint = if (hasActiveFilters) PrismaBlue else PrismaText)
                     }
-                    if (hasActiveFilters) Box(
-                        Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp).size(6.dp).background(PrismaBlue, CircleShape)
-                    )
+                    if (hasActiveFilters) {
+                        Box(
+                            Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp)
+                                .size(6.dp).background(PrismaBlue, CircleShape)
+                        )
+                    }
                 }
                 Box(Modifier.width(1.dp).height(23.dp).background(PrismaMuted.copy(alpha = 0.28f)))
                 IconButton(
                     onClick = onSettingsClick,
                     modifier = Modifier.size(48.dp).semantics { contentDescription = "Ajustes" }
-                ) { Icon(Icons.Filled.Settings, contentDescription = null, tint = PrismaText) }
+                ) {
+                    Icon(Icons.Filled.Settings, contentDescription = null, tint = PrismaText)
+                }
             }
         }
     }
