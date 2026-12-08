@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PersonOutline
@@ -22,11 +23,13 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.contentDescription
@@ -43,7 +46,7 @@ import dev.elfast.prisma.ui.theme.PrismaText
 
 @Composable
 fun IntegratedSearchBar(value: String, onValueChange: (String) -> Unit, onFiltersClick: () -> Unit, onSettingsClick: () -> Unit, modifier: Modifier = Modifier, hasActiveFilters: Boolean = false) {
-    Surface(modifier = modifier.fillMaxWidth().height(56.dp), color = PrismaSurfaceVariant, shape = CircleShape) {
+    Surface(modifier = modifier.height(56.dp), color = PrismaSurfaceVariant, shape = CircleShape) {
         Row(Modifier.padding(start = 16.dp, end = 5.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Search, contentDescription = "Buscar", tint = PrismaMuted, modifier = Modifier.size(21.dp))
             Spacer(Modifier.width(10.dp))
@@ -88,7 +91,7 @@ fun RootNavigationPill(selected: RootDestination, onSelect: (RootDestination) ->
 
 @Composable
 private fun RootPillItem(label: String?, icon: androidx.compose.ui.graphics.vector.ImageVector, selected: Boolean, onClick: () -> Unit) {
-    Surface(modifier = Modifier.height(48.dp).clickable(onClick = onClick), shape = CircleShape, color = if (selected) PrismaBlue.copy(alpha = 0.92f) else androidx.compose.ui.graphics.Color.Transparent) {
+    Surface(modifier = Modifier.height(48.dp).clip(CircleShape).clickable(onClick = onClick), shape = CircleShape, color = if (selected) PrismaBlue.copy(alpha = 0.92f) else androidx.compose.ui.graphics.Color.Transparent) {
         Row(Modifier.padding(horizontal = if (label == null) 17.dp else 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
             Icon(icon, contentDescription = label ?: "Inicio", tint = if (selected) androidx.compose.ui.graphics.Color.White else PrismaText, modifier = Modifier.size(21.dp))
             if (label != null) {
@@ -102,7 +105,9 @@ private fun RootPillItem(label: String?, icon: androidx.compose.ui.graphics.vect
 @Composable
 fun ScreenHeader(title: String, onBack: () -> Unit) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("‹", color = PrismaText, fontSize = 34.sp, modifier = Modifier.clickable(onClick = onBack).padding(end = 12.dp))
+        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+            Icon(Icons.Filled.ArrowBack, contentDescription = "Volver", tint = PrismaText)
+        }
         Text(title, color = PrismaText, style = MaterialTheme.typography.titleLarge)
     }
 }
