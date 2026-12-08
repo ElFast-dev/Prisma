@@ -60,7 +60,7 @@ private val watchEventMonthNumbers = mapOf(
 )
 
 private val watchEventDisplayDatePattern =
-    Regex("""^(\\d{1,2})\\s+([\\p{L}.]+)\\s+(\\d{4})$""")
+    Regex("""^(\d{1,2})\s+([\p{L}.]+)\s+(\d{4})$""")
 
 private fun parseWatchEventDate(value: String): LocalDate? {
     val normalized = value.trim()
