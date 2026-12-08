@@ -27,8 +27,8 @@ Una idea no se convierte en requisito confirmado por aparecer aquí o en una maq
 | Historial | Un título aparece una vez; cada repetición crea un evento independiente. |
 | Listas | Listas personalizadas independientes de Vistas y Pendientes. |
 | Calendario | Visionados reales, Estrenos y Planes son acontecimientos distintos. Un plan no significa que se vio el contenido. |
-| Perfil | Privado, con actividad, logros y conocimiento del perfil cinematográfico. |
-| Espectro | Aprende pasivamente; no cuestionarios ni entrenamiento obligatorio; predice notas solo con evidencia suficiente. |
+| Perfil | Privado, con recorrido, tendencias, cobertura de exploración y logros reales; sin exponer el algoritmo. |
+| Espectro (interno) | Aprende pasivamente; no cuestionarios ni entrenamiento obligatorio; predice notas solo con evidencia suficiente. Su nombre y funcionamiento no aparecen en la interfaz. |
 | Honestidad | Rating TMDB, nota personal, predicción, consumo e intención son datos distintos. |
 | Diseño | Cine nocturno editorial, fondo #121212 y acento azul; paleta completa por afinar. |
 | Calidad | Pruebas suficientes y proporcionales. No estancar entregas con validaciones repetitivas. |
@@ -46,8 +46,8 @@ Una idea no se convierte en requisito confirmado por aparecer aquí o en una maq
 | Listas | Vista vacía, detalle de lista, ordenación y selección múltiple. | Gestión rápida sin confundir listas con Pendientes. |
 | Calendario | Vista mensual frente a agenda de acontecimientos. | Diferenciar visionados, estrenos y planes. |
 | Planes | Selección de títulos, secuencia y fechas. | No sobrescribir eventos ni confundir plan con historial. |
-| Perfil | Presentación de Amplitud, Profundidad, Consistencia y Evolución. | No simular precisión ni juzgar lo no explorado. |
-| Espectro | Explicaciones, diversidad y señales débiles. | Afirmaciones verificables, no afinidades inventadas. |
+| Perfil | Indicadores de cobertura por dimensiones (géneros, décadas, países/idiomas) con numerador y denominador explícitos; sin porcentaje global arbitrario. | No simular precisión ni juzgar lo no explorado. |
+| Personalización | Explicaciones, diversidad y señales débiles, siempre en lenguaje natural y sin mostrar el nombre del motor interno. | Afirmaciones verificables, no afinidades inventadas. |
 | Ajustes | Clave TMDB, idioma, región, caché y privacidad. | Credencial fácil de introducir y estado comprensible. |
 | Accesibilidad | Lectores de pantalla, escalado, contraste e interacción táctil. | Uso real en el teléfono, sin depender solo del color. |
 
