@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -39,6 +40,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.MediaType
+import dev.elfast.prisma.ui.PrismaMotion
 import dev.elfast.prisma.ui.components.PosterArtwork
 import dev.elfast.prisma.ui.theme.PrismaBlue
 import dev.elfast.prisma.ui.theme.PrismaMuted
@@ -78,15 +81,18 @@ fun HomeFeed(items: List<MediaItem>, onOpen: (MediaItem) -> Unit) {
         }
         return
     }
+    val rails = remember(items) {
+        Triple(items.drop(1).take(6), items.reversed().take(5), items.take(4))
+    }
     val hero = items.firstOrNull()
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 112.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (hero != null) item { HomeHero(hero) { onOpen(hero) } }
         item { Text("En sintonía contigo", color = PrismaText, fontSize = 19.sp, fontWeight = FontWeight.SemiBold) }
-        item { PosterRail(items.drop(1).take(6), onOpen) }
+        item { PosterRail(rails.first, onOpen) }
         item { Text("Una mirada diferente", color = PrismaText, fontSize = 19.sp, fontWeight = FontWeight.SemiBold) }
-        item { PosterRail(items.reversed().take(5), onOpen) }
+        item { PosterRail(rails.second, onOpen) }
         item { Text("Selección editorial", color = PrismaText, fontSize = 19.sp, fontWeight = FontWeight.SemiBold) }
-        item { PosterRail(items.take(4), onOpen) }
+        item { PosterRail(rails.third, onOpen) }
     }
 }
 
@@ -99,9 +105,21 @@ private fun HomeHero(item: MediaItem, onClick: () -> Unit) {
 
 @Composable
 private fun PosterRail(items: List<MediaItem>, onOpen: (MediaItem) -> Unit) {
-    Row(Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        items.forEach { item ->
-            Column(Modifier.width(116.dp).clip(RoundedCornerShape(8.dp)).clickable { onOpen(item) }) {
+    LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        items(items, key = { it.id }) { item ->
+            Column(
+                Modifier.width(116.dp)
+                    .animateItem(
+                        fadeInSpec = androidx.compose.animation.core.tween(PrismaMotion.ItemFadeMillis),
+                        fadeOutSpec = androidx.compose.animation.core.tween(PrismaMotion.ItemFadeMillis),
+                        placementSpec = androidx.compose.animation.core.spring(
+                            dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
+                            stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                        )
+                    )
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { onOpen(item) }
+            ) {
                 PosterArtwork(item, Modifier.fillMaxWidth().aspectRatio(0.68f), showTitle = false)
             }
         }
@@ -127,7 +145,22 @@ fun DiscoverGrid(items: List<MediaItem>, onOpen: (MediaItem) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(9.dp)
         ) {
             items(items, key = { it.id }) { item ->
-                PosterArtwork(item, Modifier.fillMaxWidth().aspectRatio(0.68f).clip(RoundedCornerShape(8.dp)).clickable { onOpen(item) }, showTitle = false)
+                PosterArtwork(
+                    item,
+                    Modifier.fillMaxWidth()
+                        .aspectRatio(0.68f)
+                        .animateItem(
+                            fadeInSpec = androidx.compose.animation.core.tween(PrismaMotion.ItemFadeMillis),
+                            fadeOutSpec = androidx.compose.animation.core.tween(PrismaMotion.ItemFadeMillis),
+                            placementSpec = androidx.compose.animation.core.spring(
+                                dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
+                                stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                            )
+                        )
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { onOpen(item) },
+                    showTitle = false
+                )
             }
         }
     }
@@ -160,6 +193,7 @@ private fun PersonalDestinationCard(title: String, subtitle: String, icon: @Comp
 @Composable
 fun SearchContent(
     items: List<MediaItem>,
+    catalogRevision: Int,
     query: String,
     recentSearches: List<String>,
     onRecentSearchClick: (String) -> Unit,
@@ -168,16 +202,18 @@ fun SearchContent(
     onResultClick: (MediaItem) -> Unit
 ) {
     val normalized = query.trim()
-    val results = if (normalized.isBlank()) emptyList() else items.filter { item ->
-        item.title.contains(normalized, ignoreCase = true) ||
-            item.originalTitle.contains(normalized, ignoreCase = true) ||
-            item.overview.contains(normalized, ignoreCase = true)
-    }.sortedBy { item ->
-        when {
-            item.title.startsWith(normalized, ignoreCase = true) -> 0
-            item.originalTitle.startsWith(normalized, ignoreCase = true) -> 1
-            item.title.contains(normalized, ignoreCase = true) -> 2
-            else -> 3
+    val results = remember(catalogRevision, normalized) {
+        if (normalized.isBlank()) emptyList() else items.filter { item ->
+            item.title.contains(normalized, ignoreCase = true) ||
+                item.originalTitle.contains(normalized, ignoreCase = true) ||
+                item.overview.contains(normalized, ignoreCase = true)
+        }.sortedBy { item ->
+            when {
+                item.title.startsWith(normalized, ignoreCase = true) -> 0
+                item.originalTitle.startsWith(normalized, ignoreCase = true) -> 1
+                item.title.contains(normalized, ignoreCase = true) -> 2
+                else -> 3
+            }
         }
     }
 

@@ -1,5 +1,15 @@
 package dev.elfast.prisma.ui.components
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.selectable
@@ -50,6 +60,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.sp
+import dev.elfast.prisma.ui.PrismaMotion
 import dev.elfast.prisma.model.RootDestination
 import dev.elfast.prisma.model.MediaType
 import dev.elfast.prisma.ui.theme.PrismaBlue
@@ -90,12 +101,22 @@ fun IntegratedSearchBar(
                     contentDescription = if (active) "Cerrar búsqueda" else "Buscar"
                 }
             ) {
-                Icon(
-                    if (active) Icons.Filled.Close else Icons.Filled.Search,
-                    contentDescription = null,
-                    tint = if (active) PrismaText else PrismaMuted,
-                    modifier = Modifier.size(21.dp)
-                )
+                AnimatedContent(
+                    targetState = active,
+                    transitionSpec = {
+                        (fadeIn(tween(PrismaMotion.ControlMillis)) +
+                            scaleIn(initialScale = 0.82f, animationSpec = tween(PrismaMotion.ControlMillis))) togetherWith
+                            fadeOut(tween(PrismaMotion.ControlMillis / 2))
+                    },
+                    label = "search-mode-icon"
+                ) { isActive ->
+                    Icon(
+                        if (isActive) Icons.Filled.Close else Icons.Filled.Search,
+                        contentDescription = null,
+                        tint = if (isActive) PrismaText else PrismaMuted,
+                        modifier = Modifier.size(21.dp)
+                    )
+                }
             }
             Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
                 if (active) {
@@ -127,27 +148,35 @@ fun IntegratedSearchBar(
                     )
                 }
             }
-            if (!active) {
-                Box {
+            AnimatedVisibility(
+                visible = !active,
+                enter = fadeIn(tween(PrismaMotion.ControlMillis)) +
+                    expandHorizontally(animationSpec = tween(PrismaMotion.ControlMillis), expandFrom = Alignment.End),
+                exit = fadeOut(tween(PrismaMotion.ControlMillis / 2)) +
+                    shrinkHorizontally(animationSpec = tween(PrismaMotion.ControlMillis), shrinkTowards = Alignment.End)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box {
+                        IconButton(
+                            onClick = onFiltersClick,
+                            modifier = Modifier.size(48.dp).semantics { contentDescription = "Filtros" }
+                        ) {
+                            Icon(Icons.Filled.Tune, contentDescription = null, tint = if (hasActiveFilters) PrismaBlue else PrismaText)
+                        }
+                        if (hasActiveFilters) {
+                            Box(
+                                Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp)
+                                    .size(6.dp).background(PrismaBlue, CircleShape)
+                            )
+                        }
+                    }
+                    Box(Modifier.width(1.dp).height(23.dp).background(PrismaMuted.copy(alpha = 0.28f)))
                     IconButton(
-                        onClick = onFiltersClick,
-                        modifier = Modifier.size(48.dp).semantics { contentDescription = "Filtros" }
+                        onClick = onSettingsClick,
+                        modifier = Modifier.size(48.dp).semantics { contentDescription = "Ajustes" }
                     ) {
-                        Icon(Icons.Filled.Tune, contentDescription = null, tint = if (hasActiveFilters) PrismaBlue else PrismaText)
+                        Icon(Icons.Filled.Settings, contentDescription = null, tint = PrismaText)
                     }
-                    if (hasActiveFilters) {
-                        Box(
-                            Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp)
-                                .size(6.dp).background(PrismaBlue, CircleShape)
-                        )
-                    }
-                }
-                Box(Modifier.width(1.dp).height(23.dp).background(PrismaMuted.copy(alpha = 0.28f)))
-                IconButton(
-                    onClick = onSettingsClick,
-                    modifier = Modifier.size(48.dp).semantics { contentDescription = "Ajustes" }
-                ) {
-                    Icon(Icons.Filled.Settings, contentDescription = null, tint = PrismaText)
                 }
             }
         }
@@ -167,12 +196,26 @@ fun RootNavigationPill(selected: RootDestination, onSelect: (RootDestination) ->
 
 @Composable
 private fun RootPillItem(label: String?, icon: androidx.compose.ui.graphics.vector.ImageVector, selected: Boolean, onClick: () -> Unit) {
-    Surface(modifier = Modifier.height(48.dp).clip(CircleShape).clickable(onClick = onClick), shape = CircleShape, color = if (selected) PrismaBlue.copy(alpha = 0.92f) else androidx.compose.ui.graphics.Color.Transparent) {
+    val backgroundColor by animateColorAsState(
+        targetValue = if (selected) PrismaBlue.copy(alpha = 0.92f) else androidx.compose.ui.graphics.Color.Transparent,
+        animationSpec = tween(PrismaMotion.ControlMillis),
+        label = "root-pill-background"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) androidx.compose.ui.graphics.Color.White else PrismaText,
+        animationSpec = tween(PrismaMotion.ControlMillis),
+        label = "root-pill-content"
+    )
+    Surface(
+        modifier = Modifier.height(48.dp).clip(CircleShape).clickable(onClick = onClick),
+        shape = CircleShape,
+        color = backgroundColor
+    ) {
         Row(Modifier.padding(horizontal = if (label == null) 17.dp else 14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-            Icon(icon, contentDescription = label ?: "Inicio", tint = if (selected) androidx.compose.ui.graphics.Color.White else PrismaText, modifier = Modifier.size(21.dp))
+            Icon(icon, contentDescription = label ?: "Inicio", tint = contentColor, modifier = Modifier.size(21.dp))
             if (label != null) {
                 Spacer(Modifier.width(7.dp))
-                Text(label, color = if (selected) androidx.compose.ui.graphics.Color.White else PrismaText, style = MaterialTheme.typography.labelLarge)
+                Text(label, color = contentColor, style = MaterialTheme.typography.labelLarge)
             }
         }
     }
@@ -194,6 +237,16 @@ fun ContentTypePill(selected: MediaType, onSelect: (MediaType) -> Unit, modifier
         ) {
             MediaType.values().forEach { type ->
                 val active = selected == type
+                val segmentColor by animateColorAsState(
+                    targetValue = if (active) PrismaBlue else androidx.compose.ui.graphics.Color.Transparent,
+                    animationSpec = tween(PrismaMotion.ControlMillis),
+                    label = "content-type-segment"
+                )
+                val labelColor by animateColorAsState(
+                    targetValue = if (active) androidx.compose.ui.graphics.Color.White else PrismaText,
+                    animationSpec = tween(PrismaMotion.ControlMillis),
+                    label = "content-type-label"
+                )
                 Surface(
                     modifier = Modifier.height(48.dp).clip(CircleShape).selectable(
                         selected = active,
@@ -201,10 +254,10 @@ fun ContentTypePill(selected: MediaType, onSelect: (MediaType) -> Unit, modifier
                         onClick = { onSelect(type) }
                     ),
                     shape = CircleShape,
-                    color = if (active) PrismaBlue else androidx.compose.ui.graphics.Color.Transparent
+                    color = segmentColor
                 ) {
                     Box(Modifier.padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
-                        Text(type.label, color = if (active) androidx.compose.ui.graphics.Color.White else PrismaText, style = MaterialTheme.typography.labelLarge)
+                        Text(type.label, color = labelColor, style = MaterialTheme.typography.labelLarge)
                     }
                 }
             }

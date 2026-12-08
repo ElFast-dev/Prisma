@@ -1,11 +1,17 @@
 package dev.elfast.prisma.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +40,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ExperimentalComposeApi
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -57,6 +64,7 @@ import dev.elfast.prisma.model.PersonCredit
 import dev.elfast.prisma.model.RootDestination
 import dev.elfast.prisma.model.WatchEvent
 import dev.elfast.prisma.model.filterCatalog
+import dev.elfast.prisma.ui.PrismaMotion
 import dev.elfast.prisma.ui.components.IntegratedSearchBar
 import dev.elfast.prisma.ui.components.ContentTypePill
 import dev.elfast.prisma.ui.components.RootNavigationPill
@@ -115,6 +123,7 @@ fun PrismaApp() {
     var selectedListName by remember { mutableStateOf<String?>(null) }
     var developerModeEnabled by remember { mutableStateOf(false) }
     var demoCatalogLoaded by remember { mutableStateOf(false) }
+    var catalogRevision by remember { mutableIntStateOf(0) }
     val developerItemIds = remember { mutableStateListOf<String>() }
 
     // Normal in-memory state is independent from the temporary debug sandbox.
@@ -144,9 +153,23 @@ fun PrismaApp() {
     val activeRatingById = if (testEnvironmentAvailable) testRatingById else ratingById
     val activeListNames = if (testEnvironmentAvailable) testListNames else listNames
     val activeListItems = if (testEnvironmentAvailable) testListItems else listItems
-    val homeCatalog = filterCatalog(catalog, homeType, "", homeGenres)
-    val discoverCatalog = filterCatalog(catalog, discoverType, "", discoverGenres)
-    val selectedItem = catalog.firstOrNull { it.id == selectedMediaId }
+    val homeCatalog = remember(testEnvironmentAvailable, catalogRevision, homeType, homeGenres) {
+        filterCatalog(catalog, homeType, "", homeGenres)
+    }
+    val discoverCatalog = remember(testEnvironmentAvailable, catalogRevision, discoverType, discoverGenres) {
+        filterCatalog(catalog, discoverType, "", discoverGenres)
+    }
+    val mediaById = remember(testEnvironmentAvailable, catalogRevision) {
+        catalog.associateBy { it.id }
+    }
+    val selectedItem = mediaById[selectedMediaId]
+    val selectedRecommendations = remember(selectedMediaId, testEnvironmentAvailable, catalogRevision) {
+        val current = mediaById[selectedMediaId]
+        current?.recommendationIds
+            ?.mapNotNull { recommendationId -> mediaById[recommendationId] }
+            ?.filter { it.type == current.type }
+            .orEmpty()
+    }
     val isNested = nestedRoute != null || selectedMediaId != null || personToShow != null || creditsCategory != null
 
     fun addRecentSearch(query: String) {
@@ -180,15 +203,19 @@ fun PrismaApp() {
         )
         testCatalog.add(0, item)
         developerItemIds.add(id)
+        catalogRevision++
     }
 
     fun loadDemoCatalog() {
+        var addedAny = false
         DemoCatalog.items.forEach { sample ->
             if (testCatalog.none { it.id == sample.id }) {
                 testCatalog.add(sample)
                 developerItemIds.add(sample.id)
+                addedAny = true
             }
         }
+        if (addedAny) catalogRevision++
         demoCatalogLoaded = true
     }
 
@@ -246,6 +273,7 @@ fun PrismaApp() {
 
     fun resetDeveloperData() {
         testCatalog.clear()
+        catalogRevision++
         demoCatalogLoaded = false
         developerItemIds.clear()
         testWatchedIds.clear()
@@ -350,9 +378,7 @@ fun PrismaApp() {
                 selectedItem != null -> {
                     DetailScreen(
                         item = selectedItem,
-                        recommendations = selectedItem.recommendationIds
-                            .mapNotNull { recommendationId -> catalog.firstOrNull { it.id == recommendationId } }
-                            .filter { it.type == selectedItem.type },
+                        recommendations = selectedRecommendations,
                         lists = activeListNames.toList(),
                         watchEvents = activeWatchEventsByMediaId[selectedItem.id].orEmpty(),
                         pending = selectedItem.id in activePendingIds,
@@ -406,52 +432,71 @@ fun PrismaApp() {
                 }
                 nestedRoute != null -> Box(Modifier.fillMaxSize().background(PrismaBackground))
                 else -> {
-                    when (root) {
-                        RootDestination.HOME, RootDestination.DISCOVER -> {
-                            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
-                                AnimatedVisibility(
-                                    visible = showChrome,
-                                    enter = fadeIn() + slideInVertically { -it },
-                                    exit = fadeOut() + slideOutVertically { -it }
-                                ) {
-                                    IntegratedSearchBar(
-                                        value = searchQuery,
-                                        onValueChange = { searchQuery = it },
-                                        active = isSearchActive,
-                                        onActivate = { isSearchActive = true; showChrome = true },
-                                        onClose = { isSearchActive = false; searchQuery = "" },
-                                        onSubmit = { addRecentSearch(searchQuery) },
-                                        onFiltersClick = { showFilters = true },
-                                        onSettingsClick = { nestedRoute = "SETTINGS" },
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                        hasActiveFilters = if (root == RootDestination.HOME) homeGenres.isNotEmpty() else discoverGenres.isNotEmpty()
-                                    )
-                                }
-                                if (isSearchActive) {
-                                    SearchContent(
-                                        items = catalog,
-                                        query = searchQuery,
-                                        recentSearches = activeRecentSearches.toList(),
-                                        onRecentSearchClick = { searchQuery = it; addRecentSearch(it) },
-                                        onRemoveRecentSearch = { activeRecentSearches.remove(it) },
-                                        onClearRecentSearches = { activeRecentSearches.clear() },
-                                        onResultClick = { item -> addRecentSearch(searchQuery); openMedia(item) }
-                                    )
-                                } else if (root == RootDestination.HOME) {
-                                    HomeFeed(homeCatalog) { openMedia(it) }
-                                } else {
-                                    DiscoverGrid(discoverCatalog) { openMedia(it) }
+                    AnimatedContent(
+                        targetState = root,
+                        transitionSpec = {
+                            val direction = if (targetState.motionOrder() >= initialState.motionOrder()) 1 else -1
+                            (fadeIn(animationSpec = tween(PrismaMotion.RouteEnterMillis, easing = FastOutSlowInEasing)) +
+                                slideInHorizontally(
+                                    animationSpec = tween(PrismaMotion.RouteEnterMillis, easing = FastOutSlowInEasing)
+                                ) { direction * it / 24 }) togetherWith
+                                (fadeOut(animationSpec = tween(PrismaMotion.RouteExitMillis)) +
+                                    slideOutHorizontally(
+                                        animationSpec = tween(PrismaMotion.RouteExitMillis)
+                                    ) { -direction * it / 32 })
+                        },
+                        label = "Prisma root destination"
+                    ) { destination ->
+                        when (destination) {
+                            RootDestination.HOME, RootDestination.DISCOVER -> {
+                                Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
+                                    AnimatedVisibility(
+                                        visible = showChrome,
+                                        enter = fadeIn(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) +
+                                            slideInVertically(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) { -it / 2 },
+                                        exit = fadeOut(animationSpec = tween(PrismaMotion.ControlMillis)) +
+                                            slideOutVertically(animationSpec = tween(PrismaMotion.ControlMillis)) { -it / 3 }
+                                    ) {
+                                        IntegratedSearchBar(
+                                            value = searchQuery,
+                                            onValueChange = { searchQuery = it },
+                                            active = isSearchActive,
+                                            onActivate = { isSearchActive = true; showChrome = true },
+                                            onClose = { isSearchActive = false; searchQuery = "" },
+                                            onSubmit = { addRecentSearch(searchQuery) },
+                                            onFiltersClick = { showFilters = true },
+                                            onSettingsClick = { nestedRoute = "SETTINGS" },
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                            hasActiveFilters = if (destination == RootDestination.HOME) homeGenres.isNotEmpty() else discoverGenres.isNotEmpty()
+                                        )
+                                    }
+                                    if (isSearchActive) {
+                                        SearchContent(
+                                            items = catalog,
+                                            catalogRevision = catalogRevision,
+                                            query = searchQuery,
+                                            recentSearches = activeRecentSearches.toList(),
+                                            onRecentSearchClick = { searchQuery = it; addRecentSearch(it) },
+                                            onRemoveRecentSearch = { activeRecentSearches.remove(it) },
+                                            onClearRecentSearches = { activeRecentSearches.clear() },
+                                            onResultClick = { item -> addRecentSearch(searchQuery); openMedia(item) }
+                                        )
+                                    } else if (destination == RootDestination.HOME) {
+                                        HomeFeed(homeCatalog) { openMedia(it) }
+                                    } else {
+                                        DiscoverGrid(discoverCatalog) { openMedia(it) }
+                                    }
                                 }
                             }
-                        }
-                        RootDestination.PERSONAL -> {
-                            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
-                                PersonalDashboard(
-                                    onOpenLibrary = { nestedRoute = "LIBRARY" },
-                                    onOpenCalendar = { nestedRoute = "CALENDAR" },
-                                    onOpenLists = { nestedRoute = "LISTS" },
-                                    onOpenProfile = { nestedRoute = "PROFILE" }
-                                )
+                            RootDestination.PERSONAL -> {
+                                Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
+                                    PersonalDashboard(
+                                        onOpenLibrary = { nestedRoute = "LIBRARY" },
+                                        onOpenCalendar = { nestedRoute = "CALENDAR" },
+                                        onOpenLists = { nestedRoute = "LISTS" },
+                                        onOpenProfile = { nestedRoute = "PROFILE" }
+                                    )
+                                }
                             }
                         }
                     }
@@ -467,6 +512,7 @@ fun PrismaApp() {
                                 items = catalog,
                                 activeType = libraryType,
                                 tab = selectedTab,
+                                catalogRevision = catalogRevision,
                                 onTabChange = { selectedTab = it },
                                 watchedIds = activeWatchedIds.toSet(),
                                 pendingIds = activePendingIds.toSet(),
@@ -560,8 +606,10 @@ fun PrismaApp() {
                 AnimatedVisibility(
                     visible = showChrome,
                     modifier = Modifier.align(Alignment.BottomCenter),
-                    enter = fadeIn() + slideInVertically { it },
-                    exit = fadeOut() + slideOutVertically { it }
+                    enter = fadeIn(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) +
+                        slideInVertically(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) { it / 2 },
+                    exit = fadeOut(animationSpec = tween(PrismaMotion.ControlMillis)) +
+                        slideOutVertically(animationSpec = tween(PrismaMotion.ControlMillis)) { it / 3 }
                 ) {
                     Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
                         RootNavigationPill(selected = root, onSelect = { root = it })
@@ -574,8 +622,10 @@ fun PrismaApp() {
                     AnimatedVisibility(
                         visible = showChrome,
                         modifier = Modifier.align(Alignment.BottomCenter),
-                        enter = fadeIn() + slideInVertically { it },
-                        exit = fadeOut() + slideOutVertically { it }
+                        enter = fadeIn(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) +
+                        slideInVertically(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) { it / 2 },
+                    exit = fadeOut(animationSpec = tween(PrismaMotion.ControlMillis)) +
+                        slideOutVertically(animationSpec = tween(PrismaMotion.ControlMillis)) { it / 3 }
                     ) {
                         Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
                             ContentTypePill(libraryType, onSelect = { libraryType = it })
@@ -586,8 +636,10 @@ fun PrismaApp() {
                     AnimatedVisibility(
                         visible = showChrome,
                         modifier = Modifier.align(Alignment.BottomCenter),
-                        enter = fadeIn() + slideInVertically { it },
-                        exit = fadeOut() + slideOutVertically { it }
+                        enter = fadeIn(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) +
+                        slideInVertically(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) { it / 2 },
+                    exit = fadeOut(animationSpec = tween(PrismaMotion.ControlMillis)) +
+                        slideOutVertically(animationSpec = tween(PrismaMotion.ControlMillis)) { it / 3 }
                     ) {
                         Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
                             ContentTypePill(calendarType, onSelect = { calendarType = it })
@@ -598,8 +650,10 @@ fun PrismaApp() {
                     AnimatedVisibility(
                         visible = showChrome,
                         modifier = Modifier.align(Alignment.BottomCenter),
-                        enter = fadeIn() + slideInVertically { it },
-                        exit = fadeOut() + slideOutVertically { it }
+                        enter = fadeIn(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) +
+                        slideInVertically(animationSpec = tween(PrismaMotion.ControlMillis, easing = FastOutSlowInEasing)) { it / 2 },
+                    exit = fadeOut(animationSpec = tween(PrismaMotion.ControlMillis)) +
+                        slideOutVertically(animationSpec = tween(PrismaMotion.ControlMillis)) { it / 3 }
                     ) {
                         Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
                             ContentTypePill(profileType, onSelect = { profileType = it })
@@ -679,4 +733,11 @@ private fun FiltersSheet(
             }
         }
     }
+}
+
+
+private fun RootDestination.motionOrder(): Int = when (this) {
+    RootDestination.PERSONAL -> 0
+    RootDestination.HOME -> 1
+    RootDestination.DISCOVER -> 2
 }

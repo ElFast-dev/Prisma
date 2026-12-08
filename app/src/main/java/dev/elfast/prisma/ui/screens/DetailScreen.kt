@@ -1,6 +1,9 @@
 package dev.elfast.prisma.ui.screens
 
 import android.app.DatePickerDialog
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -70,6 +73,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.elfast.prisma.ui.PrismaMotion
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.PersonCredit
 import dev.elfast.prisma.model.WatchEvent
@@ -268,7 +272,9 @@ fun DetailScreen(
         }
         item {
             Column(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                modifier = Modifier.fillMaxWidth()
+                    .animateContentSize(animationSpec = tween(PrismaMotion.ContentMillis, easing = FastOutSlowInEasing))
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable { synopsisExpanded = !synopsisExpanded }
                     .padding(horizontal = 18.dp, vertical = 17.dp)
             ) {

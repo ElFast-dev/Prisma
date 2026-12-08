@@ -60,6 +60,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.elfast.prisma.ui.PrismaMotion
 import dev.elfast.prisma.model.LibraryTab
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.MediaType
@@ -85,6 +86,7 @@ enum class LibraryPresentation { GRID, COMPACT_LIST }
 @Composable
 fun LibraryScreen(
     items: List<MediaItem>,
+    catalogRevision: Int,
     activeType: MediaType,
     tab: LibraryTab,
     onTabChange: (LibraryTab) -> Unit,
@@ -94,11 +96,13 @@ fun LibraryScreen(
     onPresentationChange: (LibraryPresentation) -> Unit,
     onOpen: (MediaItem) -> Unit
 ) {
-    val filtered = items.filter { item ->
-        item.type == activeType && when (tab) {
-            LibraryTab.ALL -> item.id in watchedIds || item.id in pendingIds
-            LibraryTab.WATCHED -> item.id in watchedIds
-            LibraryTab.PENDING -> item.id in pendingIds
+    val filtered = remember(catalogRevision, items, activeType, tab, watchedIds, pendingIds) {
+        items.filter { item ->
+            item.type == activeType && when (tab) {
+                LibraryTab.ALL -> item.id in watchedIds || item.id in pendingIds
+                LibraryTab.WATCHED -> item.id in watchedIds
+                LibraryTab.PENDING -> item.id in pendingIds
+            }
         }
     }
 
@@ -189,6 +193,14 @@ fun LibraryScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(0.68f)
+                            .animateItem(
+                                fadeInSpec = androidx.compose.animation.core.tween(PrismaMotion.ItemFadeMillis),
+                                fadeOutSpec = androidx.compose.animation.core.tween(PrismaMotion.ItemFadeMillis),
+                                placementSpec = androidx.compose.animation.core.spring(
+                                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
+                                    stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                                )
+                            )
                             .clip(RoundedCornerShape(8.dp))
                             .clickable { onOpen(item) },
                         showTitle = false
@@ -205,6 +217,14 @@ fun LibraryScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .animateItem(
+                                fadeInSpec = androidx.compose.animation.core.tween(PrismaMotion.ItemFadeMillis),
+                                fadeOutSpec = androidx.compose.animation.core.tween(PrismaMotion.ItemFadeMillis),
+                                placementSpec = androidx.compose.animation.core.spring(
+                                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
+                                    stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                                )
+                            )
                             .clip(RoundedCornerShape(12.dp))
                             .clickable { onOpen(item) }
                             .padding(horizontal = 8.dp, vertical = 5.dp),
