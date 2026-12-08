@@ -148,7 +148,7 @@ fun LibraryScreen(
             ) {
                 items(filtered, key = { it.id }) { item ->
                     Column(
-                        modifier = Modifier.clickable { onOpen(item) },
+                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { onOpen(item) },
                         verticalArrangement = Arrangement.spacedBy(5.dp)
                     ) {
                         PosterArtwork(
@@ -188,6 +188,7 @@ fun TypeSelector(
                 modifier = Modifier
                     .weight(1f)
                     .height(42.dp)
+                    .clip(androidx.compose.foundation.shape.CircleShape)
                     .clickable { onTypeChange(type) },
                 color = if (selected) PrismaBlue else Color.Transparent,
                 shape = androidx.compose.foundation.shape.CircleShape
@@ -421,10 +422,10 @@ fun ProfileScreen(
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
             ) {
                 Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Conocimiento de Espectro", color = PrismaText, style = MaterialTheme.typography.titleLarge)
+                    Text("Tu perfil cinematográfico", color = PrismaText, style = MaterialTheme.typography.titleLarge)
                     Text("Perfil en desarrollo", color = PrismaBlueBright, fontSize = 12.sp)
                     Text(
-                        "Espectro irá aprendiendo de tu actividad habitual. Estas dimensiones mostrarán evidencia, no una puntuación artificial.",
+                        "Aquí encontrarás una visión de tu recorrido audiovisual, basada en lo que realmente has registrado."),
                         color = PrismaMuted,
                         fontSize = 13.sp
                     )
@@ -452,7 +453,7 @@ fun ProfileScreen(
         }
         item {
             Text(
-                "Datos de demostración. Espectro todavía no está conectado a tu historial real.",
+                "Datos de demostración. Esta versión todavía no conserva tu actividad al cerrar la app.",
                 color = PrismaMuted,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(top = 14.dp)
