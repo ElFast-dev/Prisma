@@ -23,7 +23,23 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 - **Tamaño ZIP:** 18,961,926 bytes.
 - **Caducidad:** 8 de marzo de 2027.
 
-## Build candidata disponible para revisión — PR #1
+## Build candidata más reciente — PR #3
+
+- **Estado:** CI superada; pendiente de evaluación táctil y visual del propietario en su teléfono.
+- **Pull Request:** https://github.com/ElFast-dev/Prisma/pull/3
+- **Rama:** `fix/stability-and-interaction-pass`, apilada sobre `fix/navigation-state-and-history` (PR #1).
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/48173888471
+- **Resultado:** éxito; `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida completados.
+- **Commit candidato:** `ccdfbaea4c0cb488b6257b3d866bb2635a8c9ab5`
+- **Artefacto:** `Prisma-android-debug`, ID `16223343802`.
+- **Descarga:** https://github.com/ElFast-dev/Prisma/actions/runs/48173888471/artifacts/16223343802
+- **Tamaño ZIP:** 18,977,411 bytes.
+- **SHA-256 del ZIP:** `2ac3b0d3ed4669da10d6ff4c70ccda2d11a32424f041c25c632af1367daabc91`.
+- **Caducidad:** 8 de marzo de 2027.
+
+Incluye los cambios del PR #1 y la ronda de estabilización del PR #3: fechas ISO y compatibilidad con fechas antiguas, bloqueo de fechas futuras, retorno al historial tras editar clasificaciones, ajuste por arrastre de estrellas, restauración de colecciones anidadas, prevención de duplicados en listas, géneros derivados del catálogo del tipo seleccionado y mejoras de insets/objetivos táctiles. La compilación no equivale a prueba física; esta APK aún no ha sido evaluada por el propietario en su teléfono. No está integrada en `main` ni es un GitHub Release.
+
+## Build candidata anterior — PR #1 (superada por PR #3)
 
 - **Estado:** compilada correctamente; pendiente de evaluación táctil y visual del propietario.
 - **Pull Request:** https://github.com/ElFast-dev/Prisma/pull/1
