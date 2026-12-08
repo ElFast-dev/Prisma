@@ -259,6 +259,7 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | TMDB-05 | Metadatos TMDB separados de ratings, eventos y preferencias personales. | P0 | Confirmado | Parcial |
 | UI-ESP-01 | «Espectro» es el nombre interno del algoritmo: no aparece como etiqueta, logotipo, sección, encabezado, CTA ni explicación técnica en ninguna pantalla de Prisma. | P0 | Confirmado | Parcial |
 | UI-SEARCH-01 | La barra integrada de Inicio y Descubrir ocupa todo el ancho disponible con márgenes laterales normales; su reducción es vertical, no horizontal. Altura de referencia: 48 dp; conserva Búsqueda, Filtros y Ajustes en una sola superficie. | P0 | Confirmado | Parcial |
+| UI-TYPE-01 | Explorar una píldora de tres segmentos Películas / + / Series. La función candidata del «+» es activar la vista combinada «Ambos tipos», solo en superficies que admitan mezclar contenido. No aplicarlo en Biblioteca ni Perfil mientras sus tipos deban mantenerse separados. | P1 | Por decidir | No iniciado |
 | UI-ICON-01 | Píldoras y superficies redondeadas deben mostrar interacción pulsada/foco con la misma forma; no debe aparecer un contorno rectangular al mantener pulsado. El foco de teclado debe seguir siendo visible. | P0 | Confirmado | Parcial |
 | UI-VIS-01 | Iconos, paleta, geometría, espaciado y estados deben seguir un sistema visual común documentado; no se asignan colores ni estilos distintos de forma arbitraria por pantalla. | P0 | Confirmado | Parcial |
 | CAL-UX-01 | Rediseñar Calendario para separar visual y funcionalmente Visionados, Estrenos y Planes y permitir vistas Mes y Agenda. No mostrar acontecimientos ficticios. | P1 | Confirmado como necesidad; solución propuesta | Parcial |
@@ -414,7 +415,7 @@ Prioridad funcional inmediata: persistencia local para Biblioteca, WatchEvent, R
 |---|---|---|
 | 0.1 | 7 dic 2026 | Primera consolidación: visión, alcance, requisitos, certeza, aceptación y ciclo móvil GitHub. |
 | 0.2 | 7 dic 2026 | Primer ciclo de feedback: algoritmo invisible, carátulas limpias, reparto superpuesto, interacción por forma y rediseño inicial de Calendario/Perfil. |
-| 0.3 | 7 dic 2026 | Segundo ciclo: selector de tipo en exploración, calendario semanal compacto, biblioteca con lista/cuadrícula, clasificación en línea sin scroll y reglas independientes para listas, visionados y ratings. |
+| 0.3 | 7 dic 2026 | Segundo ciclo: selector de tipo en exploración, calendario semanal compacto, Biblioteca con lista/cuadrícula, clasificación horizontal sin scroll y reglas independientes para listas, visionados y ratings. |
 
 ## 17. Referencias de investigación y fundamentos
 
