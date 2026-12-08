@@ -95,7 +95,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - Visión y requisitos funcionales iniciales documentados.
 - Plataforma Android nativa confirmada.
 - Kotlin y enfoque Local-First confirmados.
-- TMDB definido como fuente de catálogo, con clave personal configurada en Ajustes.
+- TMDB definido como fuente de catálogo; la introducción y protección de la clave personal desde Ajustes sigue pendiente de implementación.
 - Dirección visual Cine nocturno editorial aprobada.
 - Navegación raíz de tres secciones aprobada.
 - Películas y Series se mantienen separadas y se seleccionan mediante Filtros; el alcance de una preferencia global persistente en todas las áreas personales continúa pendiente de decisión.
@@ -105,7 +105,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - GitHub Releases elegido como canal de versiones; todavía no hay GitHub Release de distribución.
 - Existe el prototipo Android nativo v0.1.0 en `feature/android-prototype-v0.1`; GitHub Actions completó `testDebugUnitTest`, `lintDebug` y `assembleDebug` correctamente y generó el artefacto debug `prisma-debug-v0.1`. El prototipo usa datos de demostración y aún no integra TMDB ni persistencia Room.
 - Inicio como pantalla inicial y Descubrir como cuadrícula vertical de pósteres definidos.
-- Arquitectura propuesta, aún sujeta a definición detallada antes de codificar.
+- Arquitectura técnica documentada como propuesta y en proceso de materialización en el prototipo; Room, repositorios, ViewModels y DataStore siguen pendientes de implementación.
 - Espectro definido a nivel de objetivo, pero sus señales, modelo inicial y evaluación siguen pendientes; existe una propuesta de línea base y evaluación local en `SPECTRE_V1_DESIGN.md`.
 - Los detalles de Filtros, Biblioteca y Perfil se han ampliado como especificación funcional propuesta; sus maquetas visuales renderizadas y reglas globales aún requieren revisión.
 - Las propuestas visuales se presentan directamente en el chat como interfaces renderizadas; no se usan diagramas ASCII ni bloques de caracteres como diseño conceptual. Regla documentada en `VISUAL_MOCKUP_STANDARD.md`.
