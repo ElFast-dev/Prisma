@@ -2,7 +2,7 @@
 
 **Documento central del producto · v0.2**  
 **Estado:** base consolidada y documento vivo  
-**Última actualización:** 8 de diciembre de 2026  
+**Última actualización:** 7 de diciembre de 2026  
 **Propietario y decisión final:** propietario de Prisma  
 **Plataforma:** Android nativo, teléfonos exclusivamente  
 **Repositorio:** https://github.com/ElFast-dev/Prisma
@@ -169,7 +169,7 @@ Prioridad: **P0** esencial para la primera versión útil; **P1** completa la ex
 |---|---|---:|---|---|
 | HOME-01 | Feed personalizado con una recomendación protagonista y carruseles; no un catálogo genérico de popularidad. | P0 | Confirmado | Prototipo |
 | HOME-02 | Pulsar una recomendación abre su ficha. No existen «Ver película», «Ver serie», «Reproducir» ni acciones equivalentes. | P0 | Confirmado | Prototipo |
-| HOME-03 | Razones de Espectro solo con evidencia real. Con historial insuficiente se identifica una selección editorial, sin fingir personalización. | P0 | Confirmado | Parcial |
+| HOME-03 | Si Prisma explica por qué recomienda un título, la explicación debe apoyarse en evidencia real y expresarse en lenguaje cotidiano; nunca se nombra ni se muestra el algoritmo. Con historial insuficiente se identifica una selección editorial, sin fingir personalización. | P0 | Confirmado | Parcial |
 | HOME-04 | Número, orden y propósito de carruseles secundarios. | P1 | Exploración | No iniciado |
 | DISC-01 | Cuadrícula vertical de carátulas sin títulos, años, notas ni descripciones debajo. | P0 | Confirmado | Prototipo |
 | DISC-02 | Tres pósteres por fila como referencia; columnas adaptables al ancho y legibilidad del teléfono. | P0 | Confirmado | Prototipo |
@@ -228,7 +228,7 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | CAL-03 | Un plan no es un visionado. Completarlo registra un WatchEvent; no se asume que se vio por llegar la fecha. | P1 | Confirmado | Prototipo |
 | CAL-04 | Sagas: orden de estreno, cronológico verificado, recomendado con procedencia o personalizado. No inventar cronologías. | P1 | Confirmado | No iniciado |
 | PROF-01 | Perfil privado con actividad, logros y conocimiento del perfil cinematográfico. | P1 | Confirmado | Prototipo |
-| PROF-02 | Amplitud, Profundidad, Consistencia y Evolución como dimensiones; no mostrar porcentaje total sin calibración. | P1 | Propuesta | Prototipo |
+| PROF-02 | El Perfil muestra cobertura de exploración cinematográfica por dimensiones comprensibles (por ejemplo, géneros, décadas, países o idiomas), con denominador explícito y sugerencias optativas. No muestra el estado interno ni el progreso del algoritmo. No sumar las dimensiones en un porcentaje global sin una definición validada. | P1 | Confirmado como objetivo; diseño en exploración | Parcial |
 | PROF-03 | No explorado no significa negativo; más visto no significa favorito. | P0 | Confirmado | Parcial |
 | PROF-04 | La interfaz del Perfil no muestra el nombre, marca, insignias ni explicación del algoritmo. Presenta únicamente datos, tendencias y sugerencias útiles en lenguaje humano. | P0 | Confirmado | Parcial |
 
@@ -257,8 +257,8 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | UI-SEARCH-01 | La barra integrada de Inicio y Descubrir debe ocupar menos ancho, centrarse y conservar los tres controles en una misma superficie. La referencia provisional de implementación es 88% de ancho, con máximo 360 dp. | P0 | Propuesta | Parcial |
 | UI-ICON-01 | Píldoras y superficies redondeadas deben mostrar interacción pulsada/foco con la misma forma; no debe aparecer un contorno rectangular al mantener pulsado. El foco de teclado debe seguir siendo visible. | P0 | Confirmado | Parcial |
 | UI-VIS-01 | Iconos, paleta, geometría, espaciado y estados deben seguir un sistema visual común documentado; no se asignan colores ni estilos distintos de forma arbitraria por pantalla. | P0 | Confirmado | Parcial |
-| CAL-UX-01 | Rediseñar Calendario para separar visual y funcionalmente Visionados, Estrenos y Planes y permitir vistas Mes y Agenda. No mostrar acontecimientos ficticios. | P1 | Confirmado como necesidad; solución propuesta | No iniciado |
-| PROF-UX-01 | Rediseñar Perfil para mostrar recorrido, actividad, tendencias, exploración y logros reales; ocultar el algoritmo y evitar métricas ficticias o porcentajes sin denominador válido. | P1 | Confirmado como necesidad; solución propuesta | Parcial |
+| CAL-UX-01 | Rediseñar Calendario para separar visual y funcionalmente Visionados, Estrenos y Planes y permitir vistas Mes y Agenda. No mostrar acontecimientos ficticios. | P1 | Confirmado como necesidad; solución propuesta | Parcial |
+| PROF-UX-01 | Rediseñar Perfil para mostrar recorrido, actividad, tendencias, cobertura de exploración y logros reales; ocultar el algoritmo y evitar métricas ficticias o porcentajes sin denominador válido. | P1 | Confirmado como necesidad; solución propuesta | Parcial |
 
 ## 8. Reglas de integridad de datos
 
@@ -399,7 +399,7 @@ Prioridad funcional inmediata: persistencia local para Biblioteca, WatchEvent, R
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 7 dic 2026 | Primera consolidación: visión, alcance, requisitos, certeza, aceptación y ciclo móvil GitHub. |
-| 0.2 | 8 dic 2026 | Feedback del primer APK: algoritmo invisible, carátulas limpias, reparto superpuesto, barra compacta, interacción por forma y rediseño de Calendario/Perfil. |
+| 0.2 | 7 dic 2026 | Feedback del primer APK: algoritmo invisible, carátulas limpias, reparto superpuesto, barra compacta, interacción por forma y rediseño de Calendario/Perfil. |
 
 ## 17. Referencias de investigación y fundamentos
 
