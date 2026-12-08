@@ -1,12 +1,12 @@
 # Prisma
 
-Prisma es una aplicación personal de descubrimiento y gestión audiovisual para películas y series. Su motor de personalización, **Espectro**, aprende de forma progresiva los gustos de la persona usuaria y busca recomendar contenido, ordenar descubrimientos y predecir su posible calificación.
+Prisma es una aplicación personal de descubrimiento y gestión audiovisual para películas y series. Su personalización aprende progresivamente de la actividad normal, recomienda contenido y ayuda a explorar el universo cinematográfico propio. El nombre interno del algoritmo es **Espectro**; no aparece en la interfaz de Prisma.
 
 ## Estado del proyecto
 
-**Fase:** prototipo Android 0.1.0 compilable; evolución hacia la primera versión útil con persistencia y TMDB.  
-**PRD central:** [documento de requisitos](https://github.com/ElFast-dev/Prisma/blob/main/docs/PRD.md). Debe consultarse antes de cada cambio.  
-**Desarrollo y entrega:** GitHub + GitHub Actions; APK descargable y probada desde un teléfono Android, sin exigir PC al propietario.  
+**Fase:** prototipo Android 0.1.0 compilable; evolución hacia una primera versión útil con persistencia y TMDB.  
+**PRD central:** [docs/PRD.md](docs/PRD.md). Todo cambio debe consultarlo antes de empezar.  
+**Desarrollo y entrega:** GitHub + GitHub Actions; APK para descargar y probar desde un teléfono Android, sin exigir PC al propietario.  
 **Repositorio:** público; no debe contener datos personales ni secretos.
 
 ## Principios
@@ -20,10 +20,13 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 
 ## Documentación
 
-- [PRD — documento central del producto](https://github.com/ElFast-dev/Prisma/blob/main/docs/PRD.md)
-- [Registro de descubrimiento](https://github.com/ElFast-dev/Prisma/blob/main/docs/PRODUCT_DISCOVERY_REGISTER.md)
-- [Desarrollo y pruebas desde el teléfono](https://github.com/ElFast-dev/Prisma/blob/main/docs/GITHUB_MOBILE_WORKFLOW.md)
-- [Visión y requisitos del producto](docs/PRODUCT_BRIEF.md)
+- [PRD — documento central del producto](docs/PRD.md)
+- [Registro de descubrimiento: claro, por explorar y por decidir](docs/PRODUCT_DISCOVERY_REGISTER.md)
+- [Flujo de desarrollo, APK y pruebas desde el teléfono](docs/GITHUB_MOBILE_WORKFLOW.md)
+- [Sistema visual: paleta, iconografía e interacciones](docs/VISUAL_DESIGN_SYSTEM.md)
+- [Rediseño de Calendario y Perfil](docs/CALENDAR_PROFILE_REDESIGN.md)
+- [Registro de feedback de pruebas UX](docs/UX_FEEDBACK_LOG.md)
+- [Visión y antecedentes del producto](docs/PRODUCT_BRIEF.md)
 - [Propuesta de arquitectura inicial](docs/ARCHITECTURE_PROPOSAL.md)
 - [Contexto maestro del proyecto](docs/PROJECT_CONTEXT.md)
 - [Exploración visual y de experiencia](docs/VISUAL_EXPLORATION.md)
@@ -39,6 +42,7 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - [Estándar de maquetas visuales renderizadas](docs/VISUAL_MOCKUP_STANDARD.md)
 - [Planes de visionado de sagas y franquicias](docs/FRANCHISE_WATCH_PLANS.md)
 - [Proceso profesional de GitHub Releases](docs/RELEASE_PROCESS.md)
+- [Prototipo Android v0.1.0 y estado de compilación](https://github.com/ElFast-dev/Prisma/blob/feature/android-prototype-v0.1/docs/ANDROID_PROTOTYPE_V0.1.md)
 - [Changelog](CHANGELOG.md)
 
 ## Plataforma y tecnologías confirmadas
@@ -50,7 +54,7 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - **Persistencia local:** Room sobre SQLite.
 - **Preferencias:** DataStore.
 - **Integración audiovisual:** TMDB.
-- **Entregas:** GitHub Actions genera APKs debug para evaluación; GitHub Releases se reserva para versiones firmadas y aprobadas.
+- **Entregas:** GitHub Actions genera APKs debug para evaluación; GitHub Releases queda reservado a versiones firmadas y aprobadas.
 - **Modelo de uso:** exclusivamente personal y no comercial; no se desarrollará como producto para comercialización ni como servicio multiusuario.
 
 La interfaz se diseñará exclusivamente para teléfonos Android, contemplando distintos tamaños de móvil, orientación y espacio real de ventana. No se desarrollarán layouts destinados a tablets.
