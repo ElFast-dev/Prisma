@@ -112,6 +112,7 @@ fun PrismaApp() {
     var restoreSearchOnReturn by remember { mutableStateOf(false) }
     val mediaBackStack = remember { mutableStateListOf<String>() }
     val collectionParentMediaIds = remember { mutableStateListOf<String>() }
+    val collectionNames = remember { mutableStateListOf<String>() }
     var personToShow by remember { mutableStateOf<PersonCredit?>(null) }
     var creditsCategory by remember { mutableStateOf<String?>(null) }
     var collectionName by remember { mutableStateOf<String?>(null) }
@@ -334,6 +335,8 @@ fun PrismaApp() {
                 selectedMediaId = if (collectionParentMediaIds.isNotEmpty()) {
                     collectionParentMediaIds.removeAt(collectionParentMediaIds.lastIndex)
                 } else null
+                if (collectionNames.isNotEmpty()) collectionNames.removeAt(collectionNames.lastIndex)
+                collectionName = collectionNames.lastOrNull()
             }
             nestedRoute == "LIST_DETAIL" -> {
                 nestedRoute = "LISTS"
@@ -377,7 +380,9 @@ fun PrismaApp() {
                     }
                 }
                 nestedRoute == "COLLECTION" -> {
-                    saveableStateHolder.SaveableStateProvider(key = "nested-COLLECTION") {
+                    saveableStateHolder.SaveableStateProvider(
+                        key = "nested-COLLECTION-${collectionParentMediaIds.lastOrNull()}-${collectionName}"
+                    ) {
                     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                         ScreenHeader(collectionName ?: "Colección") { goBack() }
                         val collectionItems = catalog.filter { it.collection == collectionName && it.type == MediaType.MOVIE }
@@ -435,6 +440,7 @@ fun PrismaApp() {
                         },
                         onOpenCollection = { name ->
                             collectionName = name
+                            collectionNames.add(name)
                             selectedMediaId?.let(collectionParentMediaIds::add)
                             selectedMediaId = null
                             nestedRoute = "COLLECTION"
