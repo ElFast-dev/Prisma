@@ -38,6 +38,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.ExperimentalComposeApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -58,7 +60,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.BuildConfig
+import dev.elfast.prisma.data.AppPreferences
 import dev.elfast.prisma.data.DemoCatalog
+import dev.elfast.prisma.data.PrismaRepository
+import dev.elfast.prisma.data.UserDataSnapshot
 import dev.elfast.prisma.model.LibraryTab
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.MediaType
@@ -97,15 +102,18 @@ import dev.elfast.prisma.ui.theme.PrismaText
 import dev.elfast.prisma.ui.theme.PrismaSurface
 
 @Composable
-fun PrismaApp() {
+fun PrismaApp(repository: PrismaRepository) {
+    val scope = rememberCoroutineScope()
+    val persistedUserData by repository.userData.collectAsState(initial = UserDataSnapshot())
+    val persistedPreferences by repository.preferences.collectAsState(initial = AppPreferences())
     val saveableStateHolder = rememberSaveableStateHolder()
     var root by remember { mutableStateOf(RootDestination.HOME) }
     // Each destination remembers its own media type.
-    var homeType by remember { mutableStateOf(MediaType.MOVIE) }
-    var discoverType by remember { mutableStateOf(MediaType.MOVIE) }
-    var libraryType by remember { mutableStateOf(MediaType.MOVIE) }
-    var calendarType by remember { mutableStateOf(MediaType.MOVIE) }
-    var profileType by remember { mutableStateOf(MediaType.MOVIE) }
+    val homeType = persistedPreferences.homeMediaType
+    val discoverType = persistedPreferences.discoverMediaType
+    val libraryType = persistedPreferences.libraryMediaType
+    val calendarType = persistedPreferences.calendarMediaType
+    val profileType = persistedPreferences.profileMediaType
 
     var nestedRoute by remember { mutableStateOf<String?>(null) }
     var selectedMediaId by remember { mutableStateOf<String?>(null) }
@@ -122,27 +130,19 @@ fun PrismaApp() {
 
     var searchQuery by remember { mutableStateOf("") }
     var isSearchActive by remember { mutableStateOf(false) }
-    val recentSearches = remember { mutableStateListOf<String>() }
-    var homeGenres by remember { mutableStateOf(emptySet<String>()) }
-    var discoverGenres by remember { mutableStateOf(emptySet<String>()) }
+    val homeGenres = persistedPreferences.homeGenres
+    val discoverGenres = persistedPreferences.discoverGenres
     var showFilters by remember { mutableStateOf(false) }
     var showChrome by remember { mutableStateOf(true) }
     var selectedTab by remember { mutableStateOf(LibraryTab.ALL) }
-    var libraryPresentation by rememberSaveable { mutableStateOf(LibraryPresentation.GRID) }
+    val libraryPresentation = if (persistedPreferences.libraryPresentation == "COMPACT_LIST") LibraryPresentation.COMPACT_LIST else LibraryPresentation.GRID
     var selectedListName by remember { mutableStateOf<String?>(null) }
     var developerModeEnabled by remember { mutableStateOf(false) }
     var demoCatalogLoaded by remember { mutableStateOf(false) }
     var catalogRevision by remember { mutableIntStateOf(0) }
     val developerItemIds = remember { mutableStateListOf<String>() }
 
-    // Normal in-memory state is independent from the temporary debug sandbox.
-    val watchedIds = remember { mutableStateListOf<String>() }
-    val pendingIds = remember { mutableStateListOf<String>() }
-    val watchEventsByMediaId = remember { mutableStateMapOf<String, List<WatchEvent>>() }
-    val ratingById = remember { mutableStateMapOf<String, Int>() }
-    val listNames = remember { mutableStateListOf<String>() }
-    val listItems = remember { mutableStateMapOf<String, MutableList<String>>() }
-
+    // Test data stays in-memory and isolated; normal data comes only from Room.
     val testWatchedIds = remember { mutableStateListOf<String>() }
     val testPendingIds = remember { mutableStateListOf<String>() }
     val testWatchEventsByMediaId = remember { mutableStateMapOf<String, List<WatchEvent>>() }
@@ -154,39 +154,41 @@ fun PrismaApp() {
     // First launch has no catalogue. Fictitious entries live only in the explicit debug sandbox.
     val testCatalog = remember { mutableStateListOf<MediaItem>() }
     val testEnvironmentAvailable = BuildConfig.PRISMA_DEV_TOOLS && developerModeEnabled
-    val catalog: List<MediaItem> = if (testEnvironmentAvailable) testCatalog else emptyList()
-    val activeRecentSearches = if (testEnvironmentAvailable) testRecentSearches else recentSearches
-    val activeWatchedIds = if (testEnvironmentAvailable) testWatchedIds else watchedIds
-    val activePendingIds = if (testEnvironmentAvailable) testPendingIds else pendingIds
-    val activeWatchEventsByMediaId = if (testEnvironmentAvailable) testWatchEventsByMediaId else watchEventsByMediaId
-    val activeRatingById = if (testEnvironmentAvailable) testRatingById else ratingById
-    val activeListNames = if (testEnvironmentAvailable) testListNames else listNames
-    val activeListItems = if (testEnvironmentAvailable) testListItems else listItems
-    val homeCatalog = remember(testEnvironmentAvailable, catalogRevision, homeType, homeGenres) {
-        filterCatalog(catalog, homeType, "", homeGenres)
-    }
-    val discoverCatalog = remember(testEnvironmentAvailable, catalogRevision, discoverType, discoverGenres) {
-        filterCatalog(catalog, discoverType, "", discoverGenres)
-    }
-    val mediaById = remember(testEnvironmentAvailable, catalogRevision) {
-        catalog.associateBy { it.id }
-    }
+    val catalog: List<MediaItem> = if (testEnvironmentAvailable) testCatalog.toList() else persistedUserData.catalog
+    val activeRecentSearches: List<String> = if (testEnvironmentAvailable) testRecentSearches.toList() else persistedUserData.recentSearches
+    val activeWatchedIds: Set<String> = if (testEnvironmentAvailable) testWatchedIds.toSet() else persistedUserData.watchedIds
+    val activePendingIds: Set<String> = if (testEnvironmentAvailable) testPendingIds.toSet() else persistedUserData.pendingIds
+    val activeWatchEventsByMediaId = if (testEnvironmentAvailable) testWatchEventsByMediaId.toMap() else persistedUserData.watchEventsByMediaId
+    val activeRatingById = if (testEnvironmentAvailable) testRatingById.toMap() else persistedUserData.ratingById
+    val activeListNames: List<String> = if (testEnvironmentAvailable) testListNames.toList() else persistedUserData.listNames
+    val activeListItems: Map<String, List<String>> = if (testEnvironmentAvailable) testListItems.mapValues { it.value.toList() } else persistedUserData.listItems
+    val homeCatalog = remember(catalog, homeType, homeGenres) { filterCatalog(catalog, homeType, "", homeGenres) }
+    val discoverCatalog = remember(catalog, discoverType, discoverGenres) { filterCatalog(catalog, discoverType, "", discoverGenres) }
+    val mediaById = remember(catalog) { catalog.associateBy { it.id } }
     val selectedItem = mediaById[selectedMediaId]
-    val selectedRecommendations = remember(selectedMediaId, testEnvironmentAvailable, catalogRevision) {
+    val selectedRecommendations = remember(selectedMediaId, catalog) {
         val current = mediaById[selectedMediaId]
-        current?.recommendationIds
-            ?.mapNotNull { recommendationId -> mediaById[recommendationId] }
-            ?.filter { it.type == current.type }
-            .orEmpty()
+        current?.recommendationIds?.mapNotNull { recommendationId -> mediaById[recommendationId] }
+            ?.filter { it.type == current.type }.orEmpty()
     }
     val isNested = nestedRoute != null || selectedMediaId != null || personToShow != null || creditsCategory != null
 
     fun addRecentSearch(query: String) {
         val clean = query.trim()
         if (clean.isEmpty()) return
-        activeRecentSearches.remove(clean)
-        activeRecentSearches.add(0, clean)
-        while (activeRecentSearches.size > 8) activeRecentSearches.removeAt(activeRecentSearches.lastIndex)
+        if (testEnvironmentAvailable) {
+            testRecentSearches.remove(clean)
+            testRecentSearches.add(0, clean)
+            while (testRecentSearches.size > 8) testRecentSearches.removeAt(testRecentSearches.lastIndex)
+        } else scope.launch { repository.addRecentSearch(clean) }
+    }
+    fun removeRecentSearch(query: String) {
+        if (testEnvironmentAvailable) testRecentSearches.remove(query)
+        else scope.launch { repository.removeRecentSearch(query) }
+    }
+    fun clearRecentSearches() {
+        if (testEnvironmentAvailable) testRecentSearches.clear()
+        else scope.launch { repository.clearRecentSearches() }
     }
 
     fun addTestMedia(title: String, type: MediaType) {
@@ -413,39 +415,57 @@ fun PrismaApp() {
                         rating = activeRatingById[selectedItem.id],
                         onBack = { goBack() },
                         onAddWatched = { date ->
-                            val events = activeWatchEventsByMediaId[selectedItem.id].orEmpty()
-                            activeWatchEventsByMediaId[selectedItem.id] = events + WatchEvent(
-                                id = java.util.UUID.randomUUID().toString(),
-                                watchedOn = date
-                            )
-                            if (selectedItem.id !in activeWatchedIds) activeWatchedIds.add(selectedItem.id)
-                            activePendingIds.remove(selectedItem.id)
+                            val event = WatchEvent(java.util.UUID.randomUUID().toString(), date)
+                            if (testEnvironmentAvailable) {
+                                testWatchEventsByMediaId[selectedItem.id] =
+                                    testWatchEventsByMediaId[selectedItem.id].orEmpty() + event
+                                if (selectedItem.id !in testWatchedIds) testWatchedIds.add(selectedItem.id)
+                                testPendingIds.remove(selectedItem.id)
+                            } else scope.launch { repository.addWatchEvent(selectedItem, event) }
                         },
                         onDeleteWatchEvent = { eventId ->
-                            val remaining = activeWatchEventsByMediaId[selectedItem.id].orEmpty().filterNot { it.id == eventId }
-                            if (remaining.isEmpty()) {
-                                activeWatchEventsByMediaId.remove(selectedItem.id)
-                                activeWatchedIds.remove(selectedItem.id)
-                            } else {
-                                activeWatchEventsByMediaId[selectedItem.id] = remaining
-                            }
+                            if (testEnvironmentAvailable) {
+                                val remaining = testWatchEventsByMediaId[selectedItem.id].orEmpty().filterNot { it.id == eventId }
+                                if (remaining.isEmpty()) {
+                                    testWatchEventsByMediaId.remove(selectedItem.id)
+                                    testWatchedIds.remove(selectedItem.id)
+                                } else testWatchEventsByMediaId[selectedItem.id] = remaining
+                            } else scope.launch { repository.deleteWatchEvent(selectedItem.id, eventId) }
                         },
                         onRateWatchEvent = { eventId, score ->
-                            activeWatchEventsByMediaId[selectedItem.id] = activeWatchEventsByMediaId[selectedItem.id].orEmpty().map { event ->
-                                if (event.id == eventId) event.copy(ratingScore = score) else event
-                            }
+                            if (testEnvironmentAvailable) {
+                                testWatchEventsByMediaId[selectedItem.id] =
+                                    testWatchEventsByMediaId[selectedItem.id].orEmpty().map { event ->
+                                        if (event.id == eventId) event.copy(ratingScore = score) else event
+                                    }
+                            } else scope.launch { repository.setWatchEventRating(selectedItem.id, eventId, score) }
                         },
                         onTogglePending = {
-                            if (selectedItem.id in activePendingIds) activePendingIds.remove(selectedItem.id)
-                            else if (activeWatchEventsByMediaId[selectedItem.id].orEmpty().isEmpty()) activePendingIds.add(selectedItem.id)
+                            if (testEnvironmentAvailable) {
+                                if (selectedItem.id in testPendingIds) testPendingIds.remove(selectedItem.id)
+                                else if (testWatchEventsByMediaId[selectedItem.id].orEmpty().isEmpty()) testPendingIds.add(selectedItem.id)
+                            } else {
+                                if (selectedItem.id in activePendingIds) scope.launch { repository.removePendingEntry(selectedItem.id) }
+                                else if (activeWatchEventsByMediaId[selectedItem.id].orEmpty().isEmpty()) {
+                                    scope.launch { repository.addPendingEntry(selectedItem) }
+                                }
+                            }
                         },
-                        onSaveRating = { activeRatingById[selectedItem.id] = it },
-                        onClearRating = { activeRatingById.remove(selectedItem.id) },
+                        onSaveRating = { score ->
+                            if (testEnvironmentAvailable) testRatingById[selectedItem.id] = score
+                            else scope.launch { repository.setMediaRating(selectedItem, score) }
+                        },
+                        onClearRating = {
+                            if (testEnvironmentAvailable) testRatingById.remove(selectedItem.id)
+                            else scope.launch { repository.clearMediaRating(selectedItem.id) }
+                        },
                         onAddToList = { name ->
-                            // Adding a title to a list never creates or edits a viewing.
-                            val current = activeListItems[name] ?: mutableListOf()
-                            if (selectedItem.id !in current) current.add(selectedItem.id)
-                            activeListItems[name] = current
+                            // List membership never changes viewing or rating data.
+                            if (testEnvironmentAvailable) {
+                                val current = testListItems[name] ?: mutableListOf()
+                                if (selectedItem.id !in current) current.add(selectedItem.id)
+                                testListItems[name] = current
+                            } else scope.launch { repository.addToList(selectedItem, name) }
                         },
                         onOpenCollection = { name ->
                             collectionName = name
@@ -506,12 +526,12 @@ fun PrismaApp() {
                                     if (isSearchActive) {
                                         SearchContent(
                                             items = catalog,
-                                            catalogRevision = catalogRevision,
+                                            catalogRevision = catalogRevision + catalog.hashCode(),
                                             query = searchQuery,
                                             recentSearches = activeRecentSearches.toList(),
                                             onRecentSearchClick = { searchQuery = it; addRecentSearch(it) },
-                                            onRemoveRecentSearch = { activeRecentSearches.remove(it) },
-                                            onClearRecentSearches = { activeRecentSearches.clear() },
+                                            onRemoveRecentSearch = { removeRecentSearch(it) }
+                                            onClearRecentSearches = { clearRecentSearches() }
                                             onResultClick = { item -> addRecentSearch(searchQuery); openMedia(item) }
                                         )
                                     } else if (destination == RootDestination.HOME) {
@@ -557,7 +577,7 @@ fun PrismaApp() {
                                 watchedIds = activeWatchedIds.toSet(),
                                 pendingIds = activePendingIds.toSet(),
                                 presentation = libraryPresentation,
-                                onPresentationChange = { libraryPresentation = it },
+                                onPresentationChange = { presentation -> scope.launch { repository.setLibraryPresentation(presentation.name) } }
                                 onOpen = { openMedia(it) }
                             )
                         }
@@ -581,8 +601,10 @@ fun PrismaApp() {
                                             normalizeListName(it) == normalizedName
                                         }
                                     ) {
-                                        activeListNames.add(cleanName)
-                                        activeListItems[cleanName] = mutableListOf()
+                                        if (testEnvironmentAvailable) {
+                                            testListNames.add(cleanName)
+                                            testListItems[cleanName] = mutableListOf()
+                                        } else scope.launch { repository.createList(cleanName) }
                                     }
                                 }
                             )
@@ -672,7 +694,7 @@ fun PrismaApp() {
                         slideOutVertically(animationSpec = tween(PrismaMotion.ControlMillis)) { it / 3 }
                     ) {
                         Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
-                            ContentTypePill(libraryType, onSelect = { libraryType = it })
+                            ContentTypePill(libraryType, onSelect = { type -> scope.launch { repository.setLibraryMediaType(type) } })
                         }
                     }
                 }
@@ -686,7 +708,7 @@ fun PrismaApp() {
                         slideOutVertically(animationSpec = tween(PrismaMotion.ControlMillis)) { it / 3 }
                     ) {
                         Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
-                            ContentTypePill(calendarType, onSelect = { calendarType = it })
+                            ContentTypePill(calendarType, onSelect = { type -> scope.launch { repository.setCalendarMediaType(type) } })
                         }
                     }
                 }
@@ -700,7 +722,7 @@ fun PrismaApp() {
                         slideOutVertically(animationSpec = tween(PrismaMotion.ControlMillis)) { it / 3 }
                     ) {
                         Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
-                            ContentTypePill(profileType, onSelect = { profileType = it })
+                            ContentTypePill(profileType, onSelect = { type -> scope.launch { repository.setProfileMediaType(type) } })
                         }
                     }
                 }
@@ -715,13 +737,8 @@ fun PrismaApp() {
                     appliedGenres = filterGenres,
                     onDismiss = { showFilters = false },
                     onApply = { type, genres ->
-                        if (root == RootDestination.HOME) {
-                            homeType = type
-                            homeGenres = genres
-                        } else {
-                            discoverType = type
-                            discoverGenres = genres
-                        }
+                        if (root == RootDestination.HOME) scope.launch { repository.setHomeFilter(type, genres) }
+                        else scope.launch { repository.setDiscoverFilter(type, genres) }
                         showFilters = false
                     }
                 )
