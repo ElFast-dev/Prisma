@@ -54,6 +54,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -123,7 +124,7 @@ fun DetailScreen(
     var showListPicker by remember { mutableStateOf(false) }
     var showClassify by remember { mutableStateOf(false) }
     var showActionInfo by remember { mutableStateOf<String?>(null) }
-    var synopsisExpanded by remember { mutableStateOf(false) }
+    var synopsisExpanded by rememberSaveable(item.id) { mutableStateOf(false) }
     var editingWatchEventId by remember(item.id) { mutableStateOf<String?>(null) }
     var eventToDelete by remember(item.id) { mutableStateOf<String?>(null) }
     var selectedRating by remember(item.id) { mutableIntStateOf(rating ?: 0) }
