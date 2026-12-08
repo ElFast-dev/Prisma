@@ -152,7 +152,7 @@ Cuando se actualice un requisito, actualizar primero el PRD y revisar las especi
 
 - Rama de trabajo: `feature/android-prototype-v0.1`; no integrar en `main` sin petición explícita.
 - Último build debug estable de la rama Android: GitHub Actions #63, commit `4532ae71ac5b857a63dbbcba132a0bcf5546a6e1`; pruebas unitarias, lint, ensamblado y subida correctos. Los cambios del PR #1 siguen en revisión y no se consideran parte del APK estable hasta integrarse.
-- Build candidata del PR #1: GitHub Actions #71, commit `b2e2cdf02e5c2b36b8ebb35882fe6d598b534ace`; pruebas unitarias, lint, ensamblado y subida correctos. Artefacto `Prisma-android-debug` ID `16197137886` ([descarga](https://github.com/ElFast-dev/Prisma/actions/runs/48124282891/artifacts/16197137886)). Sigue siendo candidata de revisión, no una build integrada ni un Release.
+- Build candidata actual del PR #1: GitHub Actions #72, commit `f9ac1f143f6ea5aaf3b99744b13ec700f7733656`; pruebas unitarias, lint, ensamblado y subida correctos. Artefacto `Prisma-android-debug` ID `16195939489` ([descarga](https://github.com/ElFast-dev/Prisma/actions/runs/48126804088/artifacts/16195939489)). Incluye los cambios del PR y la actualización del changelog. Sigue siendo candidata de revisión, no una build integrada ni un Release.
 - El entorno de pruebas aparece solo en compilaciones debug y requiere activación expresa. Release fija `PRISMA_DEV_TOOLS=false`.
 - La instalación empieza con un catálogo vacío. Las muestras se cargan manualmente dentro del entorno de pruebas.
 - La información ficticia usa conjuntos independientes de catálogo, búsquedas, Vistas, Pendientes, WatchEvents, clasificaciones y listas.
