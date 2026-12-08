@@ -23,6 +23,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BookmarkAdd
 import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.ChevronLeft
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Tv
@@ -31,6 +33,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -220,14 +223,25 @@ fun TypeSelector(
 @Composable
 fun CalendarScreen(
     activeType: MediaType,
-    onTypeChange: (MediaType) -> Unit,
-    onCreatePlan: () -> Unit
+    onTypeChange: (MediaType) -> Unit
 ) {
-    var month by remember { mutableStateOf(YearMonth.now()) }
     val today = LocalDate.now()
+    var month by remember { mutableStateOf(YearMonth.from(today)) }
+    var selectedDate by remember { mutableStateOf(today) }
+    var showAgenda by remember { mutableStateOf(false) }
+
     val firstDayOffset = month.atDay(1).dayOfWeek.value - 1
     val days = month.lengthOfMonth()
-    val eventDays = setOf(4, 12, 19, 26)
+    val cellCount = ((firstDayOffset + days + 6) / 7) * 7
+    val dayNumbers = (0 until cellCount).map { index ->
+        val day = index - firstDayOffset + 1
+        if (day in 1..days) day else null
+    }
+    val monthLabel = month.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale("es", "PA")))
+        .replaceFirstChar { it.uppercase() }
+    val selectedLabel = selectedDate.format(
+        DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", Locale("es", "PA"))
+    ).replaceFirstChar { it.uppercase() }
 
     Column(
         modifier = Modifier
@@ -235,102 +249,146 @@ fun CalendarScreen(
             .padding(horizontal = 16.dp)
     ) {
         TypeSelector(activeType, onTypeChange)
+
         Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = 9.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 10.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                month.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale("es", "PA")))
-                    .replaceFirstChar { it.uppercase() },
-                color = PrismaText,
-                style = MaterialTheme.typography.titleLarge
-            )
-            Row {
-                Text("‹", color = PrismaText, fontSize = 27.sp, modifier = Modifier.clickable { month = month.minusMonths(1) }.padding(horizontal = 12.dp))
-                Text("›", color = PrismaText, fontSize = 27.sp, modifier = Modifier.clickable { month = month.plusMonths(1) }.padding(horizontal = 12.dp))
-            }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            listOf("L", "M", "X", "J", "V", "S", "D").forEach {
-                Text(it, color = PrismaMuted, fontSize = 12.sp, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
-            }
-        }
-        Spacer(Modifier.height(9.dp))
-        val cellCount = ((firstDayOffset + days + 6) / 7) * 7
-        val dayNumbers = (0 until cellCount).map { index ->
-            val day = index - firstDayOffset + 1
-            if (day in 1..days) day else null
-        }
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(7),
-            modifier = Modifier.height(270.dp),
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp)
-        ) {
-            items(dayNumbers.size) { index ->
-                val day = dayNumbers[index]
-                Box(
-                    modifier = Modifier
-                        .aspectRatio(0.9f)
-                        .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(
-                            when {
-                                day == today.dayOfMonth && month == YearMonth.from(today) -> PrismaBlue
-                                day != null && day in eventDays -> PrismaSurfaceVariant
-                                else -> Color.Transparent
-                            }
-                        ),
-                    contentAlignment = Alignment.Center
+            Text(monthLabel, color = PrismaText, style = MaterialTheme.typography.titleLarge)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(
+                    onClick = {
+                        month = YearMonth.from(today)
+                        selectedDate = today
+                    }
                 ) {
-                    if (day != null) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("Hoy", color = PrismaBlueBright)
+                }
+                IconButton(
+                    onClick = {
+                        month = month.minusMonths(1)
+                        if (YearMonth.from(selectedDate) != month) selectedDate = month.atDay(1)
+                    },
+                    modifier = Modifier.size(48.dp)
+                ) {
+                    Icon(Icons.Filled.ChevronLeft, contentDescription = "Mes anterior", tint = PrismaText)
+                }
+                IconButton(
+                    onClick = {
+                        month = month.plusMonths(1)
+                        if (YearMonth.from(selectedDate) != month) selectedDate = month.atDay(1)
+                    },
+                    modifier = Modifier.size(48.dp)
+                ) {
+                    Icon(Icons.Filled.ChevronRight, contentDescription = "Mes siguiente", tint = PrismaText)
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            FilterChip(
+                selected = !showAgenda,
+                onClick = { showAgenda = false },
+                label = { Text("Mes") }
+            )
+            FilterChip(
+                selected = showAgenda,
+                onClick = { showAgenda = true },
+                label = { Text("Agenda") }
+            )
+        }
+
+        if (showAgenda) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(top = 28.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(9.dp)
+            ) {
+                Icon(
+                    Icons.Filled.CalendarMonth,
+                    contentDescription = null,
+                    tint = PrismaBlueBright,
+                    modifier = Modifier.size(36.dp)
+                )
+                Text("Todavía no hay acontecimientos", color = PrismaText, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Los visionados que registres, los estrenos de tus películas pendientes y tus planes aparecerán aquí.",
+                    color = PrismaMuted,
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center
+                )
+            }
+        } else {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                listOf("L", "M", "X", "J", "V", "S", "D").forEach { weekday ->
+                    Text(
+                        weekday,
+                        color = PrismaMuted,
+                        fontSize = 12.sp,
+                        modifier = Modifier.weight(1f),
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(7),
+                modifier = Modifier.height(270.dp),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalArrangement = Arrangement.spacedBy(7.dp)
+            ) {
+                items(dayNumbers.size) { index ->
+                    val day = dayNumbers[index]
+                    if (day == null) {
+                        Spacer(Modifier.fillMaxWidth().aspectRatio(1f))
+                    } else {
+                        val date = month.atDay(day)
+                        val selected = date == selectedDate
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(1f)
+                                .clip(androidx.compose.foundation.shape.CircleShape)
+                                .background(if (selected) PrismaBlue else Color.Transparent)
+                                .clickable { selectedDate = date },
+                            contentAlignment = Alignment.Center
+                        ) {
                             Text(
                                 day.toString(),
-                                color = if (day == today.dayOfMonth && month == YearMonth.from(today)) Color.White else PrismaText,
+                                color = if (selected) Color.White else PrismaText,
                                 fontSize = 12.sp
                             )
-                            if (day in eventDays) {
-                                Box(Modifier.size(4.dp).background(PrismaBlueBright, androidx.compose.foundation.shape.CircleShape))
-                            }
                         }
                     }
                 }
             }
-        }
-        SectionTitle("Próximos acontecimientos")
-        EventRow("Hoy", "Visionado registrado", "Historial")
-        EventRow("12", "Estreno en calendario", "Pendientes")
-        EventRow("19", "Plan de saga", "Rápidos y Furiosos")
-        Button(
-            onClick = onCreatePlan,
-            modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue),
-            shape = RoundedCornerShape(13.dp)
-        ) {
-            Text("Crear plan de visionado", color = Color.White)
-        }
-    }
-}
-
-@Composable
-private fun EventRow(
-    day: String,
-    title: String,
-    description: String
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Surface(color = PrismaSurfaceVariant, shape = RoundedCornerShape(10.dp)) {
-            Text(day, color = PrismaBlueBright, fontWeight = FontWeight.Bold, modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp))
-        }
-        Column(Modifier.padding(start = 11.dp)) {
-            Text(title, color = PrismaText, fontSize = 13.sp)
-            Text(description, color = PrismaMuted, fontSize = 11.sp)
+            SectionTitle("Acontecimientos")
+            Text(
+                selectedLabel,
+                color = PrismaText,
+                fontWeight = FontWeight.Medium,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
+            )
+            Surface(
+                color = PrismaSurface,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+            ) {
+                Text(
+                    "No hay acontecimientos registrados para esta fecha.",
+                    color = PrismaMuted,
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
         }
     }
 }
@@ -417,66 +475,65 @@ fun ProfileScreen(
             TypeSelector(activeType, onTypeChange)
         }
         item {
-            Surface(
-                color = PrismaSurface,
-                shape = RoundedCornerShape(18.dp),
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-            ) {
-                Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text("Tu perfil cinematográfico", color = PrismaText, style = MaterialTheme.typography.titleLarge)
-                    Text("Perfil en desarrollo", color = PrismaBlueBright, fontSize = 12.sp)
-                    Text(
-                        "Aquí encontrarás una visión de tu recorrido audiovisual, basada en lo que realmente has registrado.",
-                        color = PrismaMuted,
-                        fontSize = 13.sp
-                    )
-                    KnowledgeRow("Amplitud", "Géneros y estilos explorados")
-                    KnowledgeRow("Profundidad", "Valoraciones y visionados")
-                    KnowledgeRow("Consistencia", "Patrones que se repiten")
-                    KnowledgeRow("Evolución", "Intereses a lo largo del tiempo")
-                }
-            }
-        }
-        item {
-            SectionTitle("Tu actividad")
+            SectionTitle("Tu recorrido")
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                MetricCard("Vistas", watchedCount.toString(), Modifier.weight(1f))
+                MetricCard("Títulos vistos", watchedCount.toString(), Modifier.weight(1f))
                 MetricCard("Pendientes", pendingCount.toString(), Modifier.weight(1f))
             }
         }
         item {
+            SectionTitle("Tus tendencias")
+            Surface(
+                color = PrismaSurface,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    "Cuando haya suficientes visionados y clasificaciones, aquí aparecerán patrones reales de tus gustos.",
+                    color = PrismaMuted,
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+        }
+        item {
+            SectionTitle("Explorar otros caminos")
+            Surface(
+                color = PrismaSurface,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    "Las áreas que todavía no has explorado podrán descubrirse aquí, sin tratar la falta de datos como algo negativo.",
+                    color = PrismaMuted,
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+        }
+        item {
             SectionTitle("Tus logros")
-            Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                AchievementCard("Primera película", Modifier.weight(1f))
-                AchievementCard("100 películas", Modifier.weight(1f))
-                AchievementCard("Constancia", Modifier.weight(1f))
+            Surface(
+                color = PrismaSurface,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    "Aquí aparecerán los logros que hayas conseguido realmente.",
+                    color = PrismaMuted,
+                    fontSize = 13.sp,
+                    modifier = Modifier.padding(16.dp)
+                )
             }
         }
         item {
             Text(
-                "Datos de demostración. Esta versión todavía no conserva tu actividad al cerrar la app.",
+                "Datos de demostración: la actividad de esta versión todavía no se conserva al cerrar la aplicación.",
                 color = PrismaMuted,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(top = 14.dp)
             )
         }
-    }
-}
-
-@Composable
-private fun KnowledgeRow(
-    title: String,
-    detail: String
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column(Modifier.weight(1f)) {
-            Text(title, color = PrismaText, fontWeight = FontWeight.Medium, fontSize = 13.sp)
-            Text(detail, color = PrismaMuted, fontSize = 11.sp)
-        }
-        Text("En desarrollo", color = PrismaBlueBright, fontSize = 11.sp)
     }
 }
 
@@ -490,19 +547,6 @@ private fun MetricCard(
         Column(Modifier.padding(14.dp)) {
             Text(value, color = PrismaText, fontSize = 24.sp, fontWeight = FontWeight.Bold)
             Text(title, color = PrismaMuted, fontSize = 12.sp)
-        }
-    }
-}
-
-@Composable
-private fun AchievementCard(
-    title: String,
-    modifier: Modifier = Modifier
-) {
-    Surface(color = PrismaSurface, shape = RoundedCornerShape(14.dp), modifier = modifier) {
-        Column(Modifier.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("✦", color = PrismaGold, fontSize = 26.sp)
-            Text(title, color = PrismaText, fontSize = 10.sp, textAlign = TextAlign.Center)
         }
     }
 }
