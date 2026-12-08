@@ -8,8 +8,10 @@
 ## Estado de implementación
 
 - El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
-- La compilación de GitHub Actions `47682463369` terminó con éxito: `testDebugUnitTest`, `lintDebug` y `assembleDebug`.
-- El artefacto `prisma-debug-v0.1` contiene `app-debug.apk`; es una compilación de depuración para evaluación, no un GitHub Release.
+- La ejecución de GitHub Actions #27 (`47957886236`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
+- El artefacto actual `Prisma-android-debug` (ID `16122390874`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el 8 de marzo de 2027.
+- SHA-256 del ZIP: `7f1804e2015d76d8881136f2956b8d2a7321eb38c949cfb92cf846b6f1246d8c`.
+- [Descargar artefacto desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47957886236/artifacts/16122390874). Es un APK debug de evaluación, no un GitHub Release estable.
 - El prototipo utiliza catálogo y datos de demostración, mantiene cambios solo en memoria y todavía no integra TMDB/Room/Espectro real.
 - El siguiente feedback de producto corresponde al propietario tras descargar e instalar el APK desde su teléfono. El procedimiento está en `GITHUB_MOBILE_WORKFLOW.md`.
 - GitHub es el único entorno de desarrollo y entrega; no se requiere PC ni compilación local.
