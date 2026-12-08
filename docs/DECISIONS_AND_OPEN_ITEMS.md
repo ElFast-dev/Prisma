@@ -1,7 +1,8 @@
 # Prisma — registro de decisiones y asuntos pendientes
 
-**Última revisión:** 6 de diciembre de 2026.  
+**Última revisión:** 7 de diciembre de 2026.  
 **Propósito:** distinguir lo confirmado de las propuestas y de los asuntos que requieren aprobación.  
+**Documento central:** `PRD.md`; este registro mantiene el detalle operativo de decisiones y asuntos pendientes.  
 **Regla:** documentar una propuesta no la convierte en decisión aprobada.
 
 ## Estado de implementación
@@ -10,7 +11,8 @@
 - La compilación de GitHub Actions `47682463369` terminó con éxito: `testDebugUnitTest`, `lintDebug` y `assembleDebug`.
 - El artefacto `prisma-debug-v0.1` contiene `app-debug.apk`; es una compilación de depuración para evaluación, no un GitHub Release.
 - El prototipo utiliza catálogo y datos de demostración, mantiene cambios solo en memoria y todavía no integra TMDB/Room/Espectro real.
-- La validación en un teléfono físico corresponde ahora al propietario; todavía no se ha realizado.
+- El siguiente feedback de producto corresponde al propietario tras descargar e instalar el APK desde su teléfono. El procedimiento está en `GITHUB_MOBILE_WORKFLOW.md`.
+- GitHub es el único entorno de desarrollo y entrega; no se requiere PC ni compilación local.
 
 ## 1. Estados
 
@@ -108,12 +110,12 @@
 
 ## 5. Pendiente técnico — resoluble durante desarrollo
 
-- Fijar versiones exactas de AGP, Kotlin, Compose BOM y bibliotecas cuando exista el proyecto Android.
+- Revisar versiones exactas de AGP, Kotlin, Compose BOM y bibliotecas durante la evolución del proyecto Android.
 - Diseñar tema Material 3 personalizado, tokens tipográficos, contraste, estados y animaciones.
 - Validar tamaños mínimos de póster y columnas en teléfonos reales.
 - Definir caché de imágenes, límites y política de refresco.
 - Preparar pruebas de repositorios, transacciones, migraciones Room y navegación.
-- Configurar CI cuando exista el proyecto Android compilable.
+- Ampliar CI conforme aparezcan nuevas capas y pruebas; la compilación debug, unit tests y lint ya funcionan en la rama Android.
 - Implementar cifrado de la clave TMDB con Android Keystore; no guardar secretos en Git ni logs.
 
 ## 6. Aprobaciones obligatorias antes de acciones sensibles
@@ -136,6 +138,9 @@
 
 ## 8. Documentos fuente
 
+- `PRD.md` — documento central de requisitos y aceptación.
+- `PRODUCT_DISCOVERY_REGISTER.md` — clasificación de aspectos claros, exploraciones y decisiones futuras.
+- `GITHUB_MOBILE_WORKFLOW.md` — desarrollo y entrega mediante GitHub desde el teléfono.
 - \`PROJECT_CONTEXT.md\` — contexto maestro.
 - \`PRODUCT_BRIEF.md\` — propósito y alcance.
 - \`VISUAL_EXPLORATION.md\` — dirección visual, navegación y conceptos.
