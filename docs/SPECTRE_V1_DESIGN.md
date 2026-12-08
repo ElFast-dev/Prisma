@@ -137,11 +137,11 @@ Para cada atributo (por ejemplo, género o década), calcular:
 - evidencia reciente y de largo plazo;
 - incertidumbre por muestra pequeña.
 
-Los ratings deben tener el mayor peso como medida de satisfacción. Los visionados informan exposición y posible afinidad, pero no sustituyen una nota. Pendientes y aperturas se mantienen como señales de interés, no como ratings positivos.
+Las clasificaciones son las señales directas de satisfacción, pero mantienen su contexto: MediaRating expresa una valoración global del título; WatchEvent.ratingScore expresa la valoración de un visionado concreto. El segundo no se copia al primero ni se promedian a ciegas. Los visionados informan exposición, las repeticiones indican revisita, y Pendientes/aperturas siguen siendo señales de interés, no ratings positivos. Un WatchEvent sin rating no es una nota cero.
 
 ### 7.2 Evitar conclusiones por muestras pequeñas
 
-No elegir «género favorito» por el conteo bruto de títulos. La regla debe considerar calidad de rating, número de títulos independientes, consistencia y comparación con la media personal.
+No elegir «género favorito» por el conteo bruto de títulos. La regla debe considerar MediaRating, notas por WatchEvent, número de títulos independientes, consistencia y comparación con la media personal, sin contar dos veces una misma clasificación como dos títulos independientes.
 
 Una media de 9 basada en un único título debe mostrarse como observación, no como preferencia estable. Una muestra de muchas películas vistas pero sin ratings puede describir hábitos de consumo, no un gusto probado.
 
