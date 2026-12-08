@@ -187,13 +187,14 @@ Añadir a vistas abre el selector definido:
 - **Cancelar:** cierra el diálogo sin crear/modificar eventos.
 
 Después del primer registro:
-- desaparece la acción Pendientes según la regla funcional actual;
-- el botón cambia a **Añadido a vistas**;
-- aparece debajo la fecha del último visionado.
+- desaparece Pendientes como acción separada mientras exista al menos un WatchEvent;
+- la acción principal cambia a **AGREGAR VISIONADO (N)**, donde N es el número del siguiente registro;
+- debajo del botón, centrada y en tamaño pequeño, aparece la fecha del último visionado;
+- los textos de botones de estado y registro se muestran en mayúsculas.
 
-La repetición debe seguir siendo posible: tocar «Añadido a vistas» puede iniciar un nuevo registro de visionado o abrir el historial con la acción «Registrar otro visionado». La interacción exacta debe probarse con el propietario antes de implementación. Nunca sobrescribir el evento anterior al repetir.
+La acción **EN PENDIENTES** es reversible: al tocarla se quita PendingEntry; si no existe, **PENDIENTES** lo añade. Registrar el primer visionado quita PendingEntry.
 
-La transición automática Pendientes → Vistas y la regla para borrar el último WatchEvent permanecen sujetas a `DECISIONS_AND_OPEN_ITEMS.md`.
+El requisito LIB-04 del PRD confirma la transición automática Pendientes → Vistas al registrar el primer visionado. Solo permanece pendiente la regla para borrar el último WatchEvent (LIB-05), registrada en `DECISIONS_AND_OPEN_ITEMS.md`.
 
 ## 7. Sinopsis y acciones
 
@@ -209,7 +210,7 @@ Debajo aparecen las cuatro acciones:
 - **Tráiler:** abre el vídeo/tráiler disponible, cuando exista.
 - **Visionados:** consulta y permite gestionar el historial de ese título.
 
-Las cuatro acciones permanecen en una sola fila, en este orden: Clasificar, Dónde ver, Tráiler y Visionados. Deben conservar etiquetas visibles y áreas táctiles de al menos 48 dp. Si el ancho no alcanza, usar desplazamiento horizontal de la fila; no cambiarla a dos filas o una cuadrícula.
+Las cuatro acciones permanecen en una sola fila, en este orden: Clasificar, Dónde ver, Tráiler y Visionados. Se centran horizontalmente cuando caben; si el ancho no alcanza, conservan el orden en una fila desplazable, sin pasar a dos filas o cuadrícula. Deben conservar etiquetas visibles y áreas táctiles de al menos 48 dp.
 
 La predicción del modelo interno nunca debe mostrarse como clasificación personal ya asignada. La acción Clasificar guarda la nota global del título (MediaRating), independiente del historial. Cada WatchEvent puede tener además una nota opcional propia; se gestiona en ese registro de Visionados. Una nota global no rellena automáticamente la nota de cada evento, y clasificar un evento no cambia la nota global.
 
@@ -237,12 +238,11 @@ Para una serie, «Día de estreno» necesita una regla distinta de la película:
 ### Estado ya visto
 
 Cuando el título ya tiene al menos un WatchEvent:
-- mostrar **Añadido a vistas**;
-- debajo, la fecha del último visionado;
-- no mostrar Pendientes si ya no tiene ese estado;
-- permitir registrar una repetición sin sobrescribir la fecha/evento previo.
-
-El botón «Añadido a vistas» debe seguir siendo una acción útil. La propuesta es que al tocarlo abra el mismo selector para registrar otro visionado, o una opción explícita «Registrar otro visionado». Elegir entre ambos patrones se hará en el prototipo.
+- mostrar **AGREGAR VISIONADO (N)**, con N como siguiente número de registro;
+- debajo, centrada y en pequeño, la fecha del último visionado;
+- no mostrar Pendientes mientras el título tenga al menos un WatchEvent;
+- al tocar la acción principal se abre el mismo selector de fecha (Ahora, Día de estreno, Seleccionar fecha, Cancelar);
+- cada registro inserta un evento independiente y nunca sobrescribe los anteriores.
 
 ### Clasificar
 
@@ -272,11 +272,13 @@ El botón «Añadido a vistas» debe seguir siendo una acción útil. La propues
 El historial del título muestra cada evento por separado, de más reciente a más antiguo. Cada evento puede recibir una clasificación propia (1–10) o permanecer sin clasificar; no es obligatorio añadirla al registrar el visionado:
 - fecha del visionado;
 - clasificación opcional propia de ese evento, que no cambia la nota global del título;
-- posibilidad de corregir o borrar el evento;
+- si no tiene nota, acción **Añadir clasificación**; si ya tiene, acción **Editar clasificación**;
+- posibilidad de quitar la clasificación sin eliminar el evento;
+- posibilidad de eliminar el evento seleccionado, con confirmación;
 - indicador de repetición cuando corresponda;
 - vínculo a un ViewingPlan si el evento nació de un plan.
 
-Corregir o borrar un evento recalcula estadísticas y señales dependientes. La confirmación para borrar debe explicar que el registro de historial se eliminará, sin sugerir que se borrará el título de TMDB.
+La nota de cada WatchEvent se administra desde ese mismo registro. Eliminar una nota no elimina el evento. Eliminar un evento no cambia las notas o fechas de los demás ni la nota global. La clasificación global también se puede eliminar desde Clasificar. Corregir o borrar un evento recalcula estadísticas y señales dependientes. La confirmación para borrar debe explicar que el registro del historial se eliminará, sin sugerir que se borrará el título del catálogo.
 
 ## 7.2 Coherencia y fallos parciales de datos
 
@@ -434,10 +436,9 @@ Todas las secciones deben poder funcionar aunque TMDB esté temporalmente fuera 
 3. Qué criterio define la recomendación protagonista y cuándo se muestra una predicción numérica.
 4. Política sobre si títulos ya vistos/pedientes pueden aparecer en Inicio y Descubrir.
 5. Ancho mínimo definitivo de póster y separación en Descubrir.
-6. Decidir cómo se registra un visionado adicional desde el estado «Añadido a vistas».
-7. Confirmar cómo se interpreta «Día de estreno» en una serie completa.
-8. Política inicial de proveedores de streaming y región.
-9. Alcance de créditos agregados de series frente a créditos por temporada.
-10. Aprobar las composiciones visuales antes de implementar pantallas.
+6. Confirmar cómo se interpreta «Día de estreno» en una serie completa.
+7. Política inicial de proveedores de streaming y región.
+8. Alcance de créditos agregados de series frente a créditos por temporada.
+9. Aprobar las composiciones visuales antes de implementar pantallas.
 
 Este documento no autoriza a implementar una dirección visual definitiva sin revisión del propietario. Mantiene las decisiones ya confirmadas y concreta lo que debe comprobarse en la maqueta y en las pruebas de uso.

@@ -162,9 +162,9 @@ La biblioteca no es el catálogo completo de TMDB. Un título descubierto no apa
 
 ### 4.4 Transición Pendientes → Vistas
 
-La ficha ya propone que, al registrar un visionado, desaparezca la acción «Pendientes» y se muestre «Añadido a vistas». La propuesta coherente es retirar el estado Pendiente al crear el primer `WatchEvent`, de modo que el título pase a Vistas.
+La ficha establece que, al registrar el primer visionado, desaparezca la acción «Pendientes» y el título pase a Vistas. Esta transición está **confirmada en el requisito LIB-04 del PRD v0.6** y debe implementarse junto con la inserción del primer `WatchEvent`.
 
-**Sigue pendiente de confirmación del propietario antes de implementarlo**, especialmente para el caso de borrar el último evento de visionado. No decidir silenciosamente si debe volver a Pendientes, desaparecer de Biblioteca o requerir una acción explícita.
+La decisión pendiente es el caso de borrar el último evento (LIB-05): no decidir silenciosamente si el título debe volver a Pendientes, desaparecer de Biblioteca o requerir una acción explícita.
 
 ### 4.5 Ordenación y metadatos
 
@@ -326,12 +326,12 @@ Android documenta el patrón Paging + RemoteMediator para cargar desde red hacia
 1. Aprobar que `activeMediaType` sea una preferencia verdaderamente global y persistente también cuando se cambia desde Biblioteca/Perfil, o limitar su alcance a Inicio/Descubrir y mostrar selectores independientes en las áreas personales.
 2. Aprobar el diseño visual final de Filtros (altura, expansión, chips, selector de país/idioma y botones).
 3. Aprobar la ordenación inicial disponible en Descubrir y Biblioteca.
-4. Confirmar la transición Pendientes → Vistas al registrar el primer visionado y qué ocurre si se borra el último evento.
+4. Definir qué ocurre si se borra el último WatchEvent (LIB-05); la transición inicial Pendientes → Vistas ya está confirmada por LIB-04.
 5. Aprobar la representación de Conocimiento de Espectro como cuatro indicadores cualitativos antes de definir un índice agregado.
 6. Decidir si los filtros de proveedor de streaming se incorporarán después, y con qué región.
 7. Decidir qué logros exactos estarán en la primera versión.
 
-Antes de cerrar visualmente estos paneles, revisar las maquetas renderizadas y resolver las decisiones que cambian el comportamiento global. Esto no bloquea la implementación de requisitos ya confirmados ni tareas independientes; cada propuesta se implementa solo cuando se aprueba o queda suficientemente definida en el PRD.
+No implementar estos paneles hasta revisar las maquetas visuales renderizadas y resolver las decisiones que afecten al comportamiento global.
 
 El modelo local de entidades y relaciones que sustenta estos flujos está propuesto en `DATA_MODEL_PROPOSAL.md`; el estado de aprobación de cada regla se concentra en `DECISIONS_AND_OPEN_ITEMS.md`.
 
