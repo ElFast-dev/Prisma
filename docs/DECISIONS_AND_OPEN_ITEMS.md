@@ -54,6 +54,7 @@
 | LIB-04 | Biblioteca permite cuadrícula de solo carátulas y lista compacta. | Confirmado |
 | LIST-03 | Añadir un título a una lista nunca debe crear un WatchEvent ni modificar Pendientes, Vistas o clasificaciones. | Confirmado |
 | RATE-01 | Clasificación global del título separada de la clasificación opcional de cada WatchEvent. | Confirmado |
+| RATE-02 | La nota opcional de cada WatchEvent se edita desde la fila de ese evento en Visionados; no debe confundirse con la clasificación global de la ficha. | Propuesta de interacción; regla de datos confirmada |
 | CAL-01 | Calendario combina Visionados, Estrenos y Planes de visionado. | Confirmado |
 | CAL-07 | Layout móvil compacto: franja semanal + agenda; selector modal para mes completo. | Propuesta en implementación |
 | CAL-02 | Un plan no es visionado real; completarlo debe registrar un evento. | Confirmado |
