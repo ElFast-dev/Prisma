@@ -13,30 +13,34 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 
 ## Último APK empaquetado para prueba móvil
 
-- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47981650140
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47995243954
 - **Resultado:** éxito; `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida completados.
-- **Último commit Android compilado:** `5e1c06d5a4f5e5a39bed330862bdb797eac54521` (tercer ciclo UX; la nueva iteración de historial está pendiente de CI).
-- **Commit de documentación posterior:** `ad40b1c5120853140f0c6f67fe4fe0cb0b47697a` (sin cambios de código fuente).
+- **Commit Android compilado:** `616842a95d3e6497104b00d7c008a2c060aa2e47`
+- **Commits de documentación posteriores:** `ac3c2fe5706aa01d01e500a5b8656d60f967e3a4` y `b71c862d220bc9a474d9574128e44b8b893bbdea` (sin cambios Kotlin).
 - **Artefacto:** `Prisma-android-debug`
-- **Artifact ID:** `16133705517`
-- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47981650140/artifacts/16133705517
+- **Artifact ID:** `16138287739`
+- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47995243954/artifacts/16138287739
 - **Contenido ZIP:** `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`
-- **Tamaño ZIP:** 18,876,504 bytes.
-- **SHA-256 del ZIP:** `1224a43f490af03c3993faae039c7a08ae0223c4bd50edcf363d334a47a1ad17`
+- **Tamaño ZIP:** 18,900,818 bytes.
+- **SHA-256 del ZIP:** `e08995c104126e7452757856f9bdb1395132c2cf6fa3bb9bae845fdd598f628e`
 - **Caducidad:** 8 de marzo de 2027.
 
-Incluye este tercer ciclo de correcciones de UX:
-- Filtros de tipo independientes: Inicio, Descubrir, Biblioteca, Calendario y Perfil conservan sus propias selecciones.
-- Biblioteca, Calendario y Perfil muestran una píldora flotante inferior de dos opciones, Películas y Series; no hay opción «+».
-- La barra de búsqueda y las píldoras se ocultan al desplazar el contenido hacia abajo y reaparecen al desplazarlo hacia arriba.
-- Búsqueda activa con teclado, X de cierre, invitación «¿Qué estás buscando?», historial reciente con borrado individual y total.
-- Resultados cruzados de películas y series en filas con carátula, icono de tipo, año, título y sinopsis breve.
-- «Noche sin paz» se añadió al catálogo demo para probar el resultado de búsqueda.
-- Se conserva el calendario semanal compacto y la escala de diez estrellas visible en una sola línea.
+Incluye este cuarto ciclo de correcciones de UX:
+- Búsqueda con X en el extremo izquierdo, invitación centrada que solo aparece si no hay recientes y resultados con texto a la izquierda de la carátula.
+- Historial reciente con eliminación individual y «Borrar todo».
+- Pila de navegación: al abrir una recomendación dentro de una ficha, Atrás vuelve a la ficha anterior.
+- Acción «Visionados» con todos los eventos de ese título y su fecha.
+- Clasificación opcional independiente por visionado: añadir, editar o quitar nota sin alterar la nota global.
+- Eliminación individual de un visionado con confirmación.
+- Clasificación global eliminable desde Clasificar.
+- Pendientes reversible desde la ficha.
+- Botón «AGREGAR VISIONADO (N)» cuando ya existe historial, con la fecha del último visionado centrada y en pequeño debajo.
+- Acciones de ficha centradas cuando caben, manteniendo una fila desplazable si desbordan.
+- Rótulos de estado y acciones de Biblioteca en mayúsculas.
 
 El checksum específico del APK está en `SHA256SUMS.txt`. Descarga el ZIP con sesión iniciada en GitHub, extráelo y abre el APK desde el gestor de archivos Android.
 
-**Límites de esta build:** sigue siendo un prototipo de demostración. No integra TMDB, Room ni persistencia; listas, visionados y preferencias se mantienen temporalmente en memoria. El historial de búsquedas también se pierde al cerrar el proceso. Los eventos de Calendario no están conectados todavía a datos reales y el selector de tipo allí es visual/estatal hasta que exista esa fuente de eventos. El APK #54 está compilado por CI; no ha sido instalado ni verificado en el teléfono del propietario. La nueva iteración debe pasar CI antes de instalarse.
+**Límites de esta build:** sigue siendo un prototipo de demostración. No integra TMDB, Room ni persistencia; visionados, notas, pendientes, preferencias y búsquedas recientes se pierden al cerrar el proceso. Si se elimina el último visionado, el título deja Vistas y no vuelve automáticamente a Pendientes. El comportamiento definitivo requiere resolver LIB-06 antes de persistir los datos. El APK está compilado por CI; no ha sido instalado ni verificado en el teléfono del propietario.
 
 ## Primera compilación verificada
 

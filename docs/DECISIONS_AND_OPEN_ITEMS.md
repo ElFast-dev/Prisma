@@ -8,15 +8,15 @@
 ## Estado de implementación
 
 - El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
-- La ejecución de GitHub Actions **#54** (`47981650140`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
-- El artefacto actual `Prisma-android-debug` (ID `16133705517`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el **8 de marzo de 2027**.
-- SHA-256 del ZIP: `1224a43f490af03c3993faae039c7a08ae0223c4bd50edcf363d334a47a1ad17`.
-- [Descargar APK del tercer ciclo UX desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47981650140/artifacts/16133705517). Es un APK debug de evaluación, no un GitHub Release estable.
-- El commit Android compilado es `5e1c06d5a4f5e5a39bed330862bdb797eac54521`; incorpora filtros de tipo separados por destino, píldoras flotantes inferiores en Biblioteca/Calendario/Perfil, controles que se ocultan y reaparecen con el desplazamiento y el modo expandido de búsqueda.
-- La documentación de este ciclo se actualizó después en el commit `ad40b1c5120853140f0c6f67fe4fe0cb0b47697a`; la compilación corresponde al mismo código fuente, sin cambios Kotlin posteriores.
-- La búsqueda demo incluye el título «Noche sin paz» para comprobar la composición de los resultados. Las búsquedas recientes se guardan solo en memoria durante la sesión.
-- El prototipo utiliza catálogo y datos de demostración, mantiene cambios personales solo en memoria y todavía no integra TMDB/Room/DataStore persistente ni Espectro real.
-- El feedback de producto corresponde al propietario tras descargar e instalar el APK desde su teléfono. El procedimiento está en `GITHUB_MOBILE_WORKFLOW.md`.
+- GitHub Actions **#57** (`47995243954`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
+- El artefacto `Prisma-android-debug` (ID `16138287739`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el **8 de marzo de 2027**.
+- SHA-256 del ZIP: `e08995c104126e7452757856f9bdb1395132c2cf6fa3bb9bae845fdd598f628e`.
+- [Descargar APK del cuarto ciclo UX desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47995243954/artifacts/16138287739). Es un APK debug de evaluación, no un GitHub Release estable.
+- El commit Android compilado es `616842a95d3e6497104b00d7c008a2c060aa2e47`; incluye búsqueda corregida, pila de fichas, historial de visionados, clasificación opcional por evento y acciones para eliminar/modificar elementos personales.
+- La documentación UX se actualizó después en los commits `ac3c2fe5706aa01d01e500a5b8656d60f967e3a4` y `b71c862d220bc9a474d9574128e44b8b893bbdea`, sin modificar el código Kotlin compilado.
+- El prototipo utiliza catálogo de demostración y conserva eventos, notas, pendientes y recientes solo en memoria. No integra TMDB, Room ni DataStore persistente ni Espectro real.
+- La búsqueda incluye el título «Noche sin paz» para comprobar el diseño de resultados. Las búsquedas recientes se conservan durante la sesión.
+- La APK compiló por CI; no ha sido instalada ni verificada en el teléfono del propietario.
 - GitHub es el único entorno de desarrollo y entrega; no se requiere PC ni compilación local.
 
 ## 1. Estados

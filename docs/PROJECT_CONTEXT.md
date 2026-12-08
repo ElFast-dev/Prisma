@@ -61,7 +61,8 @@ Inicio contiene el Feed principal, orientado al descubrimiento personalizado y a
 - Contenido central: exclusivamente carátulas del tipo de contenido seleccionado, sin títulos ni metadatos bajo ellas.
 - Inicio, Descubrir, Biblioteca, Calendario y Perfil conservan estados de tipo independientes. Cambiar Películas/Series en un destino no afecta a otro.
 - Biblioteca, Calendario y Perfil muestran su selector local dentro de una píldora flotante inferior de dos segmentos; sin «+».
-- En Inicio y Descubrir la búsqueda entra en modo activo, muestra X de cierre, búsquedas recientes eliminables y resultados cruzados de películas/series.
+- En Inicio y Descubrir la búsqueda entra en modo activo, muestra X de cierre a la izquierda, recientes eliminables y resultados cruzados con metadatos a la izquierda de la carátula.
+- La ficha conserva una pila de navegación entre títulos relacionados y permite administrar todos los WatchEvents del título, con nota opcional independiente por evento, edición y eliminación.
 - Cuadrícula de varias columnas con desplazamiento vertical.
 - Las columnas se adaptan al ancho disponible. Tres pósteres en una fila son una referencia para teléfono; dispositivos más anchos muestran más.
 - Al tocar una carátula se abre su ficha audiovisual.
