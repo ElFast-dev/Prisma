@@ -161,7 +161,7 @@ Estos recorridos describen resultados que el propietario debe poder completar. N
 
 ## 7. Requisitos funcionales
 
-Prioridad: **P0** esencial para la primera versión útil; **P1** completa la experiencia; **P2** evolución posterior. La prioridad no sustituye las dependencias ni la certeza.
+Prioridad: **P0** esencial para la primera versión útil; **P1** completa la experiencia; **P2** evolución posterior. Es una propuesta inicial de planificación de este PRD, no una nueva decisión del propietario. La prioridad no sustituye las dependencias ni la certeza.
 
 ### 7.1 Inicio y Descubrir
 
@@ -218,7 +218,8 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | LIB-01 | Biblioteca separa Películas y Series; dentro de cada tipo muestra Todo, Vistas y Pendientes. | P0 | Confirmado | Prototipo |
 | LIB-02 | Un título aparece una vez; sus visionados se guardan como eventos individuales. | P0 | Confirmado | Parcial |
 | LIB-03 | Pendientes es un estado de Biblioteca, no una lista personalizada. | P0 | Confirmado | Prototipo |
-| LIB-04 | Transición Pendientes → Vistas al primer visionado; reversión si se borra el último evento requiere decisión. | P0 | Parcial + pendiente | Prototipo |
+| LIB-04 | Al registrar el primer visionado, el título deja Pendientes y pasa a Vistas. | P0 | Confirmado | Prototipo |
+| LIB-05 | Qué ocurre si se elimina el último WatchEvent: salir de Biblioteca, volver a Pendientes o pedir elegir. | P1 | Por decidir | No iniciado |
 | LIST-01 | Listas contiene colecciones personalizadas, separadas de Vistas y Pendientes. | P1 | Confirmado | Parcial |
 | LIST-02 | Añadir títulos a listas existentes y consultar el contenido de cada lista. | P1 | Confirmado | Parcial |
 | CAL-01 | Calendario distingue Visionados reales, Estrenos y Planes de visionado. | P1 | Confirmado | Prototipo |
