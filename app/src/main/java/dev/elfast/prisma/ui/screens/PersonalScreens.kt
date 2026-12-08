@@ -27,6 +27,8 @@ import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.ViewList
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -35,6 +37,8 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -72,6 +76,8 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+private enum class LibraryPresentation { GRID, COMPACT_LIST }
+
 @Composable
 fun LibraryScreen(
     items: List<MediaItem>,
@@ -83,6 +89,7 @@ fun LibraryScreen(
     pendingIds: Set<String>,
     onOpen: (MediaItem) -> Unit
 ) {
+    var presentation by remember { mutableStateOf(LibraryPresentation.GRID) }
     val filtered = items.filter { item ->
         item.type == activeType && when (tab) {
             LibraryTab.ALL -> item.id in watchedIds || item.id in pendingIds
@@ -90,32 +97,55 @@ fun LibraryScreen(
             LibraryTab.PENDING -> item.id in pendingIds
         }
     }
+
     Column(Modifier.fillMaxSize()) {
         TypeSelector(activeType, onTypeChange)
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 6.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            LibraryTab.values().forEach { current ->
-                val label = when (current) {
-                    LibraryTab.ALL -> "Todo"
-                    LibraryTab.WATCHED -> "Vistas"
-                    LibraryTab.PENDING -> "Pendientes"
+            Row(
+                modifier = Modifier.weight(1f).horizontalScroll(androidx.compose.foundation.rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                LibraryTab.values().forEach { current ->
+                    val label = when (current) {
+                        LibraryTab.ALL -> "Todo"
+                        LibraryTab.WATCHED -> "Vistas"
+                        LibraryTab.PENDING -> "Pendientes"
+                    }
+                    FilterChip(
+                        selected = current == tab,
+                        onClick = { onTabChange(current) },
+                        label = { Text(label) }
+                    )
                 }
-                FilterChip(
-                    selected = current == tab,
-                    onClick = { onTabChange(current) },
-                    label = { Text(label) }
+            }
+            IconButton(
+                onClick = { presentation = LibraryPresentation.COMPACT_LIST },
+                modifier = Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+            ) {
+                Icon(
+                    Icons.Filled.ViewList,
+                    contentDescription = "Vista de lista compacta",
+                    tint = if (presentation == LibraryPresentation.COMPACT_LIST) PrismaBlueBright else PrismaMuted
+                )
+            }
+            IconButton(
+                onClick = { presentation = LibraryPresentation.GRID },
+                modifier = Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+            ) {
+                Icon(
+                    Icons.Filled.GridView,
+                    contentDescription = "Vista de cuadrícula",
+                    tint = if (presentation == LibraryPresentation.GRID) PrismaBlueBright else PrismaMuted
                 )
             }
         }
+
         if (filtered.isEmpty()) {
-            Box(
-                Modifier.fillMaxSize().padding(28.dp),
-                contentAlignment = Alignment.Center
-            ) {
+            Box(Modifier.fillMaxSize().padding(28.dp), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Icon(
                         if (tab == LibraryTab.WATCHED) Icons.Filled.CheckCircle else Icons.Filled.Movie,
@@ -134,36 +164,55 @@ fun LibraryScreen(
                         style = MaterialTheme.typography.titleMedium,
                         textAlign = TextAlign.Center
                     )
-                    Text(
-                        "Añade títulos desde sus fichas.",
-                        color = PrismaMuted,
-                        fontSize = 13.sp
-                    )
+                    Text("Añade títulos desde sus fichas.", color = PrismaMuted, fontSize = 13.sp)
                 }
             }
-        } else {
+        } else if (presentation == LibraryPresentation.GRID) {
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 102.dp),
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 28.dp),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 28.dp),
                 horizontalArrangement = Arrangement.spacedBy(9.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(filtered, key = { it.id }) { item ->
-                    Column(
-                        modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable { onOpen(item) },
-                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                    PosterArtwork(
+                        item,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(0.68f)
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { onOpen(item) },
+                        showTitle = false
+                    )
+                }
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                items(filtered, key = { it.id }) { item ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(12.dp))
+                            .clickable { onOpen(item) }
+                            .padding(horizontal = 8.dp, vertical = 5.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         PosterArtwork(
                             item,
-                            modifier = Modifier.fillMaxWidth().aspectRatio(0.68f),
+                            modifier = Modifier.size(width = 52.dp, height = 76.dp),
                             showTitle = false
                         )
-                        Text(item.title, color = PrismaText, fontSize = 12.sp, maxLines = 1)
                         Text(
-                            if (item.id in watchedIds) "Vista" else "Pendiente",
-                            color = if (item.id in watchedIds) PrismaGreen else PrismaMuted,
-                            fontSize = 10.sp
+                            item.title,
+                            color = PrismaText,
+                            fontSize = 14.sp,
+                            maxLines = 2,
+                            modifier = Modifier.padding(horizontal = 12.dp).weight(1f)
                         )
                     }
                 }
@@ -226,19 +275,14 @@ fun CalendarScreen(
     onTypeChange: (MediaType) -> Unit
 ) {
     val today = LocalDate.now()
-    var month by remember { mutableStateOf(YearMonth.from(today)) }
     var selectedDate by remember { mutableStateOf(today) }
-    var showAgenda by remember { mutableStateOf(false) }
+    var showMonthPicker by remember { mutableStateOf(false) }
+    var pickerMonth by remember { mutableStateOf(YearMonth.from(today)) }
 
-    val firstDayOffset = month.atDay(1).dayOfWeek.value - 1
-    val days = month.lengthOfMonth()
-    val cellCount = ((firstDayOffset + days + 6) / 7) * 7
-    val dayNumbers = (0 until cellCount).map { index ->
-        val day = index - firstDayOffset + 1
-        if (day in 1..days) day else null
-    }
-    val monthLabel = month.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale("es", "PA")))
+    val monthLabel = selectedDate.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale("es", "PA")))
         .replaceFirstChar { it.uppercase() }
+    val weekStart = selectedDate.minusDays((selectedDate.dayOfWeek.value - 1).toLong())
+    val weekDays = (0..6).map { weekStart.plusDays(it.toLong()) }
     val selectedLabel = selectedDate.format(
         DateTimeFormatter.ofPattern("EEEE d 'de' MMMM", Locale("es", "PA"))
     ).replaceFirstChar { it.uppercase() }
@@ -246,148 +290,156 @@ fun CalendarScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = 12.dp)
     ) {
         TypeSelector(activeType, onTypeChange)
 
         Row(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 10.dp),
+            modifier = Modifier.fillMaxWidth().height(48.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(monthLabel, color = PrismaText, style = MaterialTheme.typography.titleLarge)
+            Text(monthLabel, color = PrismaText, style = MaterialTheme.typography.titleMedium)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                TextButton(
-                    onClick = {
-                        month = YearMonth.from(today)
-                        selectedDate = today
-                    }
-                ) {
+                TextButton(onClick = { selectedDate = today }) {
                     Text("Hoy", color = PrismaBlueBright)
                 }
                 IconButton(
                     onClick = {
-                        month = month.minusMonths(1)
-                        if (YearMonth.from(selectedDate) != month) selectedDate = month.atDay(1)
+                        pickerMonth = YearMonth.from(selectedDate)
+                        showMonthPicker = true
                     },
                     modifier = Modifier.size(48.dp)
                 ) {
-                    Icon(Icons.Filled.ChevronLeft, contentDescription = "Mes anterior", tint = PrismaText)
-                }
-                IconButton(
-                    onClick = {
-                        month = month.plusMonths(1)
-                        if (YearMonth.from(selectedDate) != month) selectedDate = month.atDay(1)
-                    },
-                    modifier = Modifier.size(48.dp)
-                ) {
-                    Icon(Icons.Filled.ChevronRight, contentDescription = "Mes siguiente", tint = PrismaText)
+                    Icon(Icons.Filled.CalendarMonth, contentDescription = "Elegir fecha", tint = PrismaText)
                 }
             }
         }
 
         Row(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(3.dp)
         ) {
-            FilterChip(
-                selected = !showAgenda,
-                onClick = { showAgenda = false },
-                label = { Text("Mes") }
-            )
-            FilterChip(
-                selected = showAgenda,
-                onClick = { showAgenda = true },
-                label = { Text("Agenda") }
-            )
-        }
-
-        if (showAgenda) {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(top = 28.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(9.dp)
-            ) {
-                Icon(
-                    Icons.Filled.CalendarMonth,
-                    contentDescription = null,
-                    tint = PrismaBlueBright,
-                    modifier = Modifier.size(36.dp)
-                )
-                Text("Todavía no hay acontecimientos", color = PrismaText, style = MaterialTheme.typography.titleMedium)
-                Text(
-                    "Los visionados que registres, los estrenos de tus películas pendientes y tus planes aparecerán aquí.",
-                    color = PrismaMuted,
-                    fontSize = 13.sp,
-                    textAlign = TextAlign.Center
-                )
-            }
-        } else {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                listOf("L", "M", "X", "J", "V", "S", "D").forEach { weekday ->
+            weekDays.forEach { date ->
+                val selected = date == selectedDate
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(56.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(if (selected) PrismaBlue else PrismaSurfaceVariant.copy(alpha = 0.48f))
+                        .clickable { selectedDate = date },
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
                     Text(
-                        weekday,
-                        color = PrismaMuted,
-                        fontSize = 12.sp,
-                        modifier = Modifier.weight(1f),
-                        textAlign = TextAlign.Center
+                        date.format(DateTimeFormatter.ofPattern("EE", Locale("es", "PA")))
+                            .replaceFirstChar { it.uppercase() },
+                        color = if (selected) Color.White.copy(alpha = 0.82f) else PrismaMuted,
+                        fontSize = 10.sp
+                    )
+                    Text(
+                        date.dayOfMonth.toString(),
+                        color = if (selected) Color.White else PrismaText,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }
-            Spacer(Modifier.height(8.dp))
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(7),
-                modifier = Modifier.height(270.dp),
-                horizontalArrangement = Arrangement.spacedBy(5.dp),
-                verticalArrangement = Arrangement.spacedBy(7.dp)
-            ) {
-                items(dayNumbers.size) { index ->
-                    val day = dayNumbers[index]
-                    if (day == null) {
-                        Spacer(Modifier.fillMaxWidth().aspectRatio(1f))
-                    } else {
-                        val date = month.atDay(day)
-                        val selected = date == selectedDate
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .aspectRatio(1f)
-                                .clip(androidx.compose.foundation.shape.CircleShape)
-                                .background(if (selected) PrismaBlue else Color.Transparent)
-                                .clickable { selectedDate = date },
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Text(
-                                day.toString(),
-                                color = if (selected) Color.White else PrismaText,
-                                fontSize = 12.sp
-                            )
+        }
+
+        SectionTitle("Acontecimientos")
+        Text(
+            selectedLabel,
+            color = PrismaText,
+            fontWeight = FontWeight.Medium,
+            fontSize = 13.sp,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
+        )
+        Surface(
+            color = PrismaSurface,
+            shape = RoundedCornerShape(14.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+        ) {
+            Text(
+                "No hay acontecimientos registrados para esta fecha.",
+                color = PrismaMuted,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(16.dp)
+            )
+        }
+    }
+
+    if (showMonthPicker) {
+        val firstDayOffset = pickerMonth.atDay(1).dayOfWeek.value - 1
+        val dayCount = pickerMonth.lengthOfMonth()
+        val cellCount = ((firstDayOffset + dayCount + 6) / 7) * 7
+        val dayNumbers = (0 until cellCount).map { index ->
+            val day = index - firstDayOffset + 1
+            if (day in 1..dayCount) day else null
+        }
+        ModalBottomSheet(
+            onDismissRequest = { showMonthPicker = false },
+            containerColor = PrismaSurface
+        ) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 20.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = { pickerMonth = pickerMonth.minusMonths(1) }) {
+                        Icon(Icons.Filled.ChevronLeft, contentDescription = "Mes anterior", tint = PrismaText)
+                    }
+                    Text(
+                        pickerMonth.format(DateTimeFormatter.ofPattern("MMMM yyyy", Locale("es", "PA")))
+                            .replaceFirstChar { it.uppercase() },
+                        color = PrismaText,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    IconButton(onClick = { pickerMonth = pickerMonth.plusMonths(1) }) {
+                        Icon(Icons.Filled.ChevronRight, contentDescription = "Mes siguiente", tint = PrismaText)
+                    }
+                }
+                Row(Modifier.fillMaxWidth()) {
+                    listOf("L", "M", "X", "J", "V", "S", "D").forEach { day ->
+                        Text(day, color = PrismaMuted, fontSize = 12.sp, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+                    }
+                }
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(7),
+                    modifier = Modifier.height( minOf(6, dayNumbers.size / 7) * 44.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    items(dayNumbers.size) { index ->
+                        val day = dayNumbers[index]
+                        if (day == null) {
+                            Spacer(Modifier.fillMaxWidth().height(42.dp))
+                        } else {
+                            val date = pickerMonth.atDay(day)
+                            val selected = date == selectedDate
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(42.dp)
+                                    .clip(CircleShape)
+                                    .background(if (selected) PrismaBlue else Color.Transparent)
+                                    .clickable {
+                                        selectedDate = date
+                                        showMonthPicker = false
+                                    },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    day.toString(),
+                                    color = if (selected) Color.White else PrismaText,
+                                    fontSize = 13.sp
+                                )
+                            }
                         }
                     }
                 }
-            }
-            SectionTitle("Acontecimientos")
-            Text(
-                selectedLabel,
-                color = PrismaText,
-                fontWeight = FontWeight.Medium,
-                fontSize = 13.sp,
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
-            )
-            Surface(
-                color = PrismaSurface,
-                shape = RoundedCornerShape(14.dp),
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
-            ) {
-                Text(
-                    "No hay acontecimientos registrados para esta fecha.",
-                    color = PrismaMuted,
-                    fontSize = 13.sp,
-                    modifier = Modifier.padding(16.dp)
-                )
             }
         }
     }
