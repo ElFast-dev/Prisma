@@ -58,6 +58,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import coil3.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.foundation.text.KeyboardOptions
@@ -709,6 +712,7 @@ fun SettingsScreen(
     onRemoveTmdb: () -> Unit = {}
 ) {
     var tokenDraft by remember { mutableStateOf("") }
+    val uriHandler = LocalUriHandler.current
     androidx.compose.runtime.LaunchedEffect(tmdbConfigured) {
         if (tmdbConfigured) tokenDraft = ""
     }
@@ -760,6 +764,32 @@ fun SettingsScreen(
                 tmdbStatus?.let {
                     Text(it, color = PrismaMuted, fontSize = 12.sp)
                 }
+            }
+        }
+        Surface(
+            color = PrismaSurface,
+            shape = RoundedCornerShape(18.dp),
+            modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
+        ) {
+            Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("Fuentes y créditos", color = PrismaText, fontWeight = FontWeight.SemiBold)
+                AsyncImage(
+                    model = "https://www.themoviedb.org/assets/2/v4/logos/v2/blue_square_2-d537fb228cf3ded904ef09b136fe3fec72548ebc1fea3fbbd1ad9e36364db38b.svg",
+                    contentDescription = "Logotipo oficial de TMDB",
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.width(112.dp).height(54.dp)
+                        .clickable { uriHandler.openUri("https://www.themoviedb.org") }
+                )
+                Text(
+                    "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+                    color = PrismaMuted,
+                    fontSize = 12.sp
+                )
+                Text(
+                    "Los datos y las imágenes del catálogo se obtienen de The Movie Database (TMDB).",
+                    color = PrismaMuted,
+                    fontSize = 12.sp
+                )
             }
         }
         Surface(
