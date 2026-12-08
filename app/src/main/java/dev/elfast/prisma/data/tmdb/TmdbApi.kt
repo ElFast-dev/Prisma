@@ -133,6 +133,8 @@ class TmdbApi {
             JSONObject(body)
         } catch (error: TmdbApiException) {
             throw error
+        } catch (error: kotlinx.coroutines.CancellationException) {
+            throw error
         } catch (error: Exception) {
             throw TmdbApiException(
                 when (error) {
