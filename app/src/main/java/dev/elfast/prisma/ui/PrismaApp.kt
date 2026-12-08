@@ -157,6 +157,7 @@ fun PrismaApp() {
                         },
                         onSaveRating = { ratingById[selectedItem.id] = it },
                         onAddToList = { name ->
+                            // List membership is independent: never mutate watchedIds, pendingIds or ratingById here.
                             val current = listItems[name] ?: mutableListOf()
                             if (selectedItem.id !in current) current.add(selectedItem.id)
                             listItems[name] = current
@@ -193,7 +194,7 @@ fun PrismaApp() {
                                     onValueChange = { searchQuery = it },
                                     onFiltersClick = { showFilters = true },
                                     onSettingsClick = { nestedRoute = "SETTINGS" },
-                                    modifier = Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(0.88f).widthIn(max = 360.dp).padding(vertical = 8.dp),
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                                     hasActiveFilters = appliedGenres.isNotEmpty()
                                 )
                                 DiscoverGrid(filteredCatalog) { openMedia(it) }
