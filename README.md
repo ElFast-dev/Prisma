@@ -1,6 +1,6 @@
 # Prisma
 
-Prisma es una aplicación personal de descubrimiento y gestión audiovisual para películas y series. Su motor de personalización, **Espectro**, aprende de forma progresiva los gustos de la persona usuaria y busca recomendar contenido, ordenar descubrimientos y predecir su posible calificación.
+Prisma es una aplicación personal de descubrimiento y gestión audiovisual para películas y series. Su personalización aprende progresivamente de la actividad normal, recomienda contenido y ayuda a explorar el universo cinematográfico propio. El nombre interno del algoritmo es **Espectro**; no aparece en la interfaz de Prisma.
 
 ## Estado del proyecto
 
@@ -23,6 +23,9 @@ Prisma es una aplicación personal de descubrimiento y gestión audiovisual para
 - [PRD — documento central del producto](docs/PRD.md)
 - [Registro de descubrimiento: claro, por explorar y por decidir](docs/PRODUCT_DISCOVERY_REGISTER.md)
 - [Flujo de desarrollo, APK y pruebas desde el teléfono](docs/GITHUB_MOBILE_WORKFLOW.md)
+- [Sistema visual: paleta, iconografía e interacciones](docs/VISUAL_DESIGN_SYSTEM.md)
+- [Rediseño de Calendario y Perfil](docs/CALENDAR_PROFILE_REDESIGN.md)
+- [Registro de feedback de pruebas UX](docs/UX_FEEDBACK_LOG.md)
 - [Visión y antecedentes del producto](docs/PRODUCT_BRIEF.md)
 - [Propuesta de arquitectura inicial](docs/ARCHITECTURE_PROPOSAL.md)
 - [Contexto maestro del proyecto](docs/PROJECT_CONTEXT.md)
