@@ -59,6 +59,25 @@ import dev.elfast.prisma.ui.theme.PrismaText
 
 @Composable
 fun HomeFeed(items: List<MediaItem>, onOpen: (MediaItem) -> Unit) {
+    if (items.isEmpty()) {
+        Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    "Tu Inicio está listo",
+                    color = PrismaText,
+                    fontSize = 19.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    "Cuando conectes el catálogo, aquí aparecerán películas y series para descubrir.",
+                    color = PrismaMuted,
+                    fontSize = 13.sp,
+                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                )
+            }
+        }
+        return
+    }
     val hero = items.firstOrNull()
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 112.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (hero != null) item { HomeHero(hero) { onOpen(hero) } }
@@ -93,7 +112,11 @@ private fun PosterRail(items: List<MediaItem>, onOpen: (MediaItem) -> Unit) {
 fun DiscoverGrid(items: List<MediaItem>, onOpen: (MediaItem) -> Unit) {
     if (items.isEmpty()) {
         Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
-            Text("No hay carátulas que coincidan con la búsqueda o los filtros.", color = PrismaMuted)
+            Text(
+                "El catálogo todavía no está conectado. Cuando esté disponible, aquí podrás descubrir películas y series.",
+                color = PrismaMuted,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center
+            )
         }
     } else {
         LazyVerticalGrid(
@@ -164,17 +187,19 @@ fun SearchContent(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (normalized.isBlank()) {
-            item {
-                Box(
-                    Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 18.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        "¿Qué estás buscando?",
-                        color = PrismaText,
-                        fontSize = 21.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+            if (recentSearches.isEmpty()) {
+                item {
+                    Box(
+                        Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 18.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "¿Qué estás buscando?",
+                            color = PrismaText,
+                            fontSize = 21.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
             if (recentSearches.isNotEmpty()) {

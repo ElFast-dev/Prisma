@@ -172,3 +172,14 @@
 - \`CORE_DISCOVERY_AND_DETAIL_UX.md\` — Inicio, Descubrir, ficha audiovisual y estados de acción.
 - \`ARCHITECTURE_PROPOSAL.md\` — arquitectura técnica.
 - \`RELEASE_PROCESS.md\` — proceso de versiones.
+
+
+## Decisiones confirmadas — ciclo siguiente
+
+| ID | Decisión | Estado |
+|---|---|---|
+| SEARCH-04 | «¿Qué estás buscando?» solo se muestra cuando no hay texto escrito ni búsquedas recientes. Si hay recientes, se muestran directamente. | Confirmado |
+| LIB-07 | Cuadrícula/Lista es una preferencia de Biblioteca elevada a nivel de app y restaurable; no se reinicia al destruir/recrear LibraryScreen. | Confirmado |
+| LIST-04 | Cada lista abre su detalle con todos los títulos añadidos (Películas y Series), muestra su número de títulos y permite volver desde una ficha a la lista de origen. | Confirmado |
+| CATALOG-01 | En instalación nueva Inicio, Descubrir y Biblioteca no muestran carátulas ficticias; se inicia con catálogo vacío hasta TMDB o carga explícita de muestras. | Confirmado |
+| TEST-03 | Entorno de pruebas debug aislado: activación explícita en Ajustes; dataset ficticio se carga solo por acción del propietario; al desactivar se oculta, al restablecer se borra. | Confirmado |

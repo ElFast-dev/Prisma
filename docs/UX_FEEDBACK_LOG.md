@@ -41,3 +41,9 @@ Este documento registra observaciones del propietario obtenidas al probar builds
 3. Cuando se requiere rediseño, investigar y presentar una propuesta visual coherente antes de programar a ciegas.
 4. No dar una corrección por cerrada hasta que el propietario pruebe la nueva APK en el teléfono.
 5. La prueba manual se limita a la pantalla afectada y a una regresión razonable; no se repite toda la aplicación por cada ajuste menor.
+
+- **UX-029 — La invitación de búsqueda debía desaparecer cuando había recientes:** ahora solo se muestra si el historial está vacío; con recientes, la lista aparece desde el principio.
+- **UX-030 — La vista de Biblioteca se reiniciaba al navegar:** Cuadrícula/Lista pasa a estado de nivel de aplicación con restauración saveable; se mantiene al abrir fichas y al salir/regresar a Biblioteca.
+- **UX-031 — Las listas se podían crear y seleccionar desde una ficha, pero no abrir:** cada tarjeta es clicable y abre un detalle con sus títulos, contador y estado vacío; Atrás desde una ficha vuelve a la lista.
+- **UX-032 — Se mostraban carátulas ficticias en una instalación nueva:** el catálogo inicial ahora está vacío. El catálogo de demostración solo puede cargarse en el entorno de pruebas.
+- **UX-033 — El modo de pruebas mezclaba catálogo y actividad de demostración:** se reorganiza como sandbox de activación explícita; carga por separado catálogo, fichas adicionales y actividad personal; se puede ocultar o restablecer.

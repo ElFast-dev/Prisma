@@ -459,3 +459,34 @@ Este PRD incorpora patrones de documentación y criterios técnicos consultados 
 - Android Developers, compilar APK debug: un APK debug puede firmarse con clave de depuración e instalarse en un dispositivo. https://developer.android.com/build/building-cmdline
 - Android Developers, firma de aplicaciones: las actualizaciones deben mantener la misma clave de firma para instalarse sobre la versión existente. https://developer.android.com/studio/publish/app-signing
 
+
+
+## 10. Catálogo vacío, listas funcionales y entorno de pruebas aislado
+
+### SEARCH-04 — Búsquedas recientes y estado vacío
+- La invitación «¿Qué estás buscando?» solo aparece si el campo está vacío y no hay búsquedas recientes.
+- En cuanto exista al menos una búsqueda reciente, la invitación desaparece y la lista reciente ocupa ese espacio.
+
+### LIB-07 — Preferencia de presentación de Biblioteca
+- La selección Cuadrícula/Lista se conserva al abrir una ficha desde Biblioteca, volver, salir de Biblioteca y entrar de nuevo.
+- La preferencia pertenece al estado de la aplicación/sección, no a la composición efímera de LibraryScreen.
+- Debe restaurarse tras recreación de actividad con estado guardado; no se requiere escribirla en Room mientras las preferencias persistentes generales sigan pendientes.
+
+### LIST-04 — Apertura y contenido de listas
+- Cada lista creada debe ser una fila táctil que abre su propio detalle.
+- La vista de detalle muestra todos los títulos añadidos, tanto películas como series, sin duplicados.
+- Cada fila de lista muestra su cantidad de títulos.
+- Al abrir un título desde una lista, Atrás debe regresar a esa misma lista.
+- Una lista vacía muestra un estado vacío claro, sin impedir crear listas.
+
+### CATALOG-01 — Instalación sin catálogo de demostración
+- Una instalación nueva no debe mostrar fichas, pósteres o carátulas ficticias en Inicio, Descubrir o Biblioteca.
+- Mientras TMDB no esté conectado, los estados vacíos explican que el catálogo aún no está disponible, sin sugerir que los filtros han eliminado resultados.
+- Los datos ficticios quedan detrás del entorno de pruebas y requieren una acción explícita.
+
+### TEST-03 — Entorno de pruebas aislado
+- La activación del entorno de pruebas está disponible solo desde Ajustes en compilación debug.
+- Activar el entorno no significa que se precarguen fichas automáticamente: el propietario elige cargar el catálogo de muestra, crear fichas, añadir un lote o poblar actividad personal.
+- El catálogo y la actividad ficticia quedan ocultos al desactivar el entorno y se pueden borrar desde sus herramientas.
+- Una instalación nueva comienza con el entorno apagado y sin contenido ficticio.
+- El entorno de pruebas debe permanecer separado del catálogo normal y no puede contaminar datos personales reales cuando se implemente persistencia.

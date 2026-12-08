@@ -80,7 +80,7 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private enum class LibraryPresentation { GRID, COMPACT_LIST }
+enum class LibraryPresentation { GRID, COMPACT_LIST }
 
 @Composable
 fun LibraryScreen(
@@ -90,9 +90,10 @@ fun LibraryScreen(
     onTabChange: (LibraryTab) -> Unit,
     watchedIds: Set<String>,
     pendingIds: Set<String>,
+    presentation: LibraryPresentation,
+    onPresentationChange: (LibraryPresentation) -> Unit,
     onOpen: (MediaItem) -> Unit
 ) {
-    var presentation by remember { mutableStateOf(LibraryPresentation.GRID) }
     val filtered = items.filter { item ->
         item.type == activeType && when (tab) {
             LibraryTab.ALL -> item.id in watchedIds || item.id in pendingIds
@@ -125,7 +126,7 @@ fun LibraryScreen(
                 }
             }
             IconButton(
-                onClick = { presentation = LibraryPresentation.COMPACT_LIST },
+                onClick = { onPresentationChange(LibraryPresentation.COMPACT_LIST) },
                 modifier = Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
             ) {
                 Icon(
@@ -135,7 +136,7 @@ fun LibraryScreen(
                 )
             }
             IconButton(
-                onClick = { presentation = LibraryPresentation.GRID },
+                onClick = { onPresentationChange(LibraryPresentation.GRID) },
                 modifier = Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
             ) {
                 Icon(
@@ -448,6 +449,8 @@ fun CalendarScreen() {
 @Composable
 fun ListsScreen(
     listNames: List<String>,
+    listItemsByName: Map<String, List<String>>,
+    onOpenList: (String) -> Unit,
     onCreateList: (String) -> Unit
 ) {
     var showCreate by remember { mutableStateOf(false) }
@@ -473,10 +476,27 @@ fun ListsScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 listNames.forEach { title ->
-                    Surface(color = PrismaSurface, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth()) {
-                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val itemCount = listItemsByName[title].orEmpty().distinct().size
+                    Surface(
+                        color = PrismaSurface,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth()
+                            .clip(RoundedCornerShape(14.dp))
+                            .clickable { onOpenList(title) }
+                    ) {
+                        Row(
+                            Modifier.padding(horizontal = 16.dp, vertical = 15.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Icon(Icons.Filled.BookmarkAdd, null, tint = PrismaBlueBright)
-                            Text(title, color = PrismaText, modifier = Modifier.padding(start = 12.dp).weight(1f))
+                            Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                                Text(title, color = PrismaText, fontWeight = FontWeight.Medium)
+                                Text(
+                                    if (itemCount == 1) "1 título" else "$itemCount títulos",
+                                    color = PrismaMuted,
+                                    fontSize = 11.sp
+                                )
+                            }
                             Text("›", color = PrismaMuted, fontSize = 24.sp)
                         }
                     }
@@ -509,6 +529,54 @@ fun ListsScreen(
             },
             containerColor = PrismaSurface
         )
+    }
+}
+
+@Composable
+fun ListDetailScreen(
+    items: List<MediaItem>,
+    onOpen: (MediaItem) -> Unit
+) {
+    if (items.isEmpty()) {
+        Box(Modifier.fillMaxSize().padding(28.dp), contentAlignment = Alignment.Center) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text("Esta lista todavía está vacía.", color = PrismaMuted)
+                Text(
+                    "Añade películas o series desde el menú de sus fichas.",
+                    color = PrismaMuted,
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+    } else {
+        Column(Modifier.fillMaxSize()) {
+            Text(
+                if (items.size == 1) "1 título" else "${items.size} títulos",
+                color = PrismaMuted,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+            )
+            LazyVerticalGrid(
+                columns = GridCells.Adaptive(minSize = 102.dp),
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 112.dp),
+                horizontalArrangement = Arrangement.spacedBy(9.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(items.distinctBy { it.id }, key = { it.id }) { item ->
+                    PosterArtwork(
+                        item,
+                        modifier = Modifier.fillMaxWidth().aspectRatio(0.68f)
+                            .clip(RoundedCornerShape(8.dp)).clickable { onOpen(item) },
+                        showTitle = false
+                    )
+                }
+            }
+        }
     }
 }
 

@@ -25,10 +25,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.model.MediaType
@@ -45,21 +46,17 @@ fun DeveloperModeSettingsSection(
     onOpenTools: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Surface(
-        color = PrismaSurface,
-        shape = RoundedCornerShape(18.dp),
-        modifier = modifier.fillMaxWidth()
-    ) {
+    Surface(color = PrismaSurface, shape = RoundedCornerShape(18.dp), modifier = modifier.fillMaxWidth()) {
         Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-            Text("Modo de pruebas", color = PrismaText, style = MaterialTheme.typography.titleMedium)
+            Text("Entorno de pruebas", color = PrismaText, style = MaterialTheme.typography.titleMedium)
             Text(
-                "Activa herramientas temporales para crear fichas de muestra y preparar datos de Biblioteca. Solo aparece en compilaciones de desarrollo.",
+                "Un espacio separado para comprobar Prisma con un catálogo y actividad ficticios. No carga contenido automáticamente ni modifica el catálogo normal.",
                 color = PrismaMuted,
                 fontSize = 12.sp
             )
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    if (enabled) "Modo activado" else "Modo desactivado",
+                    if (enabled) "Entorno activado" else "Entorno desactivado",
                     color = if (enabled) PrismaBlue else PrismaMuted,
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.weight(1f)
@@ -71,9 +68,14 @@ fun DeveloperModeSettingsSection(
                     onClick = onOpenTools,
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
-                ) {
-                    Text("Abrir herramientas de prueba", color = Color.White)
-                }
+                ) { Text("Configurar entorno de pruebas", color = Color.White) }
+                Text(
+                    "Al desactivarlo, los datos de prueba quedan ocultos. En este prototipo se conservan solo durante la sesión y puedes borrarlos desde las herramientas.",
+                    color = PrismaMuted,
+                    fontSize = 11.sp
+                )
+            } else {
+                Text("Disponible únicamente en compilaciones internas de desarrollo.", color = PrismaMuted, fontSize = 11.sp)
             }
         }
     }
@@ -82,10 +84,11 @@ fun DeveloperModeSettingsSection(
 @Composable
 fun DeveloperToolsScreen(
     catalogueCount: Int,
-    generatedCount: Int,
+    demoCatalogLoaded: Boolean,
     watchedCount: Int,
     pendingCount: Int,
     listCount: Int,
+    onLoadDemoCatalog: () -> Unit,
     onAddCustom: (String, MediaType) -> Unit,
     onAddBatch: () -> Unit,
     onPrepareLibrary: () -> Unit,
@@ -100,6 +103,11 @@ fun DeveloperToolsScreen(
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        Text(
+            "Los cambios de este espacio no son datos personales. Se usan únicamente para comprobar pantallas y flujos.",
+            color = PrismaMuted,
+            fontSize = 12.sp
+        )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DeveloperMetric("Fichas", catalogueCount, Modifier.weight(1f))
             DeveloperMetric("Vistas", watchedCount, Modifier.weight(1f))
@@ -110,8 +118,36 @@ fun DeveloperToolsScreen(
         }
 
         Surface(color = PrismaSurface, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                Text("1. Catálogo ficticio", color = PrismaText, fontWeight = FontWeight.SemiBold)
+                Text(
+                    "Carga ocho películas y tres series de muestra para probar Inicio, Descubrir, búsqueda y fichas. La aplicación recién instalada no incluye ninguna de estas carátulas.",
+                    color = PrismaMuted,
+                    fontSize = 12.sp
+                )
+                Button(
+                    onClick = onLoadDemoCatalog,
+                    enabled = !demoCatalogLoaded,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
+                ) {
+                    Text(
+                        if (demoCatalogLoaded) "Catálogo de muestra cargado" else "Cargar catálogo de muestra",
+                        color = Color.White,
+                        textAlign = TextAlign.Center
+                    )
+                }
+                Text(
+                    if (demoCatalogLoaded) "El catálogo de muestra ya está en el entorno." else "Todavía no hay fichas de muestra.",
+                    color = PrismaMuted,
+                    fontSize = 11.sp
+                )
+            }
+        }
+
+        Surface(color = PrismaSurface, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Text("Crear ficha de prueba", color = PrismaText, fontWeight = FontWeight.SemiBold)
+                Text("2. Crear fichas adicionales", color = PrismaText, fontWeight = FontWeight.SemiBold)
                 OutlinedTextField(
                     value = customTitle,
                     onValueChange = { customTitle = it },
@@ -139,46 +175,32 @@ fun DeveloperToolsScreen(
                     enabled = customTitle.isNotBlank(),
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
-                ) {
-                    Text("Crear ficha", color = Color.White)
-                }
-            }
-        }
-
-        Surface(color = PrismaSurface, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Ampliar el catálogo", color = PrismaText, fontWeight = FontWeight.SemiBold)
+                ) { Text("Crear ficha", color = Color.White) }
                 Text(
-                    "Añade diez fichas ficticias: cinco películas y cinco series. Se incorporan a Inicio, Descubrir, búsqueda y las superficies que consultan el catálogo.",
+                    "También puedes añadir un lote de diez fichas ficticias, cinco de cada tipo.",
                     color = PrismaMuted,
-                    fontSize = 12.sp
+                    fontSize = 11.sp
                 )
-                Button(
-                    onClick = onAddBatch,
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
-                ) {
-                    Text("Añadir 10 fichas", color = Color.White)
+                TextButton(onClick = onAddBatch, modifier = Modifier.fillMaxWidth()) {
+                    Text("Añadir 10 fichas", color = PrismaBlue)
                 }
-                Text("$generatedCount fichas añadidas en esta sesión", color = PrismaMuted, fontSize = 11.sp)
             }
         }
 
         Surface(color = PrismaSurface, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Preparar Biblioteca y Perfil", color = PrismaText, fontWeight = FontWeight.SemiBold)
+                Text("3. Actividad personal de ejemplo", color = PrismaText, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "Crea una muestra con películas y series vistas, visionados repetidos, notas globales y por visionado, títulos pendientes, listas y búsquedas recientes.",
+                    "Añade títulos a Vistas y Pendientes, crea repeticiones de visionado con distintas notas y una lista con películas y series. Requiere fichas de muestra.",
                     color = PrismaMuted,
                     fontSize = 12.sp
                 )
                 Button(
                     onClick = onPrepareLibrary,
+                    enabled = catalogueCount >= 4,
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
-                ) {
-                    Text("Cargar datos de prueba", color = Color.White)
-                }
+                ) { Text("Cargar actividad de ejemplo", color = Color.White) }
             }
         }
 
@@ -186,12 +208,12 @@ fun DeveloperToolsScreen(
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text("Restablecer entorno", color = PrismaText, fontWeight = FontWeight.SemiBold)
                 Text(
-                    "Elimina las fichas añadidas y limpia los datos temporales de Vistas, Pendientes, Visionados, clasificaciones, listas y búsquedas de esta sesión.",
+                    "Vacía el catálogo ficticio, Vistas, Pendientes, Visionados, clasificaciones y listas. No afecta al catálogo normal.",
                     color = PrismaMuted,
                     fontSize = 12.sp
                 )
                 TextButton(onClick = { showResetDialog = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Restablecer datos de prueba", color = PrismaBlue)
+                    Text("Borrar todos los datos de prueba", color = PrismaBlue)
                 }
             }
         }
@@ -201,15 +223,15 @@ fun DeveloperToolsScreen(
     if (showResetDialog) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
-            title = { Text("¿Restablecer los datos de prueba?") },
-            text = { Text("Se eliminarán las fichas creadas y se vaciarán los datos temporales de esta sesión. El catálogo original permanecerá intacto.") },
+            title = { Text("¿Borrar el entorno de pruebas?") },
+            text = {
+                Text("Se eliminarán las fichas y la actividad ficticia de esta sesión. El catálogo normal y los datos reales no se modifican.")
+            },
             confirmButton = {
                 TextButton(onClick = {
                     onReset()
                     showResetDialog = false
-                }) {
-                    Text("Restablecer", color = PrismaBlue)
-                }
+                }) { Text("Borrar entorno", color = PrismaBlue) }
             },
             dismissButton = {
                 TextButton(onClick = { showResetDialog = false }) { Text("Cancelar") }
