@@ -24,7 +24,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -47,8 +46,8 @@ import dev.elfast.prisma.ui.theme.PrismaText
 
 @Composable
 fun IntegratedSearchBar(value: String, onValueChange: (String) -> Unit, onFiltersClick: () -> Unit, onSettingsClick: () -> Unit, modifier: Modifier = Modifier, hasActiveFilters: Boolean = false) {
-    Surface(modifier = modifier.height(56.dp), color = PrismaSurfaceVariant, shape = CircleShape) {
-        Row(Modifier.padding(start = 16.dp, end = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+    Surface(modifier = modifier.fillMaxWidth().height(48.dp), color = PrismaSurfaceVariant, shape = CircleShape) {
+        Row(Modifier.padding(start = 12.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Search, contentDescription = "Buscar", tint = PrismaMuted, modifier = Modifier.size(21.dp))
             Spacer(Modifier.width(10.dp))
             BasicTextField(
