@@ -7,13 +7,13 @@
 
 ## Estado de implementación
 
-- El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
-- GitHub Actions **#61** (`48008679584`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
-- El artefacto vigente `Prisma-android-debug` tiene ID `16144980814`, tamaño de 18,953,166 bytes y caduca el **8 de marzo de 2027**.
-- [Descargar APK del sexto ciclo UX desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/48008679584/artifacts/16144980814). Es un APK debug de evaluación, no un GitHub Release estable.
-- El commit compilado es `a0eb09d864ece6442f632869d948729499987153`; incluye prompt de búsqueda condicionado por recientes, preferencia de vista guardada, detalle funcional de listas, catálogo inicial vacío y un sandbox separado.
-- `PRISMA_DEV_TOOLS` queda en `true` para debug y `false` para release; la opción y ruta de pruebas no aparecen en la build de distribución.
-- El prototipo sigue sin TMDB, Room ni DataStore persistente. El catálogo, la biblioteca y la actividad continúan en memoria; no se afirma instalación o prueba visual en el teléfono del propietario.
+- El proyecto Android nativo v0.1.0 se desarrolla en `feature/android-prototype-v0.1`; las ramas de corrección siguen separadas y sin integrar en `main`.
+- Build estable de referencia: GitHub Actions #63, commit `4532ae71ac5b857a63dbbcba132a0bcf5546a6e1`, artefacto `16148530163`.
+- Candidata anterior PR #1: Actions #72, commit `f9ac1f143f6ea5aaf3b99744b13ec700f7733656`, artefacto `16195939489`.
+- Candidata actual PR #3: Actions #76, commit `ccdfbaea4c0cb488b6257b3d866bb2635a8c9ab5`, artefacto `16223343802` ([descarga](https://github.com/ElFast-dev/Prisma/actions/runs/48173888471/artifacts/16223343802)). `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida terminaron correctamente. El ZIP tiene 18,977,411 bytes y caduca el **8 de marzo de 2027**; SHA-256 del ZIP `2ac3b0d3ed4669da10d6ff4c70ccda2d11a32424f041c25c632af1367daabc91`.
+- PR #1, PR #2 y PR #3 permanecen abiertos y en borrador; ninguno se ha fusionado. La build #76 es candidata de evaluación, no se ha probado visual ni táctilmente en el teléfono del propietario.
+- `PRISMA_DEV_TOOLS` queda en `true` para debug y `false` para release; la opción y ruta de pruebas están condicionadas por la variante. La variante Release aún requiere validación automatizada.
+- El prototipo sigue sin TMDB, Room ni DataStore persistente. El catálogo, la biblioteca y la actividad continúan en memoria.
 ## 1. Estados
 
 - **Confirmado:** decisión comunicada por el propietario.
@@ -102,6 +102,8 @@
 |---|---|---|
 | TYPE-04 | ¿Qué tipo queda activo al instalar o restablecer Prisma? | No asumir preferencia inicial |
 | LIB-05 | Al borrar el último WatchEvent de un título visto, ¿vuelve a Pendientes, sale de Biblioteca o se pide elegir? | Evita pérdida o reaparición inesperada de datos |
+
+**Conducta temporal del prototipo (no es una decisión):** al eliminar el último `WatchEvent`, el código actual retira el título de Vistas y no lo vuelve a añadir a Pendientes; por tanto deja de aparecer en Biblioteca salvo que el estado Pendiente exista por separado. Esta implementación provisional no resuelve LIB-05 y no debe trasladarse a Room como regla definitiva.
 | CAL-04 | ¿Qué tipos de fecha de lanzamiento se muestran por defecto? | Premiere, salas, digital, físico y TV no significan lo mismo |
 | CAL-05 | ¿Qué región usa Calendario para estrenos y disponibilidad? | Fechas regionales; elegir región explícitamente, nunca GPS |
 | CAL-06 | ¿Recordatorios forman parte de la primera versión o se dejan para después? | Permisos y diseño de notificaciones |
