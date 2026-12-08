@@ -35,6 +35,11 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 - Estándar obligatorio de maquetas conceptuales renderizadas en el chat; se elimina ASCII como formato de diseño.
 
 ### Changed
+- Navegación conserva por destino el desplazamiento de Inicio, Descubrir, Biblioteca, Listas y fichas al abrir contenido relacionado y regresar.
+- La búsqueda conserva la consulta y el modo de resultados al abrir una ficha y volver.
+- Listas, selector de listas, reparto y recomendaciones usan contenedores perezosos con claves estables.
+- El historial presenta los visionados en orden de fecha real, con desempate por registro más reciente y análisis de meses español/inglés independiente del locale del JDK.
+- La búsqueda invalida su caché cuando cambia el catálogo recibido, no solo cuando cambia su contador de revisión.
 - Búsqueda corregida: X a la izquierda, invitación centrada solo sin recientes y detalles a la izquierda de la carátula en las filas de resultados.
 - Acciones de ficha centradas cuando caben; textos de Biblioteca en mayúsculas y fecha del último visionado centrada bajo el botón para agregar el siguiente.
 - Los selectores de tipo ya no comparten estado global: Inicio, Descubrir, Biblioteca, Calendario y Perfil mantienen valores independientes.
