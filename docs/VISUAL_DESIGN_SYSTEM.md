@@ -212,3 +212,24 @@ Revisar pantallas de 320–360 dp y móviles más amplios; escalado de fuente; c
 8. WAI — Non-text contrast: los indicadores de controles y estados importantes necesitan contraste perceptible. https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast
 9. Apple Human Interface Guidelines — Icons: simplicidad, metáforas reconocibles y consistencia visual de pesos y formas. https://developer.apple.com/design/human-interface-guidelines/icons
 10. Minnesota IT Services — Data Visualization Basics: usar etiquetas, formas y texto alternativo; no depender solo del color. https://mn.gov/mnit/about-mnit/accessibility/data-visualization/basics.jsp
+
+## 11. Selector Películas / + / Series — exploración
+
+El propietario propone una píldora con tres segmentos: Películas, un signo «+» en el centro y Series. El significado del segmento central no se considera aprobado todavía.
+
+**Opción A — «+» significa combinar ambos tipos**
+- Segmentos: Películas / + / Series.
+- El + selecciona la vista combinada «Películas y Series».
+- Su etiqueta accesible debe ser «Ambos tipos», aunque visualmente solo se vea el símbolo.
+- Solo se muestra en superficies donde mezclar títulos es válido; no en Biblioteca ni Perfil mientras se mantengan separados.
+
+**Opción B — texto explícito «Ambas»**
+- Segmentos: Películas / Ambas / Series.
+- Es la opción más clara sin explicación adicional, aunque ocupa más ancho.
+
+**Opción C — dos segmentos y botón + separado**
+- Películas / Series siguen siendo un selector exclusivo.
+- Un botón + independiente abre una acción secundaria, por ejemplo «Ver ambos tipos».
+- Requiere un toque adicional, pero distingue mejor selección de tipo y acción.
+
+No asignar al + el significado de «Añadir a una lista» o «Añadir título»: no pertenece al selector de tipo. La decisión final debe evaluarse en pantallas reales y mantener el comportamiento separado de Biblioteca y Perfil.
