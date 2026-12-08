@@ -34,22 +34,7 @@ Incluye el quinto ciclo de correcciones y herramientas:
 **Aislamiento de pruebas:** `PRISMA_DEV_TOOLS=true` en `debug` y `false` en `release`. La opción y la ruta de herramientas no se muestran en la compilación Release. Android genera el valor personalizado de `BuildConfig` desde la configuración del tipo de compilación.
 
 **Límites:** las fichas creadas, biblioteca, notas, visionados, listas y búsquedas siguen siendo datos en memoria; no se conservan al cerrar la aplicación. El catálogo sigue siendo de demostración y no se conecta a TMDB, Room ni DataStore. CI confirma compilación, pruebas unitarias, lint y empaquetado; no se ha instalado ni validado visualmente en el teléfono del propietario.
-Incluye este cuarto ciclo de correcciones de UX:
-- Búsqueda con X en el extremo izquierdo, invitación centrada que solo aparece si no hay recientes y resultados con texto a la izquierda de la carátula.
-- Historial reciente con eliminación individual y «Borrar todo».
-- Pila de navegación: al abrir una recomendación dentro de una ficha, Atrás vuelve a la ficha anterior.
-- Acción «Visionados» con todos los eventos de ese título y su fecha.
-- Clasificación opcional independiente por visionado: añadir, editar o quitar nota sin alterar la nota global.
-- Eliminación individual de un visionado con confirmación.
-- Clasificación global eliminable desde Clasificar.
-- Pendientes reversible desde la ficha.
-- Botón «AGREGAR VISIONADO (N)» cuando ya existe historial, con la fecha del último visionado centrada y en pequeño debajo.
-- Acciones de ficha centradas cuando caben, manteniendo una fila desplazable si desbordan.
-- Rótulos de estado y acciones de Biblioteca en mayúsculas.
-
-El checksum específico del APK está en `SHA256SUMS.txt`. Descarga el ZIP con sesión iniciada en GitHub, extráelo y abre el APK desde el gestor de archivos Android.
-
-**Límites de esta build:** sigue siendo un prototipo de demostración. No integra TMDB, Room ni persistencia; visionados, notas, pendientes, preferencias y búsquedas recientes se pierden al cerrar el proceso. Si se elimina el último visionado, el título deja Vistas y no vuelve automáticamente a Pendientes. El comportamiento definitivo requiere resolver LIB-06 antes de persistir los datos. El APK está compilado por CI; no ha sido instalado ni verificado en el teléfono del propietario.
+**Nota de comportamiento pendiente (LIB-06):** si se elimina el último visionado, el título sale de Vistas y no vuelve automáticamente a Pendientes. Esa política sigue abierta y debe resolverse antes de persistir datos.
 
 ## Primera compilación verificada
 

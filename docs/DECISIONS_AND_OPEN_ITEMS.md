@@ -8,7 +8,7 @@
 ## Estado de implementación
 
 - El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
-- GitHub Actions **#60** (`48001863444`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
+- GitHub Actions **#59** (`48001863444`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
 - El artefacto vigente `Prisma-android-debug` tiene ID `16142345308`, tamaño de 18,935,547 bytes y caduca el **8 de marzo de 2027**.
 - [Descargar APK de búsqueda, corrección de desplazamiento y modo de pruebas desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/48001863444/artifacts/16142345308). Es un APK debug de evaluación, no un GitHub Release estable.
 - El commit compilado es `e39c4cc8bf707e580d408ccf588239e213fb86e7`; incorpora el prompt de búsqueda persistente con recientes, recuperación de controles en pre-scroll y modo de pruebas con catálogo mutable y datos de ejemplo.

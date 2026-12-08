@@ -151,7 +151,7 @@ Cuando se actualice un requisito, actualizar primero el PRD y revisar las especi
 ## Estado actual del prototipo Android — 8 de diciembre de 2026
 
 - Rama de trabajo: `feature/android-prototype-v0.1`; no integrar en `main` sin petición explícita.
-- Último build debug verificado: GitHub Actions #60, commit `e39c4cc8bf707e580d408ccf588239e213fb86e7`; pruebas unitarias, lint, ensamblado y subida correctos.
+- Último build debug verificado: GitHub Actions #59, commit `e39c4cc8bf707e580d408ccf588239e213fb86e7`; pruebas unitarias, lint, ensamblado y subida correctos.
 - El modo de pruebas está disponible solo en debug. Release fija `PRISMA_DEV_TOOLS=false`.
 - El catálogo es mutable solo durante la sesión del prototipo para permitir añadir fichas ficticias y poblar estados de prueba.
 - Persistencia local real, TMDB y datos duraderos siguen pendientes; no presentar el prototipo de memoria como versión lista para uso diario.
