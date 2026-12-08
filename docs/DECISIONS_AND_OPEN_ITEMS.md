@@ -1,22 +1,19 @@
 # Prisma — registro de decisiones y asuntos pendientes
 
-**Última revisión:** 7 de diciembre de 2026.  
+**Última revisión:** 8 de diciembre de 2026.  
 **Propósito:** distinguir lo confirmado de las propuestas y de los asuntos que requieren aprobación.  
 **Documento central:** `PRD.md`; este registro mantiene el detalle operativo de decisiones y asuntos pendientes.  
 **Regla:** documentar una propuesta no la convierte en decisión aprobada.
 
 ## Estado de implementación
 
-- El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
-- La ejecución de GitHub Actions #53 (`47972451531`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
-- El artefacto actual `Prisma-android-debug` (ID `16129157174`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el 8 de marzo de 2027.
-- SHA-256 del ZIP: `942c365db9c25bfbf1d8cd81be04dd1f2717b63e2b257603844d89726248ceac`.
-- [Descargar APK del segundo ciclo UX desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47972451531/artifacts/16129157174). Es un APK debug de evaluación, no un GitHub Release estable.
-- El commit Android probado es `17f58157d6934f62cf6f17955ed5e2aa1641a84b`; incluye barra a ancho completo/48 dp, Biblioteca con cuadrícula y lista compacta, Calendario semanal compacto, escala de diez estrellas visible y datos de lista separados de visionados.
-- El prototipo utiliza catálogo y datos de demostración, mantiene cambios solo en memoria y todavía no integra TMDB/Room/Espectro real.
-- El siguiente feedback de producto corresponde al propietario tras descargar e instalar el APK desde su teléfono. El procedimiento está en `GITHUB_MOBILE_WORKFLOW.md`.
-- GitHub es el único entorno de desarrollo y entrega; no se requiere PC ni compilación local.
-
+- El proyecto Android nativo v0.1.0 se desarrolla en `feature/android-prototype-v0.1`; las ramas de corrección siguen separadas y sin integrar en `main`.
+- Build estable de referencia: GitHub Actions #63, commit `4532ae71ac5b857a63dbbcba132a0bcf5546a6e1`, artefacto `16148530163`.
+- Candidata anterior PR #1: Actions #72, commit `f9ac1f143f6ea5aaf3b99744b13ec700f7733656`, artefacto `16195939489`.
+- Candidata actual PR #3: Actions #76, commit `ccdfbaea4c0cb488b6257b3d866bb2635a8c9ab5`, artefacto `16223343802` ([descarga](https://github.com/ElFast-dev/Prisma/actions/runs/48173888471/artifacts/16223343802)). `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida terminaron correctamente. El ZIP tiene 18,977,411 bytes y caduca el **8 de marzo de 2027**; SHA-256 del ZIP `2ac3b0d3ed4669da10d6ff4c70ccda2d11a32424f041c25c632af1367daabc91`.
+- PR #1, PR #2 y PR #3 permanecen abiertos y en borrador; ninguno se ha fusionado. La build #76 es candidata de evaluación, no se ha probado visual ni táctilmente en el teléfono del propietario.
+- `PRISMA_DEV_TOOLS` queda en `true` para debug y `false` para release; la opción y ruta de pruebas están condicionadas por la variante. La variante Release aún requiere validación automatizada.
+- El prototipo sigue sin TMDB, Room ni DataStore persistente. El catálogo, la biblioteca y la actividad continúan en memoria.
 ## 1. Estados
 
 - **Confirmado:** decisión comunicada por el propietario.
@@ -48,13 +45,24 @@
 | DISC-01 | Barra integrada \`[Buscar... (Filtros)(Ajustes)]\`, placeholder «Buscar...» e iconos sin texto; ocupa el ancho disponible y se ajusta verticalmente a 48 dp. | Confirmado |
 | DISC-02 | Descubrir muestra una cuadrícula vertical de pósteres sin metadatos debajo. | Confirmado |
 | MEDIA-01 | Películas y Series son tipos diferenciados y no se mezclan por defecto. | Confirmado |
-| LIB-01 | Biblioteca contiene Vistas y Pendientes; Pendientes no es una lista personalizada. | Confirmado |
-| LIB-02 | Listas contiene solo listas personalizadas creadas por el propietario. | Confirmado |
-| LIB-03 | Un título aparece una vez en Biblioteca; cada visionado/repetición es un evento separado. | Confirmado |
-| LIB-04 | Biblioteca permite cuadrícula de solo carátulas y lista compacta. | Confirmado |
+| TYPE-03 | El selector Películas/Series es independiente en Inicio, Descubrir, Biblioteca, Calendario y Perfil; cambiar un destino no modifica otros. | Confirmado |
+| UI-SELECTOR-01 | Biblioteca, Calendario y Perfil muestran una píldora flotante inferior de dos segmentos, sin +, que se oculta al desplazar hacia abajo y reaparece al subir. | Confirmado |
+| SEARCH-02 | La búsqueda activa muestra X de cierre, invitación, recientes eliminables y filas con carátula, tipo, año, título y sinopsis breve; busca ambos tipos. | Confirmado |
+| LIB-01 | Biblioteca separa Películas y Series; dentro de cada tipo muestra Todo, Vistas y Pendientes. | Confirmado |
+| LIB-02 | Un título aparece una vez en Biblioteca; cada visionado/repetición es un evento separado. | Confirmado |
+| LIB-03 | Pendientes es un estado de Biblioteca; no es una lista personalizada. | Confirmado |
+| LIB-04 | Al registrar el primer visionado, el título deja Pendientes y pasa a Vistas. | Confirmado |
+| LIB-06 | Biblioteca permite cuadrícula de solo carátulas y lista compacta. | Confirmado |
+| LIST-01 | Listas contiene colecciones personalizadas independientes de Vistas y Pendientes. | Confirmado |
+| LIST-02 | Se pueden añadir títulos a listas existentes y consultar su contenido. | Confirmado |
 | LIST-03 | Añadir un título a una lista nunca debe crear un WatchEvent ni modificar Pendientes, Vistas o clasificaciones. | Confirmado |
 | RATE-01 | Clasificación global del título separada de la clasificación opcional de cada WatchEvent. | Confirmado |
-| RATE-02 | La nota opcional de cada WatchEvent se edita desde la fila de ese evento en Visionados; no debe confundirse con la clasificación global de la ficha. | Propuesta de interacción; regla de datos confirmada |
+| RATE-02 | La nota opcional de cada WatchEvent se añade/edita/quita desde su registro en Visionados; no se confunde con la clasificación global de la ficha. | Confirmado |
+| WATCH-01 | Visionados abre todos los eventos del título y permite eliminarlos individualmente; los restantes no se modifican. | Confirmado |
+| WATCH-02 | Si el título ya tiene eventos, la acción principal es «AGREGAR VISIONADO (N)» y abre las mismas opciones de fecha, con Cancelar. | Confirmado |
+| WATCH-03 | Los botones de Biblioteca de la ficha usan mayúsculas; «Último visionado» aparece centrado y pequeño debajo de la acción para agregar el siguiente registro. | Confirmado |
+| NAV-DETAIL-01 | Las fichas abiertas desde otras fichas mantienen una pila LIFO; Atrás recupera la ficha previa y luego el contexto raíz/subsección. | Confirmado |
+| DETAIL-ACTIONS-01 | Las cuatro acciones de ficha se centran cuando caben y se mantienen en una única fila desplazable cuando desbordan. | Confirmado |
 | CAL-01 | Calendario combina Visionados, Estrenos y Planes de visionado. | Confirmado |
 | CAL-07 | Layout móvil compacto: franja semanal + agenda; selector modal para mes completo. | Propuesta en implementación |
 | CAL-02 | Un plan no es visionado real; completarlo debe registrar un evento. | Confirmado |
@@ -75,10 +83,7 @@
 | FILTER-02 | Los cambios quedan como borrador hasta «Ver resultados»; cerrar descarta. | Evita cambios accidentales |
 | FILTER-03 | Filtros iniciales: géneros, rango de año, país/origen e idioma original; campos adaptados al tipo. | Descubrimiento suficiente sin saturar |
 | FILTER-04 | OR entre valores del mismo campo y AND entre campos distintos. | Semántica clara para usuario y consulta TMDB |
-| TYPE-01 | Una preferencia persistente \`activeMediaType\` compartida entre Filtros, Inicio, Descubrir, Biblioteca, Listas y Perfil. | Evita estados contradictorios; requiere aprobación |
 | TYPE-02 | Calendario conserva un filtro local de tipo de contenido que puede incluir «Todo», independiente del tipo de acontecimiento. | Separa dos dimensiones distintas |
-| LIB-04 | Biblioteca organiza primero por tipo y después por Todo/Vistas/Pendientes. | Mantiene los universos separados |
-| LIB-05 | Pendientes pasa a Vistas al registrar el primer WatchEvent. | Encaja con la ficha; falta definir la reversión |
 | PROFILE-01 | El Perfil muestra cobertura de exploración por categorías como géneros, décadas y países; no muestra conocimiento ni progreso del algoritmo. | Hace visible el recorrido cinematográfico sin confundirlo con el estado interno del modelo |
 | PROFILE-02 | Cobertura del perfil y confianza de una inferencia son conceptos distintos. | Evita declarar gustos con evidencia insuficiente |
 | SPECTRE-01 | Empezar con una línea base local y explicable, separada por tipo. | Evaluación y corrección más sencillas |
@@ -89,14 +94,14 @@
 | MODEL-04 | Room para datos relacionales, DataStore para preferencias pequeñas y APIs de estado UI para estado efímero. | Separa responsabilidades |
 | SYNC-01 | Evaluar Paging + RemoteMediator para catálogo, con Room como origen de lectura para UI. | Escalabilidad y uso sin conexión |
 
+**Alineación con PRD v0.6:** la separación de películas/series por destino está confirmada en LIB-01 y FIL-06; la transición del primer WatchEvent desde Pendientes a Vistas está confirmada en LIB-04. Esos puntos ya aparecen en la sección Confirmado y no deben repetirse como propuestas. La única cuestión abierta de este ciclo es qué hacer al borrar el último WatchEvent (LIB-05).
+
 ## 4. Pendiente de decisión del propietario
 
 | ID | Asunto | Por qué importa |
 |---|---|---|
-| TYPE-03 | ¿El selector Películas/Series es global también desde Biblioteca, Listas y Perfil, o solo en Inicio/Descubrir? | Define una única fuente de verdad o selectores locales |
-| TYPE-05 | ¿El segmento central «+» significa ambos tipos; se llama «Ambos» o abre un selector? | Debe evitar mezclar títulos donde se requieren bibliotecas/perfiles separados |
 | TYPE-04 | ¿Qué tipo queda activo al instalar o restablecer Prisma? | No asumir preferencia inicial |
-| LIB-06 | Al borrar el último WatchEvent de un título visto, ¿vuelve a Pendientes, sale de Biblioteca o se pide elegir? | Evita pérdida o reaparición inesperada de datos |
+| LIB-05 | Al borrar el último WatchEvent de un título visto, ¿vuelve a Pendientes, sale de Biblioteca o se pide elegir? | Evita pérdida o reaparición inesperada de datos |
 | CAL-04 | ¿Qué tipos de fecha de lanzamiento se muestran por defecto? | Premiere, salas, digital, físico y TV no significan lo mismo |
 | CAL-05 | ¿Qué región usa Calendario para estrenos y disponibilidad? | Fechas regionales; elegir región explícitamente, nunca GPS |
 | CAL-06 | ¿Recordatorios forman parte de la primera versión o se dejan para después? | Permisos y diseño de notificaciones |
@@ -112,10 +117,11 @@
 | HOME-02 | Qué contenido editorial se muestra cuando Espectro todavía tiene pocas señales. | Evita fingir personalización y evita un Inicio vacío |
 | HOME-03 | Política de reaparición de títulos vistos o pendientes en Inicio y Descubrir. | Afecta duplicados, exploración y sensación de repetición |
 | DISC-03 | Ancho mínimo de póster y regla exacta para pasar de tres a dos columnas en móviles estrechos. | Legibilidad, densidad y consistencia de la cuadrícula |
-| DETAIL-01 | Al tocar «Añadido a vistas», ¿registrar otro visionado directamente o abrir una opción explícita? | Repeticiones sin sobrescribir historial |
 | DETAIL-02 | En series, ¿«Día de estreno» registra la primera emisión de la serie? | Evita una semántica distinta que sorprenda al usuario |
 | DETAIL-03 | Región de referencia para Dónde ver y frecuencia de actualización. | La disponibilidad de proveedores es regional y temporal |
 | DETAIL-04 | ¿La ficha de serie presenta créditos agregados de toda la serie, de temporada o ambos? | Los agregados pueden incluir equipos de distintas temporadas |
+
+**Conducta temporal del prototipo (no es una decisión):** al eliminar el último `WatchEvent`, el código actual retira el título de Vistas y no lo vuelve a añadir a Pendientes; por tanto deja de aparecer en Biblioteca salvo que el estado Pendiente exista por separado. Esta implementación provisional no resuelve LIB-05 y no debe trasladarse a Room como regla definitiva.
 
 ## 5. Pendiente técnico — resoluble durante desarrollo
 
@@ -165,3 +171,15 @@
 - \`CORE_DISCOVERY_AND_DETAIL_UX.md\` — Inicio, Descubrir, ficha audiovisual y estados de acción.
 - \`ARCHITECTURE_PROPOSAL.md\` — arquitectura técnica.
 - \`RELEASE_PROCESS.md\` — proceso de versiones.
+
+
+## Decisiones confirmadas — ciclo siguiente
+
+| ID | Decisión | Estado |
+|---|---|---|
+| SEARCH-04 | «¿Qué estás buscando?» solo se muestra cuando no hay texto escrito ni búsquedas recientes. Si hay recientes, se muestran directamente. | Confirmado |
+| LIB-07 | Cuadrícula/Lista es una preferencia de Biblioteca elevada a nivel de app y restaurable; no se reinicia al destruir/recrear LibraryScreen. | Confirmado |
+| LIST-04 | Cada lista abre su detalle con todos los títulos añadidos (Películas y Series), muestra su número de títulos y permite volver desde una ficha a la lista de origen. | Confirmado |
+| CATALOG-01 | En instalación nueva Inicio, Descubrir y Biblioteca no muestran carátulas ficticias; se inicia con catálogo vacío hasta TMDB o carga explícita de muestras. | Confirmado |
+| TEST-03 | Entorno de pruebas debug aislado: activación explícita en Ajustes; dataset ficticio se carga solo por acción del propietario; al desactivar se oculta, al restablecer se borra. | Confirmado |
+| TEST-04 | Catálogo, historial, Vistas, Pendientes, visionados, clasificaciones y listas del modo de pruebas usan colecciones separadas del estado normal. Al apagarlo se oculta y al restablecer se limpia únicamente el sandbox. | Confirmado |

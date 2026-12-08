@@ -1,6 +1,6 @@
 # Prisma — especificación funcional propuesta: Filtros, Biblioteca y Perfil
 
-**Estado:** propuesta v0.1 para revisión; no es aprobación visual ni especificación cerrada de implementación.  
+**Estado:** especificación funcional de apoyo; los detalles visuales y las propuestas indicadas siguen pendientes. El PRD v0.6 y `DECISIONS_AND_OPEN_ITEMS.md` prevalecen si hubiera contradicción. La selección Películas/Series es independiente por destino (FIL-06); la búsqueda encuentra ambos tipos (NAV-03); el detalle de cada lista muestra todos sus títulos (LIST-04).  
 **Fecha de investigación:** 6 de diciembre de 2026.  
 **Plataforma:** Android nativo, teléfonos exclusivamente; Kotlin y Jetpack Compose.  
 **Dirección visual:** Cine nocturno editorial.  
@@ -8,24 +8,26 @@
 
 Este documento concreta las reglas funcionales y los estados de tres áreas de Prisma. La composición visual se evalúa mediante maquetas de interfaz renderizadas directamente en el chat, no mediante diagramas ASCII, bloques de caracteres o descripciones que sustituyan una pantalla.
 
-## 1. Resumen de las decisiones propuestas
+## 1. Resumen de reglas confirmadas y propuestas
 
 | Área | Regla propuesta |
 |---|---|
-| Tipo de contenido | Una única preferencia activa: Películas o Series. No existe «Ambos» como estado predeterminado. |
-| Coherencia global | El tipo activo se comparte entre Inicio, Descubrir, búsqueda, Biblioteca, Listas y Perfil. Los controles visibles de cada pantalla modifican la misma preferencia. |
+| Tipo de contenido | Cada destino mantiene su selección propia de Películas o Series. No existe «Ambos» como estado predeterminado en los selectores locales. |
+| Independencia por destino | Inicio, Descubrir, Biblioteca, Calendario y Perfil conservan tipos independientes; cambiar uno no modifica los demás. |
+| Búsqueda | La búsqueda de Inicio y Descubrir encuentra películas y series, aunque el destino de origen tenga un tipo seleccionado. |
+| Listas | Cada lista muestra todos los títulos añadidos, tanto películas como series; no se filtra por el selector de otro destino. |
 | Filtros de catálogo | Género, periodo/año, país de origen y lenguaje original; cada conjunto se adapta al tipo de contenido. |
 | Aplicación | Los cambios del panel Filtros son borradores hasta pulsar «Ver resultados». |
 | Biblioteca | Selector de tipo primero; después Todo, Vistas o Pendientes. Todo incluye solo títulos de Biblioteca del tipo activo. |
 | Historial | Un título aparece una vez en Biblioteca; cada visionado individual es un evento independiente. |
-| Listas | Son colecciones personalizadas, nunca estados de Biblioteca. El filtro global de tipo controla qué elementos se muestran. |
+| Listas | Son colecciones personalizadas, nunca estados de Biblioteca. El detalle incluye todos los títulos añadidos, películas y series, conforme a LIST-04. |
 | Calendario | El tipo de acontecimiento (Visionados, Estrenos, Planes) es independiente del tipo de contenido. «Todo» puede combinar películas y series solo como elección explícita del Calendario. |
-| Perfil | Muestra el perfil de Espectro correspondiente al tipo activo; los modelos de películas y series nunca se mezclan. |
+| Perfil | Mantiene su propia selección de Películas/Series y muestra el perfil de Espectro de ese tipo; los modelos nunca se mezclan. |
 | Conocimiento de Espectro | Progreso cualitativo y desglosado; no mostrar un porcentaje agregado sin calibración. |
 
-**Decisión de coherencia recomendada:** conservar un único estado persistente `activeMediaType` para Películas/Series. Así, si se cambia a Series en Biblioteca, el mismo tipo queda activo al volver a Inicio o Descubrir. Cada pantalla puede conservar su propio estado secundario (por ejemplo, Biblioteca = Pendientes), pero no una preferencia distinta de tipo que contradiga a las demás.
+**Regla confirmada por FIL-06:** cada destino conserva su propia selección Películas/Series. Cambiar a Series en Biblioteca no cambia Inicio, Descubrir, Calendario ni Perfil. La selección y los filtros aplicados deben persistirse/restaurarse por destino, sin un `activeMediaType` global compartido.
 
-Esta preferencia global no significa que todos los demás filtros de catálogo deban contaminar las pantallas personales. Los filtros de género/año/país/idioma son filtros de descubrimiento y búsqueda; Biblioteca conserva sus propios criterios de estado y ordenación.
+La independencia del tipo no significa que la consulta de búsqueda se limite al tipo seleccionado. La búsqueda de Inicio y Descubrir combina resultados de películas y series y etiqueta cada fila. Las secciones personales sí muestran el tipo elegido en su propio selector. Los filtros de género/año/país/idioma se mantienen asociados al destino y al tipo correspondiente; Biblioteca conserva además sus criterios de estado y ordenación.
 
 ## 2. Filtros — composición conceptual
 
@@ -40,11 +42,13 @@ El panel debe desplazarse verticalmente cuando no quepa en la altura disponible.
 ### 2.1 Tipo de contenido
 
 - Control segmentado de selección única: Películas o Series.
-- El tipo activo siempre está seleccionado; no hay estado vacío ni «Ambos».
-- Cambiar el tipo cambia los campos dependientes y el endpoint de TMDB.
-- Los valores de filtros específicos se guardan por tipo. Si se vuelve a Películas, se recuperan los filtros de películas anteriores; lo mismo con Series.
+- El tipo elegido en el panel es el del destino desde el que se abrió; no es una preferencia compartida con otros destinos.
+- El tipo activo siempre está seleccionado; no hay estado vacío ni «Ambos» en este selector.
+- Cambiar el tipo cambia los campos dependientes y el endpoint de catálogo correspondiente para ese destino.
+- Los filtros específicos se guardan por destino y tipo. Al volver a Películas o Series en ese destino, se recuperan sus filtros aplicados anteriores.
 - Nunca se reutiliza un identificador de género de películas como si perteneciera al catálogo de series.
-- El cambio solo afecta al contenido después de «Ver resultados». Cerrar o descartar la hoja elimina el borrador y conserva el estado aplicado.
+- El cambio solo afecta a ese destino después de «Ver resultados». Cerrar o descartar la hoja elimina el borrador y conserva el estado aplicado.
+- La selección en un destino no modifica la selección ni los filtros de los otros destinos.
 
 ### 2.2 Filtros incluidos inicialmente
 
@@ -88,8 +92,9 @@ La popularidad de TMDB no debe presentarse como gusto del propietario ni como ca
 
 ### 2.6 Búsqueda
 
-- La búsqueda utiliza el tipo activo y el endpoint específico de TMDB: películas o series. No usar búsqueda múltiple que devuelva una mezcla por defecto.
-- Cambiar el tipo mantiene el texto escrito y vuelve a ejecutar la consulta para el otro tipo.
+- La búsqueda de Inicio y Descubrir utiliza ambos tipos de contenido y combina los resultados de los endpoints de películas y series en una lista identificada por tipo.
+- El tipo seleccionado en el destino de origen no limita ni filtra la búsqueda cruzada.
+- Cambiar Películas/Series en el panel de Filtros no debe convertir la búsqueda cruzada en una búsqueda de tipo único; el selector gobierna el catálogo de descubrimiento no buscado.
 - Buscar por texto es distinto de explorar con filtros; limpiar filtros no elimina el texto de búsqueda.
 - Los resultados guardan el contexto de consulta y tipo para que Atrás recupere la misma cuadrícula y posición.
 - Mientras se escribe, aplicar un pequeño retardo de entrada antes de solicitar datos; cancelar solicitudes antiguas cuando llega una consulta posterior para evitar que una respuesta atrasada reemplace los resultados nuevos.
@@ -98,13 +103,13 @@ La popularidad de TMDB no debe presentarse como gusto del propietario ni como ca
 
 ### 3.1 Estado canónico
 
-`activeMediaType` admite solo:
+Cada destino mantiene una preferencia independiente `MediaType` con dos valores:
 - `MOVIE`
 - `TV`
 
-Debe ser la única fuente de verdad del tipo activo para las áreas que siguen el selector global. El valor inicial de producto deberá fijarse antes del lanzamiento; no se asumirá aquí cuál prefiere el propietario.
+El estado se conserva por separado para Inicio, Descubrir, Biblioteca, Calendario y Perfil. No existe una única fuente global `activeMediaType` compartida entre esos destinos. El valor inicial de cada selector deberá definirse antes del lanzamiento; no se asumirá aquí cuál prefiere el propietario.
 
-Los controles en Filtros, Biblioteca, Listas y Perfil leen y modifican este mismo estado. En Calendario, el tipo se puede ampliar localmente a «Todo» como elección explícita de esa agenda, sin convertir «Todo» en el valor global predeterminado.
+La selección de Listas no filtra el detalle de una lista: LIST-04 exige mostrar todos los títulos añadidos, de ambos tipos. En Calendario, «Todo» puede ser una opción local explícita que combina eventos de películas y series; no se propaga a los demás destinos.
 
 ### 3.2 Estado de filtros
 
@@ -135,7 +140,7 @@ La composición mantiene una sola columna de navegación. En teléfonos compacto
 ### 4.1 Jerarquía
 
 1. Cabecera secundaria con Atrás y «Biblioteca».
-2. Selector Películas/Series, conectado a `activeMediaType`.
+2. Selector Películas/Series, conectado al estado propio de Biblioteca.
 3. Selector Todo/Vistas/Pendientes, propio de Biblioteca y conservado al cambiar de tipo.
 4. Ordenación.
 5. Cuadrícula de títulos.
@@ -162,9 +167,9 @@ La biblioteca no es el catálogo completo de TMDB. Un título descubierto no apa
 
 ### 4.4 Transición Pendientes → Vistas
 
-La ficha ya propone que, al registrar un visionado, desaparezca la acción «Pendientes» y se muestre «Añadido a vistas». La propuesta coherente es retirar el estado Pendiente al crear el primer `WatchEvent`, de modo que el título pase a Vistas.
+La ficha establece que, al registrar el primer visionado, desaparezca la acción «Pendientes» y el título pase a Vistas. Esta transición está **confirmada en el requisito LIB-04 del PRD v0.6** y debe implementarse junto con la inserción del primer `WatchEvent`.
 
-**Sigue pendiente de confirmación del propietario antes de implementarlo**, especialmente para el caso de borrar el último evento de visionado. No decidir silenciosamente si debe volver a Pendientes, desaparecer de Biblioteca o requerir una acción explícita.
+La decisión pendiente es el caso de borrar el último evento (LIB-05): no decidir silenciosamente si el título debe volver a Pendientes, desaparecer de Biblioteca o requerir una acción explícita.
 
 ### 4.5 Ordenación y metadatos
 
@@ -198,7 +203,7 @@ La tarjeta debe priorizar póster y nombre. En Vistas puede mostrar última fech
 
 ### Listas
 
-Una Lista puede contener películas y series, pero la cuadrícula respeta `activeMediaType` y no mezcla pósteres por defecto. Si una lista contiene solo títulos del otro tipo, mostrar un estado claro («Esta lista no contiene películas» / «Esta lista no contiene series») con acceso al selector de tipo.
+Una Lista puede contener películas y series. Al abrir su detalle debe mostrar todos los títulos añadidos, de ambos tipos, sin filtrarlos por la selección de Biblioteca, Perfil, Inicio o Descubrir. Esta regla está confirmada por LIST-04. Si la lista está vacía, mostrar el estado vacío; no ocultar títulos por pertenecer al otro tipo.
 
 Quitar un título de una lista solo elimina la relación `PersonalListItem`; no debe borrar el título, estado de Biblioteca, rating ni historial.
 
@@ -220,7 +225,7 @@ La barra superior es ilustrativa: no debe rellenarse con un porcentaje ni con va
 
 ### 6.1 Selector Películas/Series
 
-El control usa `activeMediaType` compartido. Al elegir Series, el perfil muestra datos, logros e insights de series; no convierte patrones de películas en preferencias televisivas. Se conserva el contexto del perfil por tipo.
+El selector de Perfil utiliza la preferencia independiente de ese destino. Al elegir Series, muestra datos, logros e insights de series; no convierte patrones de películas en preferencias televisivas. El cambio no modifica la selección de los demás destinos.
 
 ### 6.2 Orden de contenido
 
@@ -323,15 +328,15 @@ Android documenta el patrón Paging + RemoteMediator para cargar desde red hacia
 
 ## 10. Decisiones aún pendientes
 
-1. Aprobar que `activeMediaType` sea una preferencia verdaderamente global y persistente también cuando se cambia desde Biblioteca/Perfil, o limitar su alcance a Inicio/Descubrir y mostrar selectores independientes en las áreas personales.
+1. Definir el valor inicial de cada selector por destino (TYPE-04), sin eliminar la independencia confirmada por FIL-06.
 2. Aprobar el diseño visual final de Filtros (altura, expansión, chips, selector de país/idioma y botones).
 3. Aprobar la ordenación inicial disponible en Descubrir y Biblioteca.
-4. Confirmar la transición Pendientes → Vistas al registrar el primer visionado y qué ocurre si se borra el último evento.
+4. Definir qué ocurre si se borra el último WatchEvent (LIB-05); la transición inicial Pendientes → Vistas ya está confirmada por LIB-04.
 5. Aprobar la representación de Conocimiento de Espectro como cuatro indicadores cualitativos antes de definir un índice agregado.
 6. Decidir si los filtros de proveedor de streaming se incorporarán después, y con qué región.
 7. Decidir qué logros exactos estarán en la primera versión.
 
-Antes de cerrar visualmente estos paneles, revisar las maquetas renderizadas y resolver las decisiones que cambian el comportamiento global. Esto no bloquea la implementación de requisitos ya confirmados ni tareas independientes; cada propuesta se implementa solo cuando se aprueba o queda suficientemente definida en el PRD.
+No implementar estos paneles hasta revisar las maquetas visuales renderizadas y resolver las decisiones que afecten al comportamiento global.
 
 El modelo local de entidades y relaciones que sustenta estos flujos está propuesto en `DATA_MODEL_PROPOSAL.md`; el estado de aprobación de cada regla se concentra en `DECISIONS_AND_OPEN_ITEMS.md`.
 

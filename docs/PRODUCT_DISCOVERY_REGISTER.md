@@ -1,6 +1,6 @@
 # Prisma — registro de descubrimiento y decisiones
 
-**Documento de apoyo del PRD · Actualizado el 7 de diciembre de 2026**
+**Documento de apoyo del PRD v0.6 · Actualizado el 8 de diciembre de 2026**
 
 Una idea no se convierte en requisito confirmado por aparecer aquí o en una maqueta. El PRD y las decisiones expresas del propietario determinan lo aprobado. Este registro ordena lo claro, lo que merece exploración y lo que conviene decidir después. No debe bloquear tareas que no dependan de una decisión abierta.
 
@@ -20,8 +20,8 @@ Una idea no se convierte en requisito confirmado por aparecer aquí o en una maq
 | Navegación | Tres raíces: Personal, Inicio y Descubrir; Inicio es la entrada; píldora inferior solo en raíces. |
 | Inicio | Feed de recomendaciones y descubrimiento; tocar un título abre ficha; no botones de reproducción. |
 | Descubrir | Cuadrícula vertical de pósteres sin texto inferior; columnas adaptables. |
-| Búsqueda | Inicio y Descubrir comparten [Buscar... (Filtros)(Ajustes)] a todo el ancho disponible; reducir la altura, no el ancho. |
-| Tipos | Películas y Series no se mezclan por defecto; perfiles separados. |
+| Búsqueda | Inicio y Descubrir comparten [Buscar... (lupa)(Filtros)(Ajustes)] a todo el ancho disponible; al activar búsqueda la lupa se convierte en X y aparecen orientación, recientes eliminables y resultados cruzados con carátula y metadatos. |
+| Tipos | Películas y Series no se mezclan por defecto; cada sección conserva su filtro propio, independiente del de otros destinos. Biblioteca, Calendario y Perfil usan una píldora flotante inferior de dos segmentos, sin «+». |
 | Ficha | Orden y filas de acciones definidos por el propietario; no reordenar arbitrariamente. |
 | Biblioteca | Películas y Series separadas; cada una con Todo, Vistas y Pendientes; modo cuadrícula solo pósteres y lista compacta. |
 | Historial | Un título aparece una vez; cada repetición crea un evento independiente; cada evento puede tener una nota opcional. |
@@ -41,7 +41,7 @@ Una idea no se convierte en requisito confirmado por aparecer aquí o en una maq
 | Inicio sin historial | Selección editorial cuando Espectro todavía no conoce al propietario. | No fingir personalización ni dejar pantalla vacía. |
 | Hero | Densidad de texto, título, imagen y explicación de afinidad. | Lectura rápida y protagonismo cinematográfico. |
 | Descubrir | Ancho mínimo de póster, márgenes y paso de 3 a 2 columnas. | Legibilidad en teléfonos estrechos. |
-| Selector Películas/Series | Píldora con Películas / + / Series; explorar el «+» como combinación explícita de ambos tipos. | Claridad del significado, accesibilidad y evitar mezcla accidental en Biblioteca/Perfil. |
+| Selector Películas/Series | Píldora de dos segmentos en la parte inferior de Biblioteca, Calendario y Perfil; ocultar al bajar y volver a mostrar al subir. | Claridad del significado, accesibilidad y evitar mezcla accidental en Biblioteca/Perfil. |
 | Filtros | Presentación del panel, campos plegables, selectores de año, país e idioma. | Facilidad de uso y altura del teléfono. |
 | Biblioteca | Dos presentaciones: cuadrícula de carátulas y lista compacta con miniatura y título lateral; sin estado redundante bajo la imagen. | Identificación rápida, más densidad en lista y limpieza visual en cuadrícula. |
 | Listas | Vista vacía, detalle de lista, ordenación y selección múltiple. | Gestión rápida sin confundir listas con Pendientes. |
@@ -60,9 +60,9 @@ Estas decisiones afectan al comportamiento, modelo de datos o configuración. De
 
 | ID | Asunto | Cuándo decidir |
 |---|---|---|
-| TYPE-03 | Películas/Series global y persistente también en Biblioteca, Listas y Perfil, o selectores locales. | Antes de cerrar DataStore y navegación compartida. |
 | TYPE-04 | Tipo inicial después de instalar o restablecer. | Al cerrar el primer arranque. |
-| LIB-06 | Al borrar el último WatchEvent: sale de Biblioteca, vuelve a Pendientes o se pide elegir. | Antes de implementar borrado de historial. |
+| SEARCH-03 | Persistir búsquedas recientes localmente y definir política de retención/cantidad. | Al añadir DataStore para preferencias locales; el prototipo las mantiene solo durante la sesión. |
+| LIB-05 | Al borrar el último WatchEvent: sale de Biblioteca, vuelve a Pendientes o se pide elegir. | Antes de implementar borrado de historial. |
 | DETAIL-01 | Al tocar Añadido a vistas por segunda vez: registrar repetición directamente o abrir opciones/historial. | Antes de cerrar interacción de repetición. |
 | DETAIL-02 | En series, si Día de estreno equivale a primera emisión de la serie. | Antes de habilitar la opción para series. |
 | DETAIL-03 | Región y frecuencia de actualización de Dónde ver. | Antes de integrar disponibilidad. |

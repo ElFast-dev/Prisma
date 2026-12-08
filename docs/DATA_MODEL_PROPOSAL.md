@@ -105,20 +105,21 @@ La propuesta actual contempla:
 
 Un título nunca debe aparecer tres veces en Biblioteca porque se haya visto tres veces.
 
-#### Transición pendiente de confirmar
+#### Transición confirmada y regla pendiente
 
-La propuesta funcional actual es retirar PendingEntry cuando se registra el primer visionado, de modo que el título pase de Pendientes a Vistas. Esto coincide con el comportamiento deseado de la ficha, pero requiere confirmación antes de implementar restricciones definitivas.
+El requisito **LIB-04 del PRD v0.6** confirma que, al registrar el primer WatchEvent, se retira PendingEntry y el título pasa de Pendientes a Vistas. Room deberá aplicar esta transición en la misma transacción que inserta el primer evento.
 
-Consecuencia que debe decidirse: si se borra el último WatchEvent de un título visto, ¿el título sale de Biblioteca, vuelve a Pendientes o se requiere una acción manual? El esquema no debe codificar silenciosamente una respuesta sin resolver.
+La regla que sigue pendiente (**LIB-05**) es qué ocurre si se borra el último WatchEvent: el título podría salir de Biblioteca, volver a Pendientes o requerir una acción manual. El esquema no debe codificar silenciosamente una respuesta sin resolver.
 
 Una alternativa más explícita sería una tabla `LibraryEntry` con un estado único, pero duplicaría información si la pertenencia a Vistas también se deriva del historial. No adoptar ambas estructuras sin una necesidad clara.
 
 ### WatchEvent
 
 Campos conceptuales:
-- `watchEventId`;
+- `watchEventId` (identificador propio, no derivado del título ni de la fecha);
 - `mediaId`;
 - `watchedOn` como fecha de calendario local;
+- `ratingScore` nullable de 1 a 10, exclusivo de ese visionado;
 - `createdAt` como instante técnico;
 - `source` (registro manual o finalización de un plan);
 - relación opcional con `ViewingPlanItem`;
@@ -148,6 +149,8 @@ Reglas obligatorias:
 - Registrar un WatchEvent no obliga a asignar nota.
 - Clasificar un WatchEvent no modifica otros eventos ni la nota global del título.
 - La nota global y la nota de cada evento son datos diferentes.
+- La nota de un evento puede añadirse después, editarse o quitarse sin borrar el evento.
+- Eliminar un WatchEvent afecta solo a ese registro; no borra otros eventos, la nota global, las listas ni los metadatos del título.
 - Ninguna comparte columna o significado con voteAverage de TMDB.
 - Ambas sobreviven a una actualización de metadatos.
 
@@ -264,7 +267,7 @@ Las métricas deben diferenciar:
 ### DataStore
 
 Adecuado para preferencias pequeñas no relacionales:
-- `activeMediaType` (si se aprueba como global);
+- selecciones independientes por destino para Inicio, Descubrir, Biblioteca, Calendario y Perfil (por ejemplo, `homeMediaType`, `discoverMediaType`, `libraryMediaType`, `calendarMediaType`, `profileMediaType`);
 - idioma de interfaz y de metadatos;
 - región configurada del Calendario/estrenos;
 - filtros aplicados por tipo cuando se representen como una preferencia pequeña y tipada;
@@ -341,7 +344,8 @@ La selección definitiva depende de las consultas reales y debe comprobarse con 
 - marcar el elemento completado.
 
 **Eliminar o corregir visionado**
-- modificar el evento fuente;
+- modificar o borrar solo el evento fuente seleccionado;
+- si se elimina el último WatchEvent, recalcular el estado Vistas; si el título vuelve a Pendientes o sale de Biblioteca sigue pendiente de confirmación;
 - invalidar agregados, logros e inferencias dependientes;
 - preservar la ficha de catálogo y las listas.
 
@@ -351,7 +355,7 @@ La selección definitiva depende de las consultas reales y debe comprobarse con 
 - preservar eventos y datos TMDB.
 
 **Clasificar un visionado**
-- actualizar solo el `ratingScore` nullable del WatchEvent seleccionado;
+- insertar, actualizar o dejar null solo el `ratingScore` nullable del WatchEvent seleccionado;
 - no tocar otros WatchEvents, MediaRating ni Biblioteca.
 
 **Añadir/Quitar título de lista**
@@ -376,16 +380,15 @@ Android recomienda conservar los datos mediante migraciones incrementales y prob
 
 ## 12. Decisiones pendientes antes del esquema Room v1
 
-1. Confirmar el alcance global de `activeMediaType`.
-2. Confirmar la transición PendingEntry → Vistas al registrar el primer WatchEvent.
-3. Decidir qué ocurre al borrar el último WatchEvent de un título visto.
-4. Decidir si Ratings conserva solo la nota vigente o también el historial de cambios.
-5. Aprobar qué interacciones débiles se guardan para Espectro y durante cuánto tiempo.
-6. Decidir cómo se deshace/corrige la finalización de un elemento de ViewingPlan.
-7. Confirmar el alcance de seguimiento de episodios de series.
-8. Confirmar qué preferencias de filtros se conservan entre sesiones.
+1. Definir las claves y migraciones de las preferencias independientes de tipo por sección.
+2. Decidir qué ocurre al borrar el último WatchEvent de un título visto (LIB-05).
+3. Decidir si Ratings conserva solo la nota vigente o también el historial de cambios.
+4. Aprobar qué interacciones débiles se guardan para Espectro y durante cuánto tiempo.
+5. Decidir cómo se deshace/corrige la finalización de un elemento de ViewingPlan.
+6. Confirmar el alcance de seguimiento de episodios de series.
+7. Confirmar qué preferencias de filtros se conservan entre sesiones.
 
-No generar todavía entidades Kotlin ni migraciones definitivas. El objetivo es revisar primero las reglas semánticas que afectarían a los datos personales.
+El prototipo actual incluye un modelo temporal `WatchEvent` para probar el flujo, pero no equivale a una entidad Room ni a persistencia duradera. La implementación final requiere entidad con clave propia, rating nullable, DAO/Repository y migraciones probadas.
 
 ## 13. Referencias técnicas
 

@@ -157,10 +157,15 @@ Cada componente debe diseñar y revisar al menos estos estados: Normal, Seleccio
 
 ## 7. Reglas para búsqueda, clasificación y Biblioteca
 
-### Barra de búsqueda
-- Utiliza todo el ancho disponible dentro de los márgenes laterales habituales.
-- La corrección solicitada es vertical: altura de referencia 48 dp; no estrechar horizontalmente.
-- Búsqueda, Filtros y Ajustes permanecen en una superficie integrada.
+### Barra de búsqueda y resultados
+- Utiliza todo el ancho disponible dentro de los márgenes laterales habituales; altura de referencia 48 dp.
+- La barra integrada en estado inactivo conserva búsqueda, Filtros y Ajustes en una misma superficie.
+- La lupa se ubica a la derecha del campo; al activar la búsqueda cambia por una X, mientras Filtros y Ajustes se ocultan.
+- El modo activo muestra «¿Qué estás buscando?» y, cuando existan, búsquedas recientes debajo de la barra.
+- El historial permite eliminar una búsqueda individual o borrar todas.
+- Los resultados se presentan en filas, no en una cuadrícula: carátula a la izquierda; a la derecha, icono de tipo (película/serie), año, título y fragmento de sinopsis limitado a dos líneas.
+- La búsqueda puede encontrar películas y series independientemente del filtro de tipo de la sección de origen.
+- Tocar una fila abre la ficha completa; la búsqueda no inicia reproducción.
 
 ### Clasificación 1–10
 - Las diez estrellas aparecen simultáneamente en una sola línea, sin desplazamiento horizontal.
@@ -213,23 +218,28 @@ Revisar pantallas de 320–360 dp y móviles más amplios; escalado de fuente; c
 9. Apple Human Interface Guidelines — Icons: simplicidad, metáforas reconocibles y consistencia visual de pesos y formas. https://developer.apple.com/design/human-interface-guidelines/icons
 10. Minnesota IT Services — Data Visualization Basics: usar etiquetas, formas y texto alternativo; no depender solo del color. https://mn.gov/mnit/about-mnit/accessibility/data-visualization/basics.jsp
 
-## 11. Selector Películas / + / Series — exploración
+## 11. Píldoras locales y controles que reaccionan al desplazamiento
 
-El propietario propone una píldora con tres segmentos: Películas, un signo «+» en el centro y Series. El significado del segmento central no se considera aprobado todavía.
+### Selector de tipo
+- Solo dos segmentos: «Películas» y «Series», dentro de una única píldora flotante inferior.
+- Se utiliza en Biblioteca, Calendario y Perfil, donde sustituye al selector colocado dentro del contenido.
+- No tiene un tercer segmento, «+» ni modo combinado.
+- Cada destino conserva su propio valor; cambiarlo no modifica Inicio, Descubrir ni otras secciones.
+- La píldora utiliza la misma familia de forma, superficie elevada, sombra moderada, selección azul y objetivos táctiles de la píldora raíz.
 
-**Opción A — «+» significa combinar ambos tipos**
-- Segmentos: Películas / + / Series.
-- El + selecciona la vista combinada «Películas y Series».
-- Su etiqueta accesible debe ser «Ambos tipos», aunque visualmente solo se vea el símbolo.
-- Solo se muestra en superficies donde mezclar títulos es válido; no en Biblioteca ni Perfil mientras se mantengan separados.
+### Ocultación al desplazarse
+- Al desplazar el contenido hacia abajo, la barra de búsqueda y las píldoras flotantes se ocultan con una transición breve.
+- Al desplazar el contenido hacia arriba, reaparecen.
+- El contenido debe conservar espacio suficiente al final para no quedar oculto detrás de la píldora.
+- Los controles permanecen visibles mientras no haya un desplazamiento vertical real; cambiar de sección o abrir una ficha restablece el estado visible.
+- Respetar los gestos horizontales dentro de carruseles y no interpretarlos como desplazamiento vertical.
 
-**Opción B — texto explícito «Ambas»**
-- Segmentos: Películas / Ambas / Series.
-- Es la opción más clara sin explicación adicional, aunque ocupa más ancho.
+### Modo de búsqueda
+- Activar el campo muestra el teclado, el cursor y la X de cierre en el extremo derecho.
+- En reposo, la misma posición muestra la lupa; Filtros y Ajustes permanecen en la superficie integrada.
+- El modo activo presenta «¿Qué estás buscando?» como texto de orientación, seguido por búsquedas recientes cuando existan.
+- El historial ofrece «Borrar» para vaciarlo y una X en cada fila para eliminar solo esa búsqueda.
+- La búsqueda activa resultados cruzados de películas y series: cada fila muestra carátula, icono de tipo, año, título y dos líneas de sinopsis.
+- Al tocar el resultado se abre su ficha. Prisma nunca reproduce el contenido.
+- En el prototipo, el historial se mantiene en memoria durante la sesión; la persistencia local se añadirá con DataStore.
 
-**Opción C — dos segmentos y botón + separado**
-- Películas / Series siguen siendo un selector exclusivo.
-- Un botón + independiente abre una acción secundaria, por ejemplo «Ver ambos tipos».
-- Requiere un toque adicional, pero distingue mejor selección de tipo y acción.
-
-No asignar al + el significado de «Añadir a una lista» o «Añadir título»: no pertenece al selector de tipo. La decisión final debe evaluarse en pantallas reales y mantener el comportamiento separado de Biblioteca y Perfil.

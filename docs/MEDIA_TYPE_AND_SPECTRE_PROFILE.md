@@ -5,11 +5,11 @@
 **Identidad:** Cine nocturno editorial.  
 **Principios:** Local-First, aprendizaje pasivo, privacidad y claridad.
 
-## 1. Separación global de Películas y Series
+## 1. Separación por destino de Películas y Series
 
 Películas y Series son dos áreas de contenido distintas en toda Prisma. No se deben mezclar por defecto en la misma cuadrícula, carrusel, biblioteca, resultado de búsqueda o lista de recomendaciones.
 
-### Selector global de tipo de contenido
+### Selectores independientes por destino
 
 La acción **Filtros** tendrá un control principal de selección única:
 
@@ -20,10 +20,12 @@ Tipo de contenido
 
 - Seleccionar Películas muestra únicamente películas.
 - Seleccionar Series muestra únicamente series.
-- La selección se conserva al moverse entre Inicio y Descubrir para que el catálogo no cambie de tipo inesperadamente.
-- La especificación ampliada propone que esa misma preferencia sea global y persistente también en Biblioteca, Listas y Perfil, con controles visibles que la actualizan. Es una propuesta pendiente de aprobación, no una decisión cerrada. Los detalles de estado, filtros y excepciones están en `FILTERS_LIBRARY_PROFILE_DESIGN.md`.
+- Cada destino conserva su propia selección: Inicio, Descubrir, Biblioteca, Calendario y Perfil no comparten la selección (FIL-06). Cambiar Películas/Series en uno no altera los demás.
+- Los filtros de género, año, país e idioma se conservan dentro del destino y tipo correspondientes; no se traslada un conjunto de filtros incompatible a otro tipo.
+- La búsqueda de Inicio y Descubrir es una excepción deliberada: encuentra tanto películas como series, aunque el destino de origen tenga un tipo seleccionado (NAV-03).
+- El detalle de cada lista muestra todos los títulos añadidos, películas y series, de acuerdo con LIST-04.
 - Los filtros adicionales (género, año, país, idioma, etc.) se adaptan al tipo seleccionado. Las listas de géneros de películas y series se mantienen separadas, aunque sus nombres sean iguales.
-- La búsqueda utiliza el tipo activo; no mezcla resultados de ambos tipos en una sola lista.
+- La búsqueda combina resultados de películas y series y etiqueta cada resultado con su tipo; no queda limitada por el selector local del destino.
 - Las fichas y recomendaciones respetan el tipo de origen: películas recomiendan películas; series recomiendan series.
 
 No se añadirá una opción «Ambos» como comportamiento predeterminado. La separación es parte de la estructura del producto, no solo una preferencia estética.
@@ -37,15 +39,15 @@ Biblioteca tiene dos niveles claros:
 
 «Todo» significa todos los títulos del tipo elegido, no una mezcla de películas y series.
 
-La selección Películas/Series y el estado Todo/Vistas/Pendientes deben conservarse de forma independiente, igual que la posición de desplazamiento y la ordenación de cada vista.
+La selección Películas/Series es independiente en cada destino. Dentro de Biblioteca también se conserva por separado el estado Todo/Vistas/Pendientes, la posición de desplazamiento y la ordenación de cada vista.
 
 ### Otras áreas
 
-- **Inicio y Descubrir:** muestran solo el tipo seleccionado por Filtros.
-- **Biblioteca:** separa Películas y Series antes de mostrar Vistas/Pendientes.
-- **Listas:** la lista puede contener títulos del tipo que el propietario elija; al consultarla, tendrá un filtro Películas/Series y no una cuadrícula mezclada por defecto.
+- **Inicio y Descubrir:** muestran el tipo seleccionado en cada destino, con filtros independientes; la búsqueda activa encuentra ambos tipos.
+- **Biblioteca:** separa Películas y Series antes de mostrar Vistas/Pendientes; conserva su selección sin afectar a otras áreas.
+- **Listas:** el detalle de una lista muestra todos los títulos añadidos, películas y series, sin filtro por el tipo seleccionado en otros destinos.
 - **Calendario:** separa el tipo de contenido de la clase de acontecimiento. Sus filtros distinguen Visionados, Estrenos y Planes, y también Películas/Series. El Calendario puede mostrar los dos tipos en una agenda combinada solo cuando el propietario seleccione «Todo» expresamente.
-- **Perfil:** Espectro mantiene modelos de gusto diferenciados para cine y televisión. Una preferencia fuerte por un género en películas no se debe trasladar automáticamente al mismo género en series.
+- **Perfil:** mantiene su propio selector Películas/Series y Espectro conserva modelos de gusto diferenciados para cine y televisión. Una preferencia fuerte por un género en películas no se debe trasladar automáticamente al mismo género en series.
 
 ## 2. Perfil: qué significa que Espectro conozca mejor tus gustos
 
