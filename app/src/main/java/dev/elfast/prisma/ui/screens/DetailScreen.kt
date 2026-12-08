@@ -34,6 +34,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
@@ -106,6 +107,7 @@ fun DetailScreen(
     item: MediaItem,
     recommendations: List<MediaItem>,
     lists: List<String>,
+    listsContainingItem: Set<String>,
     watchEvents: List<WatchEvent>,
     pending: Boolean,
     rating: Int?,
@@ -548,14 +550,21 @@ fun DetailScreen(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         items(lists, key = { it }) { list ->
-                            Text(
-                                list,
-                                color = PrismaText,
-                                modifier = Modifier.fillMaxWidth().clickable {
-                                    onAddToList(list)
-                                    showListPicker = false
-                                }.padding(vertical = 13.dp)
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .clickable(enabled = list !in listsContainingItem) {
+                                        onAddToList(list)
+                                        showListPicker = false
+                                    }
+                                    .padding(horizontal = 12.dp, vertical = 13.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(list, color = PrismaText, modifier = Modifier.weight(1f))
+                                if (list in listsContainingItem) {
+                                    Icon(Icons.Filled.Check, contentDescription = "Ya está añadida", tint = PrismaBlueBright)
+                                }
+                            }
                         }
                     }
                 }
