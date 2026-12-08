@@ -48,10 +48,13 @@
 | TYPE-03 | El selector Películas/Series es independiente en Inicio, Descubrir, Biblioteca, Calendario y Perfil; cambiar un destino no modifica otros. | Confirmado |
 | UI-SELECTOR-01 | Biblioteca, Calendario y Perfil muestran una píldora flotante inferior de dos segmentos, sin +, que se oculta al desplazar hacia abajo y reaparece al subir. | Confirmado |
 | SEARCH-02 | La búsqueda activa muestra X de cierre, invitación, recientes eliminables y filas con carátula, tipo, año, título y sinopsis breve; busca ambos tipos. | Confirmado |
-| LIB-01 | Biblioteca contiene Vistas y Pendientes; Pendientes no es una lista personalizada. | Confirmado |
-| LIB-02 | Listas contiene solo listas personalizadas creadas por el propietario. | Confirmado |
-| LIB-03 | Un título aparece una vez en Biblioteca; cada visionado/repetición es un evento separado. | Confirmado |
-| LIB-04 | Biblioteca permite cuadrícula de solo carátulas y lista compacta. | Confirmado |
+| LIB-01 | Biblioteca separa Películas y Series; dentro de cada tipo muestra Todo, Vistas y Pendientes. | Confirmado |
+| LIB-02 | Un título aparece una vez en Biblioteca; cada visionado/repetición es un evento separado. | Confirmado |
+| LIB-03 | Pendientes es un estado de Biblioteca; no es una lista personalizada. | Confirmado |
+| LIB-04 | Al registrar el primer visionado, el título deja Pendientes y pasa a Vistas. | Confirmado |
+| LIB-06 | Biblioteca permite cuadrícula de solo carátulas y lista compacta. | Confirmado |
+| LIST-01 | Listas contiene colecciones personalizadas independientes de Vistas y Pendientes. | Confirmado |
+| LIST-02 | Se pueden añadir títulos a listas existentes y consultar su contenido. | Confirmado |
 | LIST-03 | Añadir un título a una lista nunca debe crear un WatchEvent ni modificar Pendientes, Vistas o clasificaciones. | Confirmado |
 | RATE-01 | Clasificación global del título separada de la clasificación opcional de cada WatchEvent. | Confirmado |
 | RATE-02 | La nota opcional de cada WatchEvent se añade/edita/quita desde su registro en Visionados; no se confunde con la clasificación global de la ficha. | Confirmado |
@@ -91,7 +94,7 @@
 | MODEL-04 | Room para datos relacionales, DataStore para preferencias pequeñas y APIs de estado UI para estado efímero. | Separa responsabilidades |
 | SYNC-01 | Evaluar Paging + RemoteMediator para catálogo, con Room como origen de lectura para UI. | Escalabilidad y uso sin conexión |
 
-**Alineación con PRD v0.6:** la separación de Películas/Series y sus filtros independientes por destino ya está confirmada (TYPE-03/FIL-06). También está confirmada la transición del primer WatchEvent desde Pendientes a Vistas (LIB-04). Por ello, esos puntos no se mantienen como propuestas pendientes en esta tabla. La única cuestión aún abierta de este ciclo es qué hacer al borrar el último WatchEvent (LIB-05).
+**Alineación con PRD v0.6:** la separación de películas/series por destino está confirmada en LIB-01 y FIL-06; la transición del primer WatchEvent desde Pendientes a Vistas está confirmada en LIB-04. Esos puntos ya aparecen en la sección Confirmado y no deben repetirse como propuestas. La única cuestión abierta de este ciclo es qué hacer al borrar el último WatchEvent (LIB-05).
 
 ## 4. Pendiente de decisión del propietario
 
