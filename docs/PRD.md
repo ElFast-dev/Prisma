@@ -259,6 +259,12 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | UI-VIS-01 | Iconos, paleta, geometría, espaciado y estados deben seguir un sistema visual común documentado; no se asignan colores ni estilos distintos de forma arbitraria por pantalla. | P0 | Confirmado | Parcial |
 | CAL-UX-01 | Rediseñar Calendario para separar visual y funcionalmente Visionados, Estrenos y Planes y permitir vistas Mes y Agenda. No mostrar acontecimientos ficticios. | P1 | Confirmado como necesidad; solución propuesta | Parcial |
 | PROF-UX-01 | Rediseñar Perfil para mostrar recorrido, actividad, tendencias, cobertura de exploración y logros reales; ocultar el algoritmo y evitar métricas ficticias o porcentajes sin denominador válido. | P1 | Confirmado como necesidad; solución propuesta | Parcial |
+| CAL-UX-02 | La vista Mes permite cambiar de mes, saltar a Hoy, seleccionar un día y consultar su agenda. | P1 | Propuesta | Parcial |
+| CAL-UX-03 | La vista Agenda presenta acontecimientos cronológicos y permite distinguir Visionados, Estrenos y Planes por icono y etiqueta, no solo color. | P1 | Propuesta | No iniciado |
+| CAL-UX-04 | Calendario mantiene separados el filtro de clase de acontecimiento y el tipo Películas/Series; no inventa horas ni fechas, y no convierte planes en visionados por sí solo. | P0 | Confirmado + propuesta de UI | Parcial |
+| PROF-UX-02 | El Perfil muestra cobertura de exploración por dimensiones con numerador, denominador y barras explícitas; no calcula una puntuación global arbitraria. | P1 | Confirmado como objetivo; fórmula en exploración | No iniciado |
+| PROF-UX-03 | El Perfil diferencia títulos únicos vistos, eventos de visionado, pendientes y clasificaciones personales; frecuencia y satisfacción no se confunden. | P0 | Confirmado | Parcial |
+| PROF-UX-04 | Las tendencias por frecuencia se separan de las tendencias de valoraciones personales y solo aparecen cuando hay datos suficientes. | P1 | Propuesta | No iniciado |
 
 ## 8. Reglas de integridad de datos
 
@@ -399,7 +405,7 @@ Prioridad funcional inmediata: persistencia local para Biblioteca, WatchEvent, R
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 7 dic 2026 | Primera consolidación: visión, alcance, requisitos, certeza, aceptación y ciclo móvil GitHub. |
-| 0.2 | 7 dic 2026 | Feedback del primer APK: algoritmo invisible, carátulas limpias, reparto superpuesto, barra compacta, interacción por forma y rediseño de Calendario/Perfil. |
+| 0.2 | 7 dic 2026 | Feedback del primer APK: algoritmo invisible, carátulas limpias, reparto superpuesto, barra compacta, interacción por forma y rediseño inicial de Calendario/Perfil. |
 
 ## 17. Referencias de investigación y fundamentos
 
