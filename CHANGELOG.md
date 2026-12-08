@@ -4,16 +4,13 @@ Todas las modificaciones relevantes de Prisma se documentarán aquí y en la pá
 
 Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `vMAJOR.MINOR.PATCH`. Las versiones alpha y beta se identifican como pre-releases.
 
-### Fixed
-- «¿Qué estás buscando?» permanece visible bajo la barra de búsqueda aunque existan recientes; recientes eliminables uno a uno o en conjunto.
-- Barra de búsqueda y píldora de Inicio pueden reaparecer gracias a detectar el gesto en pre-scroll y post-scroll.
-
 ## Unreleased
 
 ### Added
 - Modo de pruebas exclusivo de build debug: creación de fichas, lote de diez títulos, carga de Biblioteca/Perfil/Listas/recientes y restablecimiento temporal; desactivado en Release.
-- Catálogo en memoria mutable en el prototipo para validar secciones con fichas adicionales.
-
+- Catálogo ficticio y actividad personal del entorno de pruebas aislados del estado normal.
+- Aplicación instalada con catálogo vacío; las carátulas de muestra requieren carga explícita desde el entorno interno.
+- Detalle de listas navegable con sus títulos y cantidad; modo de vista de Biblioteca guardado a nivel de aplicación.
 
 ### Added
 - Historial completo de visionados en ficha, administración de registros individuales y clasificación opcional por evento, independiente de la nota global.
@@ -61,10 +58,10 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 - El diálogo Clasificar queda sin pregunta introductoria ni texto innecesario.
 
 ### Fixed
-- 
+- La invitación «¿Qué estás buscando?» desaparece cuando existen búsquedas recientes.
+- La presentación Cuadrícula/Lista de Biblioteca se conserva entre navegación y reapertura de la sección.
+- Las listas abren su contenido y el botón Atrás devuelve desde una ficha a la lista de origen.
+- Inicio y Descubrir ya no muestran carátulas ficticias al instalar la aplicación.
 
 ### Security
-- 
-
-### Removed
 - 

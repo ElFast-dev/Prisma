@@ -13,28 +13,26 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 
 ## Último APK empaquetado para prueba móvil
 
-- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/48001863444
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/48008679584
 - **Resultado:** éxito; `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida completados.
-- **Commit Android y documentación compilados:** `e39c4cc8bf707e580d408ccf588239e213fb86e7`
+- **Commit Android compilado:** `a0eb09d864ece6442f632869d948729499987153`
 - **Artefacto:** `Prisma-android-debug`
-- **Artifact ID:** `16142345308`
-- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/48001863444/artifacts/16142345308
+- **Artifact ID:** `16144980814`
+- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/48008679584/artifacts/16144980814
 - **Contenido ZIP:** `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`
-- **Tamaño ZIP:** 18,935,547 bytes.
+- **Tamaño ZIP:** 18,953,166 bytes.
 - **Caducidad:** 8 de marzo de 2027.
 
-Incluye el quinto ciclo de correcciones y herramientas:
-- Búsqueda: «¿Qué estás buscando?» aparece bajo la barra siempre que el campo esté vacío, también si ya hay búsquedas recientes; cada reciente se elimina individualmente y se mantiene «Borrar todo».
-- Resultados de búsqueda cruzados: tipo e icono, año, título y fragmento de sinopsis a la izquierda; carátula a la derecha.
-- Barra de búsqueda y píldora inferior: la aparición/desaparición observa tanto pre-scroll como post-scroll, de modo que el gesto de regreso no depende de que la lista consuma más desplazamiento.
-- Ajustes: modo de pruebas explícito, solo disponible en compilación debug.
-- Herramientas: crear una ficha manual, añadir diez fichas de demostración (cinco películas y cinco series), cargar muestras para Biblioteca/Perfil/visionados/listas/recientes y restablecer los datos temporales.
-- El catálogo del prototipo pasa a ser modificable durante la sesión para que las fichas creadas aparezcan en Inicio, Descubrir, búsqueda y fichas.
+Incluye el sexto ciclo de correcciones y separación del entorno de pruebas:
+- **Búsqueda:** «¿Qué estás buscando?» solo aparece cuando el campo está vacío y no existen búsquedas recientes. Si hay recientes, se muestran directamente.
+- **Biblioteca:** Cuadrícula/Lista queda guardada a nivel de aplicación mediante `rememberSaveable`; se mantiene al abrir una ficha, volver y salir/regresar a Biblioteca.
+- **Listas:** las tarjetas se pueden abrir, muestran la cantidad de títulos y tienen un detalle con películas y series. Abrir una ficha desde la lista y volver conserva el contexto de la lista.
+- **Instalación limpia:** Inicio, Descubrir y Biblioteca empiezan sin títulos ni carátulas ficticias mientras TMDB no esté conectado.
+- **Entorno de pruebas:** se activa expresamente desde Ajustes en builds debug. No carga muestras por sí solo; el propietario decide cuándo cargar catálogo, crear fichas, añadir un lote o poblar actividad.
+- **Aislamiento:** catálogo, búsquedas, Vistas, Pendientes, visionados, ratings y listas ficticios usan estado separado del espacio normal. Apagar el entorno los oculta; restablecerlo borra solo sus datos.
+- **Compilación Release:** `PRISMA_DEV_TOOLS=false`; la sección y ruta del entorno no aparecen en la build de distribución.
 
-**Aislamiento de pruebas:** `PRISMA_DEV_TOOLS=true` en `debug` y `false` en `release`. La opción y la ruta de herramientas no se muestran en la compilación Release. Android genera el valor personalizado de `BuildConfig` desde la configuración del tipo de compilación.
-
-**Límites:** las fichas creadas, biblioteca, notas, visionados, listas y búsquedas siguen siendo datos en memoria; no se conservan al cerrar la aplicación. El catálogo sigue siendo de demostración y no se conecta a TMDB, Room ni DataStore. CI confirma compilación, pruebas unitarias, lint y empaquetado; no se ha instalado ni validado visualmente en el teléfono del propietario.
-**Nota de comportamiento pendiente (LIB-06):** si se elimina el último visionado, el título sale de Vistas y no vuelve automáticamente a Pendientes. Esa política sigue abierta y debe resolverse antes de persistir datos.
+**Límites:** esta build sigue usando datos en memoria, no TMDB, Room ni DataStore. El catálogo ficticio solo se activa desde el entorno de pruebas y los datos temporales se pierden al cerrar la aplicación. CI confirma pruebas unitarias, lint, ensamblado y empaquetado; todavía falta la evaluación táctil y visual del propietario en su teléfono.
 
 ## Primera compilación verificada
 

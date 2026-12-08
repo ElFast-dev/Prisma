@@ -151,8 +151,9 @@ Cuando se actualice un requisito, actualizar primero el PRD y revisar las especi
 ## Estado actual del prototipo Android — 8 de diciembre de 2026
 
 - Rama de trabajo: `feature/android-prototype-v0.1`; no integrar en `main` sin petición explícita.
-- Último build debug verificado: GitHub Actions #59, commit `e39c4cc8bf707e580d408ccf588239e213fb86e7`; pruebas unitarias, lint, ensamblado y subida correctos.
-- El modo de pruebas está disponible solo en debug. Release fija `PRISMA_DEV_TOOLS=false`.
-- El catálogo es mutable solo durante la sesión del prototipo para permitir añadir fichas ficticias y poblar estados de prueba.
-- Persistencia local real, TMDB y datos duraderos siguen pendientes; no presentar el prototipo de memoria como versión lista para uso diario.
-- La aceptación visual de la última corrección de búsqueda y el arreglo de desplazamiento sigue pendiente de prueba manual del propietario en su teléfono.
+- Último build debug verificado: GitHub Actions #61, commit `a0eb09d864ece6442f632869d948729499987153`; pruebas unitarias, lint, ensamblado y subida correctos.
+- El entorno de pruebas aparece solo en compilaciones debug y requiere activación expresa. Release fija `PRISMA_DEV_TOOLS=false`.
+- La instalación empieza con un catálogo vacío. Las muestras se cargan manualmente dentro del entorno de pruebas.
+- La información ficticia usa conjuntos independientes de catálogo, búsquedas, Vistas, Pendientes, WatchEvents, clasificaciones y listas.
+- Biblioteca guarda su presentación a nivel de aplicación; las listas disponen de detalle y navegación de regreso.
+- Persistencia real, TMDB y Room/DataStore siguen pendientes. La aceptación visual y táctil del último build requiere prueba manual del propietario.

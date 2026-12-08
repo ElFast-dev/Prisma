@@ -8,17 +8,12 @@
 ## Estado de implementación
 
 - El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
-- GitHub Actions **#59** (`48001863444`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
-- El artefacto vigente `Prisma-android-debug` tiene ID `16142345308`, tamaño de 18,935,547 bytes y caduca el **8 de marzo de 2027**.
-- [Descargar APK de búsqueda, corrección de desplazamiento y modo de pruebas desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/48001863444/artifacts/16142345308). Es un APK debug de evaluación, no un GitHub Release estable.
-- El commit compilado es `e39c4cc8bf707e580d408ccf588239e213fb86e7`; incorpora el prompt de búsqueda persistente con recientes, recuperación de controles en pre-scroll y modo de pruebas con catálogo mutable y datos de ejemplo.
-- `PRISMA_DEV_TOOLS` queda en `true` para debug y `false` para release; la opción no aparece en la build de distribución.
-- El catálogo generado, la biblioteca, visionados, notas, listas y recientes continúan en memoria. No se ha integrado TMDB, Room ni persistencia. CI ha pasado; no se afirma instalación o prueba visual en el móvil.
-- El prototipo utiliza catálogo de demostración y conserva eventos, notas, pendientes y recientes solo en memoria. No integra TMDB, Room ni DataStore persistente ni Espectro real.
-- La búsqueda incluye el título «Noche sin paz» para comprobar el diseño de resultados. Las búsquedas recientes se conservan durante la sesión.
-- La APK compiló por CI; no ha sido instalada ni verificada en el teléfono del propietario.
-- GitHub es el único entorno de desarrollo y entrega; no se requiere PC ni compilación local.
-
+- GitHub Actions **#61** (`48008679584`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
+- El artefacto vigente `Prisma-android-debug` tiene ID `16144980814`, tamaño de 18,953,166 bytes y caduca el **8 de marzo de 2027**.
+- [Descargar APK del sexto ciclo UX desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/48008679584/artifacts/16144980814). Es un APK debug de evaluación, no un GitHub Release estable.
+- El commit compilado es `a0eb09d864ece6442f632869d948729499987153`; incluye prompt de búsqueda condicionado por recientes, preferencia de vista guardada, detalle funcional de listas, catálogo inicial vacío y un sandbox separado.
+- `PRISMA_DEV_TOOLS` queda en `true` para debug y `false` para release; la opción y ruta de pruebas no aparecen en la build de distribución.
+- El prototipo sigue sin TMDB, Room ni DataStore persistente. El catálogo, la biblioteca y la actividad continúan en memoria; no se afirma instalación o prueba visual en el teléfono del propietario.
 ## 1. Estados
 
 - **Confirmado:** decisión comunicada por el propietario.
@@ -183,5 +178,4 @@
 | LIST-04 | Cada lista abre su detalle con todos los títulos añadidos (Películas y Series), muestra su número de títulos y permite volver desde una ficha a la lista de origen. | Confirmado |
 | CATALOG-01 | En instalación nueva Inicio, Descubrir y Biblioteca no muestran carátulas ficticias; se inicia con catálogo vacío hasta TMDB o carga explícita de muestras. | Confirmado |
 | TEST-03 | Entorno de pruebas debug aislado: activación explícita en Ajustes; dataset ficticio se carga solo por acción del propietario; al desactivar se oculta, al restablecer se borra. | Confirmado |
-
 | TEST-04 | Catálogo, historial, Vistas, Pendientes, visionados, clasificaciones y listas del modo de pruebas usan colecciones separadas del estado normal. Al apagarlo se oculta y al restablecer se limpia únicamente el sandbox. | Confirmado |
