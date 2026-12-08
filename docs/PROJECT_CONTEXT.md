@@ -55,15 +55,24 @@ Inicio contiene el Feed principal, orientado al descubrimiento personalizado y a
 
 ### Descubrir
 - No mostrar un encabezado de pantalla «Descubrir» ni una cabecera de marca por encima de la barra: la selección de la píldora inferior ya identifica el destino.
-- Parte superior: una barra integrada en una única línea con la composición exacta `[Buscar... (Filtros)(Ajustes)]`.
+- Parte superior: barra integrada de 48 dp con la composición `[Buscar... (lupa)(Filtros)(Ajustes)]` en reposo; al activar la búsqueda la lupa pasa a X y se abre el área de orientación, recientes y resultados.
 - Placeholder de búsqueda exactamente: «Buscar...».
-- Filtros y Ajustes son iconos, integrados dentro de la misma superficie de búsqueda, sin rótulos de texto.
+- Filtros y Ajustes son iconos, integrados dentro de la misma superficie de búsqueda, sin rótulos de texto; el modo activo oculta estos dos controles.
 - Contenido central: exclusivamente carátulas del tipo de contenido seleccionado, sin títulos ni metadatos bajo ellas.
-- El selector global de Filtros separa Películas y Series; la selección persiste entre Inicio y Descubrir.
+- Inicio, Descubrir, Biblioteca, Calendario y Perfil conservan estados de tipo independientes. Cambiar Películas/Series en un destino no afecta a otro.
+- Biblioteca, Calendario y Perfil muestran su selector local dentro de una píldora flotante inferior de dos segmentos; sin «+».
+- En Inicio y Descubrir la búsqueda entra en modo activo, muestra X de cierre a la izquierda, recientes eliminables y resultados cruzados con metadatos a la izquierda de la carátula.
+- La ficha conserva una pila de navegación entre títulos relacionados y permite administrar todos los WatchEvents del título, con nota opcional independiente por evento, edición y eliminación.
 - Cuadrícula de varias columnas con desplazamiento vertical.
 - Las columnas se adaptan al ancho disponible. Tres pósteres en una fila son una referencia para teléfono; dispositivos más anchos muestran más.
 - Al tocar una carátula se abre su ficha audiovisual.
 - Películas y Series se seleccionan mediante Filtros, no con botones fijos en esta pantalla.
+
+### Visionados y ficha
+- Cada repetición es un evento individual, mostrado y administrado desde Visionados dentro de la ficha.
+- Una nota por evento puede añadirse, cambiarse o quitarse sin alterar la nota global ni las otras repeticiones.
+- El historial permite borrar un evento y retirar Pendientes desde la ficha.
+- Las fichas abiertas desde recomendaciones conservan una pila propia para que Atrás vuelva a la ficha inmediatamente anterior.
 
 ### Personal y pantallas secundarias
 Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales. Biblioteca separa Películas y Series, y dentro de cada tipo ofrece Todo, Vistas y Pendientes. Calendario combina visionados reales, estrenos de películas pendientes y planes de visionado. Listas contiene únicamente listas personalizadas. Perfil presenta el recorrido audiovisual, métricas comprensibles, tendencias, cobertura de exploración por géneros/épocas/países y logros reales. No muestra el nombre, marca, conocimiento interno ni progreso del algoritmo. Los diseños se documentan en `PERSONAL_SECTION_DESIGN.md`, `CALENDAR_PROFILE_DESIGN.md`, `MEDIA_TYPE_AND_SPECTRE_PROFILE.md` y `FRANCHISE_WATCH_PLANS.md`.
@@ -103,7 +112,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - Calendario con visionados, estrenos pendientes y planes de visionado definidos a nivel funcional.
 - Perfil en rediseño: recorrido, tendencias, cobertura de exploración y logros reales; el algoritmo no es visible en la interfaz.
 - GitHub Releases elegido como canal de versiones; todavía no hay GitHub Release de distribución.
-- Existe el prototipo Android nativo v0.1.0 en `feature/android-prototype-v0.1`; la ejecución #53 de GitHub Actions (`47972451531`) pasó `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida. El artefacto actual `Prisma-android-debug` es el ID `16129157174`, con APK, SHA-256 e instrucciones para instalar desde el teléfono. El prototipo usa datos de demostración y aún no integra TMDB, Room ni persistencia real.
+- Existe el prototipo Android nativo v0.1.0 en `feature/android-prototype-v0.1`; la última compilación estable verificada de la rama es la ejecución #63 de GitHub Actions (`48015707578`), con `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida correctos. El artefacto `Prisma-android-debug` es el ID `16148530163`. El prototipo usa datos de demostración y aún no integra TMDB, Room ni persistencia real.
 - Inicio como pantalla inicial y Descubrir como cuadrícula vertical de pósteres definidos.
 - Arquitectura técnica documentada como propuesta y en proceso de materialización en el prototipo; Room, repositorios, ViewModels y DataStore siguen pendientes de implementación.
 - Espectro definido a nivel de objetivo, pero sus señales, modelo inicial y evaluación siguen pendientes; existe una propuesta de línea base y evaluación local en `SPECTRE_V1_DESIGN.md`.
@@ -138,3 +147,13 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/ARCHITECTURE_PROPOSAL.md`: propuesta técnica y límites de arquitectura.
 
 Cuando se actualice un requisito, actualizar primero el PRD y revisar las especificaciones afectadas para evitar contradicciones.
+
+## Estado actual del prototipo Android — 8 de diciembre de 2026
+
+- Rama de trabajo: `feature/android-prototype-v0.1`; no integrar en `main` sin petición explícita.
+- Último build debug estable de la rama Android: GitHub Actions #63, commit `4532ae71ac5b857a63dbbcba132a0bcf5546a6e1`; pruebas unitarias, lint, ensamblado y subida correctos. Los cambios del PR #1 siguen en revisión y no se consideran parte del APK estable hasta integrarse.
+- El entorno de pruebas aparece solo en compilaciones debug y requiere activación expresa. Release fija `PRISMA_DEV_TOOLS=false`.
+- La instalación empieza con un catálogo vacío. Las muestras se cargan manualmente dentro del entorno de pruebas.
+- La información ficticia usa conjuntos independientes de catálogo, búsquedas, Vistas, Pendientes, WatchEvents, clasificaciones y listas.
+- Biblioteca guarda su presentación a nivel de aplicación; las listas disponen de detalle y navegación de regreso.
+- Persistencia real, TMDB y Room/DataStore siguen pendientes. La aceptación visual y táctil del último build requiere prueba manual del propietario.

@@ -1,6 +1,6 @@
 # Prisma — propuesta de arquitectura inicial
 
-**Estado:** propuesta técnica para evolucionar el prototipo Android ya existente; no todas sus capas están implementadas. El qué y el porqué del producto se rigen por `PRD.md`.  
+**Estado:** propuesta técnica; no es todavía una decisión de implementación.  
 **Restricciones principales:** aplicación Android nativa para teléfonos exclusivamente, de uso personal y no comercial, Local-First y con un repositorio de código público.
 
 ## 1. Plataforma confirmada
@@ -167,16 +167,17 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 
 ## 10. Secuencia técnica recomendada
 
-1. Consultar `PRD.md` y confirmar los requisitos que gobiernan cada incremento.
-2. Mantener el prototipo Android existente como base; no recrear el proyecto ni su navegación desde cero.
-3. Implementar Room, DataStore, repositorios y ViewModels sobre el proyecto actual.
-4. Priorizar los datos personales: Biblioteca, WatchEvent, Rating, Listas y persistencia tras reiniciar.
-5. Conectar TMDB mediante la clave personal protegida y una caché local resistente a fallos.
-6. Sustituir progresivamente el catálogo y arte de demostración por datos e imágenes reales.
-7. Completar Biblioteca, Calendario, planes, Perfil y ficha con datos persistentes.
-8. Añadir Espectro por etapas y evaluarlo cuando exista historial suficiente.
-9. Mantener GitHub Actions como mecanismo de compilación y pruebas; entregar APKs debug en hitos funcionales para prueba desde el teléfono.
-10. Configurar firma estable y GitHub Releases cuando la persistencia y el proceso de actualización estén listos y el propietario lo apruebe.
+1. Completar y aprobar el diseño visual detallado para teléfonos Android, respetando la dirección y navegación ya confirmadas.
+2. Definir eventos de usuario, modelo de datos y límites de Espectro v1.
+3. Crear el proyecto Android nativo en Kotlin, configuración reproducible y CI básico.
+4. Implementar la estructura de navegación raíz, la píldora contextual y el esqueleto adaptable de Inicio y Descubrir.
+5. Implementar base de datos local y pruebas de persistencia.
+6. Implementar configuración protegida de TMDB y cliente remoto.
+7. Entregar una primera versión navegable y probarla.
+8. Desarrollar Feed de Inicio, cuadrícula Descubrir y ficha audiovisual por iteraciones.
+9. Incorporar Biblioteca, Calendario, Listas, Perfil, visionados, clasificación y disponibilidad.
+10. Añadir Espectro por etapas, midiendo predicciones y calidad de recomendaciones.
+11. Automatizar la compilación Release, firma, verificación, checksum y borrador de GitHub Release cuando exista un proyecto compilable, según `RELEASE_PROCESS.md`.
 
 ## 11. Referencias técnicas oficiales
 
