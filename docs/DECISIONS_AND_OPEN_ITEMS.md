@@ -1,6 +1,6 @@
 # Prisma — registro de decisiones y asuntos pendientes
 
-**Última revisión:** 7 de diciembre de 2026.  
+**Última revisión:** 8 de diciembre de 2026.  
 **Propósito:** distinguir lo confirmado de las propuestas y de los asuntos que requieren aprobación.  
 **Documento central:** `PRD.md`; este registro mantiene el detalle operativo de decisiones y asuntos pendientes.  
 **Regla:** documentar una propuesta no la convierte en decisión aprobada.
@@ -59,7 +59,12 @@
 | LIB-04 | Biblioteca permite cuadrícula de solo carátulas y lista compacta. | Confirmado |
 | LIST-03 | Añadir un título a una lista nunca debe crear un WatchEvent ni modificar Pendientes, Vistas o clasificaciones. | Confirmado |
 | RATE-01 | Clasificación global del título separada de la clasificación opcional de cada WatchEvent. | Confirmado |
-| RATE-02 | La nota opcional de cada WatchEvent se edita desde la fila de ese evento en Visionados; no debe confundirse con la clasificación global de la ficha. | Propuesta de interacción; regla de datos confirmada |
+| RATE-02 | La nota opcional de cada WatchEvent se añade/edita/quita desde su registro en Visionados; no se confunde con la clasificación global de la ficha. | Confirmado |
+| WATCH-01 | Visionados abre todos los eventos del título y permite eliminarlos individualmente; los restantes no se modifican. | Confirmado |
+| WATCH-02 | Si el título ya tiene eventos, la acción principal es «AGREGAR VISIONADO (N)» y abre las mismas opciones de fecha, con Cancelar. | Confirmado |
+| WATCH-03 | Los botones de Biblioteca de la ficha usan mayúsculas; «Último visionado» aparece centrado y pequeño debajo de la acción para agregar el siguiente registro. | Confirmado |
+| NAV-DETAIL-01 | Las fichas abiertas desde otras fichas mantienen una pila LIFO; Atrás recupera la ficha previa y luego el contexto raíz/subsección. | Confirmado |
+| DETAIL-ACTIONS-01 | Las cuatro acciones de ficha se centran cuando caben y se mantienen en una única fila desplazable cuando desbordan. | Confirmado |
 | CAL-01 | Calendario combina Visionados, Estrenos y Planes de visionado. | Confirmado |
 | CAL-07 | Layout móvil compacto: franja semanal + agenda; selector modal para mes completo. | Propuesta en implementación |
 | CAL-02 | Un plan no es visionado real; completarlo debe registrar un evento. | Confirmado |

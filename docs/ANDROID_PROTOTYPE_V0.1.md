@@ -15,7 +15,7 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 
 - **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47981650140
 - **Resultado:** éxito; `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida completados.
-- **Commit Android compilado:** `5e1c06d5a4f5e5a39bed330862bdb797eac54521`
+- **Último commit Android compilado:** `5e1c06d5a4f5e5a39bed330862bdb797eac54521` (tercer ciclo UX; la nueva iteración de historial está pendiente de CI).
 - **Commit de documentación posterior:** `ad40b1c5120853140f0c6f67fe4fe0cb0b47697a` (sin cambios de código fuente).
 - **Artefacto:** `Prisma-android-debug`
 - **Artifact ID:** `16133705517`
@@ -36,7 +36,7 @@ Incluye este tercer ciclo de correcciones de UX:
 
 El checksum específico del APK está en `SHA256SUMS.txt`. Descarga el ZIP con sesión iniciada en GitHub, extráelo y abre el APK desde el gestor de archivos Android.
 
-**Límites de esta build:** sigue siendo un prototipo de demostración. No integra TMDB, Room ni persistencia; listas, visionados y preferencias se mantienen temporalmente en memoria. El historial de búsquedas también se pierde al cerrar el proceso. Los eventos de Calendario no están conectados todavía a datos reales y el selector de tipo allí es visual/estatal hasta que exista esa fuente de eventos. El APK está compilado por CI; no ha sido instalado ni verificado en el teléfono del propietario.
+**Límites de esta build:** sigue siendo un prototipo de demostración. No integra TMDB, Room ni persistencia; listas, visionados y preferencias se mantienen temporalmente en memoria. El historial de búsquedas también se pierde al cerrar el proceso. Los eventos de Calendario no están conectados todavía a datos reales y el selector de tipo allí es visual/estatal hasta que exista esa fuente de eventos. El APK #54 está compilado por CI; no ha sido instalado ni verificado en el teléfono del propietario. La nueva iteración debe pasar CI antes de instalarse.
 
 ## Primera compilación verificada
 

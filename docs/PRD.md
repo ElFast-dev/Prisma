@@ -1,6 +1,6 @@
 # Prisma — Product Requirements Document (PRD)
 
-**Documento central del producto · v0.4**  
+**Documento central del producto · v0.5**  
 **Estado:** base consolidada y documento vivo  
 **Última actualización:** 7 de diciembre de 2026  
 **Propietario y decisión final:** propietario de Prisma  
@@ -144,9 +144,9 @@ Inicio y Descubrir comparten una sola superficie horizontal de 48 dp con el orde
 
 [Buscar... (lupa)(Filtros)(Ajustes)]
 
-Al tocar la barra, la búsqueda entra en modo activo: el cursor y el teclado quedan disponibles, la lupa situada a la derecha del campo se convierte en X y debajo aparece «¿Qué estás buscando?» junto con el historial reciente. Se pueden eliminar búsquedas por separado o borrar todo el historial.
+Al tocar la barra, la búsqueda entra en modo activo: el cursor y el teclado quedan disponibles, la lupa situada a la izquierda del campo se convierte en X y debajo aparece «¿Qué estás buscando?» centrado, solo cuando no hay búsquedas recientes. Si existe historial, se muestra directamente el bloque de búsquedas recientes. Se pueden eliminar búsquedas por separado o borrar todo el historial.
 
-Al escribir, los resultados incluyen películas y series, sin quedar limitados por el selector de tipo de la sección desde la que se abrió la búsqueda. Cada fila muestra la carátula a la izquierda y, a la derecha, un icono que distingue película/serie, año, título y un fragmento breve de sinopsis. Tocar una fila abre la ficha; no reproduce contenido. Al cerrar con X se vacía la consulta y se sale del modo de búsqueda.
+Al escribir, los resultados incluyen películas y series, sin quedar limitados por el selector de tipo de la sección desde la que se abrió la búsqueda. Cada fila muestra, a la izquierda, un icono que distingue película/serie, el año, el título y un fragmento breve de sinopsis; la carátula queda a la derecha. Tocar una fila abre la ficha; no reproduce contenido. Al cerrar con X se vacía la consulta y se sale del modo de búsqueda.
 
 La barra se oculta al desplazar el contenido hacia abajo y reaparece al desplazarlo hacia arriba.
 
@@ -203,7 +203,7 @@ Prioridad: **P0** esencial para la primera versión útil; **P1** completa la ex
 | FIL-04 | Editar filtros como borrador y aplicarlos explícitamente; cerrar descarta el borrador. | P1 | Propuesta | Parcial |
 | FIL-05 | La combinación de valores de un campo y de distintos campos debe ser coherente entre UI y consulta. | P1 | Propuesta | No iniciado |
 | FIL-06 | Cada destino conserva su propio tipo de contenido: Inicio, Descubrir, Biblioteca, Calendario y Perfil no comparten la selección. Cambiar uno no altera los demás. | P0 | Confirmado | Prototipo |
-| FIL-07 | La búsqueda permite encontrar ambos tipos y muestra resultados en filas con carátula, tipo, año, título y fragmento de sinopsis; conserva búsquedas recientes con controles para eliminarlas. | P0 | Confirmado | Prototipo |
+| FIL-07 | La búsqueda permite encontrar ambos tipos y muestra resultados en filas con tipo, año, título y fragmento de sinopsis a la izquierda y carátula a la derecha; conserva búsquedas recientes con controles para eliminarlas. | P0 | Confirmado | Prototipo |
 
 ### 7.3 Ficha audiovisual
 
@@ -216,8 +216,8 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | DET-03 | Fecha, código país ISO, duración y géneros en una sola línea; estado en letra pequeña debajo. | P0 | Confirmado | Prototipo |
 | DET-04 | Debajo: «Añadir a vistas» y «Pendientes» juntos, en ese orden. | P0 | Confirmado | Prototipo |
 | DET-05 | Pendientes añade el estado Pendiente a Biblioteca; no crea una lista personalizada. | P0 | Confirmado | Prototipo |
-| DET-06 | Añadir a vistas ofrece Ahora, Día de estreno, Seleccionar fecha y Cancelar. Ahora usa fecha local; estreno usa fecha original; Cancelar no modifica datos. | P0 | Confirmado | Prototipo |
-| DET-07 | Tras el primer registro desaparece Pendientes; el botón cambia a «Añadido a vistas» y muestra debajo la fecha del último visionado. | P0 | Confirmado | Prototipo |
+| DET-06 | Añadir a vistas (o Agregar visionado) ofrece Ahora, Día de estreno, Seleccionar fecha y Cancelar. Ahora usa fecha local; estreno usa fecha original; Cancelar no modifica datos. | P0 | Confirmado | Prototipo |
+| DET-07 | Sin visionados muestra «AÑADIR A VISTAS» y «PENDIENTES»/«EN PENDIENTES»; Pendientes se puede quitar desde el mismo botón. Con al menos un visionado muestra «AGREGAR VISIONADO (N)» y debajo, centrado y pequeño, «Último visionado: fecha». Los rótulos de acción/estado están en mayúsculas. | P0 | Confirmado | Prototipo |
 | DET-08 | Sinopsis debajo de las acciones de Biblioteca, expandible si es larga. | P0 | Confirmado | Prototipo |
 | DET-09 | Después de sinopsis, una fila con Clasificar, Dónde ver, Tráiler y Visionados, en ese orden. Si no cabe, desplazar horizontalmente; nunca dividir en filas. | P0 | Confirmado | Prototipo |
 | DET-10 | Menú contextual: Listas añade a listas existentes; Colecciones abre la saga si hay asociación válida. No mostrar acciones vacías. | P1 | Confirmado | Parcial |
@@ -226,9 +226,13 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | DET-13 | Clasificar usa nota personal 1–10; muestra todas las diez estrellas en una única línea visible, con valor numérico centrado encima. Sin desplazamiento horizontal ni preguntas introductorias. | P0 | Confirmado | Parcial |
 | DET-19 | La nota global de un título es independiente del historial; clasificar no crea visionados ni cambia Biblioteca. | P0 | Confirmado | Parcial |
 | DET-20 | Cada WatchEvent puede tener su propia clasificación opcional 1–10; un evento sin nota es válido y su nota no afecta a otros eventos ni a la nota global. | P0 | Confirmado | No iniciado |
-| DET-14 | Visionados abre historial real y permite gestionar eventos individuales. | P0 | Confirmado | No iniciado |
-| DET-15 | Cada repetición crea un WatchEvent nuevo; nunca sobrescribe los anteriores. | P0 | Confirmado | No iniciado |
-| DET-16 | Acción exacta al tocar «Añadido a vistas» por segunda vez: registro directo u opciones/historial. | P1 | Por decidir | Provisional |
+| DET-14 | Visionados abre el historial completo del título, ordenado del más reciente al más antiguo, con fecha y clasificación opcional de cada evento. | P0 | Confirmado | Prototipo |
+| DET-15 | Cada repetición crea un WatchEvent nuevo; nunca sobrescribe los anteriores. | P0 | Confirmado | Prototipo |
+| DET-16 | Con al menos un visionado, la acción principal muestra «AGREGAR VISIONADO (N)»; al tocarla abre las mismas cuatro opciones de registro, incluido Cancelar. | P0 | Confirmado | Prototipo |
+| DET-17 | Desde Visionados se puede añadir o editar la clasificación opcional de cada evento, quitar esa nota y eliminar el evento seleccionado sin afectar otros eventos ni la nota global. | P0 | Confirmado | Prototipo |
+| DET-18 | La clasificación global también se puede eliminar desde Clasificar sin borrar visionados. | P0 | Confirmado | Prototipo |
+| DET-21 | La navegación entre fichas mantiene una pila; Atrás vuelve a la ficha anterior y solo después al contexto de origen. | P0 | Confirmado | Prototipo |
+| DET-22 | La fila Clasificar, Dónde ver, Tráiler y Visionados se centra horizontalmente cuando cabe; si desborda, mantiene una única fila desplazable. | P0 | Confirmado | Prototipo |
 
 ### 7.4 Personal, Biblioteca, Listas y Perfil
 
@@ -434,6 +438,7 @@ Prioridad funcional inmediata: persistencia local para Biblioteca, WatchEvent, R
 | 0.2 | 7 dic 2026 | Primer ciclo de feedback: algoritmo invisible, carátulas limpias, reparto superpuesto, interacción por forma y rediseño inicial de Calendario/Perfil. |
 | 0.3 | 7 dic 2026 | Segundo ciclo: calendario semanal compacto, Biblioteca con lista/cuadrícula, clasificación horizontal sin scroll y reglas independientes para listas, visionados y ratings. |
 | 0.4 | 7 dic 2026 | Selectores de tipo independientes por destino y flotantes; ocultación/reaparición por desplazamiento; búsqueda expandida, recientes y resultados de películas/series. |
+| 0.5 | 8 dic 2026 | Búsqueda corregida con X a la izquierda y orientación centrada; resultados con texto a la izquierda de la carátula; pila de fichas; historial de visionados y notas por evento administrables; eliminación de visionados, notas y Pendientes. |
 
 ## 17. Referencias de investigación y fundamentos
 

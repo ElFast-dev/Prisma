@@ -7,6 +7,9 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 ## Unreleased
 
 ### Added
+- Historial completo de visionados en ficha, administración de registros individuales y clasificación opcional por evento, independiente de la nota global.
+- Pila de navegación entre fichas; regreso a la ficha anterior antes del contexto raíz.
+- Eliminación de visionados y clasificaciones, y retirada reversible de Pendientes desde la ficha.
 - Tercer ciclo de feedback: filtros de Películas/Series independientes por sección, píldoras flotantes inferiores y búsqueda expandida con historial y resultados descriptivos.
 - Segundo ciclo de feedback móvil: Biblioteca en cuadrícula/lista, Calendario semanal compacto, escala de diez estrellas visible y clasificación opcional por visionado definida en el modelo.
 - Segundo ciclo de feedback: selector de biblioteca de cuadrícula/lista compacta, calendario semanal compacto y escala de clasificación de diez estrellas visible sin desplazamiento.
@@ -26,6 +29,8 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 - Estándar obligatorio de maquetas conceptuales renderizadas en el chat; se elimina ASCII como formato de diseño.
 
 ### Changed
+- Búsqueda corregida: X a la izquierda, invitación centrada solo sin recientes y detalles a la izquierda de la carátula en las filas de resultados.
+- Acciones de ficha centradas cuando caben; textos de Biblioteca en mayúsculas y fecha del último visionado centrada bajo el botón para agregar el siguiente.
 - Los selectores de tipo ya no comparten estado global: Inicio, Descubrir, Biblioteca, Calendario y Perfil mantienen valores independientes.
 - Búsqueda: entrada activa con lupa que cambia a X, teclado, invitación, historial eliminable y filas con póster, tipo, año, título y sinopsis truncada.
 - Biblioteca, Calendario y Perfil muestran el selector Películas/Series como píldora flotante inferior; sin segmento +; se oculta al bajar y reaparece al subir.

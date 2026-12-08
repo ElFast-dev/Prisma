@@ -67,6 +67,12 @@ Inicio contiene el Feed principal, orientado al descubrimiento personalizado y a
 - Al tocar una carátula se abre su ficha audiovisual.
 - Películas y Series se seleccionan mediante Filtros, no con botones fijos en esta pantalla.
 
+### Visionados y ficha
+- Cada repetición es un evento individual, mostrado y administrado desde Visionados dentro de la ficha.
+- Una nota por evento puede añadirse, cambiarse o quitarse sin alterar la nota global ni las otras repeticiones.
+- El historial permite borrar un evento y retirar Pendientes desde la ficha.
+- Las fichas abiertas desde recomendaciones conservan una pila propia para que Atrás vuelva a la ficha inmediatamente anterior.
+
 ### Personal y pantallas secundarias
 Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales. Biblioteca separa Películas y Series, y dentro de cada tipo ofrece Todo, Vistas y Pendientes. Calendario combina visionados reales, estrenos de películas pendientes y planes de visionado. Listas contiene únicamente listas personalizadas. Perfil presenta el recorrido audiovisual, métricas comprensibles, tendencias, cobertura de exploración por géneros/épocas/países y logros reales. No muestra el nombre, marca, conocimiento interno ni progreso del algoritmo. Los diseños se documentan en `PERSONAL_SECTION_DESIGN.md`, `CALENDAR_PROFILE_DESIGN.md`, `MEDIA_TYPE_AND_SPECTRE_PROFILE.md` y `FRANCHISE_WATCH_PLANS.md`.
 

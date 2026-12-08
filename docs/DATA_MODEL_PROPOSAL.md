@@ -116,9 +116,10 @@ Una alternativa más explícita sería una tabla `LibraryEntry` con un estado ú
 ### WatchEvent
 
 Campos conceptuales:
-- `watchEventId`;
+- `watchEventId` (identificador propio, no derivado del título ni de la fecha);
 - `mediaId`;
 - `watchedOn` como fecha de calendario local;
+- `ratingScore` nullable de 1 a 10, exclusivo de ese visionado;
 - `createdAt` como instante técnico;
 - `source` (registro manual o finalización de un plan);
 - relación opcional con `ViewingPlanItem`;
@@ -148,6 +149,8 @@ Reglas obligatorias:
 - Registrar un WatchEvent no obliga a asignar nota.
 - Clasificar un WatchEvent no modifica otros eventos ni la nota global del título.
 - La nota global y la nota de cada evento son datos diferentes.
+- La nota de un evento puede añadirse después, editarse o quitarse sin borrar el evento.
+- Eliminar un WatchEvent afecta solo a ese registro; no borra otros eventos, la nota global, las listas ni los metadatos del título.
 - Ninguna comparte columna o significado con voteAverage de TMDB.
 - Ambas sobreviven a una actualización de metadatos.
 
@@ -341,7 +344,8 @@ La selección definitiva depende de las consultas reales y debe comprobarse con 
 - marcar el elemento completado.
 
 **Eliminar o corregir visionado**
-- modificar el evento fuente;
+- modificar o borrar solo el evento fuente seleccionado;
+- si se elimina el último WatchEvent, recalcular el estado Vistas; si el título vuelve a Pendientes o sale de Biblioteca sigue pendiente de confirmación;
 - invalidar agregados, logros e inferencias dependientes;
 - preservar la ficha de catálogo y las listas.
 
@@ -351,7 +355,7 @@ La selección definitiva depende de las consultas reales y debe comprobarse con 
 - preservar eventos y datos TMDB.
 
 **Clasificar un visionado**
-- actualizar solo el `ratingScore` nullable del WatchEvent seleccionado;
+- insertar, actualizar o dejar null solo el `ratingScore` nullable del WatchEvent seleccionado;
 - no tocar otros WatchEvents, MediaRating ni Biblioteca.
 
 **Añadir/Quitar título de lista**
