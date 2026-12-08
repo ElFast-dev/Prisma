@@ -331,7 +331,7 @@ Android documenta el patrón Paging + RemoteMediator para cargar desde red hacia
 6. Decidir si los filtros de proveedor de streaming se incorporarán después, y con qué región.
 7. Decidir qué logros exactos estarán en la primera versión.
 
-No implementar estos paneles hasta revisar las maquetas visuales renderizadas y resolver las decisiones que afecten al comportamiento global.
+Antes de cerrar visualmente estos paneles, revisar las maquetas renderizadas y resolver las decisiones que cambian el comportamiento global. Esto no bloquea la implementación de requisitos ya confirmados ni tareas independientes; cada propuesta se implementa solo cuando se aprueba o queda suficientemente definida en el PRD.
 
 El modelo local de entidades y relaciones que sustenta estos flujos está propuesto en `DATA_MODEL_PROPOSAL.md`; el estado de aprobación de cada regla se concentra en `DECISIONS_AND_OPEN_ITEMS.md`.
 
