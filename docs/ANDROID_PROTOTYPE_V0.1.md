@@ -13,18 +13,27 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 
 ## Último APK empaquetado para prueba móvil
 
-- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47995243954
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/48001863444
 - **Resultado:** éxito; `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida completados.
-- **Commit Android compilado:** `616842a95d3e6497104b00d7c008a2c060aa2e47`
-- **Commits de documentación posteriores:** `ac3c2fe5706aa01d01e500a5b8656d60f967e3a4` y `b71c862d220bc9a474d9574128e44b8b893bbdea` (sin cambios Kotlin).
+- **Commit Android y documentación compilados:** `e39c4cc8bf707e580d408ccf588239e213fb86e7`
 - **Artefacto:** `Prisma-android-debug`
-- **Artifact ID:** `16138287739`
-- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47995243954/artifacts/16138287739
+- **Artifact ID:** `16142345308`
+- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/48001863444/artifacts/16142345308
 - **Contenido ZIP:** `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`
-- **Tamaño ZIP:** 18,900,818 bytes.
-- **SHA-256 del ZIP:** `e08995c104126e7452757856f9bdb1395132c2cf6fa3bb9bae845fdd598f628e`
+- **Tamaño ZIP:** 18,935,547 bytes.
 - **Caducidad:** 8 de marzo de 2027.
 
+Incluye el quinto ciclo de correcciones y herramientas:
+- Búsqueda: «¿Qué estás buscando?» aparece bajo la barra siempre que el campo esté vacío, también si ya hay búsquedas recientes; cada reciente se elimina individualmente y se mantiene «Borrar todo».
+- Resultados de búsqueda cruzados: tipo e icono, año, título y fragmento de sinopsis a la izquierda; carátula a la derecha.
+- Barra de búsqueda y píldora inferior: la aparición/desaparición observa tanto pre-scroll como post-scroll, de modo que el gesto de regreso no depende de que la lista consuma más desplazamiento.
+- Ajustes: modo de pruebas explícito, solo disponible en compilación debug.
+- Herramientas: crear una ficha manual, añadir diez fichas de demostración (cinco películas y cinco series), cargar muestras para Biblioteca/Perfil/visionados/listas/recientes y restablecer los datos temporales.
+- El catálogo del prototipo pasa a ser modificable durante la sesión para que las fichas creadas aparezcan en Inicio, Descubrir, búsqueda y fichas.
+
+**Aislamiento de pruebas:** `PRISMA_DEV_TOOLS=true` en `debug` y `false` en `release`. La opción y la ruta de herramientas no se muestran en la compilación Release. Android genera el valor personalizado de `BuildConfig` desde la configuración del tipo de compilación.
+
+**Límites:** las fichas creadas, biblioteca, notas, visionados, listas y búsquedas siguen siendo datos en memoria; no se conservan al cerrar la aplicación. El catálogo sigue siendo de demostración y no se conecta a TMDB, Room ni DataStore. CI confirma compilación, pruebas unitarias, lint y empaquetado; no se ha instalado ni validado visualmente en el teléfono del propietario.
 Incluye este cuarto ciclo de correcciones de UX:
 - Búsqueda con X en el extremo izquierdo, invitación centrada que solo aparece si no hay recientes y resultados con texto a la izquierda de la carátula.
 - Historial reciente con eliminación individual y «Borrar todo».

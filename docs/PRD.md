@@ -1,8 +1,8 @@
 # Prisma — Product Requirements Document (PRD)
 
-**Documento central del producto · v0.5**  
+**Documento central del producto · v0.6**  
 **Estado:** base consolidada y documento vivo  
-**Última actualización:** 7 de diciembre de 2026  
+**Última actualización:** 8 de diciembre de 2026  
 **Propietario y decisión final:** propietario de Prisma  
 **Plataforma:** Android nativo, teléfonos exclusivamente  
 **Repositorio:** https://github.com/ElFast-dev/Prisma

@@ -7,6 +7,14 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 ## Unreleased
 
 ### Added
+- Modo de pruebas exclusivo de build debug: creación de fichas, lote de diez títulos, carga de Biblioteca/Perfil/Listas/recientes y restablecimiento temporal; desactivado en Release.
+- Catálogo en memoria mutable en el prototipo para validar secciones con fichas adicionales.
+
+### Fixed
+- «¿Qué estás buscando?» permanece visible bajo la barra de búsqueda aunque existan recientes; recientes eliminables uno a uno o en conjunto.
+- Barra de búsqueda y píldora de Inicio pueden reaparecer gracias a detectar el gesto en pre-scroll y post-scroll.
+
+### Added
 - Historial completo de visionados en ficha, administración de registros individuales y clasificación opcional por evento, independiente de la nota global.
 - Pila de navegación entre fichas; regreso a la ficha anterior antes del contexto raíz.
 - Eliminación de visionados y clasificaciones, y retirada reversible de Pendientes desde la ficha.
