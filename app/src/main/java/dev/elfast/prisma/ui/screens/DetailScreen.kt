@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -334,11 +335,11 @@ fun DetailScreen(
         item {
             Column(Modifier.padding(top = 20.dp)) {
                 SectionTitle("Reparto y equipo")
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    item.people.forEach { person ->
+                    items(item.people, key = { "${it.name}|${it.role}|${it.initials}" }) { person ->
                         PersonCard(person = person, onClick = { onOpenPerson(person) })
                     }
                 }
@@ -356,11 +357,11 @@ fun DetailScreen(
         item {
             Column(Modifier.padding(top = 3.dp)) {
                 SectionTitle("También podría gustarte")
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    recommendations.forEach { recommendation ->
+                    items(recommendations, key = { it.id }) { recommendation ->
                         Column(
                             modifier = Modifier.width(116.dp).clip(RoundedCornerShape(8.dp))
                                 .clickable { onOpenRecommendation(recommendation) }
@@ -513,16 +514,24 @@ fun DetailScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text("Listas", color = PrismaText, style = MaterialTheme.typography.titleLarge)
-                if (lists.isEmpty()) Text("Todavía no has creado listas.", color = PrismaMuted)
-                else lists.forEach { list ->
-                    Text(
-                        list,
-                        color = PrismaText,
-                        modifier = Modifier.fillMaxWidth().clickable {
-                            onAddToList(list)
-                            showListPicker = false
-                        }.padding(vertical = 13.dp)
-                    )
+                if (lists.isEmpty()) {
+                    Text("Todavía no has creado listas.", color = PrismaMuted)
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        items(lists, key = { it }) { list ->
+                            Text(
+                                list,
+                                color = PrismaText,
+                                modifier = Modifier.fillMaxWidth().clickable {
+                                    onAddToList(list)
+                                    showListPicker = false
+                                }.padding(vertical = 13.dp)
+                            )
+                        }
+                    }
                 }
             }
         }

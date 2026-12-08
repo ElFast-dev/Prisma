@@ -518,7 +518,12 @@ fun PrismaApp() {
             }
 
             if (nestedRoute != null && nestedRoute != "COLLECTION" && personToShow == null && creditsCategory == null) {
-                saveableStateHolder.SaveableStateProvider(key = "nested-${nestedRoute}") {
+                val nestedStateKey = if (nestedRoute == "LIST_DETAIL") {
+                    "nested-LIST_DETAIL-${selectedListName.orEmpty()}"
+                } else {
+                    "nested-${nestedRoute}"
+                }
+                saveableStateHolder.SaveableStateProvider(key = nestedStateKey) {
                 Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                     when (nestedRoute) {
                         "LIBRARY" -> {
