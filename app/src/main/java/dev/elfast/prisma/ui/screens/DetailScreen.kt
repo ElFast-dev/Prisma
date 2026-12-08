@@ -3,6 +3,7 @@ package dev.elfast.prisma.ui.screens
 import android.app.DatePickerDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,6 +54,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -74,6 +83,7 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
 import java.util.Locale
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -101,7 +111,7 @@ fun DetailScreen(
     var showClassify by remember { mutableStateOf(false) }
     var showActionInfo by remember { mutableStateOf<String?>(null) }
     var synopsisExpanded by remember { mutableStateOf(false) }
-    var selectedRating by remember { mutableIntStateOf(rating ?: 0) }
+    var selectedRating by remember(rating) { mutableIntStateOf(rating ?: 0) }
     val context = LocalContext.current
 
     LazyColumn(
@@ -470,50 +480,95 @@ fun DetailScreen(
     }
 
     if (showClassify) {
-        AlertDialog(
+        ModalBottomSheet(
             onDismissRequest = { showClassify = false },
-            title = { Text("Clasificar", color = PrismaText) },
-            text = {
-                Column {
+            containerColor = PrismaSurface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 22.dp)
+                    .padding(bottom = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text("Clasificar", color = PrismaText, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    if (selectedRating > 0) selectedRating.toString() else "—",
+                    color = PrismaGold,
+                    fontSize = 30.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                        .pointerInput(Unit) {
+                            detectTapGestures { tap ->
+                                val fraction = (tap.x / size.width.toFloat()).coerceIn(0f, 0.9999f)
+                                selectedRating = (fraction * 10f).toInt() + 1
+                            }
+                        }
+                        .semantics(mergeDescendants = true) {
+                            contentDescription = "Clasificación personal"
+                            role = Role.Slider
+                            stateDescription = if (selectedRating > 0) {
+                                "$selectedRating de 10"
+                            } else {
+                                "Sin clasificar"
+                            }
+                            progressBarRangeInfo = ProgressBarRangeInfo(
+                                current = (selectedRating.takeIf { it > 0 } ?: 1).toFloat(),
+                                range = 1f..10f,
+                                steps = 8
+                            )
+                            setProgress { progress ->
+                                selectedRating = progress.roundToInt().coerceIn(1, 10)
+                                true
+                            }
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         (1..10).forEach { number ->
-                            IconButton(
-                                onClick = { selectedRating = number },
-                                modifier = Modifier.size(48.dp)
-                            ) {
-                                Icon(
-                                    Icons.Filled.Star,
-                                    contentDescription = number.toString(),
-                                    tint = if (number <= selectedRating) PrismaGold else PrismaMuted.copy(alpha = 0.45f)
-                                )
-                            }
+                            Icon(
+                                Icons.Filled.Star,
+                                contentDescription = null,
+                                tint = if (number <= selectedRating) {
+                                    PrismaGold
+                                } else {
+                                    PrismaMuted.copy(alpha = 0.45f)
+                                },
+                                modifier = Modifier.size(22.dp)
+                            )
                         }
                     }
-                    if (selectedRating > 0) {
-                        Text("$selectedRating / 10", color = PrismaMuted, fontSize = 12.sp)
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    TextButton(onClick = { showClassify = false }) {
+                        Text("Cancelar", color = PrismaMuted)
+                    }
+                    Button(
+                        onClick = {
+                            if (selectedRating > 0) onSaveRating(selectedRating)
+                            showClassify = false
+                        },
+                        enabled = selectedRating > 0,
+                        colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
+                    ) {
+                        Text("Guardar", color = Color.White)
                     }
                 }
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    if (selectedRating > 0) onSaveRating(selectedRating)
-                    showClassify = false
-                }) {
-                    Text("Guardar")
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showClassify = false }) {
-                    Text("Cancelar", color = PrismaMuted)
-                }
-            },
-            containerColor = PrismaSurface
-        )
+            }
+        }
     }
 
     if (showActionInfo != null) {
