@@ -50,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -347,21 +348,15 @@ fun DetailScreen(
                         Column(
                             modifier = Modifier
                                 .width(116.dp)
-                                .clickable { onOpenRecommendation(recommendation) },
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { onOpenRecommendation(recommendation) }
                         ) {
                             PosterArtwork(
                                 item = recommendation,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .aspectRatio(0.68f)
-                            )
-                            Text(
-                                text = recommendation.title,
-                                color = PrismaText,
-                                fontSize = 12.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
+                                    .aspectRatio(0.68f),
+                                showTitle = false
                             )
                         }
                     }
@@ -562,41 +557,53 @@ private fun PersonCard(
     person: PersonCredit,
     onClick: () -> Unit
 ) {
-    Column(
+    Box(
         modifier = Modifier
             .width(88.dp)
+            .aspectRatio(0.82f)
+            .clip(RoundedCornerShape(12.dp))
+            .background(
+                Brush.linearGradient(
+                    listOf(Color(0xFF34445A), Color(0xFF202936))
+                )
+            )
             .clickable(onClick = onClick),
-        verticalArrangement = Arrangement.spacedBy(5.dp)
+        contentAlignment = Alignment.Center
     ) {
-        Box(
+        Text(
+            text = person.initials,
+            color = Color.White.copy(alpha = 0.9f),
+            fontWeight = FontWeight.Bold,
+            fontSize = 24.sp
+        )
+        Column(
             modifier = Modifier
+                .align(Alignment.BottomStart)
                 .fillMaxWidth()
-                .aspectRatio(0.82f)
-                .clip(RoundedCornerShape(12.dp))
-                .background(Color(0xFF2D394A)),
-            contentAlignment = Alignment.Center
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Color.Black.copy(alpha = 0.88f))
+                    )
+                )
+                .padding(horizontal = 7.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             Text(
-                text = person.initials,
+                person.name,
                 color = Color.White,
-                fontWeight = FontWeight.Bold,
-                fontSize = 24.sp
+                fontSize = 10.sp,
+                fontWeight = FontWeight.SemiBold,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                person.role,
+                color = Color.White.copy(alpha = 0.78f),
+                fontSize = 9.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
-        Text(
-            person.name,
-            color = PrismaText,
-            fontSize = 11.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Text(
-            person.role,
-            color = PrismaMuted,
-            fontSize = 10.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }
 
@@ -606,7 +613,7 @@ private fun CreditButton(
     onClick: () -> Unit
 ) {
     Surface(
-        modifier = Modifier.clickable(onClick = onClick),
+        modifier = Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onClick),
         color = PrismaSurfaceVariant,
         shape = RoundedCornerShape(10.dp)
     ) {
