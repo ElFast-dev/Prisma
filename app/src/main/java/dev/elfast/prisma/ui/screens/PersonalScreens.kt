@@ -153,7 +153,8 @@ fun LibraryScreen(
                     ) {
                         PosterArtwork(
                             item,
-                            modifier = Modifier.fillMaxWidth().aspectRatio(0.68f)
+                            modifier = Modifier.fillMaxWidth().aspectRatio(0.68f),
+                            showTitle = false
                         )
                         Text(item.title, color = PrismaText, fontSize = 12.sp, maxLines = 1)
                         Text(
@@ -425,7 +426,7 @@ fun ProfileScreen(
                     Text("Tu perfil cinematográfico", color = PrismaText, style = MaterialTheme.typography.titleLarge)
                     Text("Perfil en desarrollo", color = PrismaBlueBright, fontSize = 12.sp)
                     Text(
-                        "Aquí encontrarás una visión de tu recorrido audiovisual, basada en lo que realmente has registrado."),
+                        "Aquí encontrarás una visión de tu recorrido audiovisual, basada en lo que realmente has registrado.",
                         color = PrismaMuted,
                         fontSize = 13.sp
                     )
@@ -591,7 +592,7 @@ fun CollectionScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         items(items, key = { it.id }) { item ->
-            Column(Modifier.clickable { onOpen(item) }) {
+            Column(Modifier.clip(RoundedCornerShape(8.dp)).clickable { onOpen(item) }) {
                 PosterArtwork(item, Modifier.fillMaxWidth().aspectRatio(0.68f))
                 Text(item.title, color = PrismaText, fontSize = 12.sp)
             }
