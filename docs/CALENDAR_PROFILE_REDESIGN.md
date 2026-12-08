@@ -173,13 +173,22 @@ Separar dos perspectivas para no confundir volumen con preferencia:
 
 Los insights deben ser sencillos y verificables. Ejemplo: «Drama aparece en 8 de tus 20 películas registradas», no «Drama es tu género favorito» salvo que exista evidencia y una regla aprobada para definir favorito.
 
-### 4. Explorar otros caminos
-Un mapa de cobertura comprensible:
-- Géneros con los que ya hay títulos registrados.
-- Géneros aún no explorados.
-- Décadas, países o estilos que pueden abrir una ruta nueva cuando la información sea fiable.
+### 4. Tu exploración cinematográfica
+El propietario ya había pedido un indicador visual de cuánto ha explorado su propio universo cinematográfico y qué áreas aún podría descubrir. Esa necesidad se conserva, pero no se presenta como un marcador del algoritmo ni como una calificación del usuario.
 
-El texto debe ser invitación, nunca reproche: «Aún no has explorado el documental» en vez de «Tu perfil está incompleto». No mostrar un porcentaje único de perfil completo si no existe una definición con denominador y calibración. Cuando se muestre una proporción (por ejemplo, géneros del catálogo de TMDB explorados), explicar exactamente qué cuenta y cuál es el conjunto de referencia.
+Propuesta: mostrar progreso **por dimensiones separadas**, no una nota global:
+- **Géneros:** géneros con al menos un título visto / géneros disponibles en la taxonomía del tipo activo.
+- **Décadas:** décadas con títulos vistos / décadas cubiertas por el periodo de catálogo que se defina.
+- **Países:** países de producción/origen representados en títulos vistos / conjunto de referencia válido.
+- **Idiomas:** idiomas originales presentes en visionados / conjunto de referencia elegido.
+
+Cada indicador debe mostrar numerador y denominador (por ejemplo, «6 de 18 géneros explorados») y una barra o segmento que corresponda exactamente a esa proporción. El denominador se obtiene del catálogo y se identifica; no se inventa un total universal. Películas y Series mantienen taxonomías y progreso separados.
+
+Un título se considera explorado en una dimensión cuando existe al menos un visionado registrado y metadatos fiables para esa dimensión. Pendientes, aperturas de ficha y recomendaciones no cuentan como experiencia consumida. La cobertura es una medida de exposición, no de satisfacción o preferencia.
+
+El texto debe ser invitación, nunca reproche: «Aún no has explorado el documental» en vez de «Tu perfil está incompleto». No combinar dimensiones con pesos arbitrarios ni mostrar un porcentaje total de «perfil completo». La persona puede haber explorado muchos géneros y pocos países: ambos datos deben permanecer visibles por separado.
+
+Las sugerencias optativas pueden usar la cobertura para señalar rutas nuevas, pero nunca convertir lo no explorado en un disgusto o una carencia personal.
 
 ### 5. Logros
 - Mostrar solo logros realmente obtenidos.
