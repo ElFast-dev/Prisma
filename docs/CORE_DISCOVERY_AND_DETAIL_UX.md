@@ -43,7 +43,7 @@ La primera pieza de contenido debe tener presencia cinematográfica, con una ima
 Contenido posible:
 - etiqueta breve como «Selección de Espectro»;
 - título localizado;
-- una sola explicación de afinidad, cuando exista evidencia;
+- una explicación sencilla y sin referencias al nombre o funcionamiento interno del algoritmo, solo cuando exista evidencia;
 - la carátula y la superficie de recomendación abren directamente la ficha al pulsarlas; no añadir un botón de reproducción ni un CTA «Ver película»;
 - predicción personal 1–10 solo si Espectro dispone de evidencia suficiente; se identifica siempre como **estimación de Espectro**, nunca como nota personal ni puntuación TMDB.
 
@@ -287,7 +287,7 @@ TMDB admite `append_to_response` en los detalles de películas y series para reu
 
 Se conserva el título **Reparto y equipo**.
 
-- Carrusel horizontal de intérpretes con fotografía, nombre y, cuando corresponda, personaje.
+- Carrusel horizontal de intérpretes con fotografía; el nombre y, cuando corresponda, el personaje se integran dentro de la propia imagen en la zona inferior, con degradado local y contraste suficiente.
 - Cada persona abre una ficha propia.
 - Debajo del carrusel aparecen, en una fila, los tres botones **Dirección**, **Escritores** y **Música**, en ese orden.
 - Cada acceso abre una hoja o pantalla con la lista completa de créditos de esa categoría.
@@ -302,7 +302,7 @@ Para series se debe decidir qué créditos aparecen: los créditos agregados pue
 Esta sección aparece al final de la ficha:
 - una película recomienda películas;
 - una serie recomienda series;
-- los elementos se muestran en carrusel de pósteres;
+- los elementos se muestran en carrusel de pósteres limpios, sin nombre o metadatos encima o debajo;
 - no duplicar el propio título ni incluir resultados ya visibles repetidamente;
 - las recomendaciones de TMDB son una fuente de candidatos, no el resultado final de Espectro;
 - Espectro puede reordenar o filtrar candidatos usando señales locales y reglas de diversidad;
@@ -372,7 +372,7 @@ Todas las secciones deben poder funcionar aunque TMDB esté temporalmente fuera 
 - [ ] No hay botón de recarga en el Feed.
 - [ ] No hay botones permanentes Películas/Series.
 - [ ] El hero y las filas siguen el tipo activo.
-- [ ] Espectro no atribuye preferencias sin evidencia.
+- [ ] Las explicaciones de recomendaciones solo aparecen con evidencia suficiente y nunca muestran el nombre del algoritmo.
 - [ ] Estado de poco historial no se presenta como personalización demostrada.
 - [ ] Píldora flotante visible, sin placa rectangular externa.
 
@@ -401,6 +401,8 @@ Todas las secciones deben poder funcionar aunque TMDB esté temporalmente fuera 
 - [ ] No hay CTA de reproducción ni botón «Ver película».
 - [ ] Créditos y fichas de personas navegan correctamente.
 - [ ] Recomendaciones no mezclan películas y series.
+- [ ] Pósteres de recomendaciones no muestran título ni metadatos dentro o debajo de la carátula.
+- [ ] Nombre y rol de las personas aparecen dentro de la imagen, no como rótulo separado debajo.
 - [ ] Atrás recupera el contexto desde el que se abrió la ficha.
 
 ## 15. Investigación y documentación oficial
