@@ -107,7 +107,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - TMDB definido como fuente de catálogo; la introducción y protección de la clave personal desde Ajustes sigue pendiente de implementación.
 - Dirección visual Cine nocturno editorial aprobada.
 - Navegación raíz de tres secciones aprobada.
-- Películas y Series se mantienen separadas y se seleccionan mediante Filtros; el alcance de una preferencia global persistente en todas las áreas personales continúa pendiente de decisión.
+- Películas y Series se mantienen separadas; cada destino conserva su selector independiente (FIL-06). No existe una preferencia global compartida entre áreas personales.
 - Biblioteca separada por tipo y estados Todo/Vistas/Pendientes.
 - Calendario con visionados, estrenos pendientes y planes de visionado definidos a nivel funcional.
 - Perfil en rediseño: recorrido, tendencias, cobertura de exploración y logros reales; el algoritmo no es visible en la interfaz.
