@@ -103,7 +103,6 @@
 | TYPE-04 | ¿Qué tipo queda activo al instalar o restablecer Prisma? | No asumir preferencia inicial |
 | LIB-05 | Al borrar el último WatchEvent de un título visto, ¿vuelve a Pendientes, sale de Biblioteca o se pide elegir? | Evita pérdida o reaparición inesperada de datos |
 
-**Conducta temporal del prototipo (no es una decisión):** al eliminar el último `WatchEvent`, el código actual retira el título de Vistas y no lo vuelve a añadir a Pendientes; por tanto deja de aparecer en Biblioteca salvo que el estado Pendiente exista por separado. Esta implementación provisional no resuelve LIB-05 y no debe trasladarse a Room como regla definitiva.
 | CAL-04 | ¿Qué tipos de fecha de lanzamiento se muestran por defecto? | Premiere, salas, digital, físico y TV no significan lo mismo |
 | CAL-05 | ¿Qué región usa Calendario para estrenos y disponibilidad? | Fechas regionales; elegir región explícitamente, nunca GPS |
 | CAL-06 | ¿Recordatorios forman parte de la primera versión o se dejan para después? | Permisos y diseño de notificaciones |
@@ -122,6 +121,8 @@
 | DETAIL-02 | En series, ¿«Día de estreno» registra la primera emisión de la serie? | Evita una semántica distinta que sorprenda al usuario |
 | DETAIL-03 | Región de referencia para Dónde ver y frecuencia de actualización. | La disponibilidad de proveedores es regional y temporal |
 | DETAIL-04 | ¿La ficha de serie presenta créditos agregados de toda la serie, de temporada o ambos? | Los agregados pueden incluir equipos de distintas temporadas |
+
+**Conducta temporal del prototipo (no es una decisión):** al eliminar el último `WatchEvent`, el código actual retira el título de Vistas y no lo vuelve a añadir a Pendientes; por tanto deja de aparecer en Biblioteca salvo que el estado Pendiente exista por separado. Esta implementación provisional no resuelve LIB-05 y no debe trasladarse a Room como regla definitiva.
 
 ## 5. Pendiente técnico — resoluble durante desarrollo
 
