@@ -45,13 +45,17 @@
 | UI-DETAIL-01 | Metadatos de ficha (fecha, código país, duración y géneros) se muestran en una sola línea; estado en letra pequeña debajo. | Confirmado |
 | UI-DETAIL-02 | Acciones Clasificar, Dónde ver, Tráiler y Visionados permanecen en una sola fila. | Confirmado |
 | UI-DETAIL-03 | El selector Clasificar no añade preguntas o texto introductorio como «¿Cuánto te ha gustado esta película?». | Confirmado |
-| DISC-01 | Barra integrada \`[Buscar... (Filtros)(Ajustes)]\`, placeholder «Buscar...» e iconos sin texto. | Confirmado |
+| DISC-01 | Barra integrada \`[Buscar... (Filtros)(Ajustes)]\`, placeholder «Buscar...» e iconos sin texto; ocupa el ancho disponible y se ajusta verticalmente a 48 dp. | Confirmado |
 | DISC-02 | Descubrir muestra una cuadrícula vertical de pósteres sin metadatos debajo. | Confirmado |
 | MEDIA-01 | Películas y Series son tipos diferenciados y no se mezclan por defecto. | Confirmado |
 | LIB-01 | Biblioteca contiene Vistas y Pendientes; Pendientes no es una lista personalizada. | Confirmado |
 | LIB-02 | Listas contiene solo listas personalizadas creadas por el propietario. | Confirmado |
 | LIB-03 | Un título aparece una vez en Biblioteca; cada visionado/repetición es un evento separado. | Confirmado |
+| LIB-04 | Biblioteca permite cuadrícula de solo carátulas y lista compacta. | Confirmado |
+| LIST-03 | Añadir un título a una lista nunca debe crear un WatchEvent ni modificar Pendientes, Vistas o clasificaciones. | Confirmado |
+| RATE-01 | Clasificación global del título separada de la clasificación opcional de cada WatchEvent. | Confirmado |
 | CAL-01 | Calendario combina Visionados, Estrenos y Planes de visionado. | Confirmado |
+| CAL-07 | Layout móvil compacto: franja semanal + agenda; selector modal para mes completo. | Propuesta en implementación |
 | CAL-02 | Un plan no es visionado real; completarlo debe registrar un evento. | Confirmado |
 | CAL-03 | No inferir cronología narrativa desde el orden de TMDB. | Confirmado |
 | SPEC-01 | Perfil audiovisual privado, sin funciones sociales, comparativas ni clasificaciones públicas. | Confirmado |
@@ -89,6 +93,7 @@
 | ID | Asunto | Por qué importa |
 |---|---|---|
 | TYPE-03 | ¿El selector Películas/Series es global también desde Biblioteca, Listas y Perfil, o solo en Inicio/Descubrir? | Define una única fuente de verdad o selectores locales |
+| TYPE-05 | ¿El segmento central «+» significa ambos tipos; se llama «Ambos» o abre un selector? | Debe evitar mezclar títulos donde se requieren bibliotecas/perfiles separados |
 | TYPE-04 | ¿Qué tipo queda activo al instalar o restablecer Prisma? | No asumir preferencia inicial |
 | LIB-06 | Al borrar el último WatchEvent de un título visto, ¿vuelve a Pendientes, sale de Biblioteca o se pide elegir? | Evita pérdida o reaparición inesperada de datos |
 | CAL-04 | ¿Qué tipos de fecha de lanzamiento se muestran por defecto? | Premiere, salas, digital, físico y TV no significan lo mismo |
