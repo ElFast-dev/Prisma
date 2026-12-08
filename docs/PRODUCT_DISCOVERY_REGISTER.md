@@ -1,6 +1,6 @@
 # Prisma — registro de descubrimiento y decisiones
 
-**Documento de apoyo del PRD · Actualizado el 7 de diciembre de 2026**
+**Documento de apoyo del PRD v0.6 · Actualizado el 8 de diciembre de 2026**
 
 Una idea no se convierte en requisito confirmado por aparecer aquí o en una maqueta. El PRD y las decisiones expresas del propietario determinan lo aprobado. Este registro ordena lo claro, lo que merece exploración y lo que conviene decidir después. No debe bloquear tareas que no dependan de una decisión abierta.
 
