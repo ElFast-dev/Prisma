@@ -8,10 +8,11 @@
 ## Estado de implementación
 
 - El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
-- La ejecución de GitHub Actions #27 (`47957886236`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
-- El artefacto actual `Prisma-android-debug` (ID `16122390874`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el 8 de marzo de 2027.
-- SHA-256 del ZIP: `7f1804e2015d76d8881136f2956b8d2a7321eb38c949cfb92cf846b6f1246d8c`.
-- [Descargar artefacto desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47957886236/artifacts/16122390874). Es un APK debug de evaluación, no un GitHub Release estable.
+- La ejecución de GitHub Actions #42 (`47964876971`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
+- El artefacto actual `Prisma-android-debug` (ID `16125072098`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el 8 de marzo de 2027.
+- SHA-256 del ZIP: `ea4719b0668dbe70e0b8a9d9c380e509128c233df49d5c615030c0d7dbaebc0a`.
+- [Descargar APK corregido desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47964876971/artifacts/16125072098). Es un APK debug de evaluación, no un GitHub Release estable.
+- El commit Android probado es `85fcf4eda8803a202581f2e47c24e8b3c9f7683c`; incluye las correcciones de carátulas, nombre interno oculto, reparto superpuesto, barra más compacta, feedback táctil y estructuras preliminares de Calendario/Perfil.
 - El prototipo utiliza catálogo y datos de demostración, mantiene cambios solo en memoria y todavía no integra TMDB/Room/Espectro real.
 - El siguiente feedback de producto corresponde al propietario tras descargar e instalar el APK desde su teléfono. El procedimiento está en `GITHUB_MOBILE_WORKFLOW.md`.
 - GitHub es el único entorno de desarrollo y entrega; no se requiere PC ni compilación local.
@@ -73,7 +74,7 @@
 | TYPE-02 | Calendario conserva un filtro local de tipo de contenido que puede incluir «Todo», independiente del tipo de acontecimiento. | Separa dos dimensiones distintas |
 | LIB-04 | Biblioteca organiza primero por tipo y después por Todo/Vistas/Pendientes. | Mantiene los universos separados |
 | LIB-05 | Pendientes pasa a Vistas al registrar el primer WatchEvent. | Encaja con la ficha; falta definir la reversión |
-| PROFILE-01 | «Conocimiento de Espectro» muestra inicialmente cuatro dimensiones cualitativas. | Evita un porcentaje no calibrado |
+| PROFILE-01 | El Perfil muestra cobertura de exploración por categorías como géneros, décadas y países; no muestra conocimiento ni progreso del algoritmo. | Hace visible el recorrido cinematográfico sin confundirlo con el estado interno del modelo |
 | PROFILE-02 | Cobertura del perfil y confianza de una inferencia son conceptos distintos. | Evita declarar gustos con evidencia insuficiente |
 | SPECTRE-01 | Empezar con una línea base local y explicable, separada por tipo. | Evaluación y corrección más sencillas |
 | SPECTRE-02 | Evaluar predicción de rating y ranking por separado, con validación temporal. | No confundir precisión de nota con calidad de recomendaciones |
@@ -143,6 +144,9 @@
 - `PRD.md` — documento central de requisitos y aceptación.
 - `PRODUCT_DISCOVERY_REGISTER.md` — clasificación de aspectos claros, exploraciones y decisiones futuras.
 - `GITHUB_MOBILE_WORKFLOW.md` — desarrollo y entrega mediante GitHub desde el teléfono.
+- `VISUAL_DESIGN_SYSTEM.md` — paleta e iconografía.
+- `CALENDAR_PROFILE_REDESIGN.md` — arquitectura de las dos secciones.
+- `UX_FEEDBACK_LOG.md` — observaciones de la primera prueba y cambios.
 - \`PROJECT_CONTEXT.md\` — contexto maestro.
 - \`PRODUCT_BRIEF.md\` — propósito y alcance.
 - \`VISUAL_EXPLORATION.md\` — dirección visual, navegación y conceptos.
