@@ -2,8 +2,6 @@ name: Android CI
 
 on:
   push:
-    branches:
-      - feature/android-prototype-v0.1
   pull_request:
   workflow_dispatch:
 
@@ -12,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: Build and test Android app
+    name: Build, test and package Android app
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -39,10 +37,36 @@ jobs:
       - name: Run unit tests, lint and assemble debug APK
         run: ./gradlew --no-daemon --stacktrace testDebugUnitTest lintDebug assembleDebug
 
-      - name: Upload debug APK
+      - name: Prepare phone-installable package
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Prisma-v0.1.0-debug.apk
+          cd dist
+          sha256sum Prisma-v0.1.0-debug.apk > SHA256SUMS.txt
+          cat > INSTALL.txt <<'EOF'
+          PRISMA — APK DE EVALUACIÓN ANDROID
+
+          Archivo: Prisma-v0.1.0-debug.apk
+          Variante: debug (evaluación del prototipo; no es un Release estable).
+
+          INSTALACIÓN DESDE UN TELÉFONO ANDROID
+          1. Extrae el APK de este artefacto ZIP.
+          2. Abre el APK desde el gestor de archivos.
+          3. Si Android lo solicita, autoriza temporalmente la instalación desde esa fuente de confianza.
+          4. Instala y abre Prisma.
+
+          IMPORTANTE
+          Esta versión utiliza datos de demostración que se pierden al desinstalar o cerrar según el estado del prototipo.
+          Una clave de firma debug de CI puede variar entre ejecuciones. Si Android no permite actualizar sobre otra build,
+          desinstala la versión anterior antes de instalar esta. No utilizar builds debug como instalación estable con datos personales.
+          El SHA-256 del APK está en SHA256SUMS.txt.
+          EOF
+
+      - name: Upload phone-installable APK package
         uses: actions/upload-artifact@v4
         with:
-          name: prisma-debug-v0.1
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Prisma-android-debug
+          path: dist/*
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
