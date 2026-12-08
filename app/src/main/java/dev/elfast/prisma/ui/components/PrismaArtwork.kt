@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.model.MediaItem
 
 @Composable
-fun PosterArtwork(item: MediaItem, modifier: Modifier = Modifier, showTitle: Boolean = true) {
+fun PosterArtwork(item: MediaItem, modifier: Modifier = Modifier, showTitle: Boolean = false) {
     Box(modifier = modifier.clip(RoundedCornerShape(8.dp)).background(Brush.linearGradient(item.palette.map { Color(it) }))) {
         Canvas(Modifier.fillMaxSize()) {
             val width = size.width
