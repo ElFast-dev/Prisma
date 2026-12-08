@@ -80,10 +80,7 @@
 | FILTER-02 | Los cambios quedan como borrador hasta «Ver resultados»; cerrar descarta. | Evita cambios accidentales |
 | FILTER-03 | Filtros iniciales: géneros, rango de año, país/origen e idioma original; campos adaptados al tipo. | Descubrimiento suficiente sin saturar |
 | FILTER-04 | OR entre valores del mismo campo y AND entre campos distintos. | Semántica clara para usuario y consulta TMDB |
-| TYPE-01 | Una preferencia persistente \`activeMediaType\` compartida entre Filtros, Inicio, Descubrir, Biblioteca, Listas y Perfil. | Evita estados contradictorios; requiere aprobación |
 | TYPE-02 | Calendario conserva un filtro local de tipo de contenido que puede incluir «Todo», independiente del tipo de acontecimiento. | Separa dos dimensiones distintas |
-| LIB-04 | Biblioteca organiza primero por tipo y después por Todo/Vistas/Pendientes. | Mantiene los universos separados |
-| LIB-05 | Pendientes pasa a Vistas al registrar el primer WatchEvent. | Encaja con la ficha; falta definir la reversión |
 | PROFILE-01 | El Perfil muestra cobertura de exploración por categorías como géneros, décadas y países; no muestra conocimiento ni progreso del algoritmo. | Hace visible el recorrido cinematográfico sin confundirlo con el estado interno del modelo |
 | PROFILE-02 | Cobertura del perfil y confianza de una inferencia son conceptos distintos. | Evita declarar gustos con evidencia insuficiente |
 | SPECTRE-01 | Empezar con una línea base local y explicable, separada por tipo. | Evaluación y corrección más sencillas |
@@ -93,6 +90,8 @@
 | MODEL-03 | Completar un plan crea o vincula un WatchEvent en una operación atómica e idempotente. | Evita eventos duplicados |
 | MODEL-04 | Room para datos relacionales, DataStore para preferencias pequeñas y APIs de estado UI para estado efímero. | Separa responsabilidades |
 | SYNC-01 | Evaluar Paging + RemoteMediator para catálogo, con Room como origen de lectura para UI. | Escalabilidad y uso sin conexión |
+
+**Alineación con PRD v0.6:** la separación de Películas/Series y sus filtros independientes por destino ya está confirmada (TYPE-03/FIL-06). También está confirmada la transición del primer WatchEvent desde Pendientes a Vistas (LIB-04). Por ello, esos puntos no se mantienen como propuestas pendientes en esta tabla. La única cuestión aún abierta de este ciclo es qué hacer al borrar el último WatchEvent (LIB-05).
 
 ## 4. Pendiente de decisión del propietario
 
