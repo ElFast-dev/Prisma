@@ -45,20 +45,21 @@ Reglas:
 
 ## 2.3 Arquitectura de información propuesta
 
-### Vista Mes
+### Vista compacta predeterminada
 1. Cabecera secundaria con Atrás y «Calendario».
-2. Fila de navegación: mes y año; botones anterior/siguiente; acción «Hoy».
-3. Selector de vista Mes / Agenda.
-4. Filtro de clase de acontecimiento: Todo / Visionados / Estrenos / Planes.
-5. Selector de tipo de contenido separado, con Películas / Series / Todo solo si el usuario lo elige. Este filtro no debe confundirse con las clases de acontecimiento.
-6. Cuadrícula mensual de lunes a domingo según la configuración regional.
-7. Debajo, agenda de la fecha seleccionada, identificada con fecha completa y etiqueta «Hoy» cuando corresponda.
-8. Acción contextual para crear un plan, sin ocupar todo el ancho en una tarjeta enorme.
+2. Fila compacta con mes/año, acción «Hoy» y botón de calendario.
+3. Franja horizontal de una semana (lunes a domingo) con la fecha seleccionada claramente resaltada.
+4. Debajo, agenda de la fecha seleccionada, identificada con fecha completa.
+5. Acceso contextual a la planificación sin ocupar permanentemente una gran tarjeta.
 
-La cuadrícula es un mapa temporal, no el lugar donde se explica cada evento. Sus marcas deben ser discretas y señalar que existen acontecimientos. La agenda es la que da información útil.
+### Selector de mes
+- Abre una hoja modal con la cuadrícula mensual completa.
+- Incluye navegación anterior/siguiente y selección de día.
+- Al elegir fecha, cierra el selector y actualiza la franja semanal y la agenda.
+- La cuadrícula mensual funciona como selector temporal; no permanece ocupando gran parte de la pantalla.
 
-### Vista Agenda
-Una lista cronológica agrupada por fecha:
+### Agenda principal
+La pantalla principal utiliza una lista cronológica para la fecha seleccionada. Una vista amplia puede presentar todos los próximos eventos agrupados por fecha:
 - Hoy.
 - Mañana.
 - Próximos 7 días.
@@ -115,7 +116,7 @@ En el mini calendario se puede utilizar un marcador compacto y accesible para in
 
 | ID | Decisión |
 |---|---|
-| CAL-05 | Si Calendario debe iniciar en Mes o Agenda. La propuesta visual presentada usa Mes, con Agenda accesible en un toque. |
+| CAL-05 | La propuesta nueva prioriza una franja semanal compacta + agenda; el mes completo se abre en selector modal. Pendiente de validación en teléfono. |
 | CAL-06 | Si el filtro de tipo de contenido comienza siguiendo el tipo activo global o conserva el último filtro local; «Todo» siempre sería una elección explícita. |
 | CAL-07 | Tipos de fecha de estreno que entran por defecto (cine, digital, físico, TV) y prioridad cuando hay varias fechas regionales. |
 | CAL-08 | Si se incluye grupo «Pendientes ya estrenadas» y «Sin fecha conocida» en Agenda inicial. |
