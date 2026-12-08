@@ -1,6 +1,6 @@
 # Prisma — proceso profesional de versiones con GitHub Releases
 
-**Estado:** estrategia de publicación aprobada como dirección del proyecto; automatización pendiente de que exista la aplicación Android compilable.  
+**Estado:** estrategia de distribución establecida; CI de APK debug ya funciona. La clave estable y el flujo de GitHub Releases siguen pendientes.  
 **Repositorio:** `ElFast-dev/Prisma`.  
 **Destino:** APK Android para teléfonos.
 
@@ -43,7 +43,7 @@ El `versionCode` nunca se reinicia ni disminuye. No se debe asumir que es igual 
 - Generar SHA-256 del artefacto final.
 
 ### Automatización prevista
-Cuando el proyecto Android exista:
+Para versiones Release estables, cuando la clave de firma esté configurada:
 1. Las ramas de trabajo y Pull Requests ejecutarán compilación y pruebas sin secretos de firma.
 2. La creación de una etiqueta `v*` iniciará el flujo de lanzamiento.
 3. GitHub Actions construirá el APK Release desde el commit etiquetado.
@@ -111,17 +111,18 @@ No reemplazar silenciosamente los activos de una versión publicada. Si un APK n
 
 ## 8. Visibilidad pública
 
-El repositorio Prisma es público. Por ello, las notas de los Releases y los archivos adjuntos de un GitHub Release también podrán ser vistos y descargados por cualquier persona con acceso de lectura al repositorio. La publicación del primer APK descargable requiere la aprobación expresa del propietario.
+El repositorio Prisma es público. Por ello, las notas de los Releases y los archivos adjuntos de un GitHub Release también podrán ser vistos y descargados por cualquier persona con acceso de lectura al repositorio. La descarga de APKs de evaluación mediante artefactos de Actions está solicitada por el propietario. La publicación del primer GitHub Release público de distribución sigue requiriendo aprobación expresa.
 
 Prisma seguirá siendo una aplicación de uso personal y no comercial; la existencia de un canal público de Releases no debe llevar a añadir monetización ni funciones multiusuario.
 
 ## 9. Estado actual
 
-- La decisión de usar GitHub Releases queda documentada.
-- El repositorio todavía no contiene una aplicación Android compilable.
-- No se ha generado APK ni creado un Release.
-- No se ha generado ni configurado una clave de firma.
-- El workflow de compilación/publicación se añadirá cuando exista una estructura Gradle real y se puedan validar sus rutas y variantes.
+- Existe el proyecto Android en `feature/android-prototype-v0.1`.
+- GitHub Actions ejecuta `testDebugUnitTest`, `lintDebug` y `assembleDebug`; se ha generado un APK debug como artefacto temporal descargable.
+- El APK debug sirve para evaluar el prototipo desde el teléfono; no es un Release estable ni tiene firma de distribución propia.
+- No existe aún un GitHub Release ni una clave de firma Release estable.
+- La automatización de publicación Release queda pendiente hasta definir y proteger la clave estable, validar persistencia/migraciones y cumplir los criterios del PRD.
+- La descarga e instalación móvil se describe en `GITHUB_MOBILE_WORKFLOW.md`.
 
 ## 10. Referencias oficiales
 
