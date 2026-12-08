@@ -113,6 +113,8 @@ fun PrismaApp() {
     val mediaBackStack = remember { mutableStateListOf<String>() }
     val collectionParentMediaIds = remember { mutableStateListOf<String>() }
     val collectionNames = remember { mutableStateListOf<String>() }
+    val collectionPreviousDetailContexts = remember { mutableStateListOf<String?>() }
+    val collectionRestoreSearchFlags = remember { mutableStateListOf<Boolean>() }
     var personToShow by remember { mutableStateOf<PersonCredit?>(null) }
     var creditsCategory by remember { mutableStateOf<String?>(null) }
     var collectionName by remember { mutableStateOf<String?>(null) }
@@ -337,6 +339,12 @@ fun PrismaApp() {
                 } else null
                 if (collectionNames.isNotEmpty()) collectionNames.removeAt(collectionNames.lastIndex)
                 collectionName = collectionNames.lastOrNull()
+                previousDetailContext = if (collectionPreviousDetailContexts.isNotEmpty()) {
+                    collectionPreviousDetailContexts.removeAt(collectionPreviousDetailContexts.lastIndex)
+                } else null
+                restoreSearchOnReturn = if (collectionRestoreSearchFlags.isNotEmpty()) {
+                    collectionRestoreSearchFlags.removeAt(collectionRestoreSearchFlags.lastIndex)
+                } else false
             }
             nestedRoute == "LIST_DETAIL" -> {
                 nestedRoute = "LISTS"
@@ -441,6 +449,8 @@ fun PrismaApp() {
                         onOpenCollection = { name ->
                             collectionName = name
                             collectionNames.add(name)
+                            collectionPreviousDetailContexts.add(previousDetailContext)
+                            collectionRestoreSearchFlags.add(restoreSearchOnReturn)
                             selectedMediaId?.let(collectionParentMediaIds::add)
                             selectedMediaId = null
                             nestedRoute = "COLLECTION"
