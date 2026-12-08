@@ -8,13 +8,15 @@
 ## Estado de implementación
 
 - El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
-- La ejecución de GitHub Actions #53 (`47972451531`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
-- El artefacto actual `Prisma-android-debug` (ID `16129157174`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el 8 de marzo de 2027.
-- SHA-256 del ZIP: `942c365db9c25bfbf1d8cd81be04dd1f2717b63e2b257603844d89726248ceac`.
-- [Descargar APK del segundo ciclo UX desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47972451531/artifacts/16129157174). Es un APK debug de evaluación, no un GitHub Release estable.
-- El commit Android probado es `17f58157d6934f62cf6f17955ed5e2aa1641a84b`; incluye barra a ancho completo/48 dp, Biblioteca con cuadrícula y lista compacta, Calendario semanal compacto, escala de diez estrellas visible y datos de lista separados de visionados.
-- El prototipo utiliza catálogo y datos de demostración, mantiene cambios solo en memoria y todavía no integra TMDB/Room/Espectro real.
-- El siguiente feedback de producto corresponde al propietario tras descargar e instalar el APK desde su teléfono. El procedimiento está en `GITHUB_MOBILE_WORKFLOW.md`.
+- La ejecución de GitHub Actions **#54** (`47981650140`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
+- El artefacto actual `Prisma-android-debug` (ID `16133705517`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el **8 de marzo de 2027**.
+- SHA-256 del ZIP: `1224a43f490af03c3993faae039c7a08ae0223c4bd50edcf363d334a47a1ad17`.
+- [Descargar APK del tercer ciclo UX desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47981650140/artifacts/16133705517). Es un APK debug de evaluación, no un GitHub Release estable.
+- El commit Android compilado es `5e1c06d5a4f5e5a39bed330862bdb797eac54521`; incorpora filtros de tipo separados por destino, píldoras flotantes inferiores en Biblioteca/Calendario/Perfil, controles que se ocultan y reaparecen con el desplazamiento y el modo expandido de búsqueda.
+- La documentación de este ciclo se actualizó después en el commit `ad40b1c5120853140f0c6f67fe4fe0cb0b47697a`; la compilación corresponde al mismo código fuente, sin cambios Kotlin posteriores.
+- La búsqueda demo incluye el título «Noche sin paz» para comprobar la composición de los resultados. Las búsquedas recientes se guardan solo en memoria durante la sesión.
+- El prototipo utiliza catálogo y datos de demostración, mantiene cambios personales solo en memoria y todavía no integra TMDB/Room/DataStore persistente ni Espectro real.
+- El feedback de producto corresponde al propietario tras descargar e instalar el APK desde su teléfono. El procedimiento está en `GITHUB_MOBILE_WORKFLOW.md`.
 - GitHub es el único entorno de desarrollo y entrega; no se requiere PC ni compilación local.
 
 ## 1. Estados

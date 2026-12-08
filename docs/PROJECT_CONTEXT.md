@@ -55,11 +55,13 @@ Inicio contiene el Feed principal, orientado al descubrimiento personalizado y a
 
 ### Descubrir
 - No mostrar un encabezado de pantalla «Descubrir» ni una cabecera de marca por encima de la barra: la selección de la píldora inferior ya identifica el destino.
-- Parte superior: una barra integrada en una única línea con la composición exacta `[Buscar... (Filtros)(Ajustes)]`.
+- Parte superior: barra integrada de 48 dp con la composición `[Buscar... (lupa)(Filtros)(Ajustes)]` en reposo; al activar la búsqueda la lupa pasa a X y se abre el área de orientación, recientes y resultados.
 - Placeholder de búsqueda exactamente: «Buscar...».
-- Filtros y Ajustes son iconos, integrados dentro de la misma superficie de búsqueda, sin rótulos de texto.
+- Filtros y Ajustes son iconos, integrados dentro de la misma superficie de búsqueda, sin rótulos de texto; el modo activo oculta estos dos controles.
 - Contenido central: exclusivamente carátulas del tipo de contenido seleccionado, sin títulos ni metadatos bajo ellas.
-- El selector global de Filtros separa Películas y Series; la selección persiste entre Inicio y Descubrir.
+- Inicio, Descubrir, Biblioteca, Calendario y Perfil conservan estados de tipo independientes. Cambiar Películas/Series en un destino no afecta a otro.
+- Biblioteca, Calendario y Perfil muestran su selector local dentro de una píldora flotante inferior de dos segmentos; sin «+».
+- En Inicio y Descubrir la búsqueda entra en modo activo, muestra X de cierre, búsquedas recientes eliminables y resultados cruzados de películas/series.
 - Cuadrícula de varias columnas con desplazamiento vertical.
 - Las columnas se adaptan al ancho disponible. Tres pósteres en una fila son una referencia para teléfono; dispositivos más anchos muestran más.
 - Al tocar una carátula se abre su ficha audiovisual.

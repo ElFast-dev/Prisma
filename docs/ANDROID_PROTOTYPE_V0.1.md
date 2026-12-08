@@ -13,28 +13,30 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 
 ## Último APK empaquetado para prueba móvil
 
-- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47972451531
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47981650140
 - **Resultado:** éxito; `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida completados.
-- **Commit probado:** `17f58157d6934f62cf6f17955ed5e2aa1641a84b`
+- **Commit Android compilado:** `5e1c06d5a4f5e5a39bed330862bdb797eac54521`
+- **Commit de documentación posterior:** `ad40b1c5120853140f0c6f67fe4fe0cb0b47697a` (sin cambios de código fuente).
 - **Artefacto:** `Prisma-android-debug`
-- **Artifact ID:** `16129157174`
-- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47972451531/artifacts/16129157174
+- **Artifact ID:** `16133705517`
+- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47981650140/artifacts/16133705517
 - **Contenido ZIP:** `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`
-- **Tamaño ZIP:** 18,839,972 bytes.
-- **SHA-256 del ZIP:** `942c365db9c25bfbf1d8cd81be04dd1f2717b63e2b257603844d89726248ceac`
+- **Tamaño ZIP:** 18,876,504 bytes.
+- **SHA-256 del ZIP:** `1224a43f490af03c3993faae039c7a08ae0223c4bd50edcf363d334a47a1ad17`
 - **Caducidad:** 8 de marzo de 2027.
 
-Incluye este segundo ciclo de correcciones de UX:
-- Barra de búsqueda de ancho completo y 48 dp de alto (se reduce verticalmente, no horizontalmente).
-- Biblioteca con cuadrícula de carátulas solamente y lista compacta con miniatura y título lateral, sin estado debajo.
-- Calendario con semana compacta y selector mensual modal.
-- Escala de diez estrellas visible completa, con valor numérico y sin desplazamiento horizontal.
-- Reglas de integridad documentadas para listas, visionados y clasificaciones independientes.
+Incluye este tercer ciclo de correcciones de UX:
+- Filtros de tipo independientes: Inicio, Descubrir, Biblioteca, Calendario y Perfil conservan sus propias selecciones.
+- Biblioteca, Calendario y Perfil muestran una píldora flotante inferior de dos opciones, Películas y Series; no hay opción «+».
+- La barra de búsqueda y las píldoras se ocultan al desplazar el contenido hacia abajo y reaparecen al desplazarlo hacia arriba.
+- Búsqueda activa con teclado, X de cierre, invitación «¿Qué estás buscando?», historial reciente con borrado individual y total.
+- Resultados cruzados de películas y series en filas con carátula, icono de tipo, año, título y sinopsis breve.
+- «Noche sin paz» se añadió al catálogo demo para probar el resultado de búsqueda.
+- Se conserva el calendario semanal compacto y la escala de diez estrellas visible en una sola línea.
 
 El checksum específico del APK está en `SHA256SUMS.txt`. Descarga el ZIP con sesión iniciada en GitHub, extráelo y abre el APK desde el gestor de archivos Android.
 
-**Límites de esta build:** sigue siendo un prototipo de demostración. No integra TMDB, Room ni persistencia; las listas y visionados siguen siendo temporales. La nota global del título funciona en la demo, pero el historial real con clasificación opcional por WatchEvent está definido en el PRD/modelo y queda pendiente de implementar con Room. El selector `Películas / + / Series` continúa como exploración y no se ha activado sin aprobación de su significado.
-
+**Límites de esta build:** sigue siendo un prototipo de demostración. No integra TMDB, Room ni persistencia; listas, visionados y preferencias se mantienen temporalmente en memoria. El historial de búsquedas también se pierde al cerrar el proceso. Los eventos de Calendario no están conectados todavía a datos reales y el selector de tipo allí es visual/estatal hasta que exista esa fuente de eventos. El APK está compilado por CI; no ha sido instalado ni verificado en el teléfono del propietario.
 
 ## Primera compilación verificada
 
@@ -56,8 +58,9 @@ El APK es una compilación debug firmada con la clave debug de CI. No es un GitH
 - Tema oscuro de Prisma: fondo \`#121212\`, superficies oscuras y acento azul.
 - Inicio como destino inicial.
 - Píldora flotante para Personal, Inicio y Descubrir, solo en pantallas raíz.
-- Barra integrada de búsqueda, Filtros y Ajustes en Inicio y Descubrir, sin encabezados de pantalla redundantes.
-- Búsqueda y filtros locales de demostración, con Películas y Series separadas.
+- Barra integrada de búsqueda, Filtros y Ajustes en Inicio y Descubrir, sin encabezados redundantes; el campo entra en modo activo, cambia lupa por X y se oculta/reaparece con el desplazamiento.
+- Filtros independientes por destino: Inicio, Descubrir, Biblioteca, Calendario y Perfil conservan su selección de tipo.
+- Búsqueda de demostración con modo activo, recientes de sesión y resultados cruzados de Películas y Series.
 - Cuadrícula vertical de pósteres en Descubrir, sin rótulos debajo de cada carátula.
 - Ficha audiovisual con la secuencia del propietario: cabecera horizontal, metadatos en una línea, estado, botones de Biblioteca, sinopsis, cuatro acciones, Reparto y equipo y recomendaciones del mismo tipo.
 - Registro de Vistas/Pendientes y clasificación en memoria durante la sesión.
