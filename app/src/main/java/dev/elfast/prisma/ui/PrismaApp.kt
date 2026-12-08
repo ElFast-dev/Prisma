@@ -56,6 +56,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.BuildConfig
 import dev.elfast.prisma.data.DemoCatalog
 import dev.elfast.prisma.model.LibraryTab
