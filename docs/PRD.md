@@ -225,7 +225,7 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | DET-12 | También podría gustarte al final; películas recomiendan películas y series recomiendan series. | P1 | Confirmado | Prototipo |
 | DET-13 | Clasificar usa nota personal 1–10; muestra todas las diez estrellas en una única línea visible, con valor numérico centrado encima. Sin desplazamiento horizontal ni preguntas introductorias. | P0 | Confirmado | Parcial |
 | DET-19 | La nota global de un título es independiente del historial; clasificar no crea visionados ni cambia Biblioteca. | P0 | Confirmado | Parcial |
-| DET-20 | Cada WatchEvent puede tener su propia clasificación opcional 1–10; un evento sin nota es válido y su nota no afecta a otros eventos ni a la nota global. | P0 | Confirmado | No iniciado |
+| DET-20 | Cada WatchEvent puede tener su propia clasificación opcional 1–10; un evento sin nota es válido y su nota no afecta a otros eventos ni a la nota global. | P0 | Confirmado | Prototipo |
 | DET-14 | Visionados abre el historial completo del título, ordenado del más reciente al más antiguo, con fecha y clasificación opcional de cada evento. | P0 | Confirmado | Prototipo |
 | DET-15 | Cada repetición crea un WatchEvent nuevo; nunca sobrescribe los anteriores. | P0 | Confirmado | Prototipo |
 | DET-16 | Con al menos un visionado, la acción principal muestra «AGREGAR VISIONADO (N)»; al tocarla abre las mismas cuatro opciones de registro, incluido Cancelar. | P0 | Confirmado | Prototipo |
