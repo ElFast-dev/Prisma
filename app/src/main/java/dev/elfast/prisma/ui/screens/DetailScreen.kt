@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -290,23 +291,34 @@ fun DetailScreen(
             }
         }
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally)
+            BoxWithConstraints(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
             ) {
-                DetailAction("Clasificar", Icons.Filled.Star, PrismaGold) {
-                    editingWatchEventId = null
-                    selectedRating = rating ?: 0
-                    showClassify = true
-                }
-                DetailAction("Dónde ver", Icons.Filled.Tv, PrismaBlueBright) {
-                    showActionInfo = "La disponibilidad por región se conectará con TMDB en la siguiente iteración."
-                }
-                DetailAction("Tráiler", Icons.Filled.PlayCircle, PrismaBlueBright) {
-                    showActionInfo = "Los tráileres oficiales se cargarán desde los vídeos disponibles en TMDB."
-                }
-                DetailAction("Visionados", Icons.Filled.History, PrismaBlueBright) {
-                    showWatchHistory = true
+                // Four 78dp actions plus three 7dp gaps.
+                val actionsFit = maxWidth >= 333.dp
+                Row(
+                    modifier = if (actionsFit) Modifier.fillMaxWidth()
+                    else Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = if (actionsFit) {
+                        Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally)
+                    } else {
+                        Arrangement.spacedBy(7.dp)
+                    }
+                ) {
+                    DetailAction("Clasificar", Icons.Filled.Star, PrismaGold) {
+                        editingWatchEventId = null
+                        selectedRating = rating ?: 0
+                        showClassify = true
+                    }
+                    DetailAction("Dónde ver", Icons.Filled.Tv, PrismaBlueBright) {
+                        showActionInfo = "La disponibilidad por región se conectará con TMDB en la siguiente iteración."
+                    }
+                    DetailAction("Tráiler", Icons.Filled.PlayCircle, PrismaBlueBright) {
+                        showActionInfo = "Los tráileres oficiales se cargarán desde los vídeos disponibles en TMDB."
+                    }
+                    DetailAction("Visionados", Icons.Filled.History, PrismaBlueBright) {
+                        showWatchHistory = true
+                    }
                 }
             }
         }
