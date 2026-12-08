@@ -56,11 +56,14 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.BuildConfig
 import dev.elfast.prisma.data.DemoCatalog
 import dev.elfast.prisma.model.LibraryTab
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.MediaType
+import dev.elfast.prisma.model.availableGenres
+import dev.elfast.prisma.model.normalizeListName
 import dev.elfast.prisma.model.PersonCredit
 import dev.elfast.prisma.model.RootDestination
 import dev.elfast.prisma.model.WatchEvent
@@ -109,7 +112,10 @@ fun PrismaApp() {
     var previousDetailContext by remember { mutableStateOf<String?>(null) }
     var restoreSearchOnReturn by remember { mutableStateOf(false) }
     val mediaBackStack = remember { mutableStateListOf<String>() }
-    var collectionParentMediaId by remember { mutableStateOf<String?>(null) }
+    val collectionParentMediaIds = remember { mutableStateListOf<String>() }
+    val collectionNames = remember { mutableStateListOf<String>() }
+    val collectionPreviousDetailContexts = remember { mutableStateListOf<String?>() }
+    val collectionRestoreSearchFlags = remember { mutableStateListOf<Boolean>() }
     var personToShow by remember { mutableStateOf<PersonCredit?>(null) }
     var creditsCategory by remember { mutableStateOf<String?>(null) }
     var collectionName by remember { mutableStateOf<String?>(null) }
@@ -237,8 +243,7 @@ fun PrismaApp() {
         watchedSamples.forEachIndexed { index, item ->
             if (item.id !in testWatchedIds) {
                 testWatchedIds.add(item.id)
-                val date = today.minusDays((index + 1L) * 19L)
-                    .format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale("es", "PA")))
+                val date = today.minusDays((index + 1L) * 19L).toString()
                 val events = mutableListOf(
                     WatchEvent(
                         id = java.util.UUID.randomUUID().toString(),
@@ -250,9 +255,7 @@ fun PrismaApp() {
                     events.add(
                         WatchEvent(
                             id = java.util.UUID.randomUUID().toString(),
-                            watchedOn = today.minusDays(2).format(
-                                java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale("es", "PA"))
-                            ),
+                            watchedOn = today.minusDays(2).toString(),
                             ratingScore = 9
                         )
                     )
@@ -332,8 +335,17 @@ fun PrismaApp() {
             creditsCategory != null -> creditsCategory = null
             nestedRoute == "COLLECTION" -> {
                 nestedRoute = null
-                selectedMediaId = collectionParentMediaId
-                collectionParentMediaId = null
+                selectedMediaId = if (collectionParentMediaIds.isNotEmpty()) {
+                    collectionParentMediaIds.removeAt(collectionParentMediaIds.lastIndex)
+                } else null
+                if (collectionNames.isNotEmpty()) collectionNames.removeAt(collectionNames.lastIndex)
+                collectionName = collectionNames.lastOrNull()
+                previousDetailContext = if (collectionPreviousDetailContexts.isNotEmpty()) {
+                    collectionPreviousDetailContexts.removeAt(collectionPreviousDetailContexts.lastIndex)
+                } else null
+                restoreSearchOnReturn = if (collectionRestoreSearchFlags.isNotEmpty()) {
+                    collectionRestoreSearchFlags.removeAt(collectionRestoreSearchFlags.lastIndex)
+                } else false
             }
             nestedRoute == "LIST_DETAIL" -> {
                 nestedRoute = "LISTS"
@@ -377,7 +389,9 @@ fun PrismaApp() {
                     }
                 }
                 nestedRoute == "COLLECTION" -> {
-                    saveableStateHolder.SaveableStateProvider(key = "nested-COLLECTION") {
+                    saveableStateHolder.SaveableStateProvider(
+                        key = "nested-COLLECTION-${collectionParentMediaIds.lastOrNull()}-${collectionName}"
+                    ) {
                     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                         ScreenHeader(collectionName ?: "Colección") { goBack() }
                         val collectionItems = catalog.filter { it.collection == collectionName && it.type == MediaType.MOVIE }
@@ -391,6 +405,9 @@ fun PrismaApp() {
                         item = selectedItem,
                         recommendations = selectedRecommendations,
                         lists = activeListNames.toList(),
+                        listsContainingItem = activeListNames.filterTo(linkedSetOf()) { listName ->
+                            selectedItem.id in activeListItems[listName].orEmpty()
+                        },
                         watchEvents = activeWatchEventsByMediaId[selectedItem.id].orEmpty(),
                         pending = selectedItem.id in activePendingIds,
                         rating = activeRatingById[selectedItem.id],
@@ -432,7 +449,10 @@ fun PrismaApp() {
                         },
                         onOpenCollection = { name ->
                             collectionName = name
-                            collectionParentMediaId = selectedMediaId
+                            collectionNames.add(name)
+                            collectionPreviousDetailContexts.add(previousDetailContext)
+                            collectionRestoreSearchFlags.add(restoreSearchOnReturn)
+                            selectedMediaId?.let(collectionParentMediaIds::add)
                             selectedMediaId = null
                             nestedRoute = "COLLECTION"
                         },
@@ -555,9 +575,14 @@ fun PrismaApp() {
                                     nestedRoute = "LIST_DETAIL"
                                 },
                                 onCreateList = { name ->
-                                    if (name !in activeListNames) {
-                                        activeListNames.add(name)
-                                        activeListItems[name] = mutableListOf()
+                                    val cleanName = name.trim().replace(Regex("\\s+"), " ")
+                                    val normalizedName = normalizeListName(cleanName)
+                                    if (normalizedName.isNotEmpty() && activeListNames.none {
+                                            normalizeListName(it) == normalizedName
+                                        }
+                                    ) {
+                                        activeListNames.add(cleanName)
+                                        activeListItems[cleanName] = mutableListOf()
                                     }
                                 }
                             )
@@ -685,6 +710,7 @@ fun PrismaApp() {
                 val filterType = if (root == RootDestination.HOME) homeType else discoverType
                 val filterGenres = if (root == RootDestination.HOME) homeGenres else discoverGenres
                 FiltersSheet(
+                    catalog = catalog,
                     activeType = filterType,
                     appliedGenres = filterGenres,
                     onDismiss = { showFilters = false },
@@ -707,6 +733,7 @@ fun PrismaApp() {
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 private fun FiltersSheet(
+    catalog: List<MediaItem>,
     activeType: MediaType,
     appliedGenres: Set<String>,
     onDismiss: () -> Unit,
@@ -714,11 +741,7 @@ private fun FiltersSheet(
 ) {
     var draftType by remember(activeType) { mutableStateOf(activeType) }
     var draftGenres by remember(appliedGenres) { mutableStateOf(appliedGenres) }
-    val genres = listOf(
-        "Acción", "Aventura", "Animación", "Comedia", "Crimen",
-        "Documental", "Drama", "Fantasía", "Misterio", "Música",
-        "Romance", "Ciencia ficción", "Suspense", "Terror"
-    )
+    val genres = remember(catalog, draftType) { availableGenres(catalog, draftType) }
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = PrismaSurface) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 20.dp)) {
             Text("Filtros", color = PrismaText, style = MaterialTheme.typography.titleLarge)
@@ -728,18 +751,26 @@ private fun FiltersSheet(
                 draftGenres = emptySet()
             }
             Text("Géneros", color = PrismaMuted, modifier = Modifier.padding(top = 14.dp, bottom = 7.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(7.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                genres.forEach { genre ->
-                    FilterChip(
-                        selected = genre in draftGenres,
-                        onClick = {
-                            draftGenres = if (genre in draftGenres) draftGenres - genre else draftGenres + genre
-                        },
-                        label = { Text(genre) }
-                    )
+            if (genres.isEmpty()) {
+                Text(
+                    "Los géneros aparecerán cuando haya títulos disponibles de este tipo.",
+                    color = PrismaMuted,
+                    fontSize = 12.sp
+                )
+            } else {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(7.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    genres.forEach { genre ->
+                        FilterChip(
+                            selected = genre in draftGenres,
+                            onClick = {
+                                draftGenres = if (genre in draftGenres) draftGenres - genre else draftGenres + genre
+                            },
+                            label = { Text(genre) }
+                        )
+                    }
                 }
             }
             Row(Modifier.fillMaxWidth().padding(top = 17.dp), verticalAlignment = Alignment.CenterVertically) {

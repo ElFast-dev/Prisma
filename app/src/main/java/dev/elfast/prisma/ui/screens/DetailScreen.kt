@@ -6,6 +6,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -23,14 +24,17 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
@@ -79,6 +83,8 @@ import dev.elfast.prisma.ui.PrismaMotion
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.PersonCredit
 import dev.elfast.prisma.model.WatchEvent
+import dev.elfast.prisma.model.formatCalendarDate
+import dev.elfast.prisma.model.parseCalendarDate
 import dev.elfast.prisma.model.sortWatchEventsByWatchedDate
 import dev.elfast.prisma.ui.components.BackdropArtwork
 import dev.elfast.prisma.ui.components.PosterArtwork
@@ -92,9 +98,7 @@ import dev.elfast.prisma.ui.theme.PrismaSurface
 import dev.elfast.prisma.ui.theme.PrismaSurfaceVariant
 import dev.elfast.prisma.ui.theme.PrismaText
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.util.Calendar
-import java.util.Locale
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -103,6 +107,7 @@ fun DetailScreen(
     item: MediaItem,
     recommendations: List<MediaItem>,
     lists: List<String>,
+    listsContainingItem: Set<String>,
     watchEvents: List<WatchEvent>,
     pending: Boolean,
     rating: Int?,
@@ -128,14 +133,25 @@ fun DetailScreen(
     var synopsisExpanded by rememberSaveable(item.id) { mutableStateOf(false) }
     var editingWatchEventId by remember(item.id) { mutableStateOf<String?>(null) }
     var eventToDelete by remember(item.id) { mutableStateOf<String?>(null) }
+    var reopenWatchHistoryAfterClassification by remember(item.id) { mutableStateOf(false) }
     var selectedRating by remember(item.id) { mutableIntStateOf(rating ?: 0) }
     val context = LocalContext.current
+    val watchHistoryListState = rememberLazyListState()
     val orderedWatchEvents = remember(watchEvents) { sortWatchEventsByWatchedDate(watchEvents) }
+
+    fun closeClassification() {
+        showClassify = false
+        editingWatchEventId = null
+        if (reopenWatchHistoryAfterClassification) {
+            reopenWatchHistoryAfterClassification = false
+            showWatchHistory = true
+        }
+    }
     val lastWatched = orderedWatchEvents.firstOrNull()?.watchedOn
     val nextViewingNumber = watchEvents.size + 1
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().navigationBarsPadding(),
         contentPadding = PaddingValues(bottom = 28.dp)
     ) {
         item {
@@ -147,14 +163,14 @@ fun DetailScreen(
                 ) {
                     IconButton(
                         onClick = onBack,
-                        modifier = Modifier.size(44.dp).background(Color.Black.copy(alpha = 0.36f), CircleShape)
+                        modifier = Modifier.size(48.dp).background(Color.Black.copy(alpha = 0.36f), CircleShape)
                     ) {
                         Icon(Icons.Filled.ArrowBack, contentDescription = "Volver", tint = Color.White)
                     }
                     Box {
                         IconButton(
                             onClick = { menuExpanded = true },
-                            modifier = Modifier.size(44.dp).background(Color.Black.copy(alpha = 0.36f), CircleShape)
+                            modifier = Modifier.size(48.dp).background(Color.Black.copy(alpha = 0.36f), CircleShape)
                         ) {
                             Icon(Icons.Filled.MoreVert, contentDescription = "Más opciones", tint = Color.White)
                         }
@@ -264,7 +280,7 @@ fun DetailScreen(
                     }
                     if (lastWatched != null) {
                         Text(
-                            "Último visionado: $lastWatched",
+                            "Último visionado: " + formatCalendarDate(lastWatched.orEmpty()),
                             color = PrismaMuted,
                             fontSize = 11.sp,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -317,6 +333,7 @@ fun DetailScreen(
                 ) {
                     DetailAction("Clasificar", Icons.Filled.Star, PrismaGold) {
                         editingWatchEventId = null
+                        reopenWatchHistoryAfterClassification = false
                         selectedRating = rating ?: 0
                         showClassify = true
                     }
@@ -390,7 +407,7 @@ fun DetailScreen(
                     color = PrismaText,
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable {
-                        onAddWatched(todayLabel())
+                        onAddWatched(LocalDate.now().toString())
                         showWatchOptions = false
                     }.padding(vertical = 15.dp)
                 )
@@ -399,9 +416,22 @@ fun DetailScreen(
                     "Día de estreno",
                     color = PrismaText,
                     style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.fillMaxWidth().clickable {
-                        onAddWatched(item.releaseDate)
-                        showWatchOptions = false
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable {
+                        val releaseDate = parseCalendarDate(item.releaseDate)
+                        when {
+                            releaseDate == null -> {
+                                showWatchOptions = false
+                                showActionInfo = "No se pudo determinar la fecha de estreno de este título."
+                            }
+                            releaseDate.isAfter(LocalDate.now()) -> {
+                                showWatchOptions = false
+                                showActionInfo = "La fecha de estreno todavía es futura. Puedes registrar el visionado cuando haya ocurrido."
+                            }
+                            else -> {
+                                onAddWatched(releaseDate.toString())
+                                showWatchOptions = false
+                            }
+                        }
                     }.padding(vertical = 15.dp)
                 )
                 SheetDivider()
@@ -412,16 +442,24 @@ fun DetailScreen(
                     modifier = Modifier.fillMaxWidth().clickable {
                         showWatchOptions = false
                         val calendar = Calendar.getInstance()
-                        DatePickerDialog(
+                        val dialog = DatePickerDialog(
                             context,
                             { _, year, month, day ->
                                 val selected = LocalDate.of(year, month + 1, day)
-                                onAddWatched(selected.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale("es", "PA"))))
+                                onAddWatched(selected.toString())
                             },
                             calendar.get(Calendar.YEAR),
                             calendar.get(Calendar.MONTH),
                             calendar.get(Calendar.DAY_OF_MONTH)
-                        ).show()
+                        )
+                        val endOfToday = Calendar.getInstance().apply {
+                            set(Calendar.HOUR_OF_DAY, 23)
+                            set(Calendar.MINUTE, 59)
+                            set(Calendar.SECOND, 59)
+                            set(Calendar.MILLISECOND, 999)
+                        }
+                        dialog.datePicker.maxDate = endOfToday.timeInMillis
+                        dialog.show()
                     }.padding(vertical = 15.dp)
                 )
                 TextButton(
@@ -448,6 +486,7 @@ fun DetailScreen(
                     )
                 } else {
                     LazyColumn(
+                        state = watchHistoryListState,
                         modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
                         contentPadding = PaddingValues(bottom = 12.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -461,9 +500,9 @@ fun DetailScreen(
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Column(Modifier.weight(1f)) {
                                             Text("Visionado", color = PrismaText, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                                            Text(event.watchedOn, color = PrismaMuted, fontSize = 12.sp)
+                                            Text(formatCalendarDate(event.watchedOn), color = PrismaMuted, fontSize = 12.sp)
                                         }
-                                        IconButton(onClick = { eventToDelete = event.id }, modifier = Modifier.size(44.dp)) {
+                                        IconButton(onClick = { eventToDelete = event.id }, modifier = Modifier.size(48.dp)) {
                                             Icon(Icons.Filled.Delete, contentDescription = "Eliminar visionado", tint = PrismaMuted)
                                         }
                                     }
@@ -485,6 +524,7 @@ fun DetailScreen(
                                         TextButton(onClick = {
                                             editingWatchEventId = event.id
                                             selectedRating = event.ratingScore ?: 0
+                                            reopenWatchHistoryAfterClassification = true
                                             showWatchHistory = false
                                             showClassify = true
                                         }) {
@@ -522,14 +562,21 @@ fun DetailScreen(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         items(lists, key = { it }) { list ->
-                            Text(
-                                list,
-                                color = PrismaText,
-                                modifier = Modifier.fillMaxWidth().clickable {
-                                    onAddToList(list)
-                                    showListPicker = false
-                                }.padding(vertical = 13.dp)
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .clickable(enabled = list !in listsContainingItem) {
+                                        onAddToList(list)
+                                        showListPicker = false
+                                    }
+                                    .padding(horizontal = 12.dp, vertical = 13.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(list, color = PrismaText, modifier = Modifier.weight(1f))
+                                if (list in listsContainingItem) {
+                                    Icon(Icons.Filled.Check, contentDescription = "Ya está añadida", tint = PrismaBlueBright)
+                                }
+                            }
                         }
                     }
                 }
@@ -541,10 +588,7 @@ fun DetailScreen(
         val editingEvent = watchEvents.firstOrNull { it.id == editingWatchEventId }
         val existingScore = editingEvent?.ratingScore ?: if (editingWatchEventId == null) rating else null
         ModalBottomSheet(
-            onDismissRequest = {
-                showClassify = false
-                editingWatchEventId = null
-            },
+            onDismissRequest = { closeClassification() },
             containerColor = PrismaSurface
         ) {
             Column(
@@ -568,6 +612,13 @@ fun DetailScreen(
                         .pointerInput(item.id, editingWatchEventId) {
                             detectTapGestures { tap ->
                                 val fraction = (tap.x / size.width.toFloat()).coerceIn(0f, 0.9999f)
+                                selectedRating = (fraction * 10f).toInt() + 1
+                            }
+                        }
+                        .pointerInput(item.id, editingWatchEventId) {
+                            detectHorizontalDragGestures { change, _ ->
+                                change.consume()
+                                val fraction = (change.position.x / size.width.toFloat()).coerceIn(0f, 0.9999f)
                                 selectedRating = (fraction * 10f).toInt() + 1
                             }
                         }
@@ -606,16 +657,14 @@ fun DetailScreen(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = {
-                        showClassify = false
-                        editingWatchEventId = null
-                    }) { Text("Cancelar", color = PrismaMuted) }
+                    TextButton(onClick = { closeClassification() }) {
+                        Text("Cancelar", color = PrismaMuted)
+                    }
                     if (existingScore != null) {
                         TextButton(onClick = {
                             if (editingWatchEventId == null) onClearRating()
                             else editingWatchEventId?.let { onRateWatchEvent(it, null) }
-                            showClassify = false
-                            editingWatchEventId = null
+                            closeClassification()
                         }) {
                             Text("Eliminar clasificación", color = PrismaMuted)
                         }
@@ -627,8 +676,7 @@ fun DetailScreen(
                                 if (eventId == null) onSaveRating(selectedRating)
                                 else onRateWatchEvent(eventId, selectedRating)
                             }
-                            showClassify = false
-                            editingWatchEventId = null
+                            closeClassification()
                         },
                         enabled = selectedRating > 0,
                         colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
@@ -784,5 +832,4 @@ private fun SheetDivider() {
     )
 }
 
-private fun todayLabel(): String =
-    LocalDate.now().format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale("es", "PA")))
+

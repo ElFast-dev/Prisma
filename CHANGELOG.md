@@ -35,6 +35,14 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 - Estándar obligatorio de maquetas conceptuales renderizadas en el chat; se elimina ASCII como formato de diseño.
 
 ### Changed
+- Los nuevos WatchEvent se guardan con fecha ISO yyyy-MM-dd y se presentan en el idioma de Prisma.
+- La selección manual y la acción Día de estreno bloquean fechas futuras para el historial de visionados.
+- La edición de una clasificación desde Visionados vuelve al historial y conserva su posición.
+- Las diez estrellas admiten selección por toque y arrastre horizontal.
+- Los filtros derivan géneros de los títulos del tipo seleccionado, sin reutilizar el conjunto de películas para series.
+- Los nombres de listas se normalizan al crear para evitar duplicados por espacios y mayúsculas.
+- La navegación conserva una pila de fichas padre al entrar y salir de colecciones anidadas.
+- Los controles táctiles revisados alcanzan 48 dp y las pantallas secundarias aplican insets de navegación.
 - Navegación conserva por destino el desplazamiento de Inicio, Descubrir, Biblioteca, Listas y fichas al abrir contenido relacionado y regresar.
 - La búsqueda conserva la consulta y el modo de resultados al abrir una ficha y volver.
 - Listas, selector de listas, reparto y recomendaciones usan contenedores perezosos con claves estables.

@@ -98,7 +98,7 @@ fun IntegratedSearchBar(
         Row(Modifier.padding(start = 5.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(
                 onClick = { if (active) onClose() else onActivate() },
-                modifier = Modifier.size(44.dp).semantics {
+                modifier = Modifier.size(48.dp).semantics {
                     contentDescription = if (active) "Cerrar búsqueda" else "Buscar"
                 }
             ) {

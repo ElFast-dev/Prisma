@@ -260,7 +260,7 @@ fun SearchContent(
                     ) {
                         Icon(Icons.Filled.History, contentDescription = null, tint = PrismaMuted, modifier = Modifier.size(20.dp))
                         Text(recent, color = PrismaText, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
-                        IconButton(onClick = { onRemoveRecentSearch(recent) }, modifier = Modifier.size(44.dp)) {
+                        IconButton(onClick = { onRemoveRecentSearch(recent) }, modifier = Modifier.size(48.dp)) {
                             Icon(Icons.Filled.Close, contentDescription = "Eliminar búsqueda $recent", tint = PrismaMuted, modifier = Modifier.size(18.dp))
                         }
                     }
