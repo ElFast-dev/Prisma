@@ -13,20 +13,27 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 
 ## Último APK empaquetado para prueba móvil
 
-- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47965178502
-- **Resultado:** éxito; unit tests, lint, ensamblado, empaquetado y subida completados.
-- **Commit probado:** 816f83e6f5fad9a83b92956f51bbf59823311906
-- **Artefacto:** Prisma-android-debug
-- **Artifact ID:** 16124588833
-- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47965178502/artifacts/16124588833
-- **Contenido ZIP:** Prisma-v0.1.0-debug.apk, SHA256SUMS.txt e INSTALL.txt
-- **Tamaño ZIP:** 18,825,507 bytes.
-- **SHA-256 del ZIP:** a31d369ee2aab9228f3293b1dcdebbe9ebc011614b4f137be9fcff02231e6e1e
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47972451531
+- **Resultado:** éxito; `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida completados.
+- **Commit probado:** `17f58157d6934f62cf6f17955ed5e2aa1641a84b`
+- **Artefacto:** `Prisma-android-debug`
+- **Artifact ID:** `16129157174`
+- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47972451531/artifacts/16129157174
+- **Contenido ZIP:** `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`
+- **Tamaño ZIP:** 18,839,972 bytes.
+- **SHA-256 del ZIP:** `942c365db9c25bfbf1d8cd81be04dd1f2717b63e2b257603844d89726248ceac`
 - **Caducidad:** 8 de marzo de 2027.
 
-Incluye las correcciones del primer feedback móvil: barra de búsqueda más compacta, carátulas limpias sin metadatos duplicados, nombre/rol del reparto dentro del marco de imagen, algoritmo sin presencia en la UI, feedback táctil recortado con la forma del control, Calendario Mes/Agenda sin acontecimientos inventados y Perfil sin métricas internas ni logros ficticios.
+Incluye este segundo ciclo de correcciones de UX:
+- Barra de búsqueda de ancho completo y 48 dp de alto (se reduce verticalmente, no horizontalmente).
+- Biblioteca con cuadrícula de carátulas solamente y lista compacta con miniatura y título lateral, sin estado debajo.
+- Calendario con semana compacta y selector mensual modal.
+- Escala de diez estrellas visible completa, con valor numérico y sin desplazamiento horizontal.
+- Reglas de integridad documentadas para listas, visionados y clasificaciones independientes.
 
-El checksum específico del APK está en SHA256SUMS.txt. Descarga el ZIP con sesión iniciada en GitHub, extráelo y abre el APK desde el gestor de archivos Android. Esta es una build debug de demostración: todavía no tiene TMDB, Room ni persistencia; los retratos del reparto son placeholders y los eventos reales del Calendario aún no están conectados.
+El checksum específico del APK está en `SHA256SUMS.txt`. Descarga el ZIP con sesión iniciada en GitHub, extráelo y abre el APK desde el gestor de archivos Android.
+
+**Límites de esta build:** sigue siendo un prototipo de demostración. No integra TMDB, Room ni persistencia; las listas y visionados siguen siendo temporales. La nota global del título funciona en la demo, pero el historial real con clasificación opcional por WatchEvent está definido en el PRD/modelo y queda pendiente de implementar con Room. El selector `Películas / + / Series` continúa como exploración y no se ha activado sin aprobación de su significado.
 
 
 ## Primera compilación verificada
