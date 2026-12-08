@@ -146,6 +146,19 @@ Inicio y Descubrir comparten una sola superficie horizontal con el orden exacto:
 
 El placeholder es exactamente «Buscar...». Filtros y Ajustes son iconos dentro de esa misma superficie, no controles separados fuera de ella.
 
+## 6.1 Recorridos principales que el producto debe resolver
+
+Estos recorridos describen resultados que el propietario debe poder completar. No fijan por sí mismos cada detalle de presentación no confirmado.
+
+1. **Descubrir y guardar:** desde Inicio o Descubrir, elegir Películas o Series, buscar/filtrar, abrir una ficha y añadir el título a Pendientes. El título aparece en el tipo y estado correctos de Biblioteca.
+2. **Registrar un visionado:** abrir la ficha, elegir Añadir a vistas y seleccionar Ahora, Día de estreno o fecha manual. Biblioteca refleja el estado correcto y muestra el último visionado.
+3. **Repetir un visionado:** registrar otra visualización del mismo título. Biblioteca sigue mostrando un solo título; Visionados conserva cada evento y su fecha individual.
+4. **Clasificar:** asignar una nota personal de 1 a 10 desde Clasificar. La nota permanece separada del voto TMDB y de la estimación de Espectro.
+5. **Organizar una lista:** crear una lista, añadir uno o varios títulos existentes y poder abrir la lista para ver su contenido. El cambio no altera Vistas ni Pendientes.
+6. **Planificar:** seleccionar una película, serie o saga, definir una secuencia y fechas. Calendario muestra el plan como plan; solo marcarlo como visto completa el flujo normal de visionado.
+7. **Usar sin conexión:** abrir Prisma sin Internet y seguir consultando y gestionando la información personal ya guardada.
+8. **Aprendizaje pasivo:** usar Prisma normalmente. Espectro mejora sus perfiles y recomendaciones sin pedir ejercicios de entrenamiento ni presentar inferencias débiles como certezas.
+
 ## 7. Requisitos funcionales
 
 Prioridad: **P0** esencial para la primera versión útil; **P1** completa la experiencia; **P2** evolución posterior. La prioridad no sustituye las dependencias ni la certeza.
@@ -374,3 +387,23 @@ Prioridad funcional inmediata: persistencia local para Biblioteca, WatchEvent, R
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 7 dic 2026 | Primera consolidación: visión, alcance, requisitos, certeza, aceptación y ciclo móvil GitHub. |
+
+## 17. Referencias de investigación y fundamentos
+
+Este PRD incorpora patrones de documentación y criterios técnicos consultados para Prisma. Las fuentes no sustituyen las decisiones del propietario.
+
+### Cómo estructurar el PRD
+- Atlassian, guía sobre PRD: objetivos, antecedentes, supuestos, historias de usuario, diseño, preguntas y exclusiones. https://www.atlassian.com/agile/product-management/requirements
+- Figma, guía para PRD: alcance funcional, requisitos no funcionales, métricas de éxito, dependencias, riesgos y criterios de evaluación. https://www.figma.com/resource-library/product-requirements-document/
+
+### Arquitectura Android y Local-First
+- Android Developers, arquitectura offline-first: la fuente local debe ser la fuente canónica de lectura; repositorios combinan datos locales y remotos y actualizan el almacenamiento local. https://developer.android.com/topic/architecture/data-layer/offline-first
+- Android Developers, capa de datos: repositorios y fuentes de verdad. https://developer.android.com/topic/architecture/data-layer
+- Android Developers, migraciones de Room: conservar y migrar los datos entre versiones. https://developer.android.com/training/data-storage/room/migrating-db-versions
+
+### Entrega e instalación
+- GitHub Docs, workflow artifacts: artefactos para guardar y compartir salidas de compilación. https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+- GitHub Docs, retención de artefactos: repositorios públicos permiten configurar retención de 1 a 90 días. https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
+- Android Developers, compilar APK debug: un APK debug puede firmarse con clave de depuración e instalarse en un dispositivo. https://developer.android.com/build/building-cmdline
+- Android Developers, firma de aplicaciones: las actualizaciones deben mantener la misma clave de firma para instalarse sobre la versión existente. https://developer.android.com/studio/publish/app-signing
+
