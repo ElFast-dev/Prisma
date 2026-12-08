@@ -15,16 +15,19 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Star
@@ -68,6 +71,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.PersonCredit
+import dev.elfast.prisma.model.WatchEvent
 import dev.elfast.prisma.ui.components.BackdropArtwork
 import dev.elfast.prisma.ui.components.PosterArtwork
 import dev.elfast.prisma.ui.components.SectionTitle
@@ -91,14 +95,16 @@ fun DetailScreen(
     item: MediaItem,
     recommendations: List<MediaItem>,
     lists: List<String>,
-    watched: Boolean,
+    watchEvents: List<WatchEvent>,
     pending: Boolean,
-    lastWatched: String?,
     rating: Int?,
     onBack: () -> Unit,
     onAddWatched: (String) -> Unit,
-    onAddPending: () -> Unit,
+    onDeleteWatchEvent: (String) -> Unit,
+    onRateWatchEvent: (String, Int?) -> Unit,
+    onTogglePending: () -> Unit,
     onSaveRating: (Int) -> Unit,
+    onClearRating: () -> Unit,
     onAddToList: (String) -> Unit,
     onOpenCollection: (String) -> Unit,
     onOpenPerson: (PersonCredit) -> Unit,
@@ -107,89 +113,72 @@ fun DetailScreen(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
     var showWatchOptions by remember { mutableStateOf(false) }
+    var showWatchHistory by remember { mutableStateOf(false) }
     var showListPicker by remember { mutableStateOf(false) }
     var showClassify by remember { mutableStateOf(false) }
     var showActionInfo by remember { mutableStateOf<String?>(null) }
     var synopsisExpanded by remember { mutableStateOf(false) }
-    var selectedRating by remember(rating) { mutableIntStateOf(rating ?: 0) }
+    var editingWatchEventId by remember(item.id) { mutableStateOf<String?>(null) }
+    var eventToDelete by remember(item.id) { mutableStateOf<String?>(null) }
+    var selectedRating by remember(item.id) { mutableIntStateOf(rating ?: 0) }
     val context = LocalContext.current
+    val lastWatched = watchEvents.lastOrNull()?.watchedOn
+    val nextViewingNumber = watchEvents.size + 1
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 28.dp)
     ) {
         item {
-            BackdropArtwork(
-                item = item,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(278.dp)
-            ) {
+            BackdropArtwork(item = item, modifier = Modifier.fillMaxWidth().height(278.dp)) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 46.dp, start = 12.dp, end = 12.dp),
+                    modifier = Modifier.fillMaxWidth().padding(top = 46.dp, start = 12.dp, end = 12.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(
                         onClick = onBack,
-                        modifier = Modifier
-                            .size(44.dp)
-                            .background(Color.Black.copy(alpha = 0.36f), CircleShape)
+                        modifier = Modifier.size(44.dp).background(Color.Black.copy(alpha = 0.36f), CircleShape)
                     ) {
                         Icon(Icons.Filled.ArrowBack, contentDescription = "Volver", tint = Color.White)
                     }
                     Box {
                         IconButton(
                             onClick = { menuExpanded = true },
-                            modifier = Modifier
-                                .size(44.dp)
-                                .background(Color.Black.copy(alpha = 0.36f), CircleShape)
+                            modifier = Modifier.size(44.dp).background(Color.Black.copy(alpha = 0.36f), CircleShape)
                         ) {
                             Icon(Icons.Filled.MoreVert, contentDescription = "Más opciones", tint = Color.White)
                         }
-                        DropdownMenu(
-                            expanded = menuExpanded,
-                            onDismissRequest = { menuExpanded = false }
-                        ) {
+                        DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }) {
                             DropdownMenuItem(
                                 text = { Text("Listas") },
-                                onClick = {
-                                    menuExpanded = false
-                                    showListPicker = true
-                                }
+                                onClick = { menuExpanded = false; showListPicker = true }
                             )
                             DropdownMenuItem(
                                 text = { Text("Colecciones") },
                                 onClick = {
                                     menuExpanded = false
-                                    if (item.collection != null) {
-                                        onOpenCollection(item.collection)
-                                    } else {
-                                        showActionInfo = "Este título no tiene una colección registrada en el catálogo de demostración."
-                                    }
+                                    if (item.collection != null) onOpenCollection(item.collection)
+                                    else showActionInfo = "Este título no tiene una colección registrada en el catálogo de demostración."
                                 }
                             )
                         }
                     }
                 }
                 Column(
-                    modifier = Modifier
-                        .align(Alignment.BottomStart)
-                        .fillMaxWidth()
+                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth()
                         .padding(horizontal = 18.dp, vertical = 17.dp),
                     verticalArrangement = Arrangement.spacedBy(3.dp)
                 ) {
                     Text(
-                        text = item.title,
+                        item.title,
                         color = Color.White,
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         maxLines = 2
                     )
                     Text(
-                        text = item.originalTitle,
+                        item.originalTitle,
                         color = Color.White.copy(alpha = 0.84f),
                         style = MaterialTheme.typography.bodyMedium,
                         maxLines = 1
@@ -203,50 +192,37 @@ fun DetailScreen(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = item.releaseDate + "  |  (" + item.countryCode + ")  |  " + item.runtime + "  |  " + item.genres.joinToString(", "),
+                        item.releaseDate + "  |  (" + item.countryCode + ")  |  " + item.runtime + "  |  " + item.genres.joinToString(", "),
                         color = PrismaText,
                         fontSize = 12.sp,
                         maxLines = 1,
                         softWrap = false
                     )
                 }
-                Text(
-                    text = item.status,
-                    color = PrismaMuted,
-                    fontSize = 11.sp
-                )
+                Text(item.status, color = PrismaMuted, fontSize = 11.sp)
             }
         }
         item {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(9.dp)
-            ) {
-                Button(
-                    onClick = { showWatchOptions = true },
-                    modifier = Modifier.weight(1f).height(49.dp),
-                    shape = RoundedCornerShape(13.dp),
-                    contentPadding = PaddingValues(horizontal = 8.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
+            if (watchEvents.isEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(9.dp)
                 ) {
-                    Text(
-                        if (watched) "Añadido a vistas" else "Añadir a vistas",
-                        color = Color.White,
-                        fontSize = 12.sp,
-                        maxLines = 1
-                    )
-                }
-                if (!watched) {
                     Button(
-                        onClick = onAddPending,
+                        onClick = { showWatchOptions = true },
+                        modifier = Modifier.weight(1f).height(49.dp),
+                        shape = RoundedCornerShape(13.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
+                    ) {
+                        Text("AÑADIR A VISTAS", color = Color.White, fontSize = 12.sp, maxLines = 1)
+                    }
+                    Button(
+                        onClick = onTogglePending,
                         modifier = Modifier.weight(1f).height(49.dp),
                         shape = RoundedCornerShape(13.dp),
                         contentPadding = PaddingValues(horizontal = 8.dp),
@@ -255,33 +231,48 @@ fun DetailScreen(
                         )
                     ) {
                         Text(
-                            if (pending) "En pendientes" else "Pendientes",
+                            if (pending) "EN PENDIENTES" else "PENDIENTES",
                             color = PrismaText,
                             fontSize = 12.sp,
                             maxLines = 1
                         )
                     }
                 }
-            }
-            if (watched && lastWatched != null) {
-                Text(
-                    text = "Último visionado: " + lastWatched,
-                    color = PrismaMuted,
-                    fontSize = 11.sp,
-                    modifier = Modifier.padding(start = 19.dp, top = 6.dp)
-                )
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    Button(
+                        onClick = { showWatchOptions = true },
+                        modifier = Modifier.fillMaxWidth().height(49.dp),
+                        shape = RoundedCornerShape(13.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
+                    ) {
+                        Text("AGREGAR VISIONADO ($nextViewingNumber)", color = Color.White, fontSize = 13.sp, maxLines = 1)
+                    }
+                    if (lastWatched != null) {
+                        Text(
+                            "Último visionado: $lastWatched",
+                            color = PrismaMuted,
+                            fontSize = 11.sp,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
             }
         }
         item {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
                     .clickable { synopsisExpanded = !synopsisExpanded }
                     .padding(horizontal = 18.dp, vertical = 17.dp)
             ) {
                 Text(
-                    text = item.overview,
+                    item.overview,
                     color = PrismaText.copy(alpha = 0.9f),
                     style = MaterialTheme.typography.bodyMedium,
                     maxLines = if (synopsisExpanded) Int.MAX_VALUE else 4,
@@ -289,7 +280,7 @@ fun DetailScreen(
                 )
                 if (item.overview.length > 150) {
                     Text(
-                        text = if (synopsisExpanded) "Mostrar menos" else "Leer más",
+                        if (synopsisExpanded) "Mostrar menos" else "Leer más",
                         color = PrismaBlueBright,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
@@ -300,21 +291,22 @@ fun DetailScreen(
         }
         item {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(7.dp)
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally)
             ) {
-                DetailAction("Clasificar", Icons.Filled.Star, PrismaGold) { showClassify = true }
-                DetailAction("Dónde ver", Icons.Filled.Tv, PrismaBlueBright) { showActionInfo = "La disponibilidad por región se conectará con TMDB en la siguiente iteración." }
-                DetailAction("Tráiler", Icons.Filled.PlayCircle, PrismaBlueBright) { showActionInfo = "Los tráileres oficiales se cargarán desde los vídeos disponibles en TMDB." }
+                DetailAction("Clasificar", Icons.Filled.Star, PrismaGold) {
+                    editingWatchEventId = null
+                    selectedRating = rating ?: 0
+                    showClassify = true
+                }
+                DetailAction("Dónde ver", Icons.Filled.Tv, PrismaBlueBright) {
+                    showActionInfo = "La disponibilidad por región se conectará con TMDB en la siguiente iteración."
+                }
+                DetailAction("Tráiler", Icons.Filled.PlayCircle, PrismaBlueBright) {
+                    showActionInfo = "Los tráileres oficiales se cargarán desde los vídeos disponibles en TMDB."
+                }
                 DetailAction("Visionados", Icons.Filled.History, PrismaBlueBright) {
-                    showActionInfo = if (watched) {
-                        "Último visionado: " + (lastWatched ?: "sin fecha")
-                    } else {
-                        "Todavía no hay visionados registrados para este título."
-                    }
+                    showWatchHistory = true
                 }
             }
         }
@@ -322,10 +314,7 @@ fun DetailScreen(
             Column(Modifier.padding(top = 20.dp)) {
                 SectionTitle("Reparto y equipo")
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp),
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     item.people.forEach { person ->
@@ -333,9 +322,7 @@ fun DetailScreen(
                     }
                 }
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
                         .padding(horizontal = 16.dp, vertical = 15.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
@@ -349,24 +336,17 @@ fun DetailScreen(
             Column(Modifier.padding(top = 3.dp)) {
                 SectionTitle("También podría gustarte")
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp),
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     recommendations.forEach { recommendation ->
                         Column(
-                            modifier = Modifier
-                                .width(116.dp)
-                                .clip(RoundedCornerShape(8.dp))
+                            modifier = Modifier.width(116.dp).clip(RoundedCornerShape(8.dp))
                                 .clickable { onOpenRecommendation(recommendation) }
                         ) {
                             PosterArtwork(
                                 item = recommendation,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .aspectRatio(0.68f),
+                                modifier = Modifier.fillMaxWidth().aspectRatio(0.68f),
                                 showTitle = false
                             )
                         }
@@ -377,122 +357,176 @@ fun DetailScreen(
     }
 
     if (showWatchOptions) {
-        ModalBottomSheet(onDismissRequest = { showWatchOptions = false }) {
+        ModalBottomSheet(onDismissRequest = { showWatchOptions = false }, containerColor = PrismaSurface) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
-                    .padding(bottom = 18.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                Text("Agregar visionado", color = PrismaText, style = MaterialTheme.typography.titleLarge)
                 Text(
                     "Ahora",
                     color = PrismaText,
                     style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable {
-                            onAddWatched(todayLabel())
-                            showWatchOptions = false
-                        }
-                        .padding(vertical = 15.dp)
+                    modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable {
+                        onAddWatched(todayLabel())
+                        showWatchOptions = false
+                    }.padding(vertical = 15.dp)
                 )
                 SheetDivider()
                 Text(
                     "Día de estreno",
                     color = PrismaText,
                     style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            onAddWatched(item.releaseDate)
-                            showWatchOptions = false
-                        }
-                        .padding(vertical = 15.dp)
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        onAddWatched(item.releaseDate)
+                        showWatchOptions = false
+                    }.padding(vertical = 15.dp)
                 )
                 SheetDivider()
                 Text(
                     "Seleccionar fecha",
                     color = PrismaText,
                     style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            showWatchOptions = false
-                            val calendar = Calendar.getInstance()
-                            DatePickerDialog(
-                                context,
-                                { _, year, month, day ->
-                                    val selected = LocalDate.of(year, month + 1, day)
-                                    onAddWatched(selected.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale("es", "PA"))))
-                                },
-                                calendar.get(Calendar.YEAR),
-                                calendar.get(Calendar.MONTH),
-                                calendar.get(Calendar.DAY_OF_MONTH)
-                            ).show()
+                    modifier = Modifier.fillMaxWidth().clickable {
+                        showWatchOptions = false
+                        val calendar = Calendar.getInstance()
+                        DatePickerDialog(
+                            context,
+                            { _, year, month, day ->
+                                val selected = LocalDate.of(year, month + 1, day)
+                                onAddWatched(selected.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale("es", "PA"))))
+                            },
+                            calendar.get(Calendar.YEAR),
+                            calendar.get(Calendar.MONTH),
+                            calendar.get(Calendar.DAY_OF_MONTH)
+                        ).show()
+                    }.padding(vertical = 15.dp)
+                )
+                TextButton(
+                    onClick = { showWatchOptions = false },
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                ) { Text("Cancelar", color = PrismaMuted) }
+            }
+        }
+    }
+
+    if (showWatchHistory) {
+        ModalBottomSheet(onDismissRequest = { showWatchHistory = false }, containerColor = PrismaSurface) {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp).padding(bottom = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text("Visionados (${watchEvents.size})", color = PrismaText, style = MaterialTheme.typography.titleLarge)
+                if (watchEvents.isEmpty()) {
+                    Text(
+                        "Todavía no hay visionados registrados para este título.",
+                        color = PrismaMuted,
+                        fontSize = 13.sp,
+                        modifier = Modifier.padding(vertical = 10.dp)
+                    )
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
+                        contentPadding = PaddingValues(bottom = 12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(watchEvents.asReversed(), key = { it.id }) { event ->
+                            Surface(color = PrismaSurfaceVariant, shape = RoundedCornerShape(13.dp), modifier = Modifier.fillMaxWidth()) {
+                                Column(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+                                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Column(Modifier.weight(1f)) {
+                                            Text("Visionado", color = PrismaText, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                                            Text(event.watchedOn, color = PrismaMuted, fontSize = 12.sp)
+                                        }
+                                        IconButton(onClick = { eventToDelete = event.id }, modifier = Modifier.size(44.dp)) {
+                                            Icon(Icons.Filled.Delete, contentDescription = "Eliminar visionado", tint = PrismaMuted)
+                                        }
+                                    }
+                                    Text(
+                                        event.ratingScore?.let { "Clasificación: $it/10" } ?: "Sin clasificación",
+                                        color = event.ratingScore?.let { PrismaGold } ?: PrismaMuted,
+                                        fontSize = 12.sp
+                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.End,
+                                        verticalAlignment = Alignment.CenterVertically
+                                    ) {
+                                        if (event.ratingScore != null) {
+                                            TextButton(onClick = { onRateWatchEvent(event.id, null) }) {
+                                                Text("Quitar nota", color = PrismaMuted, fontSize = 12.sp)
+                                            }
+                                        }
+                                        TextButton(onClick = {
+                                            editingWatchEventId = event.id
+                                            selectedRating = event.ratingScore ?: 0
+                                            showWatchHistory = false
+                                            showClassify = true
+                                        }) {
+                                            Text(
+                                                if (event.ratingScore == null) "Añadir clasificación" else "Editar clasificación",
+                                                color = PrismaBlueBright,
+                                                fontSize = 12.sp
+                                            )
+                                        }
+                                    }
+                                }
+                            }
                         }
-                        .padding(vertical = 15.dp)
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = "Cancelar",
-                    color = PrismaMuted,
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable { showWatchOptions = false }
-                        .padding(vertical = 12.dp)
-                )
+                    }
+                }
+                TextButton(onClick = { showWatchHistory = false }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                    Text("Cerrar", color = PrismaMuted)
+                }
             }
         }
     }
 
     if (showListPicker) {
-        ModalBottomSheet(onDismissRequest = { showListPicker = false }) {
+        ModalBottomSheet(onDismissRequest = { showListPicker = false }, containerColor = PrismaSurface) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
-                    .padding(bottom = 22.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 22.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text("Listas", color = PrismaText, style = MaterialTheme.typography.titleLarge)
-                if (lists.isEmpty()) {
-                    Text("Todavía no has creado listas.", color = PrismaMuted)
-                } else {
-                    lists.forEach { list ->
-                        Text(
-                            text = list,
-                            color = PrismaText,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    onAddToList(list)
-                                    showListPicker = false
-                                }
-                                .padding(vertical = 13.dp)
-                        )
-                    }
+                if (lists.isEmpty()) Text("Todavía no has creado listas.", color = PrismaMuted)
+                else lists.forEach { list ->
+                    Text(
+                        list,
+                        color = PrismaText,
+                        modifier = Modifier.fillMaxWidth().clickable {
+                            onAddToList(list)
+                            showListPicker = false
+                        }.padding(vertical = 13.dp)
+                    )
                 }
             }
         }
     }
 
     if (showClassify) {
+        val editingEvent = watchEvents.firstOrNull { it.id == editingWatchEventId }
+        val existingScore = editingEvent?.ratingScore ?: if (editingWatchEventId == null) rating else null
         ModalBottomSheet(
-            onDismissRequest = { showClassify = false },
+            onDismissRequest = {
+                showClassify = false
+                editingWatchEventId = null
+            },
             containerColor = PrismaSurface
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 22.dp)
-                    .padding(bottom = 24.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 22.dp).padding(bottom = 24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text("Clasificar", color = PrismaText, style = MaterialTheme.typography.titleLarge)
+                Text(
+                    if (editingWatchEventId == null) "Clasificar" else "Clasificar este visionado",
+                    color = PrismaText,
+                    style = MaterialTheme.typography.titleLarge
+                )
                 Text(
                     if (selectedRating > 0) selectedRating.toString() else "—",
                     color = PrismaGold,
@@ -500,10 +534,8 @@ fun DetailScreen(
                     fontWeight = FontWeight.SemiBold
                 )
                 Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp)
-                        .pointerInput(Unit) {
+                    modifier = Modifier.fillMaxWidth().height(52.dp)
+                        .pointerInput(item.id, editingWatchEventId) {
                             detectTapGestures { tap ->
                                 val fraction = (tap.x / size.width.toFloat()).coerceIn(0f, 0.9999f)
                                 selectedRating = (fraction * 10f).toInt() + 1
@@ -511,11 +543,7 @@ fun DetailScreen(
                         }
                         .semantics(mergeDescendants = true) {
                             contentDescription = "Clasificación personal"
-                            stateDescription = if (selectedRating > 0) {
-                                "$selectedRating de 10"
-                            } else {
-                                "Sin clasificar"
-                            }
+                            stateDescription = if (selectedRating > 0) "$selectedRating de 10" else "Sin clasificar"
                             progressBarRangeInfo = ProgressBarRangeInfo(
                                 current = (selectedRating.takeIf { it > 0 } ?: 1).toFloat(),
                                 range = 1f..10f,
@@ -537,11 +565,7 @@ fun DetailScreen(
                             Icon(
                                 Icons.Filled.Star,
                                 contentDescription = null,
-                                tint = if (number <= selectedRating) {
-                                    PrismaGold
-                                } else {
-                                    PrismaMuted.copy(alpha = 0.45f)
-                                },
+                                tint = if (number <= selectedRating) PrismaGold else PrismaMuted.copy(alpha = 0.45f),
                                 modifier = Modifier.size(22.dp)
                             )
                         }
@@ -552,22 +576,59 @@ fun DetailScreen(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = { showClassify = false }) {
-                        Text("Cancelar", color = PrismaMuted)
+                    TextButton(onClick = {
+                        showClassify = false
+                        editingWatchEventId = null
+                    }) { Text("Cancelar", color = PrismaMuted) }
+                    if (existingScore != null) {
+                        TextButton(onClick = {
+                            if (editingWatchEventId == null) onClearRating()
+                            else editingWatchEventId?.let { onRateWatchEvent(it, null) }
+                            showClassify = false
+                            editingWatchEventId = null
+                        }) {
+                            Text("Eliminar clasificación", color = PrismaMuted)
+                        }
                     }
                     Button(
                         onClick = {
-                            if (selectedRating > 0) onSaveRating(selectedRating)
+                            if (selectedRating > 0) {
+                                val eventId = editingWatchEventId
+                                if (eventId == null) onSaveRating(selectedRating)
+                                else onRateWatchEvent(eventId, selectedRating)
+                            }
                             showClassify = false
+                            editingWatchEventId = null
                         },
                         enabled = selectedRating > 0,
                         colors = ButtonDefaults.buttonColors(containerColor = PrismaBlue)
-                    ) {
-                        Text("Guardar", color = Color.White)
-                    }
+                    ) { Text("Guardar", color = Color.White) }
                 }
             }
         }
+    }
+
+    if (eventToDelete != null) {
+        AlertDialog(
+            onDismissRequest = { eventToDelete = null },
+            title = { Text("Eliminar visionado", color = PrismaText) },
+            text = {
+                Text(
+                    "Este registro se eliminará del historial de este título. Las demás visualizaciones y las clasificaciones independientes no cambiarán.",
+                    color = PrismaMuted
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    eventToDelete?.let(onDeleteWatchEvent)
+                    eventToDelete = null
+                }) { Text("Eliminar", color = Color(0xFFE16B73)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { eventToDelete = null }) { Text("Cancelar", color = PrismaMuted) }
+            },
+            containerColor = PrismaSurface
+        )
     }
 
     if (showActionInfo != null) {
