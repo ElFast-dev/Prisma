@@ -266,6 +266,7 @@ fun DetailScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
                     .clickable { synopsisExpanded = !synopsisExpanded }
                     .padding(horizontal = 18.dp, vertical = 17.dp)
             ) {
@@ -380,6 +381,7 @@ fun DetailScreen(
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .clip(RoundedCornerShape(10.dp))
                         .clickable {
                             onAddWatched(todayLabel())
                             showWatchOptions = false
@@ -428,6 +430,7 @@ fun DetailScreen(
                     color = PrismaMuted,
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
+                        .clip(RoundedCornerShape(10.dp))
                         .clickable { showWatchOptions = false }
                         .padding(vertical = 12.dp)
                 )
