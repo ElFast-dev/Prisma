@@ -599,10 +599,16 @@ private fun MetricCard(
 }
 
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(
+    showDeveloperTools: Boolean = false,
+    developerModeEnabled: Boolean = false,
+    onDeveloperModeChange: (Boolean) -> Unit = {},
+    onOpenDeveloperTools: () -> Unit = {}
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(androidx.compose.foundation.rememberScrollState())
             .padding(horizontal = 18.dp)
     ) {
         Surface(
@@ -629,11 +635,19 @@ fun SettingsScreen() {
                 Text("Español latinoamericano", color = PrismaMuted, fontSize = 13.sp)
             }
         }
+        if (showDeveloperTools) {
+            DeveloperModeSettingsSection(
+                enabled = developerModeEnabled,
+                onEnabledChange = onDeveloperModeChange,
+                onOpenTools = onOpenDeveloperTools,
+                modifier = Modifier.padding(top = 12.dp)
+            )
+        }
         Text(
             "Prototipo 0.1.0 · Los datos de demostración y los cambios de esta versión no se conservan al cerrar la aplicación.",
             color = PrismaMuted,
             fontSize = 11.sp,
-            modifier = Modifier.padding(top = 16.dp)
+            modifier = Modifier.padding(top = 16.dp, bottom = 24.dp)
         )
     }
 }

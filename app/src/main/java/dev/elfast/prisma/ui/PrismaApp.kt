@@ -47,8 +47,10 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import dev.elfast.prisma.BuildConfig
 import dev.elfast.prisma.data.DemoCatalog
 import dev.elfast.prisma.model.LibraryTab
+import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.MediaType
 import dev.elfast.prisma.model.PersonCredit
 import dev.elfast.prisma.model.RootDestination
@@ -62,6 +64,7 @@ import dev.elfast.prisma.ui.screens.CalendarScreen
 import dev.elfast.prisma.ui.screens.CollectionScreen
 import dev.elfast.prisma.ui.screens.CreditsScreen
 import dev.elfast.prisma.ui.screens.DetailScreen
+import dev.elfast.prisma.ui.screens.DeveloperToolsScreen
 import dev.elfast.prisma.ui.screens.DiscoverGrid
 import dev.elfast.prisma.ui.screens.HomeFeed
 import dev.elfast.prisma.ui.screens.LibraryScreen
@@ -105,6 +108,8 @@ fun PrismaApp() {
     var showFilters by remember { mutableStateOf(false) }
     var showChrome by remember { mutableStateOf(true) }
     var selectedTab by remember { mutableStateOf(LibraryTab.ALL) }
+    var developerModeEnabled by remember { mutableStateOf(false) }
+    val developerItemIds = remember { mutableStateListOf<String>() }
 
     val watchedIds = remember { mutableStateListOf<String>() }
     val pendingIds = remember { mutableStateListOf<String>() }
@@ -113,10 +118,13 @@ fun PrismaApp() {
     val listNames = remember { mutableStateListOf<String>() }
     val listItems = remember { mutableStateMapOf<String, MutableList<String>>() }
 
-    val catalog = DemoCatalog.items
+    // Mutable only in development builds so generated test titles exercise all catalogue surfaces.
+    val catalog = remember {
+        mutableStateListOf<MediaItem>().apply { addAll(DemoCatalog.items) }
+    }
     val homeCatalog = filterCatalog(catalog, homeType, "", homeGenres)
     val discoverCatalog = filterCatalog(catalog, discoverType, "", discoverGenres)
-    val selectedItem = DemoCatalog.find(selectedMediaId)
+    val selectedItem = catalog.firstOrNull { it.id == selectedMediaId }
     val isNested = nestedRoute != null || selectedMediaId != null || personToShow != null || creditsCategory != null
 
     fun addRecentSearch(query: String) {
@@ -127,10 +135,115 @@ fun PrismaApp() {
         while (recentSearches.size > 8) recentSearches.removeAt(recentSearches.lastIndex)
     }
 
+    fun addTestMedia(title: String, type: MediaType) {
+        val cleanTitle = title.trim().ifBlank { "Ficha de prueba ${developerItemIds.size + 1}" }
+        val id = "prisma-test-${java.util.UUID.randomUUID()}"
+        val palette = if (type == MediaType.MOVIE) {
+            listOf(0xFF355B70, 0xFF203746, 0xFF101820)
+        } else {
+            listOf(0xFF53634F, 0xFF293A32, 0xFF101713)
+        }
+        val item = MediaItem(
+            id = id,
+            type = type,
+            title = cleanTitle,
+            originalTitle = cleanTitle,
+            releaseDate = "${java.time.LocalDate.now().year}-06-01",
+            countryCode = "PA",
+            runtime = if (type == MediaType.MOVIE) "1h 45m" else "45m por episodio",
+            genres = listOf("Drama", "Misterio"),
+            status = if (type == MediaType.MOVIE) "Estrenada" else "En emisión",
+            overview = "Ficha de demostración creada desde el modo de pruebas de Prisma. Sirve para comprobar búsqueda, carátulas, filtros, fichas y biblioteca.",
+            palette = palette
+        )
+        catalog.add(0, item)
+        developerItemIds.add(id)
+    }
+
+    fun addTestBatch() {
+        repeat(5) {
+            addTestMedia("Película de prueba ${developerItemIds.size + 1}", MediaType.MOVIE)
+            addTestMedia("Serie de prueba ${developerItemIds.size + 1}", MediaType.TV)
+        }
+    }
+
+    fun prepareTestLibrary() {
+        val watchedSamples = catalog.filter { it.type == MediaType.MOVIE }.take(2) +
+            catalog.filter { it.type == MediaType.TV }.take(2)
+        val today = java.time.LocalDate.now()
+        watchedSamples.forEachIndexed { index, item ->
+            if (item.id !in watchedIds) {
+                watchedIds.add(item.id)
+                val date = today.minusDays((index + 1L) * 19L)
+                    .format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale("es", "PA")))
+                val events = mutableListOf(
+                    WatchEvent(
+                        id = java.util.UUID.randomUUID().toString(),
+                        watchedOn = date,
+                        ratingScore = 7 + index % 3
+                    )
+                )
+                if (index == 0) {
+                    events.add(
+                        WatchEvent(
+                            id = java.util.UUID.randomUUID().toString(),
+                            watchedOn = today.minusDays(2).format(
+                                java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale("es", "PA"))
+                            ),
+                            ratingScore = 9
+                        )
+                    )
+                }
+                watchEventsByMediaId[item.id] = events
+                ratingById[item.id] = 7 + index % 3
+            }
+        }
+
+        val pendingSamples = catalog.filter { it.type == MediaType.MOVIE }.drop(2).take(2) +
+            catalog.filter { it.type == MediaType.TV }.drop(2).take(2)
+        pendingSamples.forEach { item ->
+            if (item.id !in watchedIds && item.id !in pendingIds) pendingIds.add(item.id)
+        }
+
+        val testListName = "Prisma · pruebas"
+        if (testListName !in listNames) listNames.add(testListName)
+        listItems[testListName] = (watchedSamples + pendingSamples).map { it.id }.distinct().toMutableList()
+        addRecentSearch("Noche sin paz")
+        addRecentSearch("Dune")
+        addRecentSearch("Dark")
+    }
+
+    fun resetDeveloperData() {
+        catalog.removeAll { it.id in developerItemIds }
+        developerItemIds.clear()
+        watchedIds.clear()
+        pendingIds.clear()
+        watchEventsByMediaId.clear()
+        ratingById.clear()
+        listNames.clear()
+        listItems.clear()
+        recentSearches.clear()
+        searchQuery = ""
+        isSearchActive = false
+        showChrome = true
+    }
+
     val chromeScrollConnection = remember {
         object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                // Detect the user's gesture before the child consumes scroll.
+                // This restores controls even when a list has reached its boundary.
+                if (!isSearchActive && kotlin.math.abs(available.y) > 2f) {
+                    showChrome = available.y > 0f
+                }
+                return Offset.Zero
+            }
+
             override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-                if (kotlin.math.abs(consumed.y) > 1.5f) showChrome = consumed.y > 0f
+                if (!isSearchActive) {
+                    val delta = if (kotlin.math.abs(consumed.y) > 2f) consumed.y else available.y
+                    if (kotlin.math.abs(delta) > 2f) showChrome = delta > 0f
+                }
                 return Offset.Zero
             }
         }
@@ -202,7 +315,9 @@ fun PrismaApp() {
                 selectedItem != null -> {
                     DetailScreen(
                         item = selectedItem,
-                        recommendations = DemoCatalog.recommendations(selectedItem),
+                        recommendations = selectedItem.recommendationIds
+                            .mapNotNull { recommendationId -> catalog.firstOrNull { it.id == recommendationId } }
+                            .filter { it.type == selectedItem.type },
                         lists = listNames.toList(),
                         watchEvents = watchEventsByMediaId[selectedItem.id].orEmpty(),
                         pending = selectedItem.id in pendingIds,
@@ -334,13 +449,38 @@ fun PrismaApp() {
                         "PROFILE" -> {
                             ScreenHeader("Perfil") { nestedRoute = null }
                             ProfileScreen(
-                                watchedIds.count { id -> DemoCatalog.find(id)?.type == profileType },
-                                pendingIds.count { id -> DemoCatalog.find(id)?.type == profileType }
+                                watchedIds.count { id -> catalog.firstOrNull { item -> item.id == id }?.type == profileType },
+                                pendingIds.count { id -> catalog.firstOrNull { item -> item.id == id }?.type == profileType }
                             )
                         }
                         "SETTINGS" -> {
                             ScreenHeader("Ajustes") { nestedRoute = null }
-                            SettingsScreen()
+                            SettingsScreen(
+                                showDeveloperTools = BuildConfig.PRISMA_DEV_TOOLS,
+                                developerModeEnabled = developerModeEnabled,
+                                onDeveloperModeChange = { developerModeEnabled = it },
+                                onOpenDeveloperTools = {
+                                    if (developerModeEnabled && BuildConfig.PRISMA_DEV_TOOLS) nestedRoute = "DEV_TOOLS"
+                                }
+                            )
+                        }
+                        "DEV_TOOLS" -> {
+                            if (BuildConfig.PRISMA_DEV_TOOLS && developerModeEnabled) {
+                                ScreenHeader("Modo de pruebas") { nestedRoute = "SETTINGS" }
+                                DeveloperToolsScreen(
+                                    catalogueCount = catalog.size,
+                                    generatedCount = developerItemIds.size,
+                                    watchedCount = watchedIds.size,
+                                    pendingCount = pendingIds.size,
+                                    listCount = listNames.size,
+                                    onAddCustom = { title, type -> addTestMedia(title, type) },
+                                    onAddBatch = { addTestBatch() },
+                                    onPrepareLibrary = { prepareTestLibrary() },
+                                    onReset = { resetDeveloperData() }
+                                )
+                            } else {
+                                nestedRoute = "SETTINGS"
+                            }
                         }
                         "PLAN" -> {
                             ScreenHeader("Crear plan de visionado") { nestedRoute = "CALENDAR" }

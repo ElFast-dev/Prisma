@@ -158,18 +158,6 @@ fun SearchContent(
         }
     }
 
-    if (normalized.isBlank() && recentSearches.isEmpty()) {
-        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Text(
-                "¿Qué estás buscando?",
-                color = PrismaText,
-                fontSize = 21.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
-        return
-    }
-
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
@@ -177,26 +165,43 @@ fun SearchContent(
     ) {
         if (normalized.isBlank()) {
             item {
-                Row(
-                    Modifier.fillMaxWidth().padding(top = 5.dp, bottom = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                Box(
+                    Modifier.fillMaxWidth().padding(top = 20.dp, bottom = 18.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Text("Búsquedas recientes", color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                    Spacer(Modifier.weight(1f))
-                    TextButton(onClick = onClearRecentSearches) { Text("Borrar todo", color = PrismaBlue) }
+                    Text(
+                        "¿Qué estás buscando?",
+                        color = PrismaText,
+                        fontSize = 21.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
-            items(recentSearches, key = { it }) { recent ->
-                Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                        .clickable { onRecentSearchClick(recent) }
-                        .padding(start = 10.dp, end = 2.dp, top = 3.dp, bottom = 3.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(Icons.Filled.History, contentDescription = null, tint = PrismaMuted, modifier = Modifier.size(20.dp))
-                    Text(recent, color = PrismaText, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
-                    IconButton(onClick = { onRemoveRecentSearch(recent) }, modifier = Modifier.size(44.dp)) {
-                        Icon(Icons.Filled.Close, contentDescription = "Eliminar búsqueda $recent", tint = PrismaMuted, modifier = Modifier.size(18.dp))
+            if (recentSearches.isNotEmpty()) {
+                item {
+                    Row(
+                        Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 2.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text("Búsquedas recientes", color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.weight(1f))
+                        TextButton(onClick = onClearRecentSearches) {
+                            Text("Borrar todo", color = PrismaBlue)
+                        }
+                    }
+                }
+                items(recentSearches, key = { it }) { recent ->
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                            .clickable { onRecentSearchClick(recent) }
+                            .padding(start = 10.dp, end = 2.dp, top = 3.dp, bottom = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Filled.History, contentDescription = null, tint = PrismaMuted, modifier = Modifier.size(20.dp))
+                        Text(recent, color = PrismaText, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
+                        IconButton(onClick = { onRemoveRecentSearch(recent) }, modifier = Modifier.size(44.dp)) {
+                            Icon(Icons.Filled.Close, contentDescription = "Eliminar búsqueda $recent", tint = PrismaMuted, modifier = Modifier.size(18.dp))
+                        }
                     }
                 }
             }
@@ -211,13 +216,8 @@ fun SearchContent(
             }
         } else {
             item {
-                Text(
-                    "Resultados",
-                    color = PrismaText,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)
-                )
+                Text("Resultados", color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                    modifier = Modifier.padding(top = 6.dp, bottom = 2.dp))
             }
             items(results, key = { it.id }) { item ->
                 Row(
@@ -235,17 +235,14 @@ fun SearchContent(
                             Icon(icon, contentDescription = typeLabel, tint = PrismaBlue, modifier = Modifier.size(16.dp))
                             Text("$typeLabel · $year", color = PrismaMuted, fontSize = 11.sp, modifier = Modifier.padding(start = 6.dp))
                         }
-                        Text(item.title, color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Text(item.overview, color = PrismaMuted, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                        Text(item.title, color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                            maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(item.overview, color = PrismaMuted, fontSize = 12.sp, lineHeight = 16.sp,
+                            maxLines = 3, overflow = TextOverflow.Ellipsis)
                     }
-                    PosterArtwork(
-                        item,
-                        modifier = Modifier.size(width = 68.dp, height = 100.dp).clip(RoundedCornerShape(7.dp)),
-                        showTitle = false
-                    )
+                    PosterArtwork(item, modifier = Modifier.size(width = 68.dp, height = 100.dp).clip(RoundedCornerShape(7.dp)), showTitle = false)
                 }
             }
         }
     }
 }
-
