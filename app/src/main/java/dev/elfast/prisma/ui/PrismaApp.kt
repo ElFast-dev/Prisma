@@ -338,6 +338,8 @@ fun PrismaApp() {
             nestedRoute == "LIST_DETAIL" -> {
                 nestedRoute = "LISTS"
             }
+            nestedRoute == "DEV_TOOLS" -> nestedRoute = "SETTINGS"
+            nestedRoute == "PLAN" -> nestedRoute = "CALENDAR"
             selectedMediaId != null && mediaBackStack.isNotEmpty() -> {
                 selectedMediaId = mediaBackStack.removeAt(mediaBackStack.lastIndex)
             }
