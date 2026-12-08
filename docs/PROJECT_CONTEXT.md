@@ -51,7 +51,7 @@ Prisma tendrá tres destinos raíz en una píldora flotante inferior:
 La píldora aparece solamente en estas tres secciones raíz. Al abrir una subsección o pantalla secundaria desaparece; al regresar a la sección raíz vuelve a aparecer. Las subsecciones personales no son destinos adicionales de la píldora.
 
 ### Inicio
-Inicio contiene el Feed principal, orientado al descubrimiento personalizado y las recomendaciones de Espectro. La pantalla comienza directamente con la barra integrada de búsqueda, Filtros y Ajustes, que comparte con Descubrir. No muestra un encabezado «Inicio» ni una cabecera de marca «PRISMA» por encima de la barra: el usuario ya conoce el destino por la navegación seleccionada. No ofrece botones «Ver película» o «Reproducir» porque Prisma no es un reproductor; al pulsar una recomendación se abre su ficha. Es diferente de Descubrir, que muestra una cuadrícula pura de carátulas.
+Inicio contiene el Feed principal, orientado al descubrimiento personalizado y a recomendaciones explicadas en lenguaje cotidiano. La pantalla comienza directamente con la barra integrada de búsqueda, Filtros y Ajustes, que comparte con Descubrir. No muestra un encabezado «Inicio» ni una cabecera de marca «PRISMA» por encima de la barra: el usuario ya conoce el destino por la navegación seleccionada. No ofrece botones «Ver película» o «Reproducir» porque Prisma no es un reproductor; al pulsar una recomendación se abre su ficha. Es diferente de Descubrir, que muestra una cuadrícula pura de carátulas.
 
 ### Descubrir
 - No mostrar un encabezado de pantalla «Descubrir» ni una cabecera de marca por encima de la barra: la selección de la píldora inferior ya identifica el destino.
@@ -66,7 +66,7 @@ Inicio contiene el Feed principal, orientado al descubrimiento personalizado y l
 - Películas y Series se seleccionan mediante Filtros, no con botones fijos en esta pantalla.
 
 ### Personal y pantallas secundarias
-Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales. Biblioteca separa Películas y Series, y dentro de cada tipo ofrece Todo, Vistas y Pendientes. Calendario combina visionados reales, estrenos de películas pendientes y planes de visionado. Listas contiene únicamente listas personalizadas. Perfil reúne logros, métricas sencillas e insights privados de Espectro, además de un indicador de cuánto conocimiento útil ha reunido sobre los gustos del propietario. Los diseños se documentan en `PERSONAL_SECTION_DESIGN.md`, `CALENDAR_PROFILE_DESIGN.md`, `MEDIA_TYPE_AND_SPECTRE_PROFILE.md` y `FRANCHISE_WATCH_PLANS.md`.
+Personal es una sección raíz desde la que se entra a Biblioteca, Calendario, Listas, Perfil y futuras áreas personales. La píldora se oculta al navegar a esos destinos secundarios. La misma regla se aplica a las demás pantallas secundarias, como fichas audiovisuales y fichas de profesionales. Biblioteca separa Películas y Series, y dentro de cada tipo ofrece Todo, Vistas y Pendientes. Calendario combina visionados reales, estrenos de películas pendientes y planes de visionado. Listas contiene únicamente listas personalizadas. Perfil presenta el recorrido audiovisual, métricas comprensibles, tendencias, cobertura de exploración por géneros/épocas/países y logros reales. No muestra el nombre, marca, conocimiento interno ni progreso del algoritmo. Los diseños se documentan en `PERSONAL_SECTION_DESIGN.md`, `CALENDAR_PROFILE_DESIGN.md`, `MEDIA_TYPE_AND_SPECTRE_PROFILE.md` y `FRANCHISE_WATCH_PLANS.md`.
 
 La acción o gesto de regreso retorna al destino raíz correspondiente y restablece la píldora. La presentación concreta de Filtros y Ajustes todavía debe definirse.
 
@@ -101,7 +101,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - Películas y Series se mantienen separadas y se seleccionan mediante Filtros; el alcance de una preferencia global persistente en todas las áreas personales continúa pendiente de decisión.
 - Biblioteca separada por tipo y estados Todo/Vistas/Pendientes.
 - Calendario con visionados, estrenos pendientes y planes de visionado definidos a nivel funcional.
-- Perfil con logros e indicador de conocimiento de Espectro en diseño.
+- Perfil en rediseño: recorrido, tendencias, cobertura de exploración y logros reales; el algoritmo no es visible en la interfaz.
 - GitHub Releases elegido como canal de versiones; todavía no hay GitHub Release de distribución.
 - Existe el prototipo Android nativo v0.1.0 en `feature/android-prototype-v0.1`; GitHub Actions completó `testDebugUnitTest`, `lintDebug` y `assembleDebug` correctamente; la ejecución #27 generó el artefacto descargable `Prisma-android-debug`, con APK, SHA-256 e instrucciones para instalar desde el teléfono. El prototipo usa datos de demostración y aún no integra TMDB ni persistencia Room.
 - Inicio como pantalla inicial y Descubrir como cuadrícula vertical de pósteres definidos.
@@ -116,6 +116,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/PRD.md`: fuente de verdad del producto; requisitos, alcance, criterios de aceptación y estado.
 - `docs/VISUAL_DESIGN_SYSTEM.md`: sistema visual propuesto, paleta, iconografía, espaciado y estados de interacción.
 - `docs/CALENDAR_PROFILE_REDESIGN.md`: rediseño propuesto de Calendario y Perfil, sin exponer el algoritmo.
+- `docs/VISUAL_DESIGN_SYSTEM.md`: paleta por roles, iconografía, contraste e interacción.
 - `docs/UX_FEEDBACK_LOG.md`: observaciones reales de la prueba móvil y su resolución.
 - `docs/PRODUCT_DISCOVERY_REGISTER.md`: qué está claro, qué se debe explorar y qué decidir después.
 - `docs/GITHUB_MOBILE_WORKFLOW.md`: trabajo, construcción y pruebas utilizando GitHub desde el teléfono.
