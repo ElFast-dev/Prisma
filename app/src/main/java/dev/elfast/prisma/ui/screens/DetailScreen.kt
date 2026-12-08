@@ -77,6 +77,7 @@ import dev.elfast.prisma.ui.PrismaMotion
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.PersonCredit
 import dev.elfast.prisma.model.WatchEvent
+import dev.elfast.prisma.model.sortWatchEventsByWatchedDate
 import dev.elfast.prisma.ui.components.BackdropArtwork
 import dev.elfast.prisma.ui.components.PosterArtwork
 import dev.elfast.prisma.ui.components.SectionTitle
@@ -127,7 +128,8 @@ fun DetailScreen(
     var eventToDelete by remember(item.id) { mutableStateOf<String?>(null) }
     var selectedRating by remember(item.id) { mutableIntStateOf(rating ?: 0) }
     val context = LocalContext.current
-    val lastWatched = watchEvents.lastOrNull()?.watchedOn
+    val orderedWatchEvents = remember(watchEvents) { sortWatchEventsByWatchedDate(watchEvents) }
+    val lastWatched = orderedWatchEvents.firstOrNull()?.watchedOn
     val nextViewingNumber = watchEvents.size + 1
 
     LazyColumn(
@@ -448,7 +450,7 @@ fun DetailScreen(
                         contentPadding = PaddingValues(bottom = 12.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        items(watchEvents.asReversed(), key = { it.id }) { event ->
+                        items(orderedWatchEvents, key = { it.id }) { event ->
                             Surface(color = PrismaSurfaceVariant, shape = RoundedCornerShape(13.dp), modifier = Modifier.fillMaxWidth()) {
                                 Column(
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),

@@ -1,5 +1,9 @@
 package dev.elfast.prisma.model
 
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
 enum class MediaType(val label: String) { MOVIE("Películas"), TV("Series") }
 data class MediaItem(
     val id: String,
@@ -39,3 +43,28 @@ data class WatchEvent(
     val watchedOn: String,
     val ratingScore: Int? = null
 )
+
+
+private val watchEventDateFormatters = listOf(
+    DateTimeFormatter.ISO_LOCAL_DATE,
+    DateTimeFormatter.ofPattern("d MMM uuuu", Locale("es", "PA")),
+    DateTimeFormatter.ofPattern("d MMM uuuu", Locale.ENGLISH)
+)
+
+private fun parseWatchEventDate(value: String): LocalDate? =
+    watchEventDateFormatters.firstNotNullOfOrNull { formatter ->
+        runCatching { LocalDate.parse(value.trim(), formatter) }.getOrNull()
+    }
+
+/**
+ * Sorts viewing history by the actual viewing date (newest first).
+ * When dates match or cannot be parsed, later-added events stay first.
+ */
+fun sortWatchEventsByWatchedDate(events: List<WatchEvent>): List<WatchEvent> =
+    events.withIndex()
+        .sortedWith(
+            compareByDescending<IndexedValue<WatchEvent>> {
+                parseWatchEventDate(it.value.watchedOn) ?: LocalDate.MIN
+            }.thenByDescending { it.index }
+        )
+        .map { it.value }

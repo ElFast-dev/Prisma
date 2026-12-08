@@ -492,16 +492,17 @@ fun ListsScreen(
             Text("Crear lista", modifier = Modifier.padding(start = 7.dp))
         }
         if (listNames.isEmpty()) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text("Tus listas aparecerán aquí.", color = PrismaMuted)
             }
         } else {
-            Column(
-                modifier = Modifier.padding(top = 13.dp),
+            LazyColumn(
+                modifier = Modifier.weight(1f).padding(top = 13.dp),
+                contentPadding = PaddingValues(bottom = 112.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                listNames.forEach { title ->
-                    val itemCount = listItemsByName[title].orEmpty().distinct().size
+                items(listNames, key = { it }) { title ->
+                    val itemCount = listItemsByName[title].orEmpty().toSet().size
                     Surface(
                         color = PrismaSurface,
                         shape = RoundedCornerShape(14.dp),

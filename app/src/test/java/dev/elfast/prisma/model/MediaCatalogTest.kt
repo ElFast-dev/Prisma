@@ -36,6 +36,31 @@ class MediaCatalogTest {
     }
 
     @Test
+    fun watchHistoryUsesViewingDateRatherThanInsertionOrder() {
+        val events = listOf(
+            WatchEvent(id = "added-first", watchedOn = "1 dic 2020"),
+            WatchEvent(id = "added-second", watchedOn = "2 Dec 2025"),
+            WatchEvent(id = "added-third", watchedOn = "8 dic 2026")
+        )
+
+        val result = sortWatchEventsByWatchedDate(events)
+
+        assertEquals(listOf("added-third", "added-second", "added-first"), result.map { it.id })
+    }
+
+    @Test
+    fun sameDayViewingsKeepMostRecentlyAddedFirst() {
+        val events = listOf(
+            WatchEvent(id = "first", watchedOn = "8 dic 2026"),
+            WatchEvent(id = "second", watchedOn = "8 dic 2026")
+        )
+
+        val result = sortWatchEventsByWatchedDate(events)
+
+        assertEquals(listOf("second", "first"), result.map { it.id })
+    }
+
+    @Test
     fun recommendationsNeverMixMoviesAndSeries() {
         val movie = DemoCatalog.find("dune-2")!!
         val series = DemoCatalog.find("severance")!!
