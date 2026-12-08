@@ -60,7 +60,7 @@ data class MediaEntity(
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index("mediaId")]
+    indices = [Index(value = ["mediaId"])]
 )
 data class PendingEntryEntity(
     @PrimaryKey val mediaId: String,
@@ -77,7 +77,7 @@ data class PendingEntryEntity(
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index(value = ["mediaId", "watchedOn"]), Index("mediaId")]
+    indices = [Index(value = ["mediaId", "watchedOn"]), Index(value = ["mediaId"])]
 )
 data class WatchEventEntity(
     @PrimaryKey val id: String,
@@ -132,7 +132,7 @@ data class PersonalListEntity(
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index("mediaId"), Index(value = ["listId", "position"])]
+    indices = [Index(value = ["mediaId"]), Index(value = ["listId", "position"])]
 )
 data class PersonalListItemEntity(
     val listId: String,
