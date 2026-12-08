@@ -103,7 +103,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - Calendario con visionados, estrenos pendientes y planes de visionado definidos a nivel funcional.
 - Perfil con logros e indicador de conocimiento de Espectro en diseño.
 - GitHub Releases elegido como canal de versiones; todavía no hay GitHub Release de distribución.
-- Existe el prototipo Android nativo v0.1.0 en `feature/android-prototype-v0.1`; GitHub Actions completó `testDebugUnitTest`, `lintDebug` y `assembleDebug` correctamente y generó el artefacto debug `prisma-debug-v0.1`. El prototipo usa datos de demostración y aún no integra TMDB ni persistencia Room.
+- Existe el prototipo Android nativo v0.1.0 en `feature/android-prototype-v0.1`; GitHub Actions completó `testDebugUnitTest`, `lintDebug` y `assembleDebug` correctamente; la ejecución #27 generó el artefacto descargable `Prisma-android-debug`, con APK, SHA-256 e instrucciones para instalar desde el teléfono. El prototipo usa datos de demostración y aún no integra TMDB ni persistencia Room.
 - Inicio como pantalla inicial y Descubrir como cuadrícula vertical de pósteres definidos.
 - Arquitectura técnica documentada como propuesta y en proceso de materialización en el prototipo; Room, repositorios, ViewModels y DataStore siguen pendientes de implementación.
 - Espectro definido a nivel de objetivo, pero sus señales, modelo inicial y evaluación siguen pendientes; existe una propuesta de línea base y evaluación local en `SPECTRE_V1_DESIGN.md`.
