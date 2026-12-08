@@ -46,6 +46,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.geometry.Offset
@@ -94,6 +95,7 @@ import dev.elfast.prisma.ui.theme.PrismaSurface
 
 @Composable
 fun PrismaApp() {
+    val saveableStateHolder = rememberSaveableStateHolder()
     var root by remember { mutableStateOf(RootDestination.HOME) }
     // Each destination remembers its own media type.
     var homeType by remember { mutableStateOf(MediaType.MOVIE) }
@@ -105,6 +107,7 @@ fun PrismaApp() {
     var nestedRoute by remember { mutableStateOf<String?>(null) }
     var selectedMediaId by remember { mutableStateOf<String?>(null) }
     var previousDetailContext by remember { mutableStateOf<String?>(null) }
+    var restoreSearchOnReturn by remember { mutableStateOf(false) }
     val mediaBackStack = remember { mutableStateListOf<String>() }
     var collectionParentMediaId by remember { mutableStateOf<String?>(null) }
     var personToShow by remember { mutableStateOf<PersonCredit?>(null) }
@@ -316,6 +319,7 @@ fun PrismaApp() {
             mediaBackStack.add(selectedMediaId!!)
         } else {
             previousDetailContext = nestedRoute
+            restoreSearchOnReturn = isSearchActive
         }
         selectedMediaId = item.id
         nestedRoute = null
@@ -334,6 +338,8 @@ fun PrismaApp() {
             nestedRoute == "LIST_DETAIL" -> {
                 nestedRoute = "LISTS"
             }
+            nestedRoute == "DEV_TOOLS" -> nestedRoute = "SETTINGS"
+            nestedRoute == "PLAN" -> nestedRoute = "CALENDAR"
             selectedMediaId != null && mediaBackStack.isNotEmpty() -> {
                 selectedMediaId = mediaBackStack.removeAt(mediaBackStack.lastIndex)
             }
@@ -341,6 +347,8 @@ fun PrismaApp() {
                 selectedMediaId = null
                 nestedRoute = previousDetailContext
                 previousDetailContext = null
+                isSearchActive = restoreSearchOnReturn
+                restoreSearchOnReturn = false
             }
             nestedRoute != null -> nestedRoute = null
             else -> root = RootDestination.HOME
@@ -369,13 +377,16 @@ fun PrismaApp() {
                     }
                 }
                 nestedRoute == "COLLECTION" -> {
+                    saveableStateHolder.SaveableStateProvider(key = "nested-COLLECTION") {
                     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
-                        ScreenHeader(collectionName ?: "Colección") { nestedRoute = null }
+                        ScreenHeader(collectionName ?: "Colección") { goBack() }
                         val collectionItems = catalog.filter { it.collection == collectionName && it.type == MediaType.MOVIE }
                         CollectionScreen(collectionName.orEmpty(), collectionItems) { openMedia(it) }
                     }
+                    }
                 }
                 selectedItem != null -> {
+                    saveableStateHolder.SaveableStateProvider(key = "detail-${selectedItem.id}") {
                     DetailScreen(
                         item = selectedItem,
                         recommendations = selectedRecommendations,
@@ -429,6 +440,7 @@ fun PrismaApp() {
                         onOpenCredits = { creditsCategory = it },
                         onOpenRecommendation = { openMedia(it) }
                     )
+                    }
                 }
                 nestedRoute != null -> Box(Modifier.fillMaxSize().background(PrismaBackground))
                 else -> {
@@ -447,6 +459,7 @@ fun PrismaApp() {
                         },
                         label = "Prisma root destination"
                     ) { destination ->
+                        saveableStateHolder.SaveableStateProvider(key = "root-${destination.name}") {
                         when (destination) {
                             RootDestination.HOME, RootDestination.DISCOVER -> {
                                 Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
@@ -499,11 +512,18 @@ fun PrismaApp() {
                                 }
                             }
                         }
+                        }
                     }
                 }
             }
 
             if (nestedRoute != null && nestedRoute != "COLLECTION" && personToShow == null && creditsCategory == null) {
+                val nestedStateKey = if (nestedRoute == "LIST_DETAIL") {
+                    "nested-LIST_DETAIL-${selectedListName.orEmpty()}"
+                } else {
+                    "nested-${nestedRoute}"
+                }
+                saveableStateHolder.SaveableStateProvider(key = nestedStateKey) {
                 Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                     when (nestedRoute) {
                         "LIBRARY" -> {
@@ -545,16 +565,14 @@ fun PrismaApp() {
                         "LIST_DETAIL" -> {
                             val listName = selectedListName.orEmpty()
                             ScreenHeader(listName) { nestedRoute = "LISTS" }
-                            val listMediaItems = activeListItems[listName].orEmpty().distinct().mapNotNull { id ->
-                                catalog.firstOrNull { it.id == id }
-                            }
+                            val listMediaItems = activeListItems[listName].orEmpty().distinct().mapNotNull(mediaById::get)
                             ListDetailScreen(listMediaItems) { openMedia(it) }
                         }
                         "PROFILE" -> {
                             ScreenHeader("Perfil") { nestedRoute = null }
                             ProfileScreen(
-                                activeWatchedIds.count { id -> catalog.firstOrNull { item -> item.id == id }?.type == profileType },
-                                activePendingIds.count { id -> catalog.firstOrNull { item -> item.id == id }?.type == profileType }
+                                activeWatchedIds.count { id -> mediaById[id]?.type == profileType },
+                                activePendingIds.count { id -> mediaById[id]?.type == profileType }
                             )
                         }
                         "SETTINGS" -> {
@@ -599,6 +617,7 @@ fun PrismaApp() {
                             )
                         }
                     }
+                }
                 }
             }
 

@@ -202,7 +202,7 @@ fun SearchContent(
     onResultClick: (MediaItem) -> Unit
 ) {
     val normalized = query.trim()
-    val results = remember(catalogRevision, normalized) {
+    val results = remember(items, catalogRevision, normalized) {
         if (normalized.isBlank()) emptyList() else items.filter { item ->
             item.title.contains(normalized, ignoreCase = true) ||
                 item.originalTitle.contains(normalized, ignoreCase = true) ||

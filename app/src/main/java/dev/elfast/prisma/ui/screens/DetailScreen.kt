@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -54,6 +55,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,6 +79,7 @@ import dev.elfast.prisma.ui.PrismaMotion
 import dev.elfast.prisma.model.MediaItem
 import dev.elfast.prisma.model.PersonCredit
 import dev.elfast.prisma.model.WatchEvent
+import dev.elfast.prisma.model.sortWatchEventsByWatchedDate
 import dev.elfast.prisma.ui.components.BackdropArtwork
 import dev.elfast.prisma.ui.components.PosterArtwork
 import dev.elfast.prisma.ui.components.SectionTitle
@@ -122,12 +125,13 @@ fun DetailScreen(
     var showListPicker by remember { mutableStateOf(false) }
     var showClassify by remember { mutableStateOf(false) }
     var showActionInfo by remember { mutableStateOf<String?>(null) }
-    var synopsisExpanded by remember { mutableStateOf(false) }
+    var synopsisExpanded by rememberSaveable(item.id) { mutableStateOf(false) }
     var editingWatchEventId by remember(item.id) { mutableStateOf<String?>(null) }
     var eventToDelete by remember(item.id) { mutableStateOf<String?>(null) }
     var selectedRating by remember(item.id) { mutableIntStateOf(rating ?: 0) }
     val context = LocalContext.current
-    val lastWatched = watchEvents.lastOrNull()?.watchedOn
+    val orderedWatchEvents = remember(watchEvents) { sortWatchEventsByWatchedDate(watchEvents) }
+    val lastWatched = orderedWatchEvents.firstOrNull()?.watchedOn
     val nextViewingNumber = watchEvents.size + 1
 
     LazyColumn(
@@ -331,11 +335,11 @@ fun DetailScreen(
         item {
             Column(Modifier.padding(top = 20.dp)) {
                 SectionTitle("Reparto y equipo")
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    item.people.forEach { person ->
+                    items(item.people, key = { "${it.name}|${it.role}|${it.initials}" }) { person ->
                         PersonCard(person = person, onClick = { onOpenPerson(person) })
                     }
                 }
@@ -353,11 +357,11 @@ fun DetailScreen(
         item {
             Column(Modifier.padding(top = 3.dp)) {
                 SectionTitle("También podría gustarte")
-                Row(
-                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    recommendations.forEach { recommendation ->
+                    items(recommendations, key = { it.id }) { recommendation ->
                         Column(
                             modifier = Modifier.width(116.dp).clip(RoundedCornerShape(8.dp))
                                 .clickable { onOpenRecommendation(recommendation) }
@@ -448,7 +452,7 @@ fun DetailScreen(
                         contentPadding = PaddingValues(bottom = 12.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        items(watchEvents.asReversed(), key = { it.id }) { event ->
+                        items(orderedWatchEvents, key = { it.id }) { event ->
                             Surface(color = PrismaSurfaceVariant, shape = RoundedCornerShape(13.dp), modifier = Modifier.fillMaxWidth()) {
                                 Column(
                                     modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
@@ -510,16 +514,24 @@ fun DetailScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text("Listas", color = PrismaText, style = MaterialTheme.typography.titleLarge)
-                if (lists.isEmpty()) Text("Todavía no has creado listas.", color = PrismaMuted)
-                else lists.forEach { list ->
-                    Text(
-                        list,
-                        color = PrismaText,
-                        modifier = Modifier.fillMaxWidth().clickable {
-                            onAddToList(list)
-                            showListPicker = false
-                        }.padding(vertical = 13.dp)
-                    )
+                if (lists.isEmpty()) {
+                    Text("Todavía no has creado listas.", color = PrismaMuted)
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        items(lists, key = { it }) { list ->
+                            Text(
+                                list,
+                                color = PrismaText,
+                                modifier = Modifier.fillMaxWidth().clickable {
+                                    onAddToList(list)
+                                    showListPicker = false
+                                }.padding(vertical = 13.dp)
+                            )
+                        }
+                    }
                 }
             }
         }
