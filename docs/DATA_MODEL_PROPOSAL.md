@@ -122,7 +122,6 @@ Campos conceptuales:
 - `createdAt` como instante técnico;
 - `source` (registro manual o finalización de un plan);
 - relación opcional con `ViewingPlanItem`;
-- `ratingScore` nullable (entero 1–10): clasificación opcional y propia de este evento; modificarlo no modifica otros visionados ni la nota global del título.
 - snapshot opcional de duración usada en métricas de película.
 
 No imponer unicidad por `(mediaId, watchedOn)`: se deben poder registrar repeticiones incluso el mismo día si el propietario así lo hace. La clave del evento es su propio ID.
@@ -134,26 +133,24 @@ No imponer unicidad por `(mediaId, watchedOn)`: se deben poder registrar repetic
 Prisma conserva dos niveles independientes de clasificación personal:
 
 **MediaRating (nota global del título)**
-- una calificación personal vigente por `mediaId`;
-- valor entero 1–10;
-- `ratedAt` y `updatedAt`.
+- Una calificación personal vigente por `mediaId`.
+- Valor entero 1–10, con fecha de calificación y actualización.
 - Puede existir aunque el título no tenga ningún WatchEvent.
 
 **WatchEvent.ratingScore (nota de ese visionado)**
-- entero nullable 1–10 dentro de cada `WatchEvent`;
-- cada repetición puede tener una nota diferente;
-- puede permanecer null aunque el evento exista;
-- no se copia automáticamente desde `MediaRating` ni actualiza la nota global al editarse.
+- Entero nullable 1–10 dentro de cada WatchEvent.
+- Cada repetición puede tener una nota diferente.
+- Puede permanecer null aunque el evento exista.
+- No se copia automáticamente desde MediaRating ni actualiza la nota global al editarse.
 
 Reglas obligatorias:
 - Clasificar un título no crea un WatchEvent ni cambia Biblioteca.
 - Registrar un WatchEvent no obliga a asignar nota.
-- Clasificar un WatchEvent no modifica la clasificación de otro evento ni la nota global del título.
-- La clasificación de título y la clasificación de evento son dos datos personales diferentes.
-- Ninguna comparte columna o significado con `voteAverage` de TMDB.
+- Clasificar un WatchEvent no modifica otros eventos ni la nota global del título.
+- La nota global y la nota de cada evento son datos diferentes.
+- Ninguna comparte columna o significado con voteAverage de TMDB.
 - Ambas sobreviven a una actualización de metadatos.
 
-El historial de ediciones de la nota global se puede posponer; el valor vigente queda separado de las notas opcionales por evento.
 
 ### Listas personalizadas
 
@@ -162,7 +159,7 @@ El historial de ediciones de la nota global se puede posponer; el valor vigente 
 
 Es una relación muchos-a-muchos con tabla de unión. Restricción única `(listId, mediaId)` para no duplicar un título en la misma lista. `position` permite ordenar manualmente.
 
-Eliminar una lista elimina sus relaciones `PersonalListItem`, no los MediaItem, WatchEvent, MediaRating ni PendingEntry. Quitar un título de una lista solo elimina la relación. **Añadir un título a una lista tampoco crea un WatchEvent, no marca el título como Visto, no lo añade a Pendientes y no crea ninguna clasificación.**
+Eliminar una lista elimina sus relaciones `PersonalListItem`, no los MediaItem, WatchEvent, MediaRating ni PendingEntry. Quitar un título de una lista solo elimina la relación. **Añadir un título a una lista tampoco crea un WatchEvent, no marca el título como Visto, no lo añade a Pendientes y no crea ni cambia ninguna clasificación.**
 
 Una lista puede tener películas y series, pero la presentación no mezcla sus pósteres por defecto: aplica el filtro de tipo activo.
 
@@ -300,7 +297,6 @@ erDiagram
     MEDIA_ITEM ||--o| PENDING_ENTRY : "pendiente"
     MEDIA_ITEM ||--o{ WATCH_EVENT : "visionados"
     MEDIA_ITEM ||--o| MEDIA_RATING : "nota global"
-    WATCH_EVENT }o--|| MEDIA_ITEM : "evento del título"
     WATCH_EVENT : ratingScore nullable
     PERSONAL_LIST ||--o{ LIST_ITEM : "contiene"
     MEDIA_ITEM ||--o{ LIST_ITEM : "incluido en"
@@ -346,12 +342,12 @@ La selección definitiva depende de las consultas reales y debe comprobarse con 
 
 **Editar nota global**
 - guardar valor y fecha en MediaRating;
-- invalidar las predicciones/afinidades dependientes;
+- invalidar predicciones/afinidades dependientes;
 - preservar eventos y datos TMDB.
 
 **Clasificar un visionado**
 - actualizar solo el `ratingScore` nullable del WatchEvent seleccionado;
-- no tocar otros WatchEvents, MediaRating ni la pertenencia a Biblioteca.
+- no tocar otros WatchEvents, MediaRating ni Biblioteca.
 
 **Añadir/Quitar título de lista**
 - insertar/eliminar únicamente `PersonalListItem`;
