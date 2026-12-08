@@ -13,20 +13,20 @@ Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados
 
 ## Último APK empaquetado para prueba móvil
 
-- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47964876971
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47965178502
 - **Resultado:** éxito; unit tests, lint, ensamblado, empaquetado y subida completados.
-- **Commit de la app:** 85fcf4eda8803a202581f2e47c24e8b3c9f7683c
+- **Commit probado:** 816f83e6f5fad9a83b92956f51bbf59823311906
 - **Artefacto:** Prisma-android-debug
-- **Artifact ID:** 16125072098
-- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47964876971/artifacts/16125072098
-- **Contenido del ZIP:** Prisma-v0.1.0-debug.apk, SHA256SUMS.txt e INSTALL.txt
-- **Tamaño del ZIP:** 18,825,506 bytes.
-- **SHA-256 del ZIP:** ea4719b0668dbe70e0b8a9d9c380e509128c233df49d5c615030c0d7dbaebc0a
+- **Artifact ID:** 16124588833
+- **Descarga directa:** https://github.com/ElFast-dev/Prisma/actions/runs/47965178502/artifacts/16124588833
+- **Contenido ZIP:** Prisma-v0.1.0-debug.apk, SHA256SUMS.txt e INSTALL.txt
+- **Tamaño ZIP:** 18,825,507 bytes.
+- **SHA-256 del ZIP:** a31d369ee2aab9228f3293b1dcdebbe9ebc011614b4f137be9fcff02231e6e1e
 - **Caducidad:** 8 de marzo de 2027.
 
-Incluye las primeras correcciones del feedback móvil: barra de búsqueda más compacta, carátulas sin título superpuesto o duplicado, reparto con nombre/rol dentro del marco de imagen, nombre del algoritmo oculto, recorte de interacción acorde a la forma, Calendario Mes/Agenda sin acontecimientos ficticios y Perfil sin datos internos o logros inventados.
+Incluye las correcciones del primer feedback móvil: barra de búsqueda más compacta, carátulas limpias sin metadatos duplicados, nombre/rol del reparto dentro del marco de imagen, algoritmo sin presencia en la UI, feedback táctil recortado con la forma del control, Calendario Mes/Agenda sin acontecimientos inventados y Perfil sin métricas internas ni logros ficticios.
 
-El checksum específico del APK está dentro de SHA256SUMS.txt. Descarga el artefacto con sesión iniciada en GitHub, extrae el ZIP y abre el APK desde el gestor de archivos de Android. Esta sigue siendo una build debug de demostración: no contiene TMDB, Room ni persistencia; las imágenes de reparto son placeholders y los eventos reales todavía no están conectados.
+El checksum específico del APK está en SHA256SUMS.txt. Descarga el ZIP con sesión iniciada en GitHub, extráelo y abre el APK desde el gestor de archivos Android. Esta es una build debug de demostración: todavía no tiene TMDB, Room ni persistencia; los retratos del reparto son placeholders y los eventos reales del Calendario aún no están conectados.
 
 
 ## Primera compilación verificada
