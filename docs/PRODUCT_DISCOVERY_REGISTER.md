@@ -20,16 +20,16 @@ Una idea no se convierte en requisito confirmado por aparecer aquí o en una maq
 | Navegación | Tres raíces: Personal, Inicio y Descubrir; Inicio es la entrada; píldora inferior solo en raíces. |
 | Inicio | Feed de recomendaciones y descubrimiento; tocar un título abre ficha; no botones de reproducción. |
 | Descubrir | Cuadrícula vertical de pósteres sin texto inferior; columnas adaptables. |
-| Búsqueda | Inicio y Descubrir comparten [Buscar... (Filtros)(Ajustes)]. |
-| Tipos | Películas y Series no se mezclan por defecto; perfiles Espectro separados. |
+| Búsqueda | Inicio y Descubrir comparten [Buscar... (Filtros)(Ajustes)] a todo el ancho disponible; reducir la altura, no el ancho. |
+| Tipos | Películas y Series no se mezclan por defecto; perfiles separados. |
 | Ficha | Orden y filas de acciones definidos por el propietario; no reordenar arbitrariamente. |
-| Biblioteca | Películas y Series separadas; cada una con Todo, Vistas y Pendientes. |
-| Historial | Un título aparece una vez; cada repetición crea un evento independiente. |
-| Listas | Listas personalizadas independientes de Vistas y Pendientes. |
-| Calendario | Visionados reales, Estrenos y Planes son acontecimientos distintos. Un plan no significa que se vio el contenido. |
+| Biblioteca | Películas y Series separadas; cada una con Todo, Vistas y Pendientes; modo cuadrícula solo pósteres y lista compacta. |
+| Historial | Un título aparece una vez; cada repetición crea un evento independiente; cada evento puede tener una nota opcional. |
+| Listas | Listas personalizadas independientes de Vistas y Pendientes y sin crear WatchEvents ni clasificaciones. |
+| Calendario | Visionados reales, Estrenos y Planes son acontecimientos distintos. Un plan no significa que se vio el contenido; vista compacta de semana + agenda. |
 | Perfil | Privado, con recorrido, tendencias, cobertura de exploración y logros reales; sin exponer el algoritmo. |
 | Espectro (interno) | Aprende pasivamente; no cuestionarios ni entrenamiento obligatorio; predice notas solo con evidencia suficiente. Su nombre y funcionamiento no aparecen en la interfaz. |
-| Honestidad | Rating TMDB, nota personal, predicción, consumo e intención son datos distintos. |
+| Honestidad | Rating TMDB, nota global personal, nota opcional por visionado, predicción, consumo e intención son datos distintos. |
 | Diseño | Cine nocturno editorial, fondo #121212 y acento azul; paleta completa por afinar. |
 | Calidad | Pruebas suficientes y proporcionales. No estancar entregas con validaciones repetitivas. |
 
@@ -41,10 +41,11 @@ Una idea no se convierte en requisito confirmado por aparecer aquí o en una maq
 | Inicio sin historial | Selección editorial cuando Espectro todavía no conoce al propietario. | No fingir personalización ni dejar pantalla vacía. |
 | Hero | Densidad de texto, título, imagen y explicación de afinidad. | Lectura rápida y protagonismo cinematográfico. |
 | Descubrir | Ancho mínimo de póster, márgenes y paso de 3 a 2 columnas. | Legibilidad en teléfonos estrechos. |
+| Selector Películas/Series | Píldora con Películas / + / Series; explorar el «+» como combinación explícita de ambos tipos. | Claridad del significado, accesibilidad y evitar mezcla accidental en Biblioteca/Perfil. |
 | Filtros | Presentación del panel, campos plegables, selectores de año, país e idioma. | Facilidad de uso y altura del teléfono. |
-| Biblioteca | Representación de estados y cuadrícula con bibliotecas pequeñas/grandes. | Identificar vistos y pendientes sin sobrecargar pósteres. |
+| Biblioteca | Dos presentaciones: cuadrícula de carátulas y lista compacta con miniatura y título lateral; sin estado redundante bajo la imagen. | Identificación rápida, más densidad en lista y limpieza visual en cuadrícula. |
 | Listas | Vista vacía, detalle de lista, ordenación y selección múltiple. | Gestión rápida sin confundir listas con Pendientes. |
-| Calendario | Vista mensual frente a agenda de acontecimientos. | Diferenciar visionados, estrenos y planes. |
+| Calendario | Franja semanal compacta + agenda principal; selector modal para el mes completo. | Reducir altura permanente, conservar navegación temporal y distinguir visionados/estrenos/planes. |
 | Planes | Selección de títulos, secuencia y fechas. | No sobrescribir eventos ni confundir plan con historial. |
 | Perfil | Indicadores de cobertura por dimensiones (géneros, décadas, países/idiomas) con numerador y denominador explícitos; sin porcentaje global arbitrario. | No simular precisión ni juzgar lo no explorado. |
 | Personalización | Explicaciones, diversidad y señales débiles, siempre en lenguaje natural y sin mostrar el nombre del motor interno. | Afirmaciones verificables, no afinidades inventadas. |
@@ -78,6 +79,7 @@ Estas decisiones afectan al comportamiento, modelo de datos o configuración. De
 | ESP-04 | Evidencia mínima para mostrar predicción numérica 1–10. | Tras acumular ratings reales. |
 | ESP-05 | Reaparición de títulos vistos, pendientes o descartados. | Antes de cerrar ranking de candidatos. |
 | ESP-06 | Pesos y ventanas temporales del primer modelo. | Después de construir y medir una línea base. |
+| RATING-01 | Qué nota global del título se mantiene al editar; las notas de cada WatchEvent son campos separados y opcionales. | Antes de cerrar Room y el historial de clasificaciones. |
 | MODEL-05 | Guardar nota vigente o también historial de cambios. | Antes de cerrar el modelo de ratings. |
 | MODEL-06 | Deshacer finalización de un plan y tratar el WatchEvent. | Antes de implementar edición/deshacer. |
 | RELEASE-03 | Licencia de reutilización del código. | Antes de fijar condiciones de reutilización. |
