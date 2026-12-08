@@ -1,8 +1,8 @@
 # Prisma — Product Requirements Document (PRD)
 
-**Documento central del producto · v0.1**  
+**Documento central del producto · v0.2**  
 **Estado:** base consolidada y documento vivo  
-**Última actualización:** 7 de diciembre de 2026  
+**Última actualización:** 8 de diciembre de 2026  
 **Propietario y decisión final:** propietario de Prisma  
 **Plataforma:** Android nativo, teléfonos exclusivamente  
 **Repositorio:** https://github.com/ElFast-dev/Prisma
@@ -175,6 +175,7 @@ Prioridad: **P0** esencial para la primera versión útil; **P1** completa la ex
 | DISC-02 | Tres pósteres por fila como referencia; columnas adaptables al ancho y legibilidad del teléfono. | P0 | Confirmado | Prototipo |
 | DISC-03 | Pulsar una carátula abre la ficha; Atrás restaura tipo, búsqueda, filtros y desplazamiento. | P0 | Confirmado | Parcial |
 | DISC-04 | Ordenación y política de reaparición de vistos/pendientes. | P1 | Por decidir | No iniciado |
+| HOME-05 | En Inicio, los pósteres se muestran sin título, fecha, nota ni metadatos dentro o debajo. Toda la información del título se consulta al abrir su ficha. | P0 | Confirmado | Parcial |
 
 ### 7.2 Búsqueda y Filtros
 
@@ -229,6 +230,7 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | PROF-01 | Perfil privado con actividad, logros y conocimiento del perfil cinematográfico. | P1 | Confirmado | Prototipo |
 | PROF-02 | Amplitud, Profundidad, Consistencia y Evolución como dimensiones; no mostrar porcentaje total sin calibración. | P1 | Propuesta | Prototipo |
 | PROF-03 | No explorado no significa negativo; más visto no significa favorito. | P0 | Confirmado | Parcial |
+| PROF-04 | La interfaz del Perfil no muestra el nombre, marca, insignias ni explicación del algoritmo. Presenta únicamente datos, tendencias y sugerencias útiles en lenguaje humano. | P0 | Confirmado | Parcial |
 
 ### 7.5 Espectro
 
@@ -251,6 +253,12 @@ La ficha conserva el orden definido por el propietario. No se reordena ni sustit
 | TMDB-03 | Idioma, región, caché y frescura explícitos; disponibilidad regional y cambiante. | P1 | Necesidad confirmada | No iniciado |
 | TMDB-04 | Fallos de red no impiden consultar ni gestionar los datos guardados. | P0 | Confirmado | No iniciado |
 | TMDB-05 | Metadatos TMDB separados de ratings, eventos y preferencias personales. | P0 | Confirmado | Parcial |
+| UI-ESP-01 | «Espectro» es el nombre interno del algoritmo: no aparece como etiqueta, logotipo, sección, encabezado, CTA ni explicación técnica en ninguna pantalla de Prisma. | P0 | Confirmado | Parcial |
+| UI-SEARCH-01 | La barra integrada de Inicio y Descubrir debe ocupar menos ancho, centrarse y conservar los tres controles en una misma superficie. La referencia provisional de implementación es 88% de ancho, con máximo 360 dp. | P0 | Propuesta | Parcial |
+| UI-ICON-01 | Píldoras y superficies redondeadas deben mostrar interacción pulsada/foco con la misma forma; no debe aparecer un contorno rectangular al mantener pulsado. El foco de teclado debe seguir siendo visible. | P0 | Confirmado | Parcial |
+| UI-VIS-01 | Iconos, paleta, geometría, espaciado y estados deben seguir un sistema visual común documentado; no se asignan colores ni estilos distintos de forma arbitraria por pantalla. | P0 | Confirmado | Parcial |
+| CAL-UX-01 | Rediseñar Calendario para separar visual y funcionalmente Visionados, Estrenos y Planes y permitir vistas Mes y Agenda. No mostrar acontecimientos ficticios. | P1 | Confirmado como necesidad; solución propuesta | No iniciado |
+| PROF-UX-01 | Rediseñar Perfil para mostrar recorrido, actividad, tendencias, exploración y logros reales; ocultar el algoritmo y evitar métricas ficticias o porcentajes sin denominador válido. | P1 | Confirmado como necesidad; solución propuesta | Parcial |
 
 ## 8. Reglas de integridad de datos
 
@@ -381,6 +389,9 @@ Prioridad funcional inmediata: persistencia local para Biblioteca, WatchEvent, R
 - ARCHITECTURE_PROPOSAL.md — arquitectura técnica.
 - SPECTRE_V1_DESIGN.md — señales y evaluación de Espectro.
 - GITHUB_MOBILE_WORKFLOW.md — desarrollo, APK y pruebas desde el teléfono.
+- VISUAL_DESIGN_SYSTEM.md — sistema visual de color, iconografía e interacciones.
+- CALENDAR_PROFILE_REDESIGN.md — nueva arquitectura UX de Calendario y Perfil.
+- UX_FEEDBACK_LOG.md — feedback observado en el teléfono y resolución.
 - RELEASE_PROCESS.md — distribución.
 
 ## 16. Historial
@@ -388,6 +399,7 @@ Prioridad funcional inmediata: persistencia local para Biblioteca, WatchEvent, R
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 0.1 | 7 dic 2026 | Primera consolidación: visión, alcance, requisitos, certeza, aceptación y ciclo móvil GitHub. |
+| 0.2 | 8 dic 2026 | Feedback del primer APK: algoritmo invisible, carátulas limpias, reparto superpuesto, barra compacta, interacción por forma y rediseño de Calendario/Perfil. |
 
 ## 17. Referencias de investigación y fundamentos
 
