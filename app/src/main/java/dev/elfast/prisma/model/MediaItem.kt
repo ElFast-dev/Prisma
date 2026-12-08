@@ -1,6 +1,7 @@
 package dev.elfast.prisma.model
 
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 enum class MediaType(val label: String) { MOVIE("Películas"), TV("Series") }
@@ -25,13 +26,26 @@ enum class RootDestination { PERSONAL, HOME, DISCOVER }
 enum class LibraryTab { ALL, WATCHED, PENDING }
 
 fun filterCatalog(items: List<MediaItem>, mediaType: MediaType, query: String, genres: Set<String>): List<MediaItem> {
-    val normalized = query.trim().lowercase()
+    val normalized = query.trim().lowercase(Locale.ROOT)
     return items.filter { item ->
         item.type == mediaType &&
-            (normalized.isBlank() || item.title.lowercase().contains(normalized) || item.originalTitle.lowercase().contains(normalized)) &&
+            (normalized.isBlank() || item.title.lowercase(Locale.ROOT).contains(normalized) || item.originalTitle.lowercase(Locale.ROOT).contains(normalized)) &&
             (genres.isEmpty() || item.genres.any(genres::contains))
     }
 }
+
+/** Returns only genres actually present for the selected content type. */
+fun availableGenres(items: List<MediaItem>, mediaType: MediaType): List<String> =
+    items.asSequence()
+        .filter { it.type == mediaType }
+        .flatMap { it.genres.asSequence() }
+        .distinct()
+        .sortedWith(String.CASE_INSENSITIVE_ORDER)
+        .toList()
+
+/** Stable comparison key for custom-list names; preserves the owner's display name elsewhere. */
+fun normalizeListName(value: String): String =
+    value.trim().replace(Regex("""\\s+"""), " ").lowercase(Locale.ROOT)
 
 /**
  * One real viewing of a movie or series. The optional rating belongs only
@@ -62,7 +76,7 @@ private val watchEventMonthNumbers = mapOf(
 private val watchEventDisplayDatePattern =
     Regex("""^(\d{1,2})\s+([\p{L}.]+)\s+(\d{4})$""")
 
-private fun parseWatchEventDate(value: String): LocalDate? {
+fun parseCalendarDate(value: String): LocalDate? {
     val normalized = value.trim()
     runCatching { LocalDate.parse(normalized) }.getOrNull()?.let { return it }
 
@@ -76,6 +90,13 @@ private fun parseWatchEventDate(value: String): LocalDate? {
 }
 
 /**
+ * Formats a calendar date for display. New WatchEvent values are stored as ISO yyyy-MM-dd;
+ * the parser also accepts legacy localized values so older in-memory samples remain readable.
+ */
+fun formatCalendarDate(value: String): String =
+    parseCalendarDate(value)?.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale("es", "PA"))) ?: value
+
+/**
  * Sorts viewing history by the actual viewing date (newest first).
  * When dates match or cannot be parsed, later-added events stay first.
  */
@@ -83,7 +104,7 @@ fun sortWatchEventsByWatchedDate(events: List<WatchEvent>): List<WatchEvent> =
     events.withIndex()
         .sortedWith(
             compareByDescending<IndexedValue<WatchEvent>> {
-                parseWatchEventDate(it.value.watchedOn) ?: LocalDate.MIN
+                parseCalendarDate(it.value.watchedOn) ?: LocalDate.MIN
             }.thenByDescending { it.index }
         )
         .map { it.value }
