@@ -438,7 +438,6 @@ fun PrismaApp() {
                 }
                 nestedRoute != null -> Box(Modifier.fillMaxSize().background(PrismaBackground))
                 else -> {
-                    saveableStateHolder.SaveableStateProvider(key = "root-${root.name}") {
                     AnimatedContent(
                         targetState = root,
                         transitionSpec = {
@@ -454,6 +453,7 @@ fun PrismaApp() {
                         },
                         label = "Prisma root destination"
                     ) { destination ->
+                        saveableStateHolder.SaveableStateProvider(key = "root-${destination.name}") {
                         when (destination) {
                             RootDestination.HOME, RootDestination.DISCOVER -> {
                                 Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
@@ -506,7 +506,7 @@ fun PrismaApp() {
                                 }
                             }
                         }
-                    }
+                        }
                     }
                 }
             }
