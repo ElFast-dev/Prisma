@@ -452,7 +452,13 @@ fun DetailScreen(
                             calendar.get(Calendar.MONTH),
                             calendar.get(Calendar.DAY_OF_MONTH)
                         )
-                        dialog.datePicker.maxDate = System.currentTimeMillis()
+                        val endOfToday = Calendar.getInstance().apply {
+                            set(Calendar.HOUR_OF_DAY, 23)
+                            set(Calendar.MINUTE, 59)
+                            set(Calendar.SECOND, 59)
+                            set(Calendar.MILLISECOND, 999)
+                        }
+                        dialog.datePicker.maxDate = endOfToday.timeInMillis
                         dialog.show()
                     }.padding(vertical = 15.dp)
                 )
