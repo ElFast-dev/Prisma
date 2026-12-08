@@ -80,11 +80,16 @@ jobs:
           4. Instala y abre Prisma.
 
           DATOS Y LÍMITES DE ESTA ITERACIÓN
-          La Biblioteca, los visionados, las valoraciones y las listas del entorno normal ya utilizan almacenamiento local Room.
+          La Biblioteca, los visionados, las valoraciones y las listas del entorno normal utilizan almacenamiento local Room.
           Las preferencias por destino y la presentación de Biblioteca se guardan en DataStore.
-          El sandbox de demostración Debug continúa aislado y es temporal: sus títulos y eventos se pierden al cerrar el proceso.
-          El catálogo normal todavía está vacío: la integración TMDB y la pantalla para guardar tu clave personal aún no se han incorporado.
+          El sandbox de demostración Debug permanece aislado y es temporal; sus títulos y eventos no se conservan al cerrar el proceso.
+          El catálogo normal consulta TMDB cuando configuras tu API Read Access Token en Ajustes. Prisma valida el token y lo guarda cifrado
+          en este teléfono mediante Android Keystore; el token no se incluye en el APK ni en este artefacto.
+          La búsqueda consulta películas y series; Inicio/Descubrir cargan tendencias y resultados por tipo, y los metadatos e imágenes
+          descargados se guardan en la caché local. Sin un token propio, no habrá catálogo remoto.
           Los datos locales no están incluidos en el APK ni en la copia de seguridad de este artefacto.
+          Las fichas todavía no recuperan todos los créditos, detalles extendidos ni disponibilidad regional; Espectro y Calendario
+          siguen en desarrollo.
 
           PRECAUCIÓN DE ACTUALIZACIÓN
           La firma debug generada por CI puede cambiar entre ejecuciones. Una build posterior podría no instalarse encima de esta.
