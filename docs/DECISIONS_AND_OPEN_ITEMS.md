@@ -120,7 +120,7 @@
 
 ## 6. Aprobaciones obligatorias antes de acciones sensibles
 
-- No publicar un APK en GitHub sin aprobación expresa.
+- No publicar un GitHub Release público de distribución sin aprobación expresa; la generación de APKs de evaluación mediante Actions está autorizada por la solicitud del propietario de descargar y probar Prisma.
 - No publicar ni guardar una clave de firma o secretos en el repositorio.
 - No cambiar el alcance confirmado (plataformas, uso comercial, sincronización multiusuario o telemetría) sin aprobación.
 - No implementar una decisión pendiente que afecte datos personales o implique borrar/reinterpretar historial antes de resolverla.
