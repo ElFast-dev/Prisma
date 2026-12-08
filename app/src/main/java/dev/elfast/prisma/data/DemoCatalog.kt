@@ -7,6 +7,15 @@ import dev.elfast.prisma.model.PersonCredit
 object DemoCatalog {
     val items = listOf(
         MediaItem(
+            id = "noche-sin-paz", type = MediaType.MOVIE, title = "Noche sin paz", originalTitle = "Violent Night",
+            releaseDate = "2 Dec 2022", countryCode = "US", runtime = "1h 52m",
+            genres = listOf("Acción", "Comedia", "Suspense"), status = "Estrenada",
+            overview = "Durante Nochebuena, una familia adinerada es tomada como rehén. Un Papá Noel inesperado tendrá que enfrentarse a los criminales para intentar salvar la noche.",
+            palette = listOf(0xFF8F302C, 0xFF263B31, 0xFF101714),
+            people = listOf(PersonCredit("David Harbour", "Santa Claus", "DH"), PersonCredit("John Leguizamo", "Scrooge", "JL")),
+            recommendationIds = listOf("whiplash", "prestige")
+        ),
+        MediaItem(
             id = "dune-2", type = MediaType.MOVIE, title = "Dune: Parte dos", originalTitle = "Dune: Part Two",
             releaseDate = "1 Mar 2024", countryCode = "US", runtime = "2h 46m",
             genres = listOf("Ciencia ficción", "Aventura", "Drama"), status = "Estrenada",

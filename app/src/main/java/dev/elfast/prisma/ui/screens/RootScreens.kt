@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -24,12 +25,18 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Movie
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,9 +45,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.model.MediaItem
+import dev.elfast.prisma.model.MediaType
 import dev.elfast.prisma.ui.components.PosterArtwork
 import dev.elfast.prisma.ui.theme.PrismaBlue
 import dev.elfast.prisma.ui.theme.PrismaMuted
@@ -124,3 +133,92 @@ private fun PersonalDestinationCard(title: String, subtitle: String, icon: @Comp
         }
     }
 }
+
+@Composable
+fun SearchContent(
+    items: List<MediaItem>,
+    query: String,
+    recentSearches: List<String>,
+    onRecentSearchClick: (String) -> Unit,
+    onRemoveRecentSearch: (String) -> Unit,
+    onClearRecentSearches: () -> Unit,
+    onResultClick: (MediaItem) -> Unit
+) {
+    val normalized = query.trim()
+    val results = if (normalized.isBlank()) emptyList() else items.filter { item ->
+        item.title.contains(normalized, true) ||
+            item.originalTitle.contains(normalized, true) ||
+            item.overview.contains(normalized, true)
+    }.sortedBy { item ->
+        when {
+            item.title.startsWith(normalized, true) -> 0
+            item.originalTitle.startsWith(normalized, true) -> 1
+            item.title.contains(normalized, true) -> 2
+            else -> 3
+        }
+    }
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        if (normalized.isBlank()) {
+            item {
+                Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp)) {
+                    Text("¿Qué estás buscando?", color = PrismaText, fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Encuentra una película o una serie por su título.", color = PrismaMuted, fontSize = 13.sp, modifier = Modifier.padding(top = 5.dp))
+                }
+            }
+            if (recentSearches.isNotEmpty()) {
+                item {
+                    Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Búsquedas recientes", color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                        Spacer(Modifier.weight(1f))
+                        TextButton(onClick = onClearRecentSearches) { Text("Borrar", color = PrismaBlue) }
+                    }
+                }
+                items(recentSearches, key = { it }) { recent ->
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { onRecentSearchClick(recent) }
+                            .padding(start = 10.dp, end = 2.dp, top = 3.dp, bottom = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Filled.History, contentDescription = null, tint = PrismaMuted, modifier = Modifier.size(20.dp))
+                        Text(recent, color = PrismaText, fontSize = 14.sp, modifier = Modifier.weight(1f).padding(horizontal = 12.dp))
+                        IconButton(onClick = { onRemoveRecentSearch(recent) }, modifier = Modifier.size(44.dp)) {
+                            Icon(Icons.Filled.Close, contentDescription = "Eliminar búsqueda $recent", tint = PrismaMuted, modifier = Modifier.size(18.dp))
+                        }
+                    }
+                }
+            }
+        } else if (results.isEmpty()) {
+            item {
+                Text("No encontramos resultados para «$normalized».", color = PrismaMuted, fontSize = 14.sp, modifier = Modifier.fillMaxWidth().padding(vertical = 26.dp))
+            }
+        } else {
+            item { Text("Resultados", color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(top = 6.dp, bottom = 2.dp)) }
+            items(results, key = { it.id }) { item ->
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { onResultClick(item) }.padding(vertical = 7.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    PosterArtwork(item, modifier = Modifier.size(width = 68.dp, height = 100.dp).clip(RoundedCornerShape(7.dp)), showTitle = false)
+                    Column(Modifier.weight(1f).padding(start = 13.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        val (icon, typeLabel) = when (item.type) {
+                            MediaType.MOVIE -> Icons.Filled.Movie to "Película"
+                            MediaType.TV -> Icons.Filled.Tv to "Serie"
+                        }
+                        val year = Regex("""\b(19|20)\d{2}\b""").find(item.releaseDate)?.value ?: "Año desconocido"
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(icon, contentDescription = typeLabel, tint = PrismaBlue, modifier = Modifier.size(16.dp))
+                            Text("$typeLabel · $year", color = PrismaMuted, fontSize = 11.sp, modifier = Modifier.padding(start = 6.dp))
+                        }
+                        Text(item.title, color = PrismaText, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(item.overview, color = PrismaMuted, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+        }
+    }
+}
+

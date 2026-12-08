@@ -1,6 +1,7 @@
 package dev.elfast.prisma.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -85,7 +86,6 @@ private enum class LibraryPresentation { GRID, COMPACT_LIST }
 fun LibraryScreen(
     items: List<MediaItem>,
     activeType: MediaType,
-    onTypeChange: (MediaType) -> Unit,
     tab: LibraryTab,
     onTabChange: (LibraryTab) -> Unit,
     watchedIds: Set<String>,
@@ -102,7 +102,6 @@ fun LibraryScreen(
     }
 
     Column(Modifier.fillMaxSize()) {
-        TypeSelector(activeType, onTypeChange)
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -174,7 +173,7 @@ fun LibraryScreen(
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 102.dp),
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 28.dp),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 112.dp),
                 horizontalArrangement = Arrangement.spacedBy(9.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -193,7 +192,7 @@ fun LibraryScreen(
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 112.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 items(filtered, key = { it.id }) { item ->
@@ -274,10 +273,7 @@ fun TypeSelector(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun CalendarScreen(
-    activeType: MediaType,
-    onTypeChange: (MediaType) -> Unit
-) {
+fun CalendarScreen() {
     val today = LocalDate.now()
     var selectedDate by remember { mutableStateOf(today) }
     var showMonthPicker by remember { mutableStateOf(false) }
@@ -295,9 +291,9 @@ fun CalendarScreen(
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 12.dp)
+            .padding(bottom = 104.dp)
+            .verticalScroll(androidx.compose.foundation.rememberScrollState())
     ) {
-        TypeSelector(activeType, onTypeChange)
-
         Row(
             modifier = Modifier.fillMaxWidth().height(48.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -518,18 +514,13 @@ fun ListsScreen(
 
 @Composable
 fun ProfileScreen(
-    activeType: MediaType,
-    onTypeChange: (MediaType) -> Unit,
     watchedCount: Int,
     pendingCount: Int
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 32.dp)
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, bottom = 112.dp)
     ) {
-        item {
-            TypeSelector(activeType, onTypeChange)
-        }
         item {
             SectionTitle("Tu recorrido")
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {

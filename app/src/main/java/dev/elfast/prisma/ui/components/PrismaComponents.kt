@@ -2,11 +2,15 @@ package dev.elfast.prisma.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,6 +21,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PersonOutline
 import androidx.compose.material.icons.filled.Search
@@ -28,51 +33,113 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.sp
 import dev.elfast.prisma.model.RootDestination
+import dev.elfast.prisma.model.MediaType
 import dev.elfast.prisma.ui.theme.PrismaBlue
 import dev.elfast.prisma.ui.theme.PrismaMuted
 import dev.elfast.prisma.ui.theme.PrismaSurface
 import dev.elfast.prisma.ui.theme.PrismaSurfaceVariant
 import dev.elfast.prisma.ui.theme.PrismaText
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun IntegratedSearchBar(value: String, onValueChange: (String) -> Unit, onFiltersClick: () -> Unit, onSettingsClick: () -> Unit, modifier: Modifier = Modifier, hasActiveFilters: Boolean = false) {
+fun IntegratedSearchBar(
+    value: String,
+    onValueChange: (String) -> Unit,
+    active: Boolean,
+    onActivate: () -> Unit,
+    onClose: () -> Unit,
+    onSubmit: () -> Unit,
+    onFiltersClick: () -> Unit,
+    onSettingsClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    hasActiveFilters: Boolean = false
+) {
+    val focusRequester = remember { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+    LaunchedEffect(active) {
+        if (active) {
+            focusRequester.requestFocus()
+            keyboardController?.show()
+        } else {
+            keyboardController?.hide()
+        }
+    }
     Surface(modifier = modifier.fillMaxWidth().height(48.dp), color = PrismaSurfaceVariant, shape = CircleShape) {
-        Row(Modifier.padding(start = 12.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Search, contentDescription = "Buscar", tint = PrismaMuted, modifier = Modifier.size(21.dp))
-            Spacer(Modifier.width(10.dp))
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = true,
-                textStyle = TextStyle(color = PrismaText, fontSize = 15.sp),
-                cursorBrush = SolidColor(PrismaBlue),
-                decorationBox = { inner ->
-                    Box(Modifier.weight(1f)) {
-                        if (value.isEmpty()) Text("Buscar...", color = PrismaMuted, fontSize = 15.sp)
-                        inner()
-                    }
-                },
-                modifier = Modifier.weight(1f)
-            )
-            Box {
-                IconButton(onClick = onFiltersClick, modifier = Modifier.size(48.dp).semantics { contentDescription = "Filtros" }) {
-                    Icon(Icons.Filled.Tune, contentDescription = null, tint = if (hasActiveFilters) PrismaBlue else PrismaText)
+        Row(Modifier.padding(start = 14.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
+                if (active) {
+                    BasicTextField(
+                        value = value,
+                        onValueChange = onValueChange,
+                        singleLine = true,
+                        textStyle = TextStyle(color = PrismaText, fontSize = 15.sp),
+                        cursorBrush = SolidColor(PrismaBlue),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(onSearch = {
+                            onSubmit()
+                            keyboardController?.hide()
+                        }),
+                        decorationBox = { inner ->
+                            Box {
+                                if (value.isEmpty()) Text("Buscar...", color = PrismaMuted, fontSize = 15.sp)
+                                inner()
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth().focusRequester(focusRequester)
+                    )
+                } else {
+                    Text(
+                        value.ifBlank { "Buscar..." },
+                        color = if (value.isBlank()) PrismaMuted else PrismaText,
+                        fontSize = 15.sp,
+                        modifier = Modifier.fillMaxWidth().clickable(onClick = onActivate)
+                    )
                 }
-                if (hasActiveFilters) Box(Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp).size(6.dp).background(PrismaBlue, CircleShape))
             }
-            Box(Modifier.width(1.dp).height(23.dp).background(PrismaMuted.copy(alpha = 0.28f)))
-            IconButton(onClick = onSettingsClick, modifier = Modifier.size(48.dp).semantics { contentDescription = "Ajustes" }) {
-                Icon(Icons.Filled.Settings, contentDescription = null, tint = PrismaText)
+            if (active) {
+                IconButton(
+                    onClick = onClose,
+                    modifier = Modifier.size(48.dp).semantics { contentDescription = "Cerrar búsqueda" }
+                ) { Icon(Icons.Filled.Close, contentDescription = null, tint = PrismaText) }
+            } else {
+                IconButton(
+                    onClick = onActivate,
+                    modifier = Modifier.size(48.dp).semantics { contentDescription = "Iniciar búsqueda" }
+                ) { Icon(Icons.Filled.Search, contentDescription = null, tint = PrismaText) }
+                Box {
+                    IconButton(
+                        onClick = onFiltersClick,
+                        modifier = Modifier.size(48.dp).semantics { contentDescription = "Filtros" }
+                    ) {
+                        Icon(Icons.Filled.Tune, contentDescription = null, tint = if (hasActiveFilters) PrismaBlue else PrismaText)
+                    }
+                    if (hasActiveFilters) Box(
+                        Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 7.dp).size(6.dp).background(PrismaBlue, CircleShape)
+                    )
+                }
+                Box(Modifier.width(1.dp).height(23.dp).background(PrismaMuted.copy(alpha = 0.28f)))
+                IconButton(
+                    onClick = onSettingsClick,
+                    modifier = Modifier.size(48.dp).semantics { contentDescription = "Ajustes" }
+                ) { Icon(Icons.Filled.Settings, contentDescription = null, tint = PrismaText) }
             }
         }
     }
@@ -97,6 +164,40 @@ private fun RootPillItem(label: String?, icon: androidx.compose.ui.graphics.vect
             if (label != null) {
                 Spacer(Modifier.width(7.dp))
                 Text(label, color = if (selected) androidx.compose.ui.graphics.Color.White else PrismaText, style = MaterialTheme.typography.labelLarge)
+            }
+        }
+    }
+}
+
+@Composable
+fun ContentTypePill(selected: MediaType, onSelect: (MediaType) -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier,
+        shape = CircleShape,
+        color = PrismaSurface.copy(alpha = 0.97f),
+        shadowElevation = 12.dp,
+        tonalElevation = 4.dp
+    ) {
+        Row(
+            Modifier.padding(horizontal = 6.dp, vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            MediaType.values().forEach { type ->
+                val active = selected == type
+                Surface(
+                    modifier = Modifier.height(48.dp).clip(CircleShape).selectable(
+                        selected = active,
+                        role = Role.RadioButton,
+                        onClick = { onSelect(type) }
+                    ),
+                    shape = CircleShape,
+                    color = if (active) PrismaBlue else androidx.compose.ui.graphics.Color.Transparent
+                ) {
+                    Box(Modifier.padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
+                        Text(type.label, color = if (active) androidx.compose.ui.graphics.Color.White else PrismaText, style = MaterialTheme.typography.labelLarge)
+                    }
+                }
             }
         }
     }

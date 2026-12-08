@@ -1,6 +1,11 @@
 package dev.elfast.prisma.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,6 +31,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ExperimentalComposeApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -34,6 +40,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -44,6 +54,7 @@ import dev.elfast.prisma.model.PersonCredit
 import dev.elfast.prisma.model.RootDestination
 import dev.elfast.prisma.model.filterCatalog
 import dev.elfast.prisma.ui.components.IntegratedSearchBar
+import dev.elfast.prisma.ui.components.ContentTypePill
 import dev.elfast.prisma.ui.components.RootNavigationPill
 import dev.elfast.prisma.ui.components.ScreenHeader
 import dev.elfast.prisma.ui.screens.CalendarScreen
@@ -58,6 +69,7 @@ import dev.elfast.prisma.ui.screens.PersonDetailScreen
 import dev.elfast.prisma.ui.screens.PersonalDashboard
 import dev.elfast.prisma.ui.screens.ProfileScreen
 import dev.elfast.prisma.ui.screens.SettingsScreen
+import dev.elfast.prisma.ui.screens.SearchContent
 import dev.elfast.prisma.ui.screens.TypeSelector
 import dev.elfast.prisma.ui.theme.PrismaBackground
 import dev.elfast.prisma.ui.theme.PrismaBlue
@@ -68,16 +80,27 @@ import dev.elfast.prisma.ui.theme.PrismaSurface
 @Composable
 fun PrismaApp() {
     var root by remember { mutableStateOf(RootDestination.HOME) }
-    var activeType by remember { mutableStateOf(MediaType.MOVIE) }
+    // Each destination remembers its own media type.
+    var homeType by remember { mutableStateOf(MediaType.MOVIE) }
+    var discoverType by remember { mutableStateOf(MediaType.MOVIE) }
+    var libraryType by remember { mutableStateOf(MediaType.MOVIE) }
+    var calendarType by remember { mutableStateOf(MediaType.MOVIE) }
+    var profileType by remember { mutableStateOf(MediaType.MOVIE) }
+
     var nestedRoute by remember { mutableStateOf<String?>(null) }
     var selectedMediaId by remember { mutableStateOf<String?>(null) }
     var previousDetailContext by remember { mutableStateOf<String?>(null) }
     var personToShow by remember { mutableStateOf<PersonCredit?>(null) }
     var creditsCategory by remember { mutableStateOf<String?>(null) }
     var collectionName by remember { mutableStateOf<String?>(null) }
+
     var searchQuery by remember { mutableStateOf("") }
-    var appliedGenres by remember { mutableStateOf(emptySet<String>()) }
+    var isSearchActive by remember { mutableStateOf(false) }
+    val recentSearches = remember { mutableStateListOf<String>() }
+    var homeGenres by remember { mutableStateOf(emptySet<String>()) }
+    var discoverGenres by remember { mutableStateOf(emptySet<String>()) }
     var showFilters by remember { mutableStateOf(false) }
+    var showChrome by remember { mutableStateOf(true) }
     var selectedTab by remember { mutableStateOf(LibraryTab.ALL) }
 
     val watchedIds = remember { mutableStateListOf<String>() }
@@ -88,14 +111,35 @@ fun PrismaApp() {
     val listItems = remember { mutableStateMapOf<String, MutableList<String>>() }
 
     val catalog = DemoCatalog.items
-    val filteredCatalog = filterCatalog(catalog, activeType, searchQuery, appliedGenres)
+    val homeCatalog = filterCatalog(catalog, homeType, "", homeGenres)
+    val discoverCatalog = filterCatalog(catalog, discoverType, "", discoverGenres)
     val selectedItem = DemoCatalog.find(selectedMediaId)
     val isNested = nestedRoute != null || selectedMediaId != null || personToShow != null || creditsCategory != null
+
+    fun addRecentSearch(query: String) {
+        val clean = query.trim()
+        if (clean.isEmpty()) return
+        recentSearches.remove(clean)
+        recentSearches.add(0, clean)
+        while (recentSearches.size > 8) recentSearches.removeAt(recentSearches.lastIndex)
+    }
+
+    val chromeScrollConnection = remember {
+        object : NestedScrollConnection {
+            override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+                if (kotlin.math.abs(consumed.y) > 1.5f) showChrome = consumed.y > 0f
+                return Offset.Zero
+            }
+        }
+    }
+
+    LaunchedEffect(root, nestedRoute, selectedMediaId, isSearchActive) { showChrome = true }
 
     fun openMedia(item: dev.elfast.prisma.model.MediaItem) {
         previousDetailContext = nestedRoute
         selectedMediaId = item.id
         nestedRoute = null
+        isSearchActive = false
     }
 
     fun goBack() {
@@ -113,10 +157,14 @@ fun PrismaApp() {
         }
     }
 
-    BackHandler(enabled = isNested) { goBack() }
+    BackHandler(enabled = isSearchActive) {
+        isSearchActive = false
+        searchQuery = ""
+    }
+    BackHandler(enabled = isNested && !isSearchActive) { goBack() }
 
     Surface(Modifier.fillMaxSize(), color = PrismaBackground) {
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxSize().nestedScroll(chromeScrollConnection)) {
             when {
                 personToShow != null -> {
                     Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
@@ -157,7 +205,7 @@ fun PrismaApp() {
                         },
                         onSaveRating = { ratingById[selectedItem.id] = it },
                         onAddToList = { name ->
-                            // List membership is independent: never mutate watchedIds, pendingIds or ratingById here.
+                            // Adding a title to a list never creates or edits a viewing.
                             val current = listItems[name] ?: mutableListOf()
                             if (selectedItem.id !in current) current.add(selectedItem.id)
                             listItems[name] = current
@@ -171,35 +219,48 @@ fun PrismaApp() {
                         onOpenRecommendation = { openMedia(it) }
                     )
                 }
-                nestedRoute != null -> {
-                    Box(Modifier.fillMaxSize().background(PrismaBackground))
-                }
+                nestedRoute != null -> Box(Modifier.fillMaxSize().background(PrismaBackground))
                 else -> {
-                    Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
-                        when (root) {
-                            RootDestination.HOME -> {
-                                IntegratedSearchBar(
-                                    value = searchQuery,
-                                    onValueChange = { searchQuery = it },
-                                    onFiltersClick = { showFilters = true },
-                                    onSettingsClick = { nestedRoute = "SETTINGS" },
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                    hasActiveFilters = appliedGenres.isNotEmpty()
-                                )
-                                HomeFeed(filteredCatalog) { openMedia(it) }
+                    when (root) {
+                        RootDestination.HOME, RootDestination.DISCOVER -> {
+                            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
+                                AnimatedVisibility(
+                                    visible = showChrome,
+                                    enter = fadeIn() + slideInVertically { -it },
+                                    exit = fadeOut() + slideOutVertically { -it }
+                                ) {
+                                    IntegratedSearchBar(
+                                        value = searchQuery,
+                                        onValueChange = { searchQuery = it },
+                                        active = isSearchActive,
+                                        onActivate = { isSearchActive = true; showChrome = true },
+                                        onClose = { isSearchActive = false; searchQuery = "" },
+                                        onSubmit = { addRecentSearch(searchQuery) },
+                                        onFiltersClick = { showFilters = true },
+                                        onSettingsClick = { nestedRoute = "SETTINGS" },
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                        hasActiveFilters = if (root == RootDestination.HOME) homeGenres.isNotEmpty() else discoverGenres.isNotEmpty()
+                                    )
+                                }
+                                if (isSearchActive) {
+                                    SearchContent(
+                                        items = catalog,
+                                        query = searchQuery,
+                                        recentSearches = recentSearches.toList(),
+                                        onRecentSearchClick = { searchQuery = it; addRecentSearch(it) },
+                                        onRemoveRecentSearch = { recentSearches.remove(it) },
+                                        onClearRecentSearches = { recentSearches.clear() },
+                                        onResultClick = { item -> addRecentSearch(searchQuery); openMedia(item) }
+                                    )
+                                } else if (root == RootDestination.HOME) {
+                                    HomeFeed(homeCatalog) { openMedia(it) }
+                                } else {
+                                    DiscoverGrid(discoverCatalog) { openMedia(it) }
+                                }
                             }
-                            RootDestination.DISCOVER -> {
-                                IntegratedSearchBar(
-                                    value = searchQuery,
-                                    onValueChange = { searchQuery = it },
-                                    onFiltersClick = { showFilters = true },
-                                    onSettingsClick = { nestedRoute = "SETTINGS" },
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                    hasActiveFilters = appliedGenres.isNotEmpty()
-                                )
-                                DiscoverGrid(filteredCatalog) { openMedia(it) }
-                            }
-                            RootDestination.PERSONAL -> {
+                        }
+                        RootDestination.PERSONAL -> {
+                            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars)) {
                                 PersonalDashboard(
                                     onOpenLibrary = { nestedRoute = "LIBRARY" },
                                     onOpenCalendar = { nestedRoute = "CALENDAR" },
@@ -208,13 +269,6 @@ fun PrismaApp() {
                                 )
                             }
                         }
-                    }
-                    Box(
-                        Modifier.align(Alignment.BottomCenter)
-                            .windowInsetsPadding(WindowInsets.navigationBars)
-                            .padding(bottom = 9.dp)
-                    ) {
-                        RootNavigationPill(selected = root, onSelect = { root = it })
                     }
                 }
             }
@@ -226,8 +280,7 @@ fun PrismaApp() {
                             ScreenHeader("Biblioteca") { nestedRoute = null }
                             LibraryScreen(
                                 items = catalog,
-                                activeType = activeType,
-                                onTypeChange = { activeType = it },
+                                activeType = libraryType,
                                 tab = selectedTab,
                                 onTabChange = { selectedTab = it },
                                 watchedIds = watchedIds.toSet(),
@@ -237,21 +290,17 @@ fun PrismaApp() {
                         }
                         "CALENDAR" -> {
                             ScreenHeader("Calendario") { nestedRoute = null }
-                            CalendarScreen(activeType, { activeType = it })
+                            CalendarScreen()
                         }
                         "LISTS" -> {
                             ScreenHeader("Listas") { nestedRoute = null }
-                            ListsScreen(listNames.toList()) { name ->
-                                if (name !in listNames) listNames.add(name)
-                            }
+                            ListsScreen(listNames.toList()) { name -> if (name !in listNames) listNames.add(name) }
                         }
                         "PROFILE" -> {
                             ScreenHeader("Perfil") { nestedRoute = null }
                             ProfileScreen(
-                                activeType,
-                                { activeType = it },
-                                watchedIds.count { id -> DemoCatalog.find(id)?.type == activeType },
-                                pendingIds.count { id -> DemoCatalog.find(id)?.type == activeType }
+                                watchedIds.count { id -> DemoCatalog.find(id)?.type == profileType },
+                                pendingIds.count { id -> DemoCatalog.find(id)?.type == profileType }
                             )
                         }
                         "SETTINGS" -> {
@@ -270,14 +319,73 @@ fun PrismaApp() {
                 }
             }
 
-            if (showFilters && nestedRoute == null && selectedMediaId == null && personToShow == null && creditsCategory == null) {
+            if (nestedRoute == null && selectedItem == null && personToShow == null && creditsCategory == null && !isSearchActive) {
+                AnimatedVisibility(
+                    visible = showChrome,
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                    enter = fadeIn() + slideInVertically { it },
+                    exit = fadeOut() + slideOutVertically { it }
+                ) {
+                    Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
+                        RootNavigationPill(selected = root, onSelect = { root = it })
+                    }
+                }
+            }
+
+            when (nestedRoute) {
+                "LIBRARY" -> {
+                    AnimatedVisibility(
+                        visible = showChrome,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        enter = fadeIn() + slideInVertically { it },
+                        exit = fadeOut() + slideOutVertically { it }
+                    ) {
+                        Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
+                            ContentTypePill(libraryType, onSelect = { libraryType = it })
+                        }
+                    }
+                }
+                "CALENDAR" -> {
+                    AnimatedVisibility(
+                        visible = showChrome,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        enter = fadeIn() + slideInVertically { it },
+                        exit = fadeOut() + slideOutVertically { it }
+                    ) {
+                        Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
+                            ContentTypePill(calendarType, onSelect = { calendarType = it })
+                        }
+                    }
+                }
+                "PROFILE" -> {
+                    AnimatedVisibility(
+                        visible = showChrome,
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                        enter = fadeIn() + slideInVertically { it },
+                        exit = fadeOut() + slideOutVertically { it }
+                    ) {
+                        Box(Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = 9.dp)) {
+                            ContentTypePill(profileType, onSelect = { profileType = it })
+                        }
+                    }
+                }
+            }
+
+            if (showFilters && nestedRoute == null && selectedMediaId == null && personToShow == null && creditsCategory == null && !isSearchActive) {
+                val filterType = if (root == RootDestination.HOME) homeType else discoverType
+                val filterGenres = if (root == RootDestination.HOME) homeGenres else discoverGenres
                 FiltersSheet(
-                    activeType = activeType,
-                    appliedGenres = appliedGenres,
+                    activeType = filterType,
+                    appliedGenres = filterGenres,
                     onDismiss = { showFilters = false },
                     onApply = { type, genres ->
-                        activeType = type
-                        appliedGenres = genres
+                        if (root == RootDestination.HOME) {
+                            homeType = type
+                            homeGenres = genres
+                        } else {
+                            discoverType = type
+                            discoverGenres = genres
+                        }
                         showFilters = false
                     }
                 )
