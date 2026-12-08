@@ -216,7 +216,7 @@ No derivar el orden narrativo del orden del array `parts` recibido desde TMDB.
 
 ### InteractionEvent
 
-Los eventos de dominio (WatchEvent, Rating y PendingEntry) son señales primarias y deben mantenerse como datos de negocio.
+Los eventos de dominio (WatchEvent, MediaRating, WatchEvent.ratingScore y PendingEntry) son señales primarias y deben mantenerse como datos de negocio.
 
 Se puede añadir una tabla local de interacciones débiles (por ejemplo, abrir una ficha o seleccionar un resultado de búsqueda), pero:
 - no debe registrar cada carácter tecleado;
