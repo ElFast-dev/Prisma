@@ -7,6 +7,13 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 ## Unreleased
 
 ### Added
+- Sistema visual propuesto para paleta por roles, iconografía coherente, geometría, estados táctiles y reglas comunes de póster/personas.
+- Rediseño investigado de Calendario y Perfil: vistas Mes/Agenda, acontecimientos diferenciados y recorrido personal sin mostrar el algoritmo.
+- Registro de feedback real de la primera instalación, con acciones por observación.
+- PRD central del producto con requisitos, prioridades, criterios de aceptación y estados separados de certeza e implementación.
+- Registro ordenado de lo confirmado, las exploraciones y las decisiones para después.
+- Flujo operativo para desarrollo, descarga de APK y pruebas desde un teléfono mediante GitHub.
+- Plantilla de Pull Request que exige trazabilidad a IDs del PRD.
 - Especificación funcional propuesta de Filtros, Biblioteca y Perfil.
 - Diseño de referencia de Espectro v1: señales locales, recomendación, predicción y evaluación.
 - Propuesta de modelo de datos Local-First: catálogo, biblioteca, historial, listas, planes, Espectro y migraciones.
@@ -15,6 +22,11 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 - Estándar obligatorio de maquetas conceptuales renderizadas en el chat; se elimina ASCII como formato de diseño.
 
 ### Changed
+- El algoritmo Espectro queda explícitamente invisible para el usuario; la interfaz comunica datos y sugerencias con lenguaje humano.
+- Inicio, Descubrir, Biblioteca, Colecciones y recomendaciones utilizan carátulas limpias; nombre y rol del reparto se integran dentro de la fotografía.
+- Barra de búsqueda más compacta y centrada; feedback táctil recortado con la geometría de cada control.
+- Calendario deja de mostrar acontecimientos ficticios; Perfil deja de mostrar métricas internas y logros de demostración.
+- README, contexto maestro, decisiones y proceso de distribución alineados con el estado real del prototipo Android.
 - Documentación maestra y arquitectura enlazadas con las nuevas especificaciones; la preferencia global Películas/Series queda expresamente pendiente de aprobación.
 - Inicio y Descubrir comienzan directamente con la barra integrada, sin encabezados redundantes ni cabecera de marca; no existe CTA de reproducción.
 - Se reafirma el orden exacto de la ficha: metadatos en una sola línea, acciones de Biblioteca en una fila, sinopsis, cuatro acciones en una fila, Reparto y equipo y recomendaciones.
