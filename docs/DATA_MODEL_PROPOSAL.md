@@ -216,7 +216,7 @@ No derivar el orden narrativo del orden del array `parts` recibido desde TMDB.
 
 ### InteractionEvent
 
-Los eventos de dominio (WatchEvent, Rating y PendingEntry) son señales primarias y deben mantenerse como datos de negocio.
+Los eventos de dominio (WatchEvent, MediaRating, WatchEvent.ratingScore y PendingEntry) son señales primarias y deben mantenerse como datos de negocio.
 
 Se puede añadir una tabla local de interacciones débiles (por ejemplo, abrir una ficha o seleccionar un resultado de búsqueda), pero:
 - no debe registrar cada carácter tecleado;
@@ -288,6 +288,12 @@ La clave TMDB es un secreto, no una preferencia común: su almacenamiento cifrad
 
 ```mermaid
 erDiagram
+    WATCH_EVENT {
+        int ratingScore "nullable 1..10"
+    }
+    MEDIA_RATING {
+        int ratingScore "1..10"
+    }
     MEDIA_ITEM ||--o| MOVIE_DETAILS : "detalles de pelicula"
     MEDIA_ITEM ||--o| TV_DETAILS : "detalles de serie"
     MEDIA_ITEM ||--o{ MEDIA_GENRE : "clasificado"
@@ -297,7 +303,6 @@ erDiagram
     MEDIA_ITEM ||--o| PENDING_ENTRY : "pendiente"
     MEDIA_ITEM ||--o{ WATCH_EVENT : "visionados"
     MEDIA_ITEM ||--o| MEDIA_RATING : "nota global"
-    WATCH_EVENT : ratingScore nullable
     PERSONAL_LIST ||--o{ LIST_ITEM : "contiene"
     MEDIA_ITEM ||--o{ LIST_ITEM : "incluido en"
     VIEWING_PLAN ||--o{ PLAN_ITEM : "secuencia"
