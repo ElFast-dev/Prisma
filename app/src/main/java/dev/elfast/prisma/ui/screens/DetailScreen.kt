@@ -419,8 +419,14 @@ fun DetailScreen(
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable {
                         val releaseDate = parseCalendarDate(item.releaseDate)
                         when {
-                            releaseDate == null -> showActionInfo = "No se pudo determinar la fecha de estreno de este título."
-                            releaseDate.isAfter(LocalDate.now()) -> showActionInfo = "La fecha de estreno todavía es futura. Puedes registrar el visionado cuando haya ocurrido."
+                            releaseDate == null -> {
+                                showWatchOptions = false
+                                showActionInfo = "No se pudo determinar la fecha de estreno de este título."
+                            }
+                            releaseDate.isAfter(LocalDate.now()) -> {
+                                showWatchOptions = false
+                                showActionInfo = "La fecha de estreno todavía es futura. Puedes registrar el visionado cuando haya ocurrido."
+                            }
                             else -> {
                                 onAddWatched(releaseDate.toString())
                                 showWatchOptions = false
