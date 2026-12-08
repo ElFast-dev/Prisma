@@ -1,10 +1,10 @@
 # Prisma — contexto maestro del proyecto
 
-Este documento recoge el contexto estable que debe orientar las decisiones, el diseño, la implementación y las revisiones de Prisma. Si una tarea aislada parece entrar en conflicto con estos principios, se debe revisar el contexto completo antes de actuar.
+Este documento recoge el contexto estable que debe orientar las decisiones, el diseño, la implementación y las revisiones de Prisma. El documento rector de requisitos es `docs/PRD.md`; debe consultarse antes de cada tarea. Si una tarea aislada parece entrar en conflicto con estos principios, se revisa el PRD y los documentos relacionados antes de actuar.
 
 ## 1. Propósito
 
-Prisma es una aplicación audiovisual para descubrir, organizar, clasificar y registrar películas y series. Su elemento diferencial es **Espectro**, un sistema de personalización que aprende pasivamente de la actividad normal del propietario, estima sus posibles valoraciones de 1 a 10 estrellas y mejora las recomendaciones con el tiempo.
+Prisma es una aplicación audiovisual para descubrir, organizar, clasificar y registrar películas y series. Su elemento diferencial es un algoritmo de personalización interno que aprende pasivamente de la actividad normal del propietario, estima posibles valoraciones de 1 a 10 y mejora recomendaciones. El nombre técnico interno es Espectro; no debe aparecer en la interfaz, donde solo se muestran resultados útiles en lenguaje natural.
 
 Prisma debe llegar a comprender con precisión los gustos del propietario sin convertir el uso cotidiano en trabajo de entrenamiento.
 
@@ -90,29 +90,38 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 
 ## 7. Estado actual
 
+**Documento central obligatorio:** `docs/PRD.md`. Antes de cualquier diseño, implementación, corrección o cambio de alcance se consulta el PRD y los IDs afectados. `PRODUCT_DISCOVERY_REGISTER.md` separa lo confirmado, las exploraciones y las decisiones posteriores. Las especificaciones especializadas desarrollan el PRD, no lo sustituyen.
+
 - Visión y requisitos funcionales iniciales documentados.
 - Plataforma Android nativa confirmada.
 - Kotlin y enfoque Local-First confirmados.
-- TMDB definido como fuente de catálogo, con clave personal configurada en Ajustes.
+- TMDB definido como fuente de catálogo; la introducción y protección de la clave personal desde Ajustes sigue pendiente de implementación.
 - Dirección visual Cine nocturno editorial aprobada.
 - Navegación raíz de tres secciones aprobada.
-- Separación global de Películas y Series acordada; selector único desde Filtros.
+- Películas y Series se mantienen separadas y se seleccionan mediante Filtros; el alcance de una preferencia global persistente en todas las áreas personales continúa pendiente de decisión.
 - Biblioteca separada por tipo y estados Todo/Vistas/Pendientes.
 - Calendario con visionados, estrenos pendientes y planes de visionado definidos a nivel funcional.
 - Perfil con logros e indicador de conocimiento de Espectro en diseño.
-- GitHub Releases elegido como canal de versiones; aún no hay aplicación compilable ni APK publicado.
+- GitHub Releases elegido como canal de versiones; todavía no hay GitHub Release de distribución.
+- Existe el prototipo Android nativo v0.1.0 en `feature/android-prototype-v0.1`; GitHub Actions completó `testDebugUnitTest`, `lintDebug` y `assembleDebug` correctamente; la ejecución #27 generó el artefacto descargable `Prisma-android-debug`, con APK, SHA-256 e instrucciones para instalar desde el teléfono. El prototipo usa datos de demostración y aún no integra TMDB ni persistencia Room.
 - Inicio como pantalla inicial y Descubrir como cuadrícula vertical de pósteres definidos.
-- Arquitectura propuesta, aún sujeta a definición detallada antes de codificar.
+- Arquitectura técnica documentada como propuesta y en proceso de materialización en el prototipo; Room, repositorios, ViewModels y DataStore siguen pendientes de implementación.
 - Espectro definido a nivel de objetivo, pero sus señales, modelo inicial y evaluación siguen pendientes; existe una propuesta de línea base y evaluación local en `SPECTRE_V1_DESIGN.md`.
 - Los detalles de Filtros, Biblioteca y Perfil se han ampliado como especificación funcional propuesta; sus maquetas visuales renderizadas y reglas globales aún requieren revisión.
 - Las propuestas visuales se presentan directamente en el chat como interfaces renderizadas; no se usan diagramas ASCII ni bloques de caracteres como diseño conceptual. Regla documentada en `VISUAL_MOCKUP_STANDARD.md`.
-- Desarrollo de la aplicación todavía no iniciado.
+- El desarrollo Android ya comenzó con un prototipo compilable. La primera versión útil con persistencia, TMDB e historial real todavía no está implementada.
 
 ## 8. Fuente de verdad documental
 
+- `docs/PRD.md`: fuente de verdad del producto; requisitos, alcance, criterios de aceptación y estado.
+- `docs/VISUAL_DESIGN_SYSTEM.md`: sistema visual propuesto, paleta, iconografía, espaciado y estados de interacción.
+- `docs/CALENDAR_PROFILE_REDESIGN.md`: rediseño propuesto de Calendario y Perfil, sin exponer el algoritmo.
+- `docs/UX_FEEDBACK_LOG.md`: observaciones reales de la prueba móvil y su resolución.
+- `docs/PRODUCT_DISCOVERY_REGISTER.md`: qué está claro, qué se debe explorar y qué decidir después.
+- `docs/GITHUB_MOBILE_WORKFLOW.md`: trabajo, construcción y pruebas utilizando GitHub desde el teléfono.
 - `README.md`: resumen del proyecto y reglas del repositorio.
 - `docs/PROJECT_CONTEXT.md`: contexto maestro y decisiones estables.
-- `docs/PRODUCT_BRIEF.md`: alcance y comportamiento funcional.
+- `docs/PRODUCT_BRIEF.md`: antecedentes y visión inicial del producto.
 - `docs/VISUAL_EXPLORATION.md`: dirección visual, navegación y propuestas de layout.
 - `docs/PERSONAL_SECTION_DESIGN.md`: diseño funcional propuesto de Personal, Biblioteca, Calendario, Listas y Perfil.
 - `docs/CALENDAR_PROFILE_DESIGN.md`: diseño detallado de estrenos, historial, recordatorios, logros y explicaciones de Espectro.
@@ -127,4 +136,4 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/RELEASE_PROCESS.md`: proceso profesional de versiones con GitHub Releases.
 - `docs/ARCHITECTURE_PROPOSAL.md`: propuesta técnica y límites de arquitectura.
 
-Cuando se actualice un requisito, revisar estos documentos para evitar contradicciones entre ellos.
+Cuando se actualice un requisito, actualizar primero el PRD y revisar las especificaciones afectadas para evitar contradicciones.
