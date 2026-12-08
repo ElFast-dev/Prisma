@@ -2,8 +2,28 @@ name: Android CI
 
 on:
   push:
+    branches:
+      - feature/android-prototype-v0.1
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "**/*.gradle.kts"
+      - "gradle.properties"
+      - "gradlew"
+      - ".github/workflows/android-ci.yml"
   pull_request:
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "**/*.gradle.kts"
+      - "gradle.properties"
+      - "gradlew"
+      - ".github/workflows/android-ci.yml"
   workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
