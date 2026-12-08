@@ -1,6 +1,6 @@
 # Prisma — Product Requirements Document (PRD)
 
-**Documento central del producto · v0.3**  
+**Documento central del producto · v0.4**  
 **Estado:** base consolidada y documento vivo  
 **Última actualización:** 7 de diciembre de 2026  
 **Propietario y decisión final:** propietario de Prisma  
@@ -137,14 +137,30 @@ Personal, Inicio (solo icono de casa) y Descubrir. Se muestran en una píldora f
 
 Inicio y Descubrir no muestran títulos de pantalla redundantes ni cabecera de marca PRISMA encima de la barra. La navegación ya indica dónde está el usuario.
 
-### NAV-03 — Barra integrada
+### NAV-03 — Barra integrada y búsqueda expandida
 **Certeza:** Confirmado · **Implementación:** Prototipo
 
-Inicio y Descubrir comparten una sola superficie horizontal con el orden exacto:
+Inicio y Descubrir comparten una sola superficie horizontal de 48 dp con el orden:
 
-[Buscar... (Filtros)(Ajustes)]
+[Buscar... (lupa)(Filtros)(Ajustes)]
 
-El placeholder es exactamente «Buscar...». Filtros y Ajustes son iconos dentro de esa misma superficie, no controles separados fuera de ella.
+Al tocar la barra, la búsqueda entra en modo activo: el cursor y el teclado quedan disponibles, la lupa situada a la derecha del campo se convierte en X y debajo aparece «¿Qué estás buscando?» junto con el historial reciente. Se pueden eliminar búsquedas por separado o borrar todo el historial.
+
+Al escribir, los resultados incluyen películas y series, sin quedar limitados por el selector de tipo de la sección desde la que se abrió la búsqueda. Cada fila muestra la carátula a la izquierda y, a la derecha, un icono que distingue película/serie, año, título y un fragmento breve de sinopsis. Tocar una fila abre la ficha; no reproduce contenido. Al cerrar con X se vacía la consulta y se sale del modo de búsqueda.
+
+La barra se oculta al desplazar el contenido hacia abajo y reaparece al desplazarlo hacia arriba.
+
+### NAV-04 — Selectores locales flotantes
+**Certeza:** Confirmado · **Implementación:** Prototipo
+
+Biblioteca, Calendario y Perfil muestran una píldora flotante inferior con dos segmentos: «Películas» y «Series». No existe un tercer segmento ni un botón «+». La selección de cada destino es independiente y se conserva al salir y regresar. La píldora se oculta al desplazar hacia abajo y reaparece al desplazar hacia arriba.
+
+Inicio y Descubrir mantienen sus filtros propios, independientes entre sí y de las secciones personales.
+
+### NAV-05 — Elementos flotantes sensibles al desplazamiento
+**Certeza:** Confirmado · **Implementación:** Prototipo
+
+La barra de búsqueda y las píldoras flotantes desaparecen al desplazarse hacia abajo para despejar el contenido y vuelven a aparecer al desplazarse hacia arriba. El área de contenido conserva espacio inferior para que las últimas filas no queden detrás de la píldora.
 
 ## 6.1 Recorridos principales que el producto debe resolver
 
@@ -186,7 +202,8 @@ Prioridad: **P0** esencial para la primera versión útil; **P1** completa la ex
 | FIL-03 | Géneros, año/periodo, país de producción/origen e idioma original como conjunto inicial propuesto. | P1 | Propuesta | Parcial |
 | FIL-04 | Editar filtros como borrador y aplicarlos explícitamente; cerrar descarta el borrador. | P1 | Propuesta | Parcial |
 | FIL-05 | La combinación de valores de un campo y de distintos campos debe ser coherente entre UI y consulta. | P1 | Propuesta | No iniciado |
-| FIL-06 | Alcance global persistente de Películas/Series también en Biblioteca, Listas y Perfil. | P1 | Por decidir | Prototipo provisional |
+| FIL-06 | Cada destino conserva su propio tipo de contenido: Inicio, Descubrir, Biblioteca, Calendario y Perfil no comparten la selección. Cambiar uno no altera los demás. | P0 | Confirmado | Prototipo |
+| FIL-07 | La búsqueda permite encontrar ambos tipos y muestra resultados en filas con carátula, tipo, año, título y fragmento de sinopsis; conserva búsquedas recientes con controles para eliminarlas. | P0 | Confirmado | Prototipo |
 
 ### 7.3 Ficha audiovisual
 
@@ -415,7 +432,8 @@ Prioridad funcional inmediata: persistencia local para Biblioteca, WatchEvent, R
 |---|---|---|
 | 0.1 | 7 dic 2026 | Primera consolidación: visión, alcance, requisitos, certeza, aceptación y ciclo móvil GitHub. |
 | 0.2 | 7 dic 2026 | Primer ciclo de feedback: algoritmo invisible, carátulas limpias, reparto superpuesto, interacción por forma y rediseño inicial de Calendario/Perfil. |
-| 0.3 | 7 dic 2026 | Segundo ciclo: selector de tipo en exploración, calendario semanal compacto, Biblioteca con lista/cuadrícula, clasificación horizontal sin scroll y reglas independientes para listas, visionados y ratings. |
+| 0.3 | 7 dic 2026 | Segundo ciclo: calendario semanal compacto, Biblioteca con lista/cuadrícula, clasificación horizontal sin scroll y reglas independientes para listas, visionados y ratings. |
+| 0.4 | 7 dic 2026 | Selectores de tipo independientes por destino y flotantes; ocultación/reaparición por desplazamiento; búsqueda expandida, recientes y resultados de películas/series. |
 
 ## 17. Referencias de investigación y fundamentos
 

@@ -48,6 +48,9 @@
 | DISC-01 | Barra integrada \`[Buscar... (Filtros)(Ajustes)]\`, placeholder «Buscar...» e iconos sin texto; ocupa el ancho disponible y se ajusta verticalmente a 48 dp. | Confirmado |
 | DISC-02 | Descubrir muestra una cuadrícula vertical de pósteres sin metadatos debajo. | Confirmado |
 | MEDIA-01 | Películas y Series son tipos diferenciados y no se mezclan por defecto. | Confirmado |
+| TYPE-03 | El selector Películas/Series es independiente en Inicio, Descubrir, Biblioteca, Calendario y Perfil; cambiar un destino no modifica otros. | Confirmado |
+| UI-SELECTOR-01 | Biblioteca, Calendario y Perfil muestran una píldora flotante inferior de dos segmentos, sin +, que se oculta al desplazar hacia abajo y reaparece al subir. | Confirmado |
+| SEARCH-02 | La búsqueda activa muestra X de cierre, invitación, recientes eliminables y filas con carátula, tipo, año, título y sinopsis breve; busca ambos tipos. | Confirmado |
 | LIB-01 | Biblioteca contiene Vistas y Pendientes; Pendientes no es una lista personalizada. | Confirmado |
 | LIB-02 | Listas contiene solo listas personalizadas creadas por el propietario. | Confirmado |
 | LIB-03 | Un título aparece una vez en Biblioteca; cada visionado/repetición es un evento separado. | Confirmado |
@@ -93,8 +96,6 @@
 
 | ID | Asunto | Por qué importa |
 |---|---|---|
-| TYPE-03 | ¿El selector Películas/Series es global también desde Biblioteca, Listas y Perfil, o solo en Inicio/Descubrir? | Define una única fuente de verdad o selectores locales |
-| TYPE-05 | ¿El segmento central «+» significa ambos tipos; se llama «Ambos» o abre un selector? | Debe evitar mezclar títulos donde se requieren bibliotecas/perfiles separados |
 | TYPE-04 | ¿Qué tipo queda activo al instalar o restablecer Prisma? | No asumir preferencia inicial |
 | LIB-06 | Al borrar el último WatchEvent de un título visto, ¿vuelve a Pendientes, sale de Biblioteca o se pide elegir? | Evita pérdida o reaparición inesperada de datos |
 | CAL-04 | ¿Qué tipos de fecha de lanzamiento se muestran por defecto? | Premiere, salas, digital, físico y TV no significan lo mismo |

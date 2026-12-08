@@ -7,6 +7,7 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 ## Unreleased
 
 ### Added
+- Tercer ciclo de feedback: filtros de Películas/Series independientes por sección, píldoras flotantes inferiores y búsqueda expandida con historial y resultados descriptivos.
 - Segundo ciclo de feedback móvil: Biblioteca en cuadrícula/lista, Calendario semanal compacto, escala de diez estrellas visible y clasificación opcional por visionado definida en el modelo.
 - Segundo ciclo de feedback: selector de biblioteca de cuadrícula/lista compacta, calendario semanal compacto y escala de clasificación de diez estrellas visible sin desplazamiento.
 - Modelo de clasificación separado: nota global del título y nota opcional por WatchEvent; listas independientes del historial.
@@ -25,6 +26,9 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 - Estándar obligatorio de maquetas conceptuales renderizadas en el chat; se elimina ASCII como formato de diseño.
 
 ### Changed
+- Los selectores de tipo ya no comparten estado global: Inicio, Descubrir, Biblioteca, Calendario y Perfil mantienen valores independientes.
+- Búsqueda: entrada activa con lupa que cambia a X, teclado, invitación, historial eliminable y filas con póster, tipo, año, título y sinopsis truncada.
+- Biblioteca, Calendario y Perfil muestran el selector Películas/Series como píldora flotante inferior; sin segmento +; se oculta al bajar y reaparece al subir.
 - Barra integrada corregida a ancho completo y altura de 48 dp; se reduce verticalmente en lugar de estrecharse.
 - Las listas personales quedan explícitamente independientes de visionados, estados de Biblioteca y clasificaciones.
 - Calendario usa semana compacta y selector modal del mes completo.
