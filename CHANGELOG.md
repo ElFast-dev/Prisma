@@ -7,6 +7,8 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 ## Unreleased
 
 ### Added
+- Segundo ciclo de feedback: selector de biblioteca de cuadrícula/lista compacta, calendario semanal compacto y escala de clasificación de diez estrellas visible sin desplazamiento.
+- Modelo de clasificación separado: nota global del título y nota opcional por WatchEvent; listas independientes del historial.
 - Sistema visual propuesto para paleta por roles, iconografía coherente, geometría, estados táctiles y reglas comunes de póster/personas.
 - Rediseño investigado de Calendario y Perfil: vistas Mes/Agenda, acontecimientos diferenciados y recorrido personal sin mostrar el algoritmo.
 - Registro de feedback real de la primera instalación, con acciones por observación.
@@ -22,6 +24,10 @@ Este proyecto usa versiones con el formato `MAJOR.MINOR.PATCH` y etiquetas Git `
 - Estándar obligatorio de maquetas conceptuales renderizadas en el chat; se elimina ASCII como formato de diseño.
 
 ### Changed
+- Barra de búsqueda restaurada a ancho completo y reducida verticalmente a 48 dp; Inicio y Descubrir comparten el mismo tamaño.
+- Biblioteca elimina el nombre/estado debajo de los pósteres en cuadrícula y añade lista compacta con título lateral.
+- Calendario pasa de cuadrícula mensual permanente a semana compacta + agenda y selector mensual modal.
+- Añadir un título a una lista no registra un visionado ni cambia Biblioteca.
 - El algoritmo Espectro queda explícitamente invisible para el usuario; la interfaz comunica datos y sugerencias con lenguaje humano.
 - Inicio, Descubrir, Biblioteca, Colecciones y recomendaciones utilizan carátulas limpias; nombre y rol del reparto se integran dentro de la fotografía.
 - Barra de búsqueda más compacta y centrada; feedback táctil recortado con la geometría de cada control.
