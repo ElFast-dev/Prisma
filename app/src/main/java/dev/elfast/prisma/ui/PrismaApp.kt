@@ -237,7 +237,7 @@ fun PrismaApp() {
                         }
                         "CALENDAR" -> {
                             ScreenHeader("Calendario") { nestedRoute = null }
-                            CalendarScreen(activeType, { activeType = it }) { nestedRoute = "PLAN" }
+                            CalendarScreen(activeType, { activeType = it })
                         }
                         "LISTS" -> {
                             ScreenHeader("Listas") { nestedRoute = null }
