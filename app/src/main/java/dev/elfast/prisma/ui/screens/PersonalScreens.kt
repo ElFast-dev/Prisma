@@ -670,7 +670,7 @@ fun ProfileScreen(
         }
         item {
             Text(
-                "Datos de demostración: la actividad de esta versión todavía no se conserva al cerrar la aplicación.",
+                "Tu actividad personal se guarda localmente. El modo de demostración es temporal y no se conserva al cerrar la aplicación.",
                 color = PrismaMuted,
                 fontSize = 11.sp,
                 modifier = Modifier.padding(top = 14.dp)
@@ -740,7 +740,7 @@ fun SettingsScreen(
             )
         }
         Text(
-            "Prototipo 0.1.0 · Los datos de demostración y los cambios de esta versión no se conservan al cerrar la aplicación.",
+            "Prisma 0.1.0 · Tu actividad personal se guarda en este teléfono. El modo de demostración es temporal; la conexión con TMDB aún está pendiente.",
             color = PrismaMuted,
             fontSize = 11.sp,
             modifier = Modifier.padding(top = 16.dp, bottom = 24.dp)
