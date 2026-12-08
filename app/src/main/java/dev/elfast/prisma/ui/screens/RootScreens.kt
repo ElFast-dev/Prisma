@@ -95,7 +95,7 @@ fun DiscoverGrid(items: List<MediaItem>, onOpen: (MediaItem) -> Unit) {
             verticalArrangement = Arrangement.spacedBy(9.dp)
         ) {
             items(items, key = { it.id }) { item ->
-                PosterArtwork(item, Modifier.fillMaxWidth().aspectRatio(0.68f).clickable { onOpen(item) }, showTitle = false)
+                PosterArtwork(item, Modifier.fillMaxWidth().aspectRatio(0.68f).clip(RoundedCornerShape(8.dp)).clickable { onOpen(item) }, showTitle = false)
             }
         }
     }
