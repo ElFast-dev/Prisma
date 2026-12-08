@@ -1,6 +1,6 @@
 # Prisma — visión y requisitos del producto
 
-**Estado:** borrador inicial basado en los requisitos comunicados por la dirección del proyecto.  
+**Estado:** documento de antecedentes y visión inicial. El PRD vigente es `docs/PRD.md`; si existe una diferencia, prevalece el PRD y el registro de decisiones.  
 **Producto:** aplicación audiovisual nativa para Android, de uso exclusivamente personal y no comercial.  
 **Dispositivos:** teléfonos Android exclusivamente.  
 **Lenguaje y UI:** Kotlin y Jetpack Compose.  
@@ -229,7 +229,7 @@ La estructura principal de tres secciones está definida. La propuesta funcional
 - Migraciones de base de datos controladas y copias de seguridad consideradas desde el diseño.
 - Entregas mediante GitHub Releases con APK firmado, notas de versión, changelog y SHA-256; proceso documentado en `RELEASE_PROCESS.md`.
 
-## 11. Decisiones pendientes antes del desarrollo
+## 11. Asuntos todavía por cerrar
 
 1. Afinar la paleta azul completa, tipografía, proporciones, espaciado y acabados del sistema visual.
 2. Definir el contenido exacto del Feed de Inicio y su algoritmo de ordenación.
@@ -243,5 +243,5 @@ La estructura principal de tres secciones está definida. La propuesta funcional
 10. Órdenes narrativos de sagas verificadas y mantenimiento de las cronologías.
 11. Evolucionar el prototipo Android compilable hacia una versión persistente y conectada a TMDB; configurar GitHub Releases para versiones de distribución firmadas cuando los criterios de calidad estén satisfechos. La primera publicación de distribución requiere aprobación expresa.
 12. Revisar las especificaciones propuestas de Filtros, Biblioteca y Perfil (`FILTERS_LIBRARY_PROFILE_DESIGN.md`) y la línea base de Espectro (`SPECTRE_V1_DESIGN.md`) antes de cerrar la interfaz y el algoritmo.
-13. Revisar el modelo local de datos (`DATA_MODEL_PROPOSAL.md`) y cerrar sus reglas pendientes antes de crear entidades Room y migraciones.
+13. Revisar el modelo local de datos (`DATA_MODEL_PROPOSAL.md`) y cerrar cada regla pendiente justo antes de implementar las entidades Room o migraciones que dependan de ella.
 14. Utilizar `DECISIONS_AND_OPEN_ITEMS.md` como registro central para evitar que una propuesta se interprete como una decisión aprobada.
