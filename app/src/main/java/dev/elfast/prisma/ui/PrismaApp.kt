@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -182,7 +183,7 @@ fun PrismaApp() {
                                     onValueChange = { searchQuery = it },
                                     onFiltersClick = { showFilters = true },
                                     onSettingsClick = { nestedRoute = "SETTINGS" },
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                    modifier = Modifier.align(Alignment.CenterHorizontally).fillMaxWidth(0.88f).widthIn(max = 360.dp).padding(vertical = 8.dp),
                                     hasActiveFilters = appliedGenres.isNotEmpty()
                                 )
                                 HomeFeed(filteredCatalog) { openMedia(it) }
