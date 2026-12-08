@@ -100,6 +100,7 @@ import dev.elfast.prisma.ui.theme.PrismaBlue
 import dev.elfast.prisma.ui.theme.PrismaMuted
 import dev.elfast.prisma.ui.theme.PrismaText
 import dev.elfast.prisma.ui.theme.PrismaSurface
+import kotlinx.coroutines.launch
 
 @Composable
 fun PrismaApp(repository: PrismaRepository) {
@@ -530,8 +531,8 @@ fun PrismaApp(repository: PrismaRepository) {
                                             query = searchQuery,
                                             recentSearches = activeRecentSearches.toList(),
                                             onRecentSearchClick = { searchQuery = it; addRecentSearch(it) },
-                                            onRemoveRecentSearch = { removeRecentSearch(it) }
-                                            onClearRecentSearches = { clearRecentSearches() }
+                                            onRemoveRecentSearch = { removeRecentSearch(it) },
+                                            onClearRecentSearches = { clearRecentSearches() },
                                             onResultClick = { item -> addRecentSearch(searchQuery); openMedia(item) }
                                         )
                                     } else if (destination == RootDestination.HOME) {
