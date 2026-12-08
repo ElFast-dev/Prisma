@@ -136,7 +136,7 @@ No asumir requisitos nuevos por conveniencia técnica. No repetir preguntas ya r
 - `docs/PERSONAL_SECTION_DESIGN.md`: diseño funcional propuesto de Personal, Biblioteca, Calendario, Listas y Perfil.
 - `docs/CALENDAR_PROFILE_DESIGN.md`: diseño detallado de estrenos, historial, recordatorios, logros y explicaciones de Espectro.
 - `docs/MEDIA_TYPE_AND_SPECTRE_PROFILE.md`: separación de Películas/Series e indicador de conocimiento del perfil.
-- `docs/FILTERS_LIBRARY_PROFILE_DESIGN.md`: comportamiento de Filtros, estado global de tipo, Biblioteca y jerarquía propuesta de Perfil.
+- `docs/FILTERS_LIBRARY_PROFILE_DESIGN.md`: comportamiento de Filtros, selecciones independientes por destino, Biblioteca y jerarquía propuesta de Perfil.
 - `docs/SPECTRE_V1_DESIGN.md`: señales, perfilado, recomendaciones y evaluación local de Espectro v1.
 - `docs/DATA_MODEL_PROPOSAL.md`: entidades locales, relaciones, operaciones atómicas, restricciones y migraciones propuestas.
 - `docs/DECISIONS_AND_OPEN_ITEMS.md`: registro central de decisiones confirmadas, propuestas y asuntos pendientes de aprobación.
@@ -150,11 +150,12 @@ Cuando se actualice un requisito, actualizar primero el PRD y revisar las especi
 
 ## Estado actual del prototipo Android — 8 de diciembre de 2026
 
-- Rama de trabajo: `feature/android-prototype-v0.1`; no integrar en `main` sin petición explícita.
-- Último build debug estable de la rama Android: GitHub Actions #63, commit `4532ae71ac5b857a63dbbcba132a0bcf5546a6e1`; pruebas unitarias, lint, ensamblado y subida correctos. Los cambios del PR #1 siguen en revisión y no se consideran parte del APK estable hasta integrarse.
-- Build candidata actual del PR #1: GitHub Actions #72, commit `f9ac1f143f6ea5aaf3b99744b13ec700f7733656`; pruebas unitarias, lint, ensamblado y subida correctos. Artefacto `Prisma-android-debug` ID `16195939489` ([descarga](https://github.com/ElFast-dev/Prisma/actions/runs/48126804088/artifacts/16195939489)). Incluye los cambios del PR y la actualización del changelog. Sigue siendo candidata de revisión, no una build integrada ni un Release.
-- El entorno de pruebas aparece solo en compilaciones debug y requiere activación expresa. Release fija `PRISMA_DEV_TOOLS=false`.
-- La instalación empieza con un catálogo vacío. Las muestras se cargan manualmente dentro del entorno de pruebas.
-- La información ficticia usa conjuntos independientes de catálogo, búsquedas, Vistas, Pendientes, WatchEvents, clasificaciones y listas.
-- Biblioteca guarda su presentación a nivel de aplicación; las listas disponen de detalle y navegación de regreso.
-- Persistencia real, TMDB y Room/DataStore siguen pendientes. La aceptación visual y táctil del último build requiere prueba manual del propietario.
+- Rama base estable del prototipo: `feature/android-prototype-v0.1`; no integrar en `main` sin petición explícita.
+- Último build debug estable de esa rama: GitHub Actions #63, commit `4532ae71ac5b857a63dbbcba132a0bcf5546a6e1`; pruebas unitarias, lint, ensamblado y subida correctos. Artefacto `16148530163`.
+- Candidata anterior PR #1: GitHub Actions #72, commit `f9ac1f143f6ea5aaf3b99744b13ec700f7733656`; su artefacto `16195939489` queda superado por la candidata del PR #3.
+- Candidata más reciente PR #3: rama `fix/stability-and-interaction-pass`, apilada sobre PR #1; GitHub Actions #76, commit `ccdfbaea4c0cb488b6257b3d866bb2635a8c9ab5`. `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida terminaron correctamente. Artefacto `Prisma-android-debug` ID `16223343802` ([descarga](https://github.com/ElFast-dev/Prisma/actions/runs/48173888471/artifacts/16223343802)); ZIP de 18,977,411 bytes, caduca el 8 de marzo de 2027. Digest SHA-256 del ZIP: `2ac3b0d3ed4669da10d6ff4c70ccda2d11a32424f041c25c632af1367daabc91`.
+- PR #1 y PR #3 siguen abiertos, en borrador y sin fusionar. PR #2 también sigue en borrador; ninguna de estas candidatas está integrada en `main`.
+- El entorno de pruebas aparece solo en compilaciones debug y requiere activación expresa. La configuración Release fija `PRISMA_DEV_TOOLS=false`; la variante Release aún no se ha validado en esta CI.
+- La instalación empieza con un catálogo vacío. Las muestras se cargan manualmente dentro del entorno de pruebas, que mantiene colecciones separadas del estado normal.
+- Biblioteca conserva su presentación durante la sesión; Listas tiene detalle y navegación de regreso.
+- Persistencia real, TMDB, Room y DataStore siguen pendientes. La candidata #76 no ha sido evaluada táctil ni visualmente por el propietario en su teléfono.
