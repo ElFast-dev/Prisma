@@ -45,7 +45,7 @@ fun availableGenres(items: List<MediaItem>, mediaType: MediaType): List<String> 
 
 /** Stable comparison key for custom-list names; preserves the owner's display name elsewhere. */
 fun normalizeListName(value: String): String =
-    value.trim().replace(Regex("""\\s+"""), " ").lowercase(Locale.ROOT)
+    value.trim().replace(Regex("""\s+"""), " ").lowercase(Locale.ROOT)
 
 /**
  * One real viewing of a movie or series. The optional rating belongs only
