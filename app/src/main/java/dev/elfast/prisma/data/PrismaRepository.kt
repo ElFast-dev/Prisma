@@ -174,6 +174,7 @@ class PrismaRepository(context: Context) {
     }
 
     suspend fun setWatchEventRating(mediaId: String, eventId: String, score: Int?) {
+        require(score == null || score in 1..10) { "La clasificación debe estar entre 1 y 10." }
         dao.updateWatchEventRating(mediaId, eventId, score)
     }
 
