@@ -205,3 +205,92 @@ No es necesario crear todos estos módulos en la primera iteración. La estructu
 - Navigation bar en Jetpack Compose: https://developer.android.com/develop/ui/compose/components/navigation-bar
 - Lazy lists y lazy grids en Compose: https://developer.android.com/develop/ui/compose/lists
 - Window insets en Compose: https://developer.android.com/develop/ui/compose/system/insets-ui
+
+## 12. Evaluación técnica actualizada — 8 de diciembre de 2026
+
+Esta sección registra versiones y decisiones técnicas candidatas observadas en documentación oficial a la fecha indicada. **Es una evaluación técnica, no una aprobación de producto ni una orden de actualizar todas las dependencias a la vez.** Antes de incorporar cada biblioteca, se verificará su compatibilidad con AGP 9.5.3, Kotlin 2.5.0, Compose y compileSdk 37, y se ejecutará CI.
+
+### Navegación: evaluar Navigation 3
+
+La candidata para evaluar es **Navigation 3 1.2.2**, versión estable publicada el 18 de noviembre de 2026. La versión 1.2.0 pasó a estable el 23 de septiembre y la 1.2.2 incluye una corrección relacionada con entradas compartidas durante una transición de regreso. No se recomienda tomar 1.3.0 alpha para la aplicación.
+
+La razón para evaluarla no es cambiar la navegación visible. Prisma debe conservar exactamente sus tres raíces (Personal, Inicio y Descubrir), la píldora flotante propia y el contenido de las pantallas aprobado. Navigation 3 permitiría:
+- una pila independiente para cada destino raíz;
+- destinos tipados para fichas, profesionales, colecciones y subsecciones;
+- una clave de entrada serializable y pequeña, con IDs y parámetros, no objetos MediaItem completos;
+- restauración de cada entrada mediante SaveableStateHolderNavEntryDecorator;
+- un ViewModelStoreNavEntryDecorator cuando se introduzcan ViewModels;
+- regreso predictivo del sistema Android y transiciones coordinadas.
+
+El patrón oficial de múltiples pilas mantiene un back stack por destino raíz y decora las entradas de cada pila con su propio estado guardable. Es una correspondencia directa con la navegación de Prisma, aunque la migración debe probarse primero con Inicio/Descubrir/Personal y después con la pila de fichas. Conviene incluir un ID de instancia por entrada además del ID del medio: abrir la misma ficha dos veces en una pila debe permitir estados de navegación independientes.
+
+**Decisión técnica propuesta:** mantener el puente de SaveableStateHolder entregado en el PR #1; después de que el propietario evalúe ese APK, preparar un incremento separado para probar Navigation 3 en una rama. No mezclar esa migración con Room ni con un rediseño visual.
+
+### Persistencia: Room 2.8.5 frente a Room 3.0.3
+
+A fecha de esta revisión, Room 2.8.5 y Room 3.0.3 son versiones estables. Room 3 introduce el paquete androidx.room3, generación Kotlin únicamente, KSP obligatorio y operaciones basadas en coroutines; su cambio principal está orientado a Kotlin Multiplatform.
+
+Como Prisma está confirmada exclusivamente para teléfonos Android, **Room 2.8.5 es la opción conservadora recomendada para la primera base de datos**. Mantiene el paquete y el ecosistema Android tradicional, reduce el riesgo de incompatibilidades con bibliotecas que todavía utilizan Room 2.x y cubre las necesidades Local-First del proyecto. Room 3 se debe reconsiderar solo si aporta una ventaja concreta que compense el cambio de API y paquetes; no se elegirá por llevar el número mayor.
+
+La implementación de Room 2 utilizará KSP para procesar el código Kotlin, exportación de esquemas desde la primera versión y pruebas de migración. Se prohíbe un fallback destructivo que elimine la base de datos. Las decisiones de negocio abiertas, en particular LIB-05 y MODEL-05/MODEL-06, deben quedar fuera de restricciones de esquema hasta ser resueltas.
+
+### Preferencias: DataStore 1.3.0
+
+DataStore 1.3.0 es la versión estable publicada el 21 de octubre de 2026. Es adecuado para un conjunto pequeño de preferencias: idioma, preferencias de filtros no relacionales, opciones visuales y estado configurado de cada destino cuando corresponda.
+
+La versión 1.3.0 incorpora datastore-tink y AeadSerializer, que permiten cifrar datos serializados mediante AEAD. Esto no elimina la necesidad de administrar la clave de cifrado de forma segura: la clave secreta de TMDB debe seguir protegida mediante Android Keystore y no debe escribirse en texto plano, BuildConfig o logs. DataStore no sustituirá Room para listas, historial, ratings ni relaciones.
+
+### Catálogo y búsqueda: Paging 3.5.3
+
+Paging 3.5.3 es la versión estable actual de Paging Runtime y Paging Compose. Se reservará para consultas de catálogo que puedan crecer y paginarse, especialmente Descubrir y los carruseles que necesiten cargar más resultados.
+
+La propuesta de lectura es Room como fuente local de UI y RemoteMediator para sincronizar páginas de TMDB con la base local. La clave de cada consulta debe incluir tipo (MOVIE/TV), filtros, orden, idioma y región. No se debe compartir accidentalmente una página de películas con una consulta de series ni reutilizar resultados que correspondan a filtros diferentes.
+
+La búsqueda inmediata y la ficha no necesitan Paging por defecto: deben cargar lo suficiente para responder con rapidez y cancelar consultas anteriores cuando cambie la entrada.
+
+### Red: elegir el cliente antes de implementarlo
+
+Ktor 3.6.2 es la versión estable publicada el 25 de noviembre de 2026. Es un candidato adecuado para una aplicación Kotlin basada en coroutines, pero este documento **no declara Ktor como dependencia aprobada**. Antes de integrarlo debe compararse con una solución basada en OkHttp/Retrofit, considerando cancelación, serialización, pruebas, compatibilidad de Coil y simplicidad de la implementación.
+
+La capa de red debe tener una única configuración HTTP reutilizable, manejo explícito de errores y límites 429, timeouts, cancelación, idioma y región. Las claves se pasan en cabeceras y nunca forman parte de URLs de logs ni mensajes de excepción.
+
+### Compose y dependencias actuales
+
+El proyecto utiliza Compose BOM 2026.09.00. La BOM estable más reciente consultada es **2026.12.00**, publicada el 4 de diciembre de 2026. La BOM sincroniza las versiones de las bibliotecas Compose compatibles; se recomienda actualizarla en un cambio independiente, comprobar todas las pantallas y revisar el resultado de CI antes de actualizar bibliotecas ajenas a Compose.
+
+Lifecycle 2.11.1 es la línea estable actual que se debe evaluar al introducir ViewModels, collectAsStateWithLifecycle y la integración con Navigation 3. No incorporar Lifecycle 2.12 alpha en una build de evaluación.
+
+### Rendimiento medible: Macrobenchmark 1.5.0
+
+Benchmark 1.5.0 es estable desde el 9 de septiembre de 2026 y su última actualización oficial aparece el 2 de diciembre. Cuando los recorridos principales sean suficientemente estables, se recomienda un módulo de Macrobenchmark con:
+- StartupTimingMetric para arranque;
+- FrameTimingMetric para scroll de Inicio, Descubrir y Biblioteca, y transiciones de ficha;
+- percentiles P50/P90/P95/P99 y frameOverrunMs, especialmente P95/P99;
+- pruebas con un dispositivo físico representativo; no utilizar resultados de emulador como medida final.
+
+Macrobenchmark no debe bloquear la entrega actual ni añadirse sin recorridos de UI identificables. CI puede ejecutar unit tests, lint y build de forma habitual; las métricas finales de hardware requieren dispositivo físico o laboratorio de dispositivos. El teléfono del propietario seguirá siendo necesario para la aceptación visual y táctil.
+
+### Secuencia de adopción propuesta
+
+1. Evaluar e integrar el PR #1 solo después de la prueba del propietario.
+2. Probar Navigation 3 1.2.2 en una rama aislada, conservando los destinos, la píldora y las pantallas.
+3. Resolver las decisiones de datos que afecten al esquema y construir Room 2.8.5 con pruebas de migración.
+4. Incorporar DataStore 1.3.0 para preferencias pequeñas y proteger los secretos con Android Keystore.
+5. Integrar TMDB con un cliente de red elegido mediante comparación breve y añadir Paging 3.5.3 donde la paginación sea necesaria.
+6. Añadir Macrobenchmark cuando los recorridos de UI y la fuente de datos sean representativos.
+7. Actualizar Compose BOM por separado, no junto con todas las bibliotecas nuevas.
+
+### Referencias oficiales de versiones y patrones
+
+- Navigation 3 y versiones: https://developer.android.com/jetpack/androidx/releases/navigation3
+- Receta oficial de Navigation 3 para múltiples pilas: https://developer.android.com/guide/navigation/navigation-3/recipes/multiple-backstacks
+- Decoradores y restauración de entradas: https://developer.android.com/guide/navigation/navigation-3/naventrydecorators
+- Room 2.x: https://developer.android.com/jetpack/androidx/releases/room
+- Room 3 y sus diferencias de API: https://developer.android.com/jetpack/androidx/releases/room3
+- DataStore 1.3.0 y cifrado Tink: https://developer.android.com/jetpack/androidx/releases/datastore
+- Paging 3.5.3: https://developer.android.com/jetpack/androidx/releases/paging
+- Ktor 3.6.2: https://ktor.io/docs/releases.html
+- Compose BOM 2026.12.00: https://developer.android.com/develop/ui/compose/bom
+- Lifecycle 2.11.1: https://developer.android.com/jetpack/androidx/releases/lifecycle
+- Benchmark 1.5.0: https://developer.android.com/jetpack/androidx/releases/benchmark
+- Métricas de Macrobenchmark: https://developer.android.com/topic/performance/benchmarking/macrobenchmark-metrics
