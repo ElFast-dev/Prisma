@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
@@ -131,7 +132,7 @@ fun LibraryScreen(
             }
             IconButton(
                 onClick = { onPresentationChange(LibraryPresentation.COMPACT_LIST) },
-                modifier = Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                modifier = Modifier.size(48.dp).clip(androidx.compose.foundation.shape.CircleShape)
             ) {
                 Icon(
                     Icons.Filled.ViewList,
@@ -141,7 +142,7 @@ fun LibraryScreen(
             }
             IconButton(
                 onClick = { onPresentationChange(LibraryPresentation.GRID) },
-                modifier = Modifier.size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                modifier = Modifier.size(48.dp).clip(androidx.compose.foundation.shape.CircleShape)
             ) {
                 Icon(
                     Icons.Filled.GridView,
@@ -268,7 +269,7 @@ fun TypeSelector(
             Surface(
                 modifier = Modifier
                     .weight(1f)
-                    .height(42.dp)
+                    .height(48.dp)
                     .clip(androidx.compose.foundation.shape.CircleShape)
                     .clickable { onTypeChange(type) },
                 color = if (selected) PrismaBlue else Color.Transparent,
@@ -434,21 +435,21 @@ fun CalendarScreen() {
                 }
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(7),
-                    modifier = Modifier.height((minOf(6, dayNumbers.size / 7) * 44).dp),
+                    modifier = Modifier.height((minOf(6, dayNumbers.size / 7) * 50).dp),
                     horizontalArrangement = Arrangement.spacedBy(2.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     items(dayNumbers.size) { index ->
                         val day = dayNumbers[index]
                         if (day == null) {
-                            Spacer(Modifier.fillMaxWidth().height(42.dp))
+                            Spacer(Modifier.fillMaxWidth().height(48.dp))
                         } else {
                             val date = pickerMonth.atDay(day)
                             val selected = date == selectedDate
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(42.dp)
+                                    .height(48.dp)
                                     .clip(CircleShape)
                                     .background(if (selected) PrismaBlue else Color.Transparent)
                                     .clickable {
@@ -704,6 +705,7 @@ fun SettingsScreen(
             .fillMaxSize()
             .verticalScroll(androidx.compose.foundation.rememberScrollState())
             .padding(horizontal = 18.dp)
+            .navigationBarsPadding()
     ) {
         Surface(
             color = PrismaSurface,
@@ -748,7 +750,7 @@ fun SettingsScreen(
 
 @Composable
 fun PersonDetailScreen(person: PersonCredit) {
-    Column(Modifier.fillMaxSize().padding(20.dp)) {
+    Column(Modifier.fillMaxSize().navigationBarsPadding().padding(20.dp)) {
         Box(
             Modifier
                 .size(112.dp)
@@ -766,7 +768,7 @@ fun PersonDetailScreen(person: PersonCredit) {
 
 @Composable
 fun CreditsScreen(category: String) {
-    Column(Modifier.fillMaxSize().padding(18.dp)) {
+    Column(Modifier.fillMaxSize().navigationBarsPadding().padding(18.dp)) {
         listOf(
             "$category principal",
             "Equipo acreditado",
@@ -786,6 +788,7 @@ fun CollectionScreen(
 ) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 104.dp),
+        modifier = Modifier.fillMaxSize().navigationBarsPadding(),
         contentPadding = PaddingValues(12.dp),
         horizontalArrangement = Arrangement.spacedBy(9.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
