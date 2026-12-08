@@ -578,7 +578,7 @@ fun PrismaApp(repository: PrismaRepository) {
                                 watchedIds = activeWatchedIds.toSet(),
                                 pendingIds = activePendingIds.toSet(),
                                 presentation = libraryPresentation,
-                                onPresentationChange = { presentation -> scope.launch { repository.setLibraryPresentation(presentation.name) } }
+                                onPresentationChange = { presentation -> scope.launch { repository.setLibraryPresentation(presentation.name) } },
                                 onOpen = { openMedia(it) }
                             )
                         }
