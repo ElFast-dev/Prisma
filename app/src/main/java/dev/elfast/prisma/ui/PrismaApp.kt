@@ -117,6 +117,7 @@ fun PrismaApp() {
     var demoCatalogLoaded by remember { mutableStateOf(false) }
     val developerItemIds = remember { mutableStateListOf<String>() }
 
+    // Normal in-memory state is independent from the temporary debug sandbox.
     val watchedIds = remember { mutableStateListOf<String>() }
     val pendingIds = remember { mutableStateListOf<String>() }
     val watchEventsByMediaId = remember { mutableStateMapOf<String, List<WatchEvent>>() }
@@ -124,10 +125,25 @@ fun PrismaApp() {
     val listNames = remember { mutableStateListOf<String>() }
     val listItems = remember { mutableStateMapOf<String, MutableList<String>>() }
 
+    val testWatchedIds = remember { mutableStateListOf<String>() }
+    val testPendingIds = remember { mutableStateListOf<String>() }
+    val testWatchEventsByMediaId = remember { mutableStateMapOf<String, List<WatchEvent>>() }
+    val testRatingById = remember { mutableStateMapOf<String, Int>() }
+    val testListNames = remember { mutableStateListOf<String>() }
+    val testListItems = remember { mutableStateMapOf<String, MutableList<String>>() }
+    val testRecentSearches = remember { mutableStateListOf<String>() }
+
     // First launch has no catalogue. Fictitious entries live only in the explicit debug sandbox.
     val testCatalog = remember { mutableStateListOf<MediaItem>() }
     val testEnvironmentAvailable = BuildConfig.PRISMA_DEV_TOOLS && developerModeEnabled
     val catalog: List<MediaItem> = if (testEnvironmentAvailable) testCatalog else emptyList()
+    val activeRecentSearches = if (testEnvironmentAvailable) testRecentSearches else recentSearches
+    val activeWatchedIds = if (testEnvironmentAvailable) testWatchedIds else watchedIds
+    val activePendingIds = if (testEnvironmentAvailable) testPendingIds else pendingIds
+    val activeWatchEventsByMediaId = if (testEnvironmentAvailable) testWatchEventsByMediaId else watchEventsByMediaId
+    val activeRatingById = if (testEnvironmentAvailable) testRatingById else ratingById
+    val activeListNames = if (testEnvironmentAvailable) testListNames else listNames
+    val activeListItems = if (testEnvironmentAvailable) testListItems else listItems
     val homeCatalog = filterCatalog(catalog, homeType, "", homeGenres)
     val discoverCatalog = filterCatalog(catalog, discoverType, "", discoverGenres)
     val selectedItem = catalog.firstOrNull { it.id == selectedMediaId }
@@ -136,9 +152,9 @@ fun PrismaApp() {
     fun addRecentSearch(query: String) {
         val clean = query.trim()
         if (clean.isEmpty()) return
-        recentSearches.remove(clean)
-        recentSearches.add(0, clean)
-        while (recentSearches.size > 8) recentSearches.removeAt(recentSearches.lastIndex)
+        activeRecentSearches.remove(clean)
+        activeRecentSearches.add(0, clean)
+        while (activeRecentSearches.size > 8) activeRecentSearches.removeAt(activeRecentSearches.lastIndex)
     }
 
     fun addTestMedia(title: String, type: MediaType) {
@@ -189,8 +205,8 @@ fun PrismaApp() {
             testCatalog.filter { it.type == MediaType.TV }.take(2)
         val today = java.time.LocalDate.now()
         watchedSamples.forEachIndexed { index, item ->
-            if (item.id !in watchedIds) {
-                watchedIds.add(item.id)
+            if (item.id !in testWatchedIds) {
+                testWatchedIds.add(item.id)
                 val date = today.minusDays((index + 1L) * 19L)
                     .format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy", java.util.Locale("es", "PA")))
                 val events = mutableListOf(
@@ -211,33 +227,34 @@ fun PrismaApp() {
                         )
                     )
                 }
-                watchEventsByMediaId[item.id] = events
-                ratingById[item.id] = 7 + index % 3
+                testWatchEventsByMediaId[item.id] = events
+                testRatingById[item.id] = 7 + index % 3
             }
         }
 
-        val pendingSamples = catalog.filter { it.type == MediaType.MOVIE }.drop(2).take(2) +
-            catalog.filter { it.type == MediaType.TV }.drop(2).take(2)
+        val pendingSamples = testCatalog.filter { it.type == MediaType.MOVIE }.drop(2).take(2) +
+            testCatalog.filter { it.type == MediaType.TV }.drop(2).take(2)
         pendingSamples.forEach { item ->
-            if (item.id !in watchedIds && item.id !in pendingIds) pendingIds.add(item.id)
+            if (item.id !in testWatchedIds && item.id !in testPendingIds) testPendingIds.add(item.id)
         }
 
         val testListName = "Prisma · pruebas"
-        if (testListName !in listNames) listNames.add(testListName)
-        listItems[testListName] = (watchedSamples + pendingSamples).map { it.id }.distinct().toMutableList()
+        if (testListName !in testListNames) testListNames.add(testListName)
+        testListItems[testListName] = (watchedSamples + pendingSamples).map { it.id }.distinct().toMutableList()
+        listOf("Noche sin paz", "Dune", "Dark").forEach(::addRecentSearch)
     }
 
     fun resetDeveloperData() {
         testCatalog.clear()
         demoCatalogLoaded = false
         developerItemIds.clear()
-        watchedIds.clear()
-        pendingIds.clear()
-        watchEventsByMediaId.clear()
-        ratingById.clear()
-        listNames.clear()
-        listItems.clear()
-        recentSearches.clear()
+        testWatchedIds.clear()
+        testPendingIds.clear()
+        testWatchEventsByMediaId.clear()
+        testRatingById.clear()
+        testListNames.clear()
+        testListItems.clear()
+        testRecentSearches.clear()
         searchQuery = ""
         isSearchActive = false
         showChrome = true
@@ -336,45 +353,45 @@ fun PrismaApp() {
                         recommendations = selectedItem.recommendationIds
                             .mapNotNull { recommendationId -> catalog.firstOrNull { it.id == recommendationId } }
                             .filter { it.type == selectedItem.type },
-                        lists = if (testEnvironmentAvailable) listNames.toList() else emptyList(),
-                        watchEvents = if (testEnvironmentAvailable) watchEventsByMediaId[selectedItem.id].orEmpty() else emptyList(),
-                        pending = testEnvironmentAvailable && selectedItem.id in pendingIds,
-                        rating = if (testEnvironmentAvailable) ratingById[selectedItem.id] else null,
+                        lists = activeListNames.toList(),
+                        watchEvents = activeWatchEventsByMediaId[selectedItem.id].orEmpty(),
+                        pending = selectedItem.id in activePendingIds,
+                        rating = activeRatingById[selectedItem.id],
                         onBack = { goBack() },
                         onAddWatched = { date ->
-                            val events = watchEventsByMediaId[selectedItem.id].orEmpty()
-                            watchEventsByMediaId[selectedItem.id] = events + WatchEvent(
+                            val events = activeWatchEventsByMediaId[selectedItem.id].orEmpty()
+                            activeWatchEventsByMediaId[selectedItem.id] = events + WatchEvent(
                                 id = java.util.UUID.randomUUID().toString(),
                                 watchedOn = date
                             )
-                            if (selectedItem.id !in watchedIds) watchedIds.add(selectedItem.id)
-                            pendingIds.remove(selectedItem.id)
+                            if (selectedItem.id !in activeWatchedIds) activeWatchedIds.add(selectedItem.id)
+                            activePendingIds.remove(selectedItem.id)
                         },
                         onDeleteWatchEvent = { eventId ->
-                            val remaining = watchEventsByMediaId[selectedItem.id].orEmpty().filterNot { it.id == eventId }
+                            val remaining = activeWatchEventsByMediaId[selectedItem.id].orEmpty().filterNot { it.id == eventId }
                             if (remaining.isEmpty()) {
-                                watchEventsByMediaId.remove(selectedItem.id)
-                                watchedIds.remove(selectedItem.id)
+                                activeWatchEventsByMediaId.remove(selectedItem.id)
+                                activeWatchedIds.remove(selectedItem.id)
                             } else {
-                                watchEventsByMediaId[selectedItem.id] = remaining
+                                activeWatchEventsByMediaId[selectedItem.id] = remaining
                             }
                         },
                         onRateWatchEvent = { eventId, score ->
-                            watchEventsByMediaId[selectedItem.id] = watchEventsByMediaId[selectedItem.id].orEmpty().map { event ->
+                            activeWatchEventsByMediaId[selectedItem.id] = activeWatchEventsByMediaId[selectedItem.id].orEmpty().map { event ->
                                 if (event.id == eventId) event.copy(ratingScore = score) else event
                             }
                         },
                         onTogglePending = {
-                            if (selectedItem.id in pendingIds) pendingIds.remove(selectedItem.id)
-                            else if (watchEventsByMediaId[selectedItem.id].orEmpty().isEmpty()) pendingIds.add(selectedItem.id)
+                            if (selectedItem.id in activePendingIds) activePendingIds.remove(selectedItem.id)
+                            else if (activeWatchEventsByMediaId[selectedItem.id].orEmpty().isEmpty()) activePendingIds.add(selectedItem.id)
                         },
-                        onSaveRating = { ratingById[selectedItem.id] = it },
-                        onClearRating = { ratingById.remove(selectedItem.id) },
+                        onSaveRating = { activeRatingById[selectedItem.id] = it },
+                        onClearRating = { activeRatingById.remove(selectedItem.id) },
                         onAddToList = { name ->
                             // Adding a title to a list never creates or edits a viewing.
-                            val current = listItems[name] ?: mutableListOf()
+                            val current = activeListItems[name] ?: mutableListOf()
                             if (selectedItem.id !in current) current.add(selectedItem.id)
-                            listItems[name] = current
+                            activeListItems[name] = current
                         },
                         onOpenCollection = { name ->
                             collectionName = name
@@ -414,10 +431,10 @@ fun PrismaApp() {
                                     SearchContent(
                                         items = catalog,
                                         query = searchQuery,
-                                        recentSearches = recentSearches.toList(),
+                                        recentSearches = activeRecentSearches.toList(),
                                         onRecentSearchClick = { searchQuery = it; addRecentSearch(it) },
-                                        onRemoveRecentSearch = { recentSearches.remove(it) },
-                                        onClearRecentSearches = { recentSearches.clear() },
+                                        onRemoveRecentSearch = { activeRecentSearches.remove(it) },
+                                        onClearRecentSearches = { activeRecentSearches.clear() },
                                         onResultClick = { item -> addRecentSearch(searchQuery); openMedia(item) }
                                     )
                                 } else if (root == RootDestination.HOME) {
@@ -451,8 +468,8 @@ fun PrismaApp() {
                                 activeType = libraryType,
                                 tab = selectedTab,
                                 onTabChange = { selectedTab = it },
-                                watchedIds = if (testEnvironmentAvailable) watchedIds.toSet() else emptySet(),
-                                pendingIds = if (testEnvironmentAvailable) pendingIds.toSet() else emptySet(),
+                                watchedIds = activeWatchedIds.toSet(),
+                                pendingIds = activePendingIds.toSet(),
                                 presentation = libraryPresentation,
                                 onPresentationChange = { libraryPresentation = it },
                                 onOpen = { openMedia(it) }
@@ -465,16 +482,16 @@ fun PrismaApp() {
                         "LISTS" -> {
                             ScreenHeader("Listas") { nestedRoute = null }
                             ListsScreen(
-                                listNames = if (testEnvironmentAvailable) listNames.toList() else emptyList(),
-                                listItemsByName = if (testEnvironmentAvailable) listItems.mapValues { entry -> entry.value.toList() } else emptyMap(),
+                                listNames = activeListNames.toList(),
+                                listItemsByName = activeListItems.mapValues { entry -> entry.value.toList() },
                                 onOpenList = { name ->
                                     selectedListName = name
                                     nestedRoute = "LIST_DETAIL"
                                 },
                                 onCreateList = { name ->
-                                    if (name !in listNames) {
-                                        listNames.add(name)
-                                        listItems[name] = mutableListOf()
+                                    if (name !in activeListNames) {
+                                        activeListNames.add(name)
+                                        activeListItems[name] = mutableListOf()
                                     }
                                 }
                             )
@@ -482,18 +499,16 @@ fun PrismaApp() {
                         "LIST_DETAIL" -> {
                             val listName = selectedListName.orEmpty()
                             ScreenHeader(listName) { nestedRoute = "LISTS" }
-                            val listMediaItems = if (testEnvironmentAvailable) {
-                                listItems[listName].orEmpty().distinct().mapNotNull { id ->
-                                    testCatalog.firstOrNull { it.id == id }
-                                }
-                            } else emptyList()
+                            val listMediaItems = activeListItems[listName].orEmpty().distinct().mapNotNull { id ->
+                                catalog.firstOrNull { it.id == id }
+                            }
                             ListDetailScreen(listMediaItems) { openMedia(it) }
                         }
                         "PROFILE" -> {
                             ScreenHeader("Perfil") { nestedRoute = null }
                             ProfileScreen(
-                                watchedIds.count { id -> catalog.firstOrNull { item -> item.id == id }?.type == profileType },
-                                pendingIds.count { id -> catalog.firstOrNull { item -> item.id == id }?.type == profileType }
+                                activeWatchedIds.count { id -> catalog.firstOrNull { item -> item.id == id }?.type == profileType },
+                                activePendingIds.count { id -> catalog.firstOrNull { item -> item.id == id }?.type == profileType }
                             )
                         }
                         "SETTINGS" -> {
@@ -516,9 +531,9 @@ fun PrismaApp() {
                                 DeveloperToolsScreen(
                                     catalogueCount = testCatalog.size,
                                     demoCatalogLoaded = demoCatalogLoaded,
-                                    watchedCount = watchedIds.size,
-                                    pendingCount = pendingIds.size,
-                                    listCount = listNames.size,
+                                    watchedCount = testWatchedIds.size,
+                                    pendingCount = testPendingIds.size,
+                                    listCount = testListNames.size,
                                     onLoadDemoCatalog = { loadDemoCatalog() },
                                     onAddCustom = { title, type -> addTestMedia(title, type) },
                                     onAddBatch = { addTestBatch() },

@@ -167,7 +167,12 @@ fun LibraryScreen(
                         style = MaterialTheme.typography.titleMedium,
                         textAlign = TextAlign.Center
                     )
-                    Text("Añade títulos desde sus fichas.", color = PrismaMuted, fontSize = 13.sp)
+                    Text(
+                        "Cuando el catálogo esté conectado, podrás añadir títulos desde sus fichas.",
+                        color = PrismaMuted,
+                        fontSize = 13.sp,
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
         } else if (presentation == LibraryPresentation.GRID) {

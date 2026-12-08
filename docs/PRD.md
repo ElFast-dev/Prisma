@@ -490,3 +490,9 @@ Este PRD incorpora patrones de documentación y criterios técnicos consultados 
 - El catálogo y la actividad ficticia quedan ocultos al desactivar el entorno y se pueden borrar desde sus herramientas.
 - Una instalación nueva comienza con el entorno apagado y sin contenido ficticio.
 - El entorno de pruebas debe permanecer separado del catálogo normal y no puede contaminar datos personales reales cuando se implemente persistencia.
+
+
+### TEST-04 — Aislamiento de datos de prueba
+- El sandbox usa colecciones propias para catálogo, historial de búsqueda, Vistas, Pendientes, WatchEvents, clasificaciones y listas.
+- Cambiar entre el entorno normal y el de pruebas cambia el conjunto activo; no se copian eventos, listas ni valoraciones entre ambos.
+- Desactivar el entorno oculta el sandbox sin borrar datos normales. «Borrar todos los datos de prueba» limpia solo las colecciones del sandbox.

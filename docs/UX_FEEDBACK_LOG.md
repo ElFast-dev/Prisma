@@ -47,3 +47,6 @@ Este documento registra observaciones del propietario obtenidas al probar builds
 - **UX-031 — Las listas se podían crear y seleccionar desde una ficha, pero no abrir:** cada tarjeta es clicable y abre un detalle con sus títulos, contador y estado vacío; Atrás desde una ficha vuelve a la lista.
 - **UX-032 — Se mostraban carátulas ficticias en una instalación nueva:** el catálogo inicial ahora está vacío. El catálogo de demostración solo puede cargarse en el entorno de pruebas.
 - **UX-033 — El modo de pruebas mezclaba catálogo y actividad de demostración:** se reorganiza como sandbox de activación explícita; carga por separado catálogo, fichas adicionales y actividad personal; se puede ocultar o restablecer.
+
+- **UX-034 — El modo de pruebas podía compartir estados con el espacio normal:** se separan también búsquedas recientes, Vistas, Pendientes, WatchEvents, ratings y listas. Desactivarlo oculta el sandbox; restablecerlo no borra datos normales.
+- **UX-035 — La Biblioteca vacía indicaba añadir desde fichas aunque todavía no existe catálogo:** el texto ahora explica que podrá hacerse cuando el catálogo esté conectado.
