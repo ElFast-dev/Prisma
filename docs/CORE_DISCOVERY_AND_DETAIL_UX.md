@@ -211,7 +211,7 @@ Debajo aparecen las cuatro acciones:
 
 Las cuatro acciones permanecen en una sola fila, en este orden: Clasificar, Dónde ver, Tráiler y Visionados. Deben conservar etiquetas visibles y áreas táctiles de al menos 48 dp. Si el ancho no alcanza, usar desplazamiento horizontal de la fila; no cambiarla a dos filas o una cuadrícula.
 
-La predicción de Espectro nunca debe mostrarse como clasificación personal ya asignada. La acción Clasificar conserva la nota del propietario y las predicciones guardadas se muestran como estimaciones separadas.
+La predicción del modelo interno nunca debe mostrarse como clasificación personal ya asignada. La acción Clasificar guarda la nota global del título (MediaRating), independiente del historial. Cada WatchEvent puede tener además una nota opcional propia; se gestiona en ese registro de Visionados. Una nota global no rellena automáticamente la nota de cada evento, y clasificar un evento no cambia la nota global.
 
 ## 7.1 Estados de interacción de la ficha
 
@@ -250,7 +250,7 @@ El botón «Añadido a vistas» debe seguir siendo una acción útil. La propues
 - No añadir preguntas o textos introductorios como «¿Cuánto te ha gustado esta película?»; el control debe ser directo y sin texto innecesario.
 - No precargar la nota TMDB como si fuera la nota personal.
 - La predicción de Espectro, si existe, aparece separada con la etiqueta «Estimación».
-- Guardar la nota localmente y actualizar las señales del perfil.
+- Guardar la nota global del título localmente sin crear un WatchEvent ni cambiar Biblioteca. Las notas por evento se gestionan de forma independiente desde cada registro de Visionados.
 - Cambiar una nota reemplaza la nota personal vigente según la regla de datos aprobada; no genera un segundo título en Biblioteca.
 
 ### Dónde ver
@@ -269,8 +269,9 @@ El botón «Añadido a vistas» debe seguir siendo una acción útil. La propues
 
 ### Visionados
 
-El historial del título muestra cada evento por separado, de más reciente a más antiguo:
+El historial del título muestra cada evento por separado, de más reciente a más antiguo. Cada evento puede recibir una clasificación propia (1–10) o permanecer sin clasificar; no es obligatorio añadirla al registrar el visionado:
 - fecha del visionado;
+- clasificación opcional propia de ese evento, que no cambia la nota global del título;
 - posibilidad de corregir o borrar el evento;
 - indicador de repetición cuando corresponda;
 - vínculo a un ViewingPlan si el evento nació de un plan.
