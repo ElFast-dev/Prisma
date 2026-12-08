@@ -128,17 +128,29 @@ No imponer unicidad por `(mediaId, watchedOn)`: se deben poder registrar repetic
 
 **Fecha de calendario:** conservar `watchedOn` como fecha local elegida. No almacenarla únicamente como medianoche UTC ni reconstruirla después con una zona horaria distinta.
 
-### Rating
+### Rating de título y clasificación por visionado
 
-Propuesta inicial:
-- una calificación personal vigente por `mediaId`;
-- valor entero 1–10;
-- `ratedAt` y `updatedAt`;
-- opcionalmente una versión/snapshot si la evaluación de predicciones necesita conservar la nota conocida en un momento concreto.
+Prisma conserva dos niveles independientes de clasificación personal:
 
-La clasificación personal no comparte columna con `voteAverage` de TMDB. La calificación personal debe sobrevivir a una actualización de metadatos.
+**MediaRating (nota global del título)**
+- Una calificación personal vigente por `mediaId`.
+- Valor entero 1–10, con fecha de calificación y actualización.
+- Puede existir aunque el título no tenga ningún WatchEvent.
 
-Guardar historial completo de cada edición de rating solo si aporta valor claro; no asumirlo como requisito v1.
+**WatchEvent.ratingScore (nota de ese visionado)**
+- Entero nullable 1–10 dentro de cada WatchEvent.
+- Cada repetición puede tener una nota diferente.
+- Puede permanecer null aunque el evento exista.
+- No se copia automáticamente desde MediaRating ni actualiza la nota global al editarse.
+
+Reglas obligatorias:
+- Clasificar un título no crea un WatchEvent ni cambia Biblioteca.
+- Registrar un WatchEvent no obliga a asignar nota.
+- Clasificar un WatchEvent no modifica otros eventos ni la nota global del título.
+- La nota global y la nota de cada evento son datos diferentes.
+- Ninguna comparte columna o significado con voteAverage de TMDB.
+- Ambas sobreviven a una actualización de metadatos.
+
 
 ### Listas personalizadas
 
@@ -147,7 +159,7 @@ Guardar historial completo de cada edición de rating solo si aporta valor claro
 
 Es una relación muchos-a-muchos con tabla de unión. Restricción única `(listId, mediaId)` para no duplicar un título en la misma lista. `position` permite ordenar manualmente.
 
-Eliminar una lista elimina sus relaciones `PersonalListItem`, no los MediaItem, WatchEvent, Rating ni PendingEntry. Quitar un título de una lista solo elimina la relación.
+Eliminar una lista elimina sus relaciones `PersonalListItem`, no los MediaItem, WatchEvent, MediaRating ni PendingEntry. Quitar un título de una lista solo elimina la relación. **Añadir un título a una lista tampoco crea un WatchEvent, no marca el título como Visto, no lo añade a Pendientes y no crea ni cambia ninguna clasificación.**
 
 Una lista puede tener películas y series, pero la presentación no mezcla sus pósteres por defecto: aplica el filtro de tipo activo.
 
@@ -284,7 +296,8 @@ erDiagram
     PERSON ||--o{ MEDIA_CREDIT : "participa"
     MEDIA_ITEM ||--o| PENDING_ENTRY : "pendiente"
     MEDIA_ITEM ||--o{ WATCH_EVENT : "visionados"
-    MEDIA_ITEM ||--o| RATING : "nota personal"
+    MEDIA_ITEM ||--o| MEDIA_RATING : "nota global"
+    WATCH_EVENT : ratingScore nullable
     PERSONAL_LIST ||--o{ LIST_ITEM : "contiene"
     MEDIA_ITEM ||--o{ LIST_ITEM : "incluido en"
     VIEWING_PLAN ||--o{ PLAN_ITEM : "secuencia"
@@ -298,7 +311,7 @@ El diagrama muestra relaciones conceptuales, no claves definitivas ni cardinalid
 
 - `MediaItem(mediaType, tmdbId)` único.
 - `PendingEntry(mediaId)` único.
-- `Rating(mediaId)` único si se mantiene una nota actual única.
+- `MediaRating(mediaId)` único: una nota global vigente por título.
 - `PersonalListItem(listId, mediaId)` único.
 - `PersonalListItem(listId, position)` indexado según la estrategia de orden.
 - `WatchEvent(mediaId, watchedOn)` indexado, pero no único.
@@ -327,10 +340,18 @@ La selección definitiva depende de las consultas reales y debe comprobarse con 
 - invalidar agregados, logros e inferencias dependientes;
 - preservar la ficha de catálogo y las listas.
 
-**Editar rating**
-- guardar valor y fecha;
-- invalidar las predicciones/afinidades dependientes;
-- preservar la información de TMDB.
+**Editar nota global**
+- guardar valor y fecha en MediaRating;
+- invalidar predicciones/afinidades dependientes;
+- preservar eventos y datos TMDB.
+
+**Clasificar un visionado**
+- actualizar solo el `ratingScore` nullable del WatchEvent seleccionado;
+- no tocar otros WatchEvents, MediaRating ni Biblioteca.
+
+**Añadir/Quitar título de lista**
+- insertar/eliminar únicamente `PersonalListItem`;
+- no modificar PendingEntry, WatchEvent, `WatchEvent.ratingScore` ni MediaRating.
 
 **Eliminar lista**
 - eliminar relaciones de la lista;
