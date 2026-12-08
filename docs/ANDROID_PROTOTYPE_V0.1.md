@@ -11,6 +11,21 @@
 
 Antes de cada tarea se consulta el PRD y se identifican los requisitos afectados.
 
+## Último APK empaquetado para prueba móvil
+
+- **Ejecución GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47957886236
+- **Resultado:** éxito; unit tests, lint, ensamblado, empaquetado y subida completados.
+- **Commit:** e836d14538769365ca8a57f1a1c503290b4cccd7
+- **Artefacto:** Prisma-android-debug
+- **Artifact ID:** 16122390874
+- **Descarga directa del artefacto:** https://github.com/ElFast-dev/Prisma/actions/runs/47957886236/artifacts/16122390874
+- **Contenido del ZIP:** Prisma-v0.1.0-debug.apk, SHA256SUMS.txt e INSTALL.txt
+- **Tamaño del ZIP:** 18,828,852 bytes.
+- **SHA-256 del ZIP:** 7f1804e2015d76d8881136f2956b8d2a7321eb38c949cfb92cf846b6f1246d8c
+- **Caducidad:** 8 de marzo de 2027.
+
+El checksum específico del APK está dentro de SHA256SUMS.txt. El artefacto debe descargarse con la sesión de GitHub iniciada. En Android se extrae el ZIP y se abre el archivo APK. Esta build empaqueta el mismo código de demostración del prototipo 0.1.0; el cambio de esta entrega mejora el empaquetado, la descarga y las instrucciones, no añade funciones de producto.
+
 ## Primera compilación verificada
 
 - **GitHub Actions:** https://github.com/ElFast-dev/Prisma/actions/runs/47682463369
