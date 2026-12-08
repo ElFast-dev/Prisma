@@ -8,11 +8,11 @@
 ## Estado de implementación
 
 - El proyecto Android nativo v0.1.0 se encuentra en `feature/android-prototype-v0.1`, todavía no integrado en `main`.
-- La ejecución de GitHub Actions #43 (`47965178502`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
-- El artefacto actual `Prisma-android-debug` (ID `16124588833`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el 8 de marzo de 2027.
-- SHA-256 del ZIP: `a31d369ee2aab9228f3293b1dcdebbe9ebc011614b4f137be9fcff02231e6e1e`.
-- [Descargar APK corregido desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47965178502/artifacts/16124588833). Es un APK debug de evaluación, no un GitHub Release estable.
-- El commit Android probado es `816f83e6f5fad9a83b92956f51bbf59823311906`; incluye las correcciones de carátulas, nombre interno oculto, reparto superpuesto, barra más compacta, feedback táctil y estructuras preliminares de Calendario/Perfil.
+- La ejecución de GitHub Actions #53 (`47972451531`) terminó con éxito: `testDebugUnitTest`, `lintDebug`, `assembleDebug`, empaquetado y subida.
+- El artefacto actual `Prisma-android-debug` (ID `16129157174`) contiene `Prisma-v0.1.0-debug.apk`, `SHA256SUMS.txt` e `INSTALL.txt`; caduca el 8 de marzo de 2027.
+- SHA-256 del ZIP: `942c365db9c25bfbf1d8cd81be04dd1f2717b63e2b257603844d89726248ceac`.
+- [Descargar APK del segundo ciclo UX desde GitHub Actions](https://github.com/ElFast-dev/Prisma/actions/runs/47972451531/artifacts/16129157174). Es un APK debug de evaluación, no un GitHub Release estable.
+- El commit Android probado es `17f58157d6934f62cf6f17955ed5e2aa1641a84b`; incluye barra a ancho completo/48 dp, Biblioteca con cuadrícula y lista compacta, Calendario semanal compacto, escala de diez estrellas visible y datos de lista separados de visionados.
 - El prototipo utiliza catálogo y datos de demostración, mantiene cambios solo en memoria y todavía no integra TMDB/Room/Espectro real.
 - El siguiente feedback de producto corresponde al propietario tras descargar e instalar el APK desde su teléfono. El procedimiento está en `GITHUB_MOBILE_WORKFLOW.md`.
 - GitHub es el único entorno de desarrollo y entrega; no se requiere PC ni compilación local.
