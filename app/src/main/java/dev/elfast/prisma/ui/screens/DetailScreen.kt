@@ -56,7 +56,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.role
@@ -512,7 +511,6 @@ fun DetailScreen(
                         }
                         .semantics(mergeDescendants = true) {
                             contentDescription = "Clasificación personal"
-                            role = Role.Slider
                             stateDescription = if (selectedRating > 0) {
                                 "$selectedRating de 10"
                             } else {
