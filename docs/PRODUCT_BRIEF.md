@@ -1,6 +1,6 @@
 # Prisma — visión y requisitos del producto
 
-**Estado:** documento de antecedentes y visión inicial. El PRD vigente es `docs/PRD.md`; si existe una diferencia, prevalece el PRD y el registro de decisiones.  
+**Estado:** documento de antecedentes y visión inicial; no es una especificación vigente. El PRD vigente es `docs/PRD.md` (v0.6, 8 de diciembre de 2026). Si existe una diferencia, prevalecen el PRD y el registro de decisiones.  
 **Producto:** aplicación audiovisual nativa para Android, de uso exclusivamente personal y no comercial.  
 **Dispositivos:** teléfonos Android exclusivamente.  
 **Lenguaje y UI:** Kotlin y Jetpack Compose.  
@@ -41,9 +41,9 @@ Aprender las preferencias personales para:
 ### Señales de aprendizaje
 
 **Explícitas:** calificaciones y otras preferencias que el usuario decida expresar.  
-**Implícitas:** visionados, repeticiones, contenido pendiente, navegación y otras interacciones disponibles dentro de Prisma.
+**Actividad con semántica definida:** visionados, repeticiones y Pendientes tienen significados diferentes y no se convierten automáticamente en una misma señal de gusto. Una nota personal es evidencia explícita de satisfacción; un visionado confirma exposición; Pendientes expresa intención.
 
-La interpretación de las señales debe ser prudente. Por ejemplo, abrir una ficha no demuestra por sí solo que una película guste. El modelo debe distinguir interés, intención de ver y satisfacción observada.
+El registro de aperturas de fichas, búsquedas y navegación como señales débiles, así como su retención, sigue pendiente de decisión (SPECTRE-03). No se debe activar seguimiento de estas interacciones por inferencia técnica. Abrir una ficha no demuestra que una película guste.
 
 ### Requisitos de diseño algorítmico
 
@@ -76,7 +76,7 @@ Prisma tendrá exactamente tres secciones principales, accesibles mediante una �
 Personal es una sección raíz que permite entrar a destinos personales separados. Entre los ejemplos confirmados están Biblioteca, Calendario, Listas y Perfil. La lista no es exhaustiva. Cada subsección se abre como una pantalla secundaria y oculta la píldora principal.
 
 ### Inicio
-Inicio es el Feed principal y la pantalla de entrada de Prisma. Presenta una recomendación destacada de Espectro y secciones de descubrimiento personalizadas. Comienza directamente con la barra integrada de búsqueda, Filtros y Ajustes compartida con Descubrir; no muestra el título redundante «Inicio» ni una cabecera de marca por encima. No incluye controles de reproducción ni un botón «Ver película»: al pulsar una recomendación se abre su ficha. Descubrir, en cambio, presenta una cuadrícula pura de carátulas sin títulos ni metadatos debajo, y tampoco muestra un encabezado redundante «Descubrir».
+Inicio es el Feed principal y la pantalla de entrada de Prisma. Su recomendación protagonista y sus carruseles deben apoyarse en datos reales; cuando no exista evidencia suficiente, se debe identificar una selección editorial en lugar de fingir personalización (HOME-03). Comienza directamente con la barra integrada de búsqueda, Filtros y Ajustes que también aparece en Descubrir; no muestra el título redundante «Inicio» ni una cabecera de marca por encima. No incluye controles de reproducción ni un botón «Ver película»: al pulsar una recomendación se abre su ficha. Descubrir, en cambio, presenta una cuadrícula pura de carátulas sin títulos ni metadatos debajo, y tampoco muestra un encabezado redundante «Descubrir».
 
 ### Descubrir
 **Parte superior**
@@ -92,19 +92,19 @@ Inicio es el Feed principal y la pantalla de entrada de Prisma. Presenta una rec
 - Las carátulas se organizan en una cuadrícula con varias columnas y desplazamiento vertical.
 - El número de columnas se adapta al ancho disponible. Tres carátulas en horizontal es una referencia para un teléfono.
 - Al tocar una carátula se abre la ficha audiovisual correspondiente.
-- El selector de tipo de contenido es global para Inicio y Descubrir, de selección única y persistente. Los demás filtros se adaptan al tipo activo.
+- Inicio y Descubrir conservan su propio selector de tipo y sus filtros, independientes entre sí y de Biblioteca, Calendario y Perfil. Cambiar Películas/Series en un destino no altera los demás (FIL-06).
 
 **Parte inferior**
 - La misma píldora con Personal, el icono de casa para Inicio y Descubrir, visible mientras se permanece en la sección raíz.
 
 La barra superior y la píldora deben reservar el espacio necesario para que no tapen las carátulas ni impidan alcanzar las últimas filas al desplazarse.
 
-### Selector global de tipo de contenido
+### Selectores independientes por destino
 Dentro de Filtros habrá una selección única:
 - **Películas**
 - **Series**
 
-La selección se mantiene al pasar entre Inicio y Descubrir. No habrá una opción «Ambos» por defecto y las búsquedas, cuadrículas y recomendaciones respetarán el tipo activo. En Biblioteca, Películas y Series aparecen separadas antes de los estados Todo/Vistas/Pendientes. El diseño de este comportamiento se desarrolla en `MEDIA_TYPE_AND_SPECTRE_PROFILE.md`.
+Cada destino conserva su propia selección y filtros. La búsqueda activa de Inicio y Descubrir permite encontrar ambos tipos de contenido y muestra el tipo de cada resultado; no se limita al selector del destino de origen. No se establece una opción «Ambos» por defecto. En Biblioteca, Películas y Series aparecen separadas antes de los estados Todo/Vistas/Pendientes.
 
 ### Pendiente de definición
 - Orden y lógica de las recomendaciones de Inicio.
@@ -147,19 +147,11 @@ En una sola línea:
 
 **Pendientes:** marca el título con estado Pendiente dentro de Biblioteca. No lo añade a una lista personalizada ni crea una lista independiente llamada Pendientes.
 
-**Añadir a vistas:** abre tres opciones:
-1. **Ahora:** registrar como visto en la fecha actual del dispositivo.
-2. **Día de estreno:** registrar con la fecha de estreno original, sin limitar la elección a una región.
-3. **Seleccionar fecha:** permitir elegir manualmente una fecha.
+**Añadir a vistas:** ofrece cuatro opciones: **Ahora**, **Día de estreno**, **Seleccionar fecha** y **Cancelar**. Las tres primeras registran el visionado con la fecha correspondiente; Cancelar no modifica datos. «Ahora» utiliza la fecha local del dispositivo y «Día de estreno» utiliza la fecha original del contenido.
 
-La ventana incluye un botón **Cancelar**, que no modifica datos.
+Al registrar el primer visionado, el título deja Pendientes y pasa a Vistas (LIB-04). Cuando ya existe al menos un visionado, la ficha permite agregar otro evento y muestra el número de repetición y la fecha del último visionado. Cada repetición conserva su propio evento y su fecha; clasificar el título y clasificar un visionado son operaciones independientes.
 
-Después de registrar un visionado:
-- desaparece el botón Pendientes;
-- «Añadir a vistas» cambia a «Añadido a vistas»;
-- se muestra debajo la fecha del último visionado.
-
-El modelo de datos deberá conservar el historial de visionados, no solo una fecha única, para permitir repeticiones y estadísticas futuras.
+La consecuencia de eliminar el último WatchEvent sigue pendiente de decisión (LIB-05).
 
 ### Sinopsis y acciones
 
