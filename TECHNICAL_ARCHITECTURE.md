@@ -11,8 +11,8 @@ Android nativo con Kotlin y Jetpack Compose.
 - JDK: 17.
 - Kotlin integrado mediante Android Gradle Plugin: 2.5.0.
 - Compose BOM: 2026.12.00.
-- compileSdk: 37.
-- targetSdk: 37.
+- compileSdk: 36.
+- targetSdk: 36.
 - minSdk provisional: 26.
 
 ## Estructura
