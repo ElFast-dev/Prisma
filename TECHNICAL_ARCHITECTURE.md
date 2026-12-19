@@ -6,10 +6,10 @@ Android nativo con Kotlin y Jetpack Compose.
 
 ## Compilación
 
-- Android Gradle Plugin: 9.6.0.
-- Gradle Wrapper: 9.9.4.
+- Android Gradle Plugin: 9.5.3.
+- Gradle Wrapper: 9.6.0.
 - JDK: 17.
-- Kotlin integrado mediante Android Gradle Plugin: 2.5.0.
+- Kotlin integrado mediante Android Gradle Plugin, con plugin Compose 2.5.0.
 - Compose BOM: 2026.12.00.
 - compileSdk: 36.
 - targetSdk: 36.
