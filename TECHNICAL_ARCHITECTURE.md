@@ -10,7 +10,7 @@ Android nativo con Kotlin y Jetpack Compose.
 - Gradle Wrapper: 9.6.0.
 - JDK: 17.
 - Kotlin integrado mediante Android Gradle Plugin, con plugin Compose 2.5.0.
-- Compose BOM: 2026.12.00.
+- Compose BOM: 2026.06.01.
 - compileSdk: 36.
 - targetSdk: 36.
 - minSdk provisional: 26.
@@ -34,7 +34,7 @@ Android nativo con Kotlin y Jetpack Compose.
 
 ## Red
 
-- OkHttp para llamadas HTTPS a TMDB.
+- OkHttp 4.12.1 para llamadas HTTPS a TMDB.
 - Límites de tiempo de conexión, lectura y llamada.
 - Sin interceptor de registro HTTP.
 - El contenido de credenciales no se incorpora a mensajes de error.
