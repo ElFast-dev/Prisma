@@ -59,7 +59,8 @@ fun SettingsScreen(
     val configured by credentialVault.isConfigured.collectAsState(initial = false)
 
     var credentialKind by rememberSaveable { mutableStateOf(TmdbCredentialKind.READ_ACCESS_TOKEN) }
-    var credential by rememberSaveable { mutableStateOf("") }
+    // Keep the secret out of saved-instance-state bundles.
+    var credential by remember { mutableStateOf("") }
     var revealCredential by rememberSaveable { mutableStateOf(false) }
     var validating by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
