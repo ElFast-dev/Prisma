@@ -9,8 +9,8 @@ El proyecto se encuentra en desarrollo. La única etapa activa es **Etapa 1 — 
 ## Requisitos de desarrollo
 
 - JDK 17.
-- Android SDK Platform 37.
-- Android SDK Build-Tools 37.0.0.
+- Android SDK Platform 36.
+- Android SDK Build-Tools 36.0.0.
 - Gradle Wrapper incluido en el repositorio.
 
 ## Abrir y compilar
