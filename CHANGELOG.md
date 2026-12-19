@@ -2,6 +2,8 @@
 
 ## En desarrollo — 0.1.0
 
+- Rediseño de la navegación inferior: una sola cápsula, sin botones internos anidados y con un indicador activo discreto.
+- Eliminación de títulos de pantalla y textos promocionales; contenido reducido a mensajes funcionales.
 - Inicialización del proyecto Android.
 - Configuración de Gradle y Android SDK.
 - Navegación principal Personal, Inicio y Descubrir.
