@@ -38,6 +38,37 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
       - name: Run unit tests and assemble APK
         run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+      - name: Verify APK metadata and signature
+        shell: bash
+        run: |
+          APK="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+
+          AAPT="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          BADGING="$("$AAPT" dump badging "$APK")"
+          PACKAGE_LINE="$(printf '%s\n' "$BADGING" | grep "^package:")"
+
+          echo "$PACKAGE_LINE"
+          grep -F "name='com.elfast.prisma'" <<< "$PACKAGE_LINE"
+          grep -F "versionCode='1'" <<< "$PACKAGE_LINE"
+          grep -F "versionName='0.1.0'" <<< "$PACKAGE_LINE"
+
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
+          sha256sum "$APK" | tee app-debug.apk.sha256
+
+          {
+            echo "### Prisma APK verificado"
+            echo "- Application ID: `com.elfast.prisma`"
+            echo "- versionName: `0.1.0`"
+            echo "- versionCode: `1`"
+            echo "- Firma: verificada con apksigner"
+            echo "- SHA-256:"
+            echo "```"
+            cat app-debug.apk.sha256
+            echo "```"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
