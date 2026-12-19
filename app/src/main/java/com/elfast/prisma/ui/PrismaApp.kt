@@ -77,7 +77,8 @@ fun PrismaRoot(preferences: PrismaPreferences, credentialVault: TmdbCredentialVa
                             MainDestination.PERSONAL -> PersonalScreen(onOpenSettings = { settingsOpen = true })
                             MainDestination.HOME -> HomeScreen(
                                 onOpenSettings = { settingsOpen = true },
-                                onDiscover = { destination = MainDestination.DISCOVER }
+                                onDiscover = { destination = MainDestination.DISCOVER },
+                                tmdbConfigured = tmdbConfigured
                             )
                             MainDestination.DISCOVER -> DiscoverScreen(
                                 onOpenSettings = { settingsOpen = true },
