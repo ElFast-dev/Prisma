@@ -4,7 +4,8 @@ Fecha de revisión: 18 de diciembre de 2026.
 
 ## Android y compilación
 
-- Android Gradle Plugin 9.6.0: documentación oficial de compatibilidad y API máxima 37.
+- Android Gradle Plugin 9.6.0: documentación oficial de compatibilidad y API máxima 37. La API 37 pertenece al SDK Preview de Android 17; Prisma usa la plataforma estable Android 16 / API 36.
+  https://developer.android.com/about/versions/17/setup-sdk
   https://developer.android.com/build/releases/agp-9-6-0-release-notes
 - Gradle 9.9.4: versión estable de corrección y seguridad.
   https://docs.gradle.org/9.9.4/release-notes.html
@@ -12,7 +13,10 @@ Fecha de revisión: 18 de diciembre de 2026.
   https://kotlinlang.org/docs/compose-compiler-migration-guide.html
 - Compose BOM 2026.12.00: versión recomendada en la guía oficial de configuración.
   https://developer.android.com/develop/ui/compose/setup-compose-dependencies-and-compiler
-- Requisito actual de Google Play: desde el 31 de agosto de 2026, nuevas aplicaciones y actualizaciones deben orientar API 36 o superior.
+- Requisito actual de Google Play: desde el 31 de agosto de 2026, nuevas aplicaciones y actualizaciones deben orientar API 36 o superior. La plataforma estable elegida es API 36.
+  https://developer.android.com/google/play/requirements/target-sdk
+- Android 16: la plataforma estable que se utiliza para compilar es API 36.
+  https://developer.android.com/about/versions/16/setup-sdk
   https://developer.android.com/google/play/requirements/target-sdk
 
 ## Persistencia y seguridad
