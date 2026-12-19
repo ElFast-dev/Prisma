@@ -37,6 +37,9 @@
 - Cuarzo es el tema claro.
 - Sistema es la preferencia inicial.
 - La paleta no deriva del nombre Prisma.
+- La navegación inferior usa una cápsula única, compacta y sin fondos anidados por destino.
+- Las pantallas no muestran títulos grandes, nombres de marca ni subtítulos decorativos.
+- El texto de interfaz debe ser funcional y directo; no usar eslóganes ni frases promocionales.
 
 ## Repositorio
 
