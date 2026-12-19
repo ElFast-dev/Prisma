@@ -2,6 +2,7 @@ package com.elfast.prisma.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -24,69 +25,50 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 @Composable
-fun HomeScreen(onOpenSettings: () -> Unit, onDiscover: () -> Unit) {
+fun HomeScreen(
+    onOpenSettings: () -> Unit,
+    onDiscover: () -> Unit,
+    tmdbConfigured: Boolean
+) {
     Column(
         modifier = Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 24.dp, vertical = 18.dp)
+            .padding(horizontal = 24.dp, vertical = 12.dp)
     ) {
-        ScreenHeader(
-            eyebrow = "TU ESPACIO CINEMATOGRÁFICO",
-            title = "Prisma",
-            subtitle = "Descubre historias. Construye tu propio universo.",
-            onOpenSettings = onOpenSettings
-        )
-        Spacer(Modifier.height(28.dp))
+        SettingsAction(onOpenSettings)
+        Spacer(Modifier.height(20.dp))
         Card(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(28.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
         ) {
             Column(
-                modifier = Modifier.padding(25.dp),
-                verticalArrangement = Arrangement.spacedBy(17.dp)
+                modifier = Modifier.fillMaxWidth().padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Text(
-                    "UNA NUEVA HISTORIA TE ESPERA",
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.72f),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.8.sp
+                    text = if (tmdbConfigured) {
+                        "La búsqueda y exploración del catálogo todavía están en desarrollo."
+                    } else {
+                        "Configura tu credencial TMDB desde Ajustes para habilitar el catálogo."
+                    },
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyLarge
                 )
-                Text(
-                    "Tu próximo gran descubrimiento empieza aquí.",
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Text(
-                    "Explora películas y series, organiza lo que quieres ver y deja que Prisma aprenda de tus gustos.",
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.82f),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-                Button(onClick = onDiscover, modifier = Modifier.align(Alignment.Start)) {
-                    Text("Explorar Prisma")
+                if (tmdbConfigured) {
+                    OutlinedButton(onClick = onDiscover, modifier = Modifier.align(Alignment.Start)) {
+                        Text("Abrir catálogo")
+                    }
+                } else {
+                    Button(onClick = onOpenSettings, modifier = Modifier.align(Alignment.Start)) {
+                        Text("Configurar TMDB")
+                    }
                 }
             }
         }
-        Spacer(Modifier.height(22.dp))
-        Text(
-            "Tu experiencia, a tu manera",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            "Tu biblioteca y tus preferencias se conservan en este dispositivo. La conexión con el catálogo se configura desde Ajustes.",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
     }
 }
 
@@ -95,18 +77,13 @@ fun PersonalScreen(onOpenSettings: () -> Unit) {
     Column(
         modifier = Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 24.dp, vertical = 18.dp)
+            .padding(horizontal = 24.dp, vertical = 12.dp)
     ) {
-        ScreenHeader(
-            eyebrow = "TU COLECCIÓN",
-            title = "Personal",
-            subtitle = "Todo lo que forma parte de tu historia cinematográfica.",
-            onOpenSettings = onOpenSettings
-        )
-        Spacer(Modifier.height(28.dp))
+        SettingsAction(onOpenSettings)
+        Spacer(Modifier.height(20.dp))
         EmptyStateCard(
-            title = "Tu biblioteca comienza aquí",
-            body = "Aquí encontrarás tus películas y series vistas, tus pendientes y tus valoraciones."
+            title = "Biblioteca vacía",
+            body = "Las películas y series que guardes aparecerán aquí."
         )
     }
 }
@@ -116,21 +93,16 @@ fun DiscoverScreen(onOpenSettings: () -> Unit, tmdbConfigured: Boolean) {
     Column(
         modifier = Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(horizontal = 24.dp, vertical = 18.dp)
+            .padding(horizontal = 24.dp, vertical = 12.dp)
     ) {
-        ScreenHeader(
-            eyebrow = "EXPLORA EL CATÁLOGO",
-            title = "Descubrir",
-            subtitle = "Encuentra tu próxima película o serie.",
-            onOpenSettings = onOpenSettings
-        )
-        Spacer(Modifier.height(28.dp))
+        SettingsAction(onOpenSettings)
+        Spacer(Modifier.height(20.dp))
         EmptyStateCard(
-            title = if (tmdbConfigured) "Tu catálogo está preparado" else "Conecta tu catálogo",
+            title = if (tmdbConfigured) "Catálogo no disponible" else "TMDB no configurado",
             body = if (tmdbConfigured) {
-                "La credencial está configurada. La exploración y la búsqueda se habilitarán al completar la conexión del catálogo."
+                "La integración de búsqueda y exploración todavía está en desarrollo."
             } else {
-                "Añade tu propia credencial TMDB desde Ajustes para preparar la conexión del catálogo."
+                "Añade tu credencial TMDB desde Ajustes para preparar la conexión."
             }
         )
         if (!tmdbConfigured) {
@@ -143,40 +115,17 @@ fun DiscoverScreen(onOpenSettings: () -> Unit, tmdbConfigured: Boolean) {
 }
 
 @Composable
-private fun ScreenHeader(
-    eyebrow: String,
-    title: String,
-    subtitle: String,
-    onOpenSettings: () -> Unit
-) {
-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                eyebrow,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.5.sp
-            )
-            Spacer(Modifier.height(7.dp))
-            Text(
-                title,
-                color = MaterialTheme.colorScheme.onBackground,
-                style = MaterialTheme.typography.headlineLarge,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(Modifier.height(5.dp))
-            Text(
-                subtitle,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium
-            )
-        }
-        IconButton(onClick = onOpenSettings, modifier = Modifier.size(48.dp)) {
+private fun SettingsAction(onOpenSettings: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        IconButton(onClick = onOpenSettings, modifier = Modifier.size(44.dp)) {
             Icon(
                 Icons.Outlined.Settings,
                 contentDescription = "Ajustes",
-                tint = MaterialTheme.colorScheme.onSurface
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
@@ -195,8 +144,7 @@ private fun EmptyStateCard(title: String, body: String) {
         ) {
             Text(
                 title,
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
