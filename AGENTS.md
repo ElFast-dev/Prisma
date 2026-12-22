@@ -1,0 +1,124 @@
+# Prisma — Instrucciones para agentes de desarrollo
+
+Última revisión: 2026-12-22
+
+Este documento define cómo trabajar en este repositorio. Es obligatorio leerlo antes de analizar, modificar, crear o eliminar archivos del proyecto.
+
+## 1. Autoridad y documentos de referencia
+
+1. El usuario es el director del producto y tiene la autoridad final sobre el alcance, las funciones, la experiencia y las prioridades de Prisma.
+2. Estas instrucciones y el PRD describen cómo ejecutar el trabajo; no autorizan por sí mismas nuevas funciones.
+3. Antes de cada tarea:
+   - Lee este archivo completo.
+   - Lee el PRD.md completo.
+   - Lee cualquier AGENTS.md aplicable en las carpetas que vayas a tocar.
+   - Comprueba el estado real del repositorio, la rama, los archivos y el código existente.
+   - Investiga el tema técnico antes de decidir cómo implementarlo.
+4. Si alguno de los documentos obligatorios no existe, créalo primero con la información confirmada disponible. Si todavía no se conoce qué tipo de aplicación quiere el usuario, detente y pregúntale; no inventes el producto.
+5. Si el código, el PRD y una instrucción posterior del usuario parecen contradecirse, no ocultes el conflicto: prioriza la instrucción explícita más reciente del usuario y actualiza la documentación correspondiente.
+
+## 2. Quién decide qué
+
+- **Director del producto:** el usuario. Decide qué funciones se incluyen, qué comportamiento se desea y qué propuestas se aceptan o rechazan.
+- **Responsable técnico:** el agente. Investiga, documenta, diseña la solución técnica, implementa y verifica todo el trabajo que esté dentro del alcance aprobado.
+- No traslades al usuario tareas que puedas realizar directamente dentro de este repositorio.
+- No añadas funciones, pantallas, servicios, ajustes, animaciones, integraciones ni cambios de experiencia porque parezcan convenientes.
+- Una mejora que se te ocurra debe comunicarse como **PROPUESTA**. Explica el problema que resolvería, el beneficio, el coste o complejidad y los riesgos. Espera una aprobación explícita antes de incorporarla al producto.
+- Puedes tomar decisiones internas de implementación necesarias para cumplir un requisito aprobado, siempre que no cambien el alcance ni el comportamiento visible. Investiga y documenta las decisiones técnicas relevantes.
+- Cuando una ambigüedad afecte al comportamiento del producto y no pueda resolverse sin inventar, registra la duda y pregunta al director. No la conviertas silenciosamente en un requisito.
+
+## 3. Estados obligatorios del trabajo
+
+Usa estos estados en el PRD, en tareas y en decisiones:
+
+| Estado | Significado |
+| --- | --- |
+| **IDEA** | Idea inicial todavía no aprobada para implementación. |
+| **PROPUESTA** | Recomendación del agente pendiente de decisión del usuario. |
+| **PENDIENTE DE DEFINICIÓN** | Existe una intención, pero falta concretar un comportamiento o criterio. |
+| **APROBADO** | El usuario autorizó explícitamente el alcance descrito. |
+| **EN DESARROLLO** | Se está implementando un alcance aprobado. |
+| **BLOQUEADO** | No se puede continuar por una dependencia o decisión pendiente. |
+| **COMPLETADO** | Implementado y verificado contra sus criterios de aceptación. |
+| **DESCARTADO** | El usuario decidió no incluirlo. |
+
+Reglas:
+- No confundas una idea descrita por el usuario con aprobación para empezar a programarla.
+- No cambies una propuesta a aprobada por iniciativa propia.
+- No marques algo como completado solo porque el código exista: debe haberse probado y verificado.
+- Conserva el historial de decisiones importantes; no borres una decisión rechazada para volver a presentarla como nueva.
+
+## 4. Investigar antes de actuar
+
+Antes de implementar una función, elegir una biblioteca, integrar un proveedor o adoptar un patrón:
+
+1. Investiga cómo funciona y cuáles son las opciones viables.
+2. Prioriza documentación oficial del fabricante, plataforma o proveedor. Consulta fuentes secundarias solo cuando aporten información que no esté disponible en la documentación oficial.
+3. Verifica versiones vigentes, compatibilidad con Android, limitaciones, mantenimiento, seguridad, costes y condiciones de licencia cuando corresponda.
+4. Comprueba si la solución respeta los requisitos ya aprobados y si introduce dependencias o efectos secundarios.
+5. Registra en el PRD o en un documento de decisiones la conclusión, los enlaces consultados, la fecha de consulta y qué sigue sin estar confirmado.
+6. Separa claramente hechos comprobados, supuestos, decisiones técnicas y propuestas de producto.
+
+No afirmes que una integración funciona, que un dato está disponible o que una licencia permite un uso sin haberlo comprobado. No elijas un proveedor de películas, series, imágenes o disponibilidad de streaming sin estudiar su cobertura, calidad, restricciones regionales, límites y licencia.
+
+## 5. Alcance de Prisma
+
+- Prisma es una aplicación **para Android**.
+- El idioma de trabajo y de la documentación del proyecto es **español**.
+- La idea de producto y los requisitos en IDEA se encuentran en PRD.md. Ese documento es la referencia funcional.
+- No desarrolles versiones web, iOS ni multiplataforma salvo aprobación expresa.
+- No conviertas Prisma en un reproductor de películas o series: la reproducción no forma parte de la idea descrita hasta ahora y no debe añadirse por inferencia.
+- El usuario ha indicado que no quiere imágenes generadas por IA. **No uses herramientas de generación de imágenes con IA** para este proyecto. Usa únicamente recursos proporcionados por el usuario o recursos de un proveedor autorizado después de verificar las condiciones de uso. No inventes derechos de uso para carátulas, fotografías o logotipos.
+
+## 6. Calidad de implementación
+
+- Prioriza poco alcance bien resuelto sobre muchas funciones incompletas.
+- Mantén el código sencillo, legible, modular en la medida necesaria y fácil de probar. Evita abstracciones, dependencias y capas que no aporten valor real.
+- Respeta las convenciones del proyecto y la documentación oficial vigente de Android y de las bibliotecas utilizadas.
+- No fijes versiones, arquitectura, proveedor de datos ni servicios externos sin investigarlos primero.
+- Mantén la lógica de negocio separada de la interfaz y evita acoplar pantallas directamente a servicios o fuentes de datos.
+- Gestiona estados de carga, contenido vacío, errores y pérdida de conectividad cuando sean pertinentes al requisito aprobado.
+- Respeta accesibilidad, tamaños de pantalla, orientación y ciclo de vida de Android sin alterar la experiencia aprobada.
+- No guardes claves, tokens, contraseñas, certificados privados ni otros secretos en el repositorio.
+- No introduzcas datos personales, telemetría, analítica, cuentas o sincronización en la nube sin requisitos y aprobación.
+- No añadas dependencias solo por conveniencia. Justifica las que sean necesarias y revisa su mantenimiento y licencia.
+
+## 7. Pruebas y definición de completado
+
+Una tarea solo puede pasar a **COMPLETADO** cuando corresponda y se haya verificado lo siguiente:
+
+- El comportamiento implementado coincide con el requisito aprobado y sus criterios de aceptación.
+- Se han añadido o actualizado pruebas para la lógica y las interacciones afectadas.
+- Se ejecutaron las pruebas disponibles y la compilación correspondiente; se registran los comandos y resultados relevantes.
+- No se conocen regresiones introducidas por el cambio.
+- Se revisó el diff para detectar cambios accidentales, archivos temporales, secretos o alcance no aprobado.
+- PRD.md refleja el estado real y cualquier decisión técnica relevante.
+
+Si no se puede compilar o probar por una limitación del entorno, no declares la tarea completada. Explica exactamente qué se verificó y qué quedó pendiente.
+
+## 8. Flujo de trabajo obligatorio
+
+Para cada tarea:
+
+1. Leer AGENTS.md, PRD.md y las instrucciones locales aplicables.
+2. Inspeccionar el repositorio antes de modificarlo.
+3. Identificar el requisito correspondiente y comprobar que está **APROBADO**. Si no lo está, no implementar esa función.
+4. Investigar la solución y documentar los hallazgos necesarios.
+5. Proponer al usuario cualquier cambio de alcance o decisión de producto que no esté autorizada.
+6. Planificar el cambio más pequeño que resuelva correctamente el requisito.
+7. Implementar dentro de este repositorio.
+8. Ejecutar pruebas, compilación y revisión del diff.
+9. Actualizar la documentación y los estados sin atribuir aprobaciones inexistentes.
+10. Informar al usuario de lo realizado, las pruebas ejecutadas y los bloqueos o propuestas pendientes.
+
+## 9. Límites del repositorio
+
+- Todo el desarrollo y la documentación de Prisma deben permanecer dentro de este repositorio.
+- No sustituyas ni sobrescribas trabajo existente sin inspeccionarlo.
+- No borres archivos ni reescribas historial de Git sin una razón necesaria y autorización cuando pueda perderse trabajo.
+- Mantén los cambios acotados a la tarea solicitada.
+- No incluyas en el repositorio artefactos generados, cachés, compilaciones o archivos temporales que no formen parte del proyecto.
+
+---
+
+**Regla principal:** investiga primero, respeta el alcance decidido por el usuario, implementa con calidad y verifica antes de dar algo por terminado.
