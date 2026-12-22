@@ -4,7 +4,8 @@
 **Estado del producto:** definición inicial con decisiones de base APROBADAS  
 **Última actualización:** 2026-12-22  
 **Plataforma:** Android  
-**Nombre:** Prisma
+**Nombre:** Prisma  
+**Identificador permanente Android (`applicationId` / `namespace`):** `com.jcw.prisma`
 
 > Este PRD registra la idea descrita por el director del producto. La presencia de una función en este documento no significa que esté aprobada para comenzar su implementación. Cada requisito mantiene un estado explícito y solo los requisitos en **APROBADO** pueden pasar a desarrollo.
 
@@ -44,6 +45,7 @@ El usuario es el director del producto y decide qué se incluye. El agente se en
 ### 2.2 Reglas de aprobación
 
 - El nombre **Prisma** y la plataforma **Android** se consideran confirmados por el director.
+- El identificador permanente Android **`com.jcw.prisma`** está **APROBADO** por el director para `applicationId` y `namespace`. No se debe cambiar sin autorización expresa; después de la primera distribución debe conservarse para mantener la identidad de la aplicación.
 - El carácter **de código abierto y completamente gratuito** está **APROBADO**.
 - El enfoque **Local-First** está **APROBADO**.
 - **TMDB está APROBADO como proveedor** para los metadatos, imágenes y datos de disponibilidad de streaming de JustWatch a través de TMDB, de acuerdo con la autorización específica aportada por el director.
@@ -75,7 +77,7 @@ Todos estos objetivos continúan en estado **IDEA** hasta que el director aprueb
 - No se han aprobado cuentas propias de Prisma, perfiles, funciones sociales, sincronización en la nube, publicidad, suscripciones ni analítica. Local-First no implica por sí mismo sincronización entre dispositivos. Cada usuario sí necesitará una cuenta propia de TMDB para obtener sus credenciales de API; esto no equivale a iniciar sesión o sincronizar una cuenta TMDB dentro de Prisma.
 - TMDB es el proveedor aprobado para metadatos, imágenes y disponibilidad de streaming de JustWatch a través de TMDB, bajo la autorización específica aportada por el director.
 - Los datos de usuario y las funciones esenciales deben permanecer disponibles localmente. La información de catálogo e imágenes ya guardadas localmente deben poder consultarse sin conexión.
-- Prisma es de código abierto y gratuito; la licencia concreta del código todavía debe seleccionarse.
+- Prisma es de código abierto y gratuito; el código del proyecto está licenciado bajo GNU GPL versión 3, identificador SPDX `GPL-3.0-only` (DEC-022, APROBADO).
 - No se deben generar imágenes con IA para este proyecto.
 
 ## 4. Requisitos funcionales iniciales
@@ -792,6 +794,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-022 | Licencia de código abierto del código de Prisma: GNU General Public License versión 3, `GPL-3.0-only`. | APROBADO |
 | TEC-001 | Credencial de autenticación que se usará en el cliente: API Key v3 o API Read Access Token (Bearer). La recomendación técnica inicial es Bearer; validar cobertura en todos los endpoints de lectura antes de implementarlo. | PENDIENTE DE DEFINICIÓN |
 | DEC-023 | Política de versionado y distribución mediante GitHub Releases, basada en SemVer 2.0.0 y con primera versión prevista `0.1.0-alpha.1`. | PROPUESTA |
+| DEC-024 | Identificador permanente de la aplicación Android (`applicationId` y `namespace`): `com.jcw.prisma`. | APROBADO |
 | TEC-002 | Custodia de una clave de firma Android y automatización de compilación, firma y publicación de APK mediante un workflow protegido de GitHub Actions. | PROPUESTA |
 
 ## 8. Criterios de aceptación y finalización
@@ -818,3 +821,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director selecciona GNU GPL versión 3 (`GPL-3.0-only`) como licencia del código de Prisma. Se registra la decisión y se incorpora el archivo LICENSE con el texto íntegro de GPLv3. |
 | 2026-12-22 | El director selecciona SemVer 2.0.0 y la primera etapa Alpha `0.1.0-alpha.1` como base para revisar la propuesta de versionado. Se documentan la relación con `versionCode`, Git tags, GitHub Releases y una propuesta de firma Android desde Termux con automatización protegida de GitHub Actions. La política y el flujo de firma quedan en estado PROPUESTA, pendientes de aprobación. |
 | 2026-12-22 | El director genera y verifica en Termux la clave de publicación `prisma-release.p12` (PKCS12, alias `prisma-release`, RSA 2048) y comprueba una copia cifrada con age mediante recuperación, comparación byte a byte y verificación de huella. Confirma además una copia externa segura. Se actualiza la propuesta de firma para usar PKCS12 y se añade `.gitignore` para excluir material de firma, respaldos cifrados, secretos locales y artefactos de compilación. La integración Gradle/GitHub Actions queda pendiente porque el repositorio aún no contiene proyecto Android/Gradle. |
+| 2026-12-22 | El director aprueba `com.jcw.prisma` como identificador permanente de Prisma. Se registra como `applicationId` y `namespace` iniciales; no se modificará sin autorización expresa y se conservará al distribuir la primera versión. |
