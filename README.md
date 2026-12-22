@@ -66,21 +66,21 @@ La firma de release y la automatización de GitHub Releases permanecen como prop
 
 La navegación principal entre **Personal**, **Inicio** y **Buscar** está implementada y fue validada manualmente por el director en su teléfono. Los tres destinos siguen mostrando contenido provisional; la biblioteca, los carruseles, el campo de búsqueda, los filtros y las fichas no están implementados.
 
-En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. La pantalla principal de Ajustes muestra únicamente la entrada **Apariencia**; al abrirla se accede a su propia pantalla, con tres opciones excluyentes: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático es el valor inicial; la preferencia se guarda localmente con Preferences DataStore. La pantalla de inicio de Android se mantiene visible hasta cargar esa preferencia, para que la primera interfaz ya aparezca con el tema guardado. La validación visual y funcional de este incremento en un teléfono queda pendiente del director. Las paletas, tipografía y demás detalles visuales definitivos siguen pendientes; se utilizan temporalmente los esquemas predeterminados de Material 3.
+En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. La pantalla principal de Ajustes muestra únicamente la entrada **Apariencia**; al abrirla se accede a su propia pantalla, con tres opciones excluyentes: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático es el valor inicial; la preferencia se guarda localmente con Preferences DataStore. La pantalla de inicio de Android se mantiene visible hasta cargar esa preferencia, para que la primera interfaz ya aparezca con el tema guardado. El director confirmó el 2026-12-22 que instaló y validó esta versión en su teléfono, incluida la ausencia del destello negro al iniciar con Cuarzo. Las paletas, tipografía y demás detalles visuales definitivos siguen pendientes; se utilizan temporalmente los esquemas predeterminados de Material 3.
 
 ## Validación funcional
 
 La validación visual y funcional la realiza el director del producto en su propio dispositivo Android. El agente no inicia emuladores ni instala la app para probar su interfaz.
 
-Para revisar la navegación y Apariencia en el teléfono:
-1. Comprueba que una instalación nueva abre en **Inicio** y conserva la píldora inferior con **Personal**, **Inicio** y **Buscar**.
-2. Selecciona **Buscar** y comprueba que el engranaje aparece en la zona superior.
-3. Pulsa el engranaje y verifica que se abre la pantalla principal de **Ajustes**, con la entrada **Apariencia**.
-4. Abre **Apariencia** y verifica que ahí aparecen Automático, Obsidiana y Cuarzo.
-5. Selecciona cada opción y comprueba que aplica el modo correspondiente.
-6. Cierra y vuelve a abrir Prisma con Cuarzo seleccionado; verifica que no aparece un destello negro y que la primera interfaz ya es clara.
-7. Con Automático seleccionado, cambia el tema claro/oscuro de Android y comprueba que Prisma lo sigue.
-8. Regresa de Apariencia a Ajustes y de Ajustes a Buscar.
+Comprobaciones de navegación y Apariencia realizadas y confirmadas por el director:
+1. Se verificó que una instalación nueva abre en **Inicio** y conserva la píldora inferior con **Personal**, **Inicio** y **Buscar**.
+2. Se comprobó que el engranaje aparece en la zona superior de **Buscar**.
+3. El engranaje abre la pantalla principal de **Ajustes**, con la entrada **Apariencia**.
+4. Al abrir **Apariencia**, aparecen Automático, Obsidiana y Cuarzo dentro de su propia pantalla.
+5. Las tres opciones aplican el modo correspondiente y la selección se conserva al reiniciar.
+6. Con Cuarzo seleccionado, Prisma vuelve a abrir directamente en tema claro, sin destello negro.
+7. Automático sigue los cambios del tema claro/oscuro de Android.
+8. Atrás desde Apariencia regresa a Ajustes y Atrás desde Ajustes regresa a Buscar.
 
 El CI valida el Gradle Wrapper, compila el APK debug con `./gradlew :app:assembleDebug` y lo sube como artefacto descargable por 14 días; no arranca emuladores ni ejecuta pruebas instrumentadas.
 
