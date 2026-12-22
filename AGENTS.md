@@ -74,6 +74,7 @@ No afirmes que una integración funciona, que un dato está disponible o que una
 ## 5. Alcance de Prisma
 
 - Prisma es una aplicación **para Android**.
+- El identificador Android permanente aprobado es `com.jcw.prisma`; se utiliza inicialmente tanto para `applicationId` como para `namespace`. No lo cambies sin aprobación expresa del director y consérvalo después de la primera distribución.
 - Prisma es un proyecto de **código abierto y completamente gratuito**. No añadas funciones de pago, suscripciones ni monetización por iniciativa propia.
 - El código fuente de Prisma se publica bajo **GNU GPL versión 3, `GPL-3.0-only`**. Respeta sus condiciones de distribución, avisos de copyright, código fuente correspondiente y licencias compatibles de dependencias.
 - Prisma es **Local-First**: los datos personales y las operaciones esenciales no pueden depender de una conexión a Internet. La fuente local es la fuente de verdad; la red se utiliza para obtener o actualizar información externa autorizada.
