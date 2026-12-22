@@ -569,6 +569,167 @@ Fuentes:
 
 **Flujo esperado:** el usuario obtiene sus credenciales desde su cuenta TMDB, las introduce en Prisma y la aplicación las conserva localmente. Prisma las usa directamente contra TMDB. No se debe registrar la credencial en logs ni incluirla en capturas de errores, telemetría o exportaciones.
 
+
+### 6.9 Versionado y distribución mediante GitHub Releases
+
+**Estado:** PROPUESTA — pendiente de aprobación del director.
+
+**Base elegida por el director para esta propuesta:** Semantic Versioning 2.0.0 (SemVer). La primera etapa de publicación será Alpha y la primera versión prevista será `0.1.0-alpha.1`. La política completa descrita a continuación se presenta para revisión; no se considera aprobada hasta que el director lo confirme expresamente.
+
+#### Convención de versión
+
+SemVer utiliza el formato `MAJOR.MINOR.PATCH` y permite añadir un identificador de pre-lanzamiento después de un guion. La especificación está concebida para software con una API pública declarada. Prisma es una aplicación Android, por lo que esta propuesta adapta sus principios al contrato de compatibilidad que ofrece la aplicación a sus usuarios: comportamiento de la app, continuidad de actualización y compatibilidad de los datos locales y de los formatos de datos que lleguen a documentarse. No se presupone que Prisma tenga una API pública de biblioteca o servicio.
+
+Reglas propuestas:
+
+- **MAJOR:** cambios incompatibles con el contrato de compatibilidad establecido para versiones estables, por ejemplo, una modificación que impida utilizar datos locales o formatos previamente soportados sin una migración compatible.
+- **MINOR:** nuevas capacidades o mejoras compatibles con los datos y el comportamiento ya soportados.
+- **PATCH:** correcciones de errores y ajustes compatibles, sin introducir una capacidad que cambie el alcance funcional.
+- Durante la etapa inicial `0.y.z`, Prisma se considera en desarrollo inicial y su contrato todavía no es estable. Se propone utilizar `0.y.z` para comunicar la evolución, sin prometer compatibilidad permanente antes de `1.0.0`.
+- `1.0.0` se reservará para cuando el director considere que la base funcional y el contrato de compatibilidad de Prisma están suficientemente definidos como para declarar una primera versión estable.
+
+#### Pre-lanzamientos
+
+Las versiones previas a una versión final llevarán un sufijo. Se propone utilizar estas etapas, solo cuando correspondan:
+
+| Etapa | Ejemplo | Uso propuesto |
+| --- | --- | --- |
+| Alpha | `0.1.0-alpha.1` | Primera distribución temprana; puede contener funciones incompletas y cambios importantes. |
+| Alpha sucesiva | `0.1.0-alpha.2` | Nueva compilación Alpha del mismo objetivo de versión. El número final aumenta en cada publicación. |
+| Beta | `0.1.0-beta.1` | Versión con el alcance previsto más completo, destinada a pruebas más amplias y corrección de problemas. |
+| Release Candidate | `0.1.0-rc.1` | Candidata a publicación final si no aparecen problemas que requieran cambios. |
+| Estable | `0.1.0` | Versión final sin sufijo de pre-lanzamiento. |
+
+No es obligatorio publicar todas las etapas. Si el alcance evoluciona y se abre un nuevo objetivo de versión, el número base puede avanzar, por ejemplo a `0.2.0-alpha.1`. El primer `1.0.0` estable se alcanzará cuando corresponda, no necesariamente al terminar la primera Alpha.
+
+#### Relación con Android
+
+Android tendrá dos valores distintos:
+
+- **`versionName`:** la versión SemVer que ven los usuarios, sin prefijo `v`; para la primera Alpha será `0.1.0-alpha.1`.
+- **`versionCode`:** entero positivo interno de Android. Se propone comenzar en `1` y aumentar de uno en uno en cada APK publicado, incluidas las versiones Alpha, Beta y Release Candidate. Nunca se reutilizará ni se reducirá. No representa la versión SemVer y no se mostrará como versión al usuario.
+
+Ejemplo de la primera publicación:
+
+| Dato | Valor |
+| --- | --- |
+| `versionName` | `0.1.0-alpha.1` |
+| `versionCode` | `1` |
+| Git tag | `v0.1.0-alpha.1` |
+| Título del GitHub Release | `Prisma v0.1.0-alpha.1` |
+| Tipo de Release | Pre-release |
+
+Android utiliza `versionCode` para determinar el orden de las versiones y evitar instalar una versión más antigua sobre otra más reciente. La cadena `versionName` es la que se muestra al usuario. Cada publicación futura deberá tener un `versionCode` mayor que el de todas las publicaciones anteriores.
+
+#### Git tags y GitHub Releases
+
+- Cada publicación tendrá una etiqueta Git con el prefijo `v`, seguida exactamente de la versión SemVer: `v0.1.0-alpha.1`, `v0.1.0` o `v1.0.0`.
+- El título visible del Release será `Prisma v<versión>`.
+- Cada GitHub Release estará asociado a su tag y contendrá notas de la versión y el APK firmado correspondiente.
+- Las versiones Alpha, Beta y Release Candidate se marcarán como **Pre-release** en GitHub. Las versiones finales sin sufijo se publicarán como Releases normales.
+- Los archivos de instalación directa para el canal GitHub Releases serán APK. Un Android App Bundle (`.aab`) no sustituirá al APK de descarga directa en este canal.
+- Una versión publicada y su tag no se reutilizarán para corregir errores ni para reemplazar binarios. Toda corrección posterior recibirá un nuevo número de versión y un nuevo tag.
+
+#### Fuentes
+
+- [Semantic Versioning 2.0.0 — especificación oficial](https://semver.org/)
+- [Android Developers — Cómo establecer la versión de tu app](https://developer.android.com/studio/publish/versioning)
+- [GitHub Docs — About releases](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)
+- [GitHub Docs — Managing releases in a repository](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+
+### 6.10 Firma y protección de las publicaciones Android
+
+**Estado:** PROPUESTA técnica — pendiente de aprobación del director.
+
+#### Objetivo y continuidad de la firma
+
+Los APK distribuidos para instalación directa desde GitHub Releases deben estar firmados. La firma identifica al editor y Android la utiliza para comprobar que una actualización pertenece a la misma aplicación. Para que los usuarios puedan instalar futuras versiones encima de la anterior, Prisma debe conservar la misma clave de firma durante la vida de la aplicación.
+
+Se propone crear una única clave privada de publicación, con alias `prisma-release`, y conservarla de forma segura. Si se pierde la clave utilizada para firmar los APK distribuidos directamente, no será posible publicar una actualización normal que Android acepte como continuación de esas instalaciones. Por tanto, las copias de seguridad son obligatorias antes de publicar el primer APK.
+
+Esta distribución directa no es lo mismo que Google Play App Signing: Google Play utiliza una separación entre la clave de firma de la aplicación y la clave de carga. Si en el futuro se decide distribuir también por Google Play, deberá revisarse ese flujo antes de publicarlo; no se presupone que Google Play forme parte del alcance actual.
+
+#### Generación de la clave desde Termux
+
+Termux puede utilizar OpenJDK y su herramienta `keytool` para generar el archivo de claves sin tener que instalar Android Studio en el teléfono. El paquete oficial de Termux `openjdk-25` incluye `keytool`; si el dispositivo o los repositorios configurados no ofrecen esa versión, se debe comprobar con `pkg search openjdk` qué versión OpenJDK mantenida está disponible e instalar una de ellas.
+
+Procedimiento propuesto:
+
+1. Actualizar los paquetes de Termux e instalar OpenJDK 25 (o la versión disponible que incluya `keytool`):
+
+```sh
+pkg update && pkg upgrade
+pkg search openjdk
+pkg install openjdk-25
+```
+
+2. Comprobar que `keytool` quedó disponible:
+
+```sh
+command -v keytool
+keytool -help
+```
+
+3. Crear un directorio privado y generar el almacén JKS:
+
+```sh
+umask 077
+mkdir -p "$HOME/prisma-signing"
+chmod 700 "$HOME/prisma-signing"
+
+keytool -genkeypair -v \
+  -keystore "$HOME/prisma-signing/prisma-release.jks" \
+  -storetype JKS \
+  -alias prisma-release \
+  -keyalg RSA \
+  -keysize 2048 \
+  -validity 10000 \
+  -dname "CN=Prisma Android Release,O=Prisma"
+
+chmod 600 "$HOME/prisma-signing/prisma-release.jks"
+```
+
+`keytool` solicitará la contraseña del almacén y la confirmación. Cuando pregunte por la contraseña de la clave `prisma-release`, se propone pulsar Enter para reutilizar la contraseña del almacén y simplificar su custodia. La contraseña debe ser larga, única y guardarse en un gestor de contraseñas; no debe escribirse como argumento del comando ni enviarse por chat. El certificado se propone con datos genéricos del proyecto, sin incluir dirección u otros datos personales.
+
+4. Verificar que el almacén y el alias existen:
+
+```sh
+keytool -list -v \
+  -keystore "$HOME/prisma-signing/prisma-release.jks" \
+  -alias prisma-release
+```
+
+Android recomienda que la clave tenga una validez de al menos 25 años. El valor propuesto de 10.000 días supera ese plazo. La clave RSA de 2048 bits sigue el tamaño utilizado en el procedimiento oficial de generación de claves de Android.
+
+#### Copias de seguridad y límites de seguridad
+
+- El archivo `prisma-release.jks` debe permanecer fuera del repositorio, de las carpetas de compilación y de los APK publicados.
+- Se conservarán al menos dos copias de seguridad protegidas del archivo, además del original, en ubicaciones separadas. Una opción es una copia offline en una unidad externa guardada de forma segura y otra copia cifrada de respaldo.
+- La contraseña se guardará en un gestor de contraseñas. No se incluirá en comandos, capturas de pantalla, incidencias, logs ni mensajes.
+- No se compartirá el archivo JKS ni la contraseña con colaboradores que no necesiten firmar publicaciones. El certificado público o su huella SHA-256 sí se podrá compartir para verificar la identidad de las versiones.
+- No se debe subir el archivo JKS al repositorio ni a un GitHub Release. Tampoco debe almacenarse en texto claro dentro de archivos Gradle versionados.
+
+#### Publicación con el mínimo de pasos manuales
+
+Para reducir el trabajo manual del director, se propone que, cuando exista el proyecto Android y el proceso de compilación esté listo, GitHub Actions compile y firme automáticamente el APK al publicar un tag de versión autorizado. La clave JKS codificada en Base64, su contraseña, el alias y la contraseña de la clave se guardarían como secretos de GitHub Actions. La codificación Base64 no cifra la clave; la protección depende del secreto de GitHub y de las restricciones del workflow.
+
+Los secretos solo se inyectarán en un workflow de publicación de confianza, activado por tags de versión y nunca por ejecuciones de `pull_request`. El workflow tendrá permisos mínimos, no imprimirá secretos, eliminará el almacén temporal al terminar y fijará las acciones de terceros a versiones revisadas. GitHub cifra los secretos antes de almacenarlos, pero los descifra para entregarlos al entorno de ejecución del workflow; por eso el código del workflow y los permisos de publicación también deben protegerse.
+
+Tras firmar cada APK, el proceso verificará la firma con `apksigner verify --print-certs` y comprobará que la huella SHA-256 del certificado coincide con la huella registrada al generar el JKS. La publicación se realizará solo si compilación y verificación terminan correctamente.
+
+Esta automatización todavía no se implementa: el repositorio no contiene aún un proyecto Gradle/Android ni existe una compilación firmada que pueda validarse. Se configurará después de que exista el proyecto y el director apruebe el flujo.
+
+#### Fuentes
+
+- [Android Developers — Sign your app](https://developer.android.com/studio/publish/app-signing)
+- [Android Developers — Configure build variants and signing](https://developer.android.com/build/build-variants)
+- [Android Developers — apksigner](https://developer.android.com/tools/apksigner)
+- [Termux — paquete OpenJDK 25](https://github.com/termux/termux-packages/tree/master/packages/openjdk-25)
+- [GitHub Docs — Secrets in GitHub Actions](https://docs.github.com/en/actions/concepts/security/secrets)
+- [GitHub Docs — Managing releases in a repository](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+
+**Conclusión técnica propuesta:** usar Termux una sola vez para generar la clave; guardar el archivo y su contraseña con copias de seguridad seguras; y, una vez disponible el proyecto Android, automatizar la compilación, firma, verificación y carga del APK a GitHub Releases mediante un workflow protegido.
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -598,6 +759,8 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
 | DEC-022 | Licencia de código abierto del código de Prisma: GNU General Public License versión 3, `GPL-3.0-only`. | APROBADO |
 | TEC-001 | Credencial de autenticación que se usará en el cliente: API Key v3 o API Read Access Token (Bearer). La recomendación técnica inicial es Bearer; validar cobertura en todos los endpoints de lectura antes de implementarlo. | PENDIENTE DE DEFINICIÓN |
+| DEC-023 | Política de versionado y distribución mediante GitHub Releases, basada en SemVer 2.0.0 y con primera versión prevista `0.1.0-alpha.1`. | PROPUESTA |
+| TEC-002 | Custodia de una clave de firma Android y automatización de compilación, firma y publicación de APK mediante un workflow protegido de GitHub Actions. | PROPUESTA |
 
 ## 8. Criterios de aceptación y finalización
 
@@ -621,3 +784,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director confirma que Prisma será de código abierto, completamente gratuito y Local-First, y aporta autorización escrita específica de TMDB para metadatos, imágenes, caché ilimitada, disponibilidad JustWatch vía TMDB y distribución pública gratuita sin atribución. Se actualizan los requisitos y deja de figurar esta autorización como pendiente. |
 | 2026-12-22 | El director establece que cada usuario aportará sus propias credenciales de API TMDB. Se documentan la configuración local, la ausencia de una clave compartida en el APK y la investigación de autenticación y almacenamiento seguro. Se añade una comparación de licencias de código abierto sin seleccionar todavía una. |
 | 2026-12-22 | El director selecciona GNU GPL versión 3 (`GPL-3.0-only`) como licencia del código de Prisma. Se registra la decisión y se incorpora el archivo LICENSE con el texto íntegro de GPLv3. |
+| 2026-12-22 | El director selecciona SemVer 2.0.0 y la primera etapa Alpha `0.1.0-alpha.1` como base para revisar la propuesta de versionado. Se documentan la relación con `versionCode`, Git tags, GitHub Releases y una propuesta de firma Android desde Termux con automatización protegida de GitHub Actions. La política y el flujo de firma quedan en estado PROPUESTA, pendientes de aprobación. |
