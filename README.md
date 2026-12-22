@@ -15,7 +15,7 @@ El identificador Android fue aprobado por el director y debe conservarse despué
 ## Herramientas
 
 - JDK 17
-- Android SDK Platform 37
+- Android SDK Platform 36
 - Gradle Wrapper 9.8.1
 - Android Gradle Plugin 9.4.1
 - Kotlin 2.5.0
