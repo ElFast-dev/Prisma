@@ -376,7 +376,7 @@ Tema oscuro de Prisma, llamado **Obsidiana**. Se selecciona manualmente desde Aj
 Tema claro de Prisma, llamado **Cuarzo**. Se selecciona manualmente desde Ajustes → Apariencia.
 
 **THE-003 — Selector de apariencia**  
-**Estado:** EN DESARROLLO
+**Estado:** COMPLETADO
 
 En **Ajustes → Apariencia** habrá tres opciones excluyentes:
 
@@ -394,12 +394,12 @@ Quedan pendientes las paletas de color concretas, tipografía, formas, contraste
 ### 4.13 Ajustes
 
 **AJU-001 — Organización por subsecciones**  
-**Estado:** EN DESARROLLO
+**Estado:** COMPLETADO
 
 La pantalla principal de Ajustes muestra las subsecciones disponibles como entradas independientes. En este incremento solo aparece la entrada **Apariencia**. La configuración de TMDB y otras subsecciones no se incorporan a esta pantalla en este incremento; sus requisitos y alcance visual se mantienen separados.
 
 **AJU-002 — Subsección Apariencia**  
-**Estado:** EN DESARROLLO
+**Estado:** COMPLETADO
 
 Ajustes mostrará una entrada **Apariencia** en su pantalla principal. Al seleccionarla, se abrirá una pantalla propia que contendrá las tres opciones aprobadas en THE-003: Automático, Obsidiana y Cuarzo.
 
@@ -968,7 +968,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 
 ### 6.13 Acceso a Ajustes y selector Apariencia (BUS-001 parcial, AJU-001, AJU-002, THE-003 y DEC-025)
 
-**Estado:** EN DESARROLLO — implementación y compilación debug verificadas por CI; artefacto generado para validación manual del director en su dispositivo.
+**Estado:** COMPLETADO — implementación, compilación debug y validación manual confirmadas por el director en su dispositivo Android (2026-12-22).
 
 #### Alcance aprobado
 
@@ -1004,7 +1004,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 7. Con Automático, cambiar el tema del sistema Android y comprobar que Prisma responde al cambio.
 8. Desde Apariencia, regresar a Ajustes; desde Ajustes, regresar a Buscar.
 
-La validación visual y funcional en dispositivo físico corresponde al director. No se usan emuladores ni pruebas instrumentadas de interfaz. CI (ejecución 51117225186, commit e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5, 2026-12-22) terminó correctamente: validación del Gradle Wrapper, compilación :app:assembleDebug y carga del artefacto Prisma-debug-e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5 (12.18 MB; caduca el 2027-01-05). Esto verifica la compilación, no el comportamiento visual o funcional en el teléfono.
+La validación visual y funcional en dispositivo físico corresponde al director; no se usan emuladores ni pruebas instrumentadas de interfaz. CI (ejecución #20, run `51121248456`, commit `c3842f98b567ee255ef6f591fb48259c1ff05516`, 2026-12-22) terminó correctamente: validación del Gradle Wrapper, compilación `:app:assembleDebug` y carga del artefacto `Prisma-debug-c3842f98b567ee255ef6f591fb48259c1ff05516` (12,276,047 bytes; artefacto ID `17573781399`; caduca el 2027-01-05). El director confirma que instaló y validó esta compilación en su teléfono: la pantalla principal de Ajustes muestra Apariencia como entrada independiente; el selector de los tres temas aparece dentro de esa subsección; la navegación Atrás respeta los dos niveles; la preferencia se conserva al reiniciar y Cuarzo abre sin el destello negro reportado. Con esta validación manual, AJU-001, AJU-002 y THE-003 quedan COMPLETADOS.
 
 ## 7. Decisiones pendientes del director
 
@@ -1075,4 +1075,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba THE-001, THE-002, THE-003 y AJU-002: Ajustes → Apariencia tendrá Automático (sigue el tema Android), Obsidiana (oscuro) y Cuarzo (claro). Automático será el valor inicial; la selección se guardará localmente y persistirá entre aperturas. Las paletas, tipografía, formas y detalles visuales siguen pendientes. Se registra DEC-025 como APROBADO; la funcionalidad todavía no está implementada.
 | 2026-12-22 | El director confirma que el icono de engranaje previsto en la zona superior de Buscar abrirá Ajustes. DEC-005 pasa a APROBADO. Se autoriza parcialmente BUS-001 solo para ese icono y su navegación; el campo de búsqueda y Filtros no se incorporan. Apariencia continúa siendo la única subsección de Ajustes aprobada para este incremento. |
 | 2026-12-22 | CI ejecuta correctamente sobre `e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5` (run `51117225186`): validación del Wrapper, `:app:assembleDebug` y subida del artefacto `Prisma-debug-e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5` (12,175,717 bytes; caduca 2027-01-05). Se mantiene el estado EN DESARROLLO hasta la validación manual de Ajustes → Apariencia por el director en su teléfono. |
-| 2026-12-22 | El director corrige la estructura de Ajustes: la pantalla principal debe mostrar la entrada Apariencia y el selector debe estar dentro de esa subsección. También informa de un destello negro al iniciar con Cuarzo guardado. Se implementa la navegación anidada y se mantiene la pantalla Splash mientras se carga la primera preferencia local; la validación de esta nueva compilación queda pendiente del director. |
+| 2026-12-22 | El director corrige la estructura de Ajustes: la pantalla principal debe mostrar la entrada Apariencia y el selector debe estar dentro de esa subsección. También informa de un destello negro al iniciar con Cuarzo guardado. Se implementan la navegación anidada y la pantalla Splash durante la lectura de la preferencia local. Tras instalar y probar la nueva compilación, el director confirma que todo funciona correctamente, incluido el arranque con Cuarzo sin destello negro; AJU-001, AJU-002 y THE-003 pasan a COMPLETADO. |
