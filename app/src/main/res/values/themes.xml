@@ -2,4 +2,10 @@
 <resources>
     <!-- Tema técnico temporal; la identidad visual final sigue pendiente de aprobación. -->
     <style name="Theme.Prisma" parent="@android:style/Theme.Material.Light.NoActionBar" />
+
+    <!-- Mantiene la pantalla de inicio hasta cargar las preferencias locales. -->
+    <style name="Theme.Prisma.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@android:color/white</item>
+        <item name="postSplashScreenTheme">@style/Theme.Prisma</item>
+    </style>
 </resources>
