@@ -639,38 +639,32 @@ Android utiliza `versionCode` para determinar el orden de las versiones y evitar
 
 ### 6.10 Firma y protección de las publicaciones Android
 
-**Estado:** PROPUESTA técnica — pendiente de aprobación del director.
+**Estado:** PROPUESTA técnica — pendiente de aprobación explícita del director.
 
-#### Objetivo y continuidad de la firma
+#### Estado real de la clave de publicación
 
-Los APK distribuidos para instalación directa desde GitHub Releases deben estar firmados. La firma identifica al editor y Android la utiliza para comprobar que una actualización pertenece a la misma aplicación. Para que los usuarios puedan instalar futuras versiones encima de la anterior, Prisma debe conservar la misma clave de firma durante la vida de la aplicación.
+El director ya generó en Termux una identidad de firma para los APK que Prisma distribuirá directamente mediante GitHub Releases. La clave y sus contraseñas permanecen fuera del repositorio.
 
-Se propone crear una única clave privada de publicación, con alias `prisma-release`, y conservarla de forma segura. Si se pierde la clave utilizada para firmar los APK distribuidos directamente, no será posible publicar una actualización normal que Android acepte como continuación de esas instalaciones. Por tanto, las copias de seguridad son obligatorias antes de publicar el primer APK.
+Datos verificados localmente por el director:
 
-Esta distribución directa no es lo mismo que Google Play App Signing: Google Play utiliza una separación entre la clave de firma de la aplicación y la clave de carga. Si en el futuro se decide distribuir también por Google Play, deberá revisarse ese flujo antes de publicarlo; no se presupone que Google Play forme parte del alcance actual.
+| Dato | Valor |
+| --- | --- |
+| Archivo canónico | `prisma-release.p12` |
+| Formato del almacén | `PKCS12` |
+| Alias | `prisma-release` |
+| Algoritmo de clave | RSA |
+| Tamaño de clave | 2048 bits |
+| Validez del certificado | 2026-12-22 a 2054-05-09 |
+| Entrada comprobada | `PrivateKeyEntry` |
+| Huella del certificado SHA-256 | `65:4E:BE:67:AE:89:B5:06:1E:DC:F9:9B:1C:C4:D1:D3:78:93:5B:D6:F9:B9:AB:51:43:4E:59:8D:13:70:40:A9` |
 
-#### Generación de la clave desde Termux
+La huella es información del certificado público; no permite recuperar la clave privada. Se conserva para comprobar que los APK publicados se firmen con la identidad prevista.
 
-Termux puede utilizar OpenJDK y su herramienta `keytool` para generar el archivo de claves sin tener que instalar Android Studio en el teléfono. El paquete oficial de Termux `openjdk-25` incluye `keytool`; si el dispositivo o los repositorios configurados no ofrecen esa versión, se debe comprobar con `pkg search openjdk` qué versión OpenJDK mantenida está disponible e instalar una de ellas.
+**Regla de continuidad:** `prisma-release.p12` en formato PKCS12 es la identidad elegida para la distribución directa de APK de Prisma. No generar otra clave, cambiar su contraseña, convertirla ni sustituirla por un almacén JKS preexistente sin una decisión expresa del director. La clave privada, el archivo original y las copias cifradas no deben incorporarse al repositorio, a los Releases ni a los artefactos de compilación.
 
-Procedimiento propuesto:
+#### Generación y verificación local
 
-1. Actualizar los paquetes de Termux e instalar OpenJDK 25 (o la versión disponible que incluya `keytool`):
-
-```sh
-pkg update && pkg upgrade
-pkg search openjdk
-pkg install openjdk-25
-```
-
-2. Comprobar que `keytool` quedó disponible:
-
-```sh
-command -v keytool
-keytool -help
-```
-
-3. Crear un directorio privado y generar el almacén JKS:
+La generación ya se realizó en Termux con OpenJDK 25 y `keytool`. El comando utilizado fue:
 
 ```sh
 umask 077
@@ -678,57 +672,95 @@ mkdir -p "$HOME/prisma-signing"
 chmod 700 "$HOME/prisma-signing"
 
 keytool -genkeypair -v \
-  -keystore "$HOME/prisma-signing/prisma-release.jks" \
-  -storetype JKS \
+  -keystore "$HOME/prisma-signing/prisma-release.p12" \
+  -storetype PKCS12 \
   -alias prisma-release \
   -keyalg RSA \
   -keysize 2048 \
   -validity 10000 \
   -dname "CN=Prisma Android Release,O=Prisma"
 
-chmod 600 "$HOME/prisma-signing/prisma-release.jks"
+chmod 600 "$HOME/prisma-signing/prisma-release.p12"
 ```
 
-`keytool` solicitará la contraseña del almacén y la confirmación. Cuando pregunte por la contraseña de la clave `prisma-release`, se propone pulsar Enter para reutilizar la contraseña del almacén y simplificar su custodia. La contraseña debe ser larga, única y guardarse en un gestor de contraseñas; no debe escribirse como argumento del comando ni enviarse por chat. El certificado se propone con datos genéricos del proyecto, sin incluir dirección u otros datos personales.
+La contraseña se introdujo de forma interactiva en Termux, sin incluirla en el comando ni en el historial. No debe copiarse a chats, capturas, archivos versionados ni logs.
 
-4. Verificar que el almacén y el alias existen:
+La existencia y el alias se comprobaron con:
 
 ```sh
 keytool -list -v \
-  -keystore "$HOME/prisma-signing/prisma-release.jks" \
+  -storetype PKCS12 \
+  -keystore "$HOME/prisma-signing/prisma-release.p12" \
   -alias prisma-release
 ```
 
-Android recomienda que la clave tenga una validez de al menos 25 años. El valor propuesto de 10.000 días supera ese plazo. La clave RSA de 2048 bits sigue el tamaño utilizado en el procedimiento oficial de generación de claves de Android.
+El resultado confirmó `PrivateKeyEntry`, clave RSA de 2048 bits y la huella SHA-256 registrada arriba.
 
-#### Copias de seguridad y límites de seguridad
+#### Copias de seguridad verificadas
 
-- El archivo `prisma-release.jks` debe permanecer fuera del repositorio, de las carpetas de compilación y de los APK publicados.
-- Se conservarán al menos dos copias de seguridad protegidas del archivo, además del original, en ubicaciones separadas. Una opción es una copia offline en una unidad externa guardada de forma segura y otra copia cifrada de respaldo.
-- La contraseña se guardará en un gestor de contraseñas. No se incluirá en comandos, capturas de pantalla, incidencias, logs ni mensajes.
-- No se compartirá el archivo JKS ni la contraseña con colaboradores que no necesiten firmar publicaciones. El certificado público o su huella SHA-256 sí se podrá compartir para verificar la identidad de las versiones.
-- No se debe subir el archivo JKS al repositorio ni a un GitHub Release. Tampoco debe almacenarse en texto claro dentro de archivos Gradle versionados.
+El director creó el archivo cifrado `prisma-release.backup.age` usando age. Su recuperación se probó descifrándolo a un archivo temporal y comparándolo byte por byte con el original mediante `cmp`; el resultado fue `COPIA VERIFICADA`. Después, `keytool` volvió a confirmar que el archivo recuperado contenía el mismo alias y la misma huella SHA-256.
 
-#### Publicación con el mínimo de pasos manuales
+También se copió el respaldo cifrado a `Prisma-Backups` en el almacenamiento compartido del teléfono y se verificó la igualdad con `cmp`. El director confirmó además que guardó otra copia en una ubicación segura independiente del teléfono.
 
-Para reducir el trabajo manual del director, se propone que, cuando exista el proyecto Android y el proceso de compilación esté listo, GitHub Actions compile y firme automáticamente el APK al publicar un tag de versión autorizado. La clave JKS codificada en Base64, su contraseña, el alias y la contraseña de la clave se guardarían como secretos de GitHub Actions. La codificación Base64 no cifra la clave; la protección depende del secreto de GitHub y de las restricciones del workflow.
+Condiciones de custodia:
 
-Los secretos solo se inyectarán en un workflow de publicación de confianza, activado por tags de versión y nunca por ejecuciones de `pull_request`. El workflow tendrá permisos mínimos, no imprimirá secretos, eliminará el almacén temporal al terminar y fijará las acciones de terceros a versiones revisadas. GitHub cifra los secretos antes de almacenarlos, pero los descifra para entregarlos al entorno de ejecución del workflow; por eso el código del workflow y los permisos de publicación también deben protegerse.
+- Mantener el archivo original dentro del almacenamiento privado de Termux con permisos restrictivos.
+- Conservar al menos una copia cifrada fuera del teléfono y otra copia protegida adicional en una ubicación separada.
+- Guardar la contraseña del almacén PKCS12 y la contraseña de age en un gestor de contraseñas. Son credenciales distintas y deben conservarse.
+- No publicar el archivo `.p12`, la contraseña del almacén, la contraseña de age ni las copias de respaldo.
+- El archivo `.enc` generado durante una prueba anterior con OpenSSL no es el respaldo canónico del proyecto. El respaldo de referencia es el archivo cifrado con age, cuya recuperación se verificó.
+- El director informó de que existe un archivo `.jks` anterior en su Termux, pero no se verificó que contenga esta identidad. No utilizarlo como clave de publicación de Prisma ni eliminarlo sin comprobar primero si pertenece a otro uso.
 
-Tras firmar cada APK, el proceso verificará la firma con `apksigner verify --print-certs` y comprobará que la huella SHA-256 del certificado coincide con la huella registrada al generar el JKS. La publicación se realizará solo si compilación y verificación terminan correctamente.
+#### Configuración futura en Android Gradle Plugin
 
-Esta automatización todavía no se implementa: el repositorio no contiene aún un proyecto Gradle/Android ni existe una compilación firmada que pueda validarse. Se configurará después de que exista el proyecto y el director apruebe el flujo.
+La documentación vigente de Android Gradle Plugin expone la propiedad `storeType` en `SigningConfig`. Por tanto, el proyecto podrá indicar explícitamente `PKCS12` y utilizar el archivo existente `.p12` sin convertirlo a JKS.
 
-#### Fuentes
+Cuando exista el módulo Android y su archivo `build.gradle.kts`, la configuración de release utilizará:
+
+- El archivo PKCS12 reconstruido temporalmente en el runner desde un secreto Base64.
+- `storeType = "PKCS12"`.
+- El alias `prisma-release`.
+- Las contraseñas suministradas únicamente mediante variables de entorno/secretos protegidos.
+- Ninguna contraseña literal ni ruta local del teléfono dentro de archivos Gradle versionados.
+
+No se fijan todavía el código Kotlin DSL, las versiones de Gradle/Android Gradle Plugin ni la ruta final del módulo: no hay proyecto Gradle en el repositorio y esas decisiones deben tomarse después de crear la estructura real y comprobar compatibilidad.
+
+#### Automatización futura con GitHub Actions
+
+Se propone automatizar la compilación, firma, verificación y publicación al crear una etiqueta de versión autorizada, por ejemplo `v0.1.0-alpha.1`.
+
+El diseño del workflow deberá cumplir estos controles:
+
+1. Ejecutarse por una etiqueta de versión publicada en el repositorio, no por código no confiable de un pull request.
+2. Comprobar que la etiqueta cumple la convención de versión acordada.
+3. Compilar el módulo release y firmar el APK con la identidad PKCS12 descrita aquí.
+4. Verificar el APK con `apksigner verify --print-certs` y comparar la huella del certificado con la huella pública registrada en este documento.
+5. Crear o actualizar la publicación de GitHub solo si la compilación y la comprobación de firma terminan correctamente. Las versiones con sufijo de pre-lanzamiento se marcarán como Pre-release.
+6. Conceder al job de compilación solo permisos de lectura; limitar `contents: write` al paso/job que crea el GitHub Release.
+7. Limitar la disponibilidad de secretos al workflow de publicación de confianza; no usar `pull_request_target` para compilar código de contribuciones.
+8. Fijar las acciones externas a SHA completos revisados, evitar imprimir secretos y eliminar el archivo PKCS12 temporal del runner al finalizar el job.
+
+La codificación Base64 solo permite transportar el almacén como secreto; no lo cifra. La confidencialidad depende de los secretos de GitHub, de los permisos mínimos y de la protección del workflow. Las personas con permiso de escritura en el repositorio pueden tener acceso indirecto a los secretos; los permisos de colaboradores deben revisarse antes de habilitar la firma automática.
+
+#### Límite actual y siguiente dependencia
+
+La clave local y sus respaldos ya están generados y verificados por el director. Sin embargo, el repositorio todavía no contiene `settings.gradle.kts`, `build.gradle.kts`, `gradlew` ni un módulo Android `app`. Por ello no es posible configurar ni probar una firma Gradle real, compilar un APK o ejecutar `apksigner` sobre un artefacto de Prisma. No se debe añadir un workflow que aparente publicar una app cuando todavía no existe una compilación.
+
+La configuración Gradle y GitHub Actions se implementará cuando el proyecto Android real tenga una estructura aprobada y pueda compilarse. Hasta entonces, la firma y la automatización permanecen como PROPUESTA, no como tarea COMPLETADA.
+
+#### Fuentes técnicas consultadas (2026-12-22)
 
 - [Android Developers — Sign your app](https://developer.android.com/studio/publish/app-signing)
 - [Android Developers — Configure build variants and signing](https://developer.android.com/build/build-variants)
+- [Android Gradle Plugin — SigningConfig API (incluye storeType)](https://developer.android.com/reference/tools/gradle-api/8.2/com/android/build/api/dsl/SigningConfig)
 - [Android Developers — apksigner](https://developer.android.com/tools/apksigner)
-- [Termux — paquete OpenJDK 25](https://github.com/termux/termux-packages/tree/master/packages/openjdk-25)
-- [GitHub Docs — Secrets in GitHub Actions](https://docs.github.com/en/actions/concepts/security/secrets)
-- [GitHub Docs — Managing releases in a repository](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+- [GitHub Docs — Using secrets in GitHub Actions](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets)
+- [GitHub Docs — Workflow syntax and permissions](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax)
+- [GitHub Docs — Events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)
+- [GitHub Docs — Secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)
 
-**Conclusión técnica propuesta:** usar Termux una sola vez para generar la clave; guardar el archivo y su contraseña con copias de seguridad seguras; y, una vez disponible el proyecto Android, automatizar la compilación, firma, verificación y carga del APK a GitHub Releases mediante un workflow protegido.
+**Conclusión técnica:** conservar como única identidad de firma directa el archivo PKCS12 generado por el director, respaldado con age y verificado. La integración futura utilizará `storeType = "PKCS12"`, secretos de GitHub protegidos, verificación del APK y un workflow de publicación con privilegios mínimos.
+
 
 ## 7. Decisiones pendientes del director
 
@@ -785,3 +817,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director establece que cada usuario aportará sus propias credenciales de API TMDB. Se documentan la configuración local, la ausencia de una clave compartida en el APK y la investigación de autenticación y almacenamiento seguro. Se añade una comparación de licencias de código abierto sin seleccionar todavía una. |
 | 2026-12-22 | El director selecciona GNU GPL versión 3 (`GPL-3.0-only`) como licencia del código de Prisma. Se registra la decisión y se incorpora el archivo LICENSE con el texto íntegro de GPLv3. |
 | 2026-12-22 | El director selecciona SemVer 2.0.0 y la primera etapa Alpha `0.1.0-alpha.1` como base para revisar la propuesta de versionado. Se documentan la relación con `versionCode`, Git tags, GitHub Releases y una propuesta de firma Android desde Termux con automatización protegida de GitHub Actions. La política y el flujo de firma quedan en estado PROPUESTA, pendientes de aprobación. |
+| 2026-12-22 | El director genera y verifica en Termux la clave de publicación `prisma-release.p12` (PKCS12, alias `prisma-release`, RSA 2048) y comprueba una copia cifrada con age mediante recuperación, comparación byte a byte y verificación de huella. Confirma además una copia externa segura. Se actualiza la propuesta de firma para usar PKCS12; la integración Gradle/GitHub Actions queda pendiente porque el repositorio aún no contiene proyecto Android/Gradle. |
