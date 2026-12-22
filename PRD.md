@@ -511,7 +511,9 @@ El director ha proporcionado una respuesta escrita atribuida al equipo de TMDB. 
 
 ### 6.7 Investigación de licencias de código abierto
 
-La licencia de código abierto se aplica al **código que Prisma posee y publica**. No concede por sí misma derechos sobre marcas, contenido de terceros, imágenes, metadatos ni credenciales de TMDB. Las dependencias incluidas en la aplicación conservan sus propias licencias y deben revisarse por separado.
+La licencia de código abierto se aplica al **código que Prisma posee y publica**.
+
+**Decisión del director: APROBADA — GNU General Public License versión 3 (`GPL-3.0-only`).** La selección queda cerrada; las demás licencias de la tabla se mantienen como información comparativa y no como alternativas pendientes. No concede por sí misma derechos sobre marcas, contenido de terceros, imágenes, metadatos ni credenciales de TMDB. Las dependencias incluidas en la aplicación conservan sus propias licencias y deben revisarse por separado.
 
 La OSI mantiene la lista de licencias aprobadas. Las licencias más relevantes para evaluar en Prisma son:
 
@@ -543,7 +545,7 @@ Aclaraciones importantes:
 - Las licencias permisivas permiten que terceros distribuyan derivados cerrados. Las licencias copyleft obligan a mantener abiertas determinadas partes o las obras derivadas cubiertas cuando se distribuyen, según el alcance de cada licencia.
 - La elección de licencia no sustituye el análisis de licencias de dependencias. Antes de publicar binarios se debe generar y revisar un inventario de componentes y cumplir los avisos y obligaciones aplicables.
 
-**Estado de la decisión:** no se ha seleccionado todavía una licencia para Prisma. Apache-2.0, MPL-2.0 y GPL-3.0 son candidatas viables; la elección depende de cuánto se quiera exigir a los desarrolladores de versiones derivadas. No se añade todavía un archivo LICENSE ni se declara un identificador SPDX para el proyecto.
+**Estado de la decisión:** se ha seleccionado **GNU GPL versión 3 (`GPL-3.0-only`)**. No se elige `GPL-3.0-or-later`; la licencia se limita a la versión 3. El archivo `LICENSE` contiene el texto íntegro de GNU GPL versión 3. Los avisos SPDX en los archivos de código y la revisión de compatibilidad de dependencias se harán al incorporar código y bibliotecas al repositorio.
 
 ### 6.8 Autenticación y credenciales de TMDB por usuario
 
@@ -594,7 +596,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-019 | Subsecciones y opciones de Ajustes. | PENDIENTE DE DEFINICIÓN |
 | DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidación de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
-| DEC-022 | Selección de licencia de código abierto para el código de Prisma entre las candidatas analizadas en 6.7. | PENDIENTE DE DEFINICIÓN |
+| DEC-022 | Licencia de código abierto del código de Prisma: GNU General Public License versión 3, `GPL-3.0-only`. | APROBADO |
 | TEC-001 | Credencial de autenticación que se usará en el cliente: API Key v3 o API Read Access Token (Bearer). La recomendación técnica inicial es Bearer; validar cobertura en todos los endpoints de lectura antes de implementarlo. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
@@ -618,3 +620,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | Creación del PRD inicial a partir de la idea descrita por el director. Se registran estados, requisitos iniciales, investigación técnica y decisiones pendientes. |
 | 2026-12-22 | El director confirma que Prisma será de código abierto, completamente gratuito y Local-First, y aporta autorización escrita específica de TMDB para metadatos, imágenes, caché ilimitada, disponibilidad JustWatch vía TMDB y distribución pública gratuita sin atribución. Se actualizan los requisitos y deja de figurar esta autorización como pendiente. |
 | 2026-12-22 | El director establece que cada usuario aportará sus propias credenciales de API TMDB. Se documentan la configuración local, la ausencia de una clave compartida en el APK y la investigación de autenticación y almacenamiento seguro. Se añade una comparación de licencias de código abierto sin seleccionar todavía una. |
+| 2026-12-22 | El director selecciona GNU GPL versión 3 (`GPL-3.0-only`) como licencia del código de Prisma. Se registra la decisión y se incorpora el archivo LICENSE con el texto íntegro de GPLv3. |
