@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Prisma</string>
+    <string name="navigation_personal">Personal</string>
+    <string name="navigation_home">Inicio</string>
+    <string name="navigation_search">Buscar</string>
 </resources>

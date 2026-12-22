@@ -52,4 +52,16 @@ La firma de release y la automatización de GitHub Releases permanecen como prop
 
 ## Estado funcional
 
-La pantalla actual solo muestra el nombre Prisma como comprobación técnica de inicio. No implementa las pantallas, interacciones ni funciones de producto descritas como IDEA en el PRD. La identidad visual definitiva también permanece pendiente de definición.
+La aplicación ya implementa el primer bloque funcional aprobado: navegación principal entre **Personal**, **Inicio** y **Buscar**, mediante una píldora flotante centrada en la zona inferior. Una instalación nueva comienza en **Inicio**. Los tres destinos muestran solo un título provisional; la biblioteca, los carruseles, la búsqueda, los ajustes y las fichas todavía no están implementados. El estilo Material 3 es temporal y no representa Obsidiana ni Cuarzo.
+
+## Pruebas de interfaz
+
+Con un dispositivo Android o emulador conectado, ejecuta las pruebas instrumentadas de Compose:
+
+```sh
+./gradlew :app:connectedDebugAndroidTest
+```
+
+El workflow de GitHub Actions prepara un emulador Android 16 (API 36) y ejecuta estas pruebas junto con la compilación debug.
+
+La firma de release y la publicación siguen fuera del alcance de este incremento.

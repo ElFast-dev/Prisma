@@ -87,7 +87,7 @@ Todos los requisitos de esta sección tienen estado **IDEA** salvo que se indiqu
 ### 4.1 Navegación principal
 
 **NAV-001 — Píldora de navegación principal**  
-**Estado:** IDEA
+**Estado:** EN DESARROLLO
 
 En las pantallas principales habrá una píldora flotante centrada horizontalmente en la zona inferior. Contendrá tres secciones, ordenadas de izquierda a derecha:
 
@@ -98,9 +98,18 @@ En las pantallas principales habrá una píldora flotante centrada horizontalmen
 La píldora estará presente en las tres secciones principales. No se ha especificado si debe ocultarse o transformarse al abrir una ficha u otra pantalla secundaria.
 
 **NAV-002 — Sección inicial**  
-**Estado:** IDEA
+**Estado:** EN DESARROLLO
 
 Al iniciar la aplicación, la sección inicial será **Inicio**.
+
+**Alcance aprobado por el director (2026-12-22):**
+- Píldora flotante centrada horizontalmente en la zona inferior de las tres secciones principales.
+- Orden visible de izquierda a derecha: **Personal**, **Inicio** y **Buscar**.
+- La selección cambia el contenido principal entre esas tres secciones y la píldora permanece visible.
+- Una instalación nueva abre en **Inicio**.
+- Cada sección muestra únicamente un contenido provisional vacío identificado por su nombre. No se añaden biblioteca, carruseles, búsqueda, ajustes ni otras funciones.
+- El estilo utiliza Material 3 temporal; no define Obsidiana, Cuarzo ni la identidad visual definitiva.
+- No se añade navegación a fichas ni una pila de pantallas secundarias, porque ese comportamiento aún no está especificado.
 
 ### 4.2 Personal y biblioteca
 
@@ -833,10 +842,12 @@ El Gradle Wrapper usa la distribución oficial `gradle-9.8.1-bin.zip` y comprueb
 - `gradle/wrapper/`, `gradlew`, `gradlew.bat`: Gradle Wrapper estándar.
 - `app/build.gradle.kts`: configuración Android y dependencias mínimas de Compose.
 - `app/src/main/AndroidManifest.xml`: aplicación y actividad de entrada.
-- `app/src/main/kotlin/com/jcw/prisma/MainActivity.kt`: punto de entrada temporal.
+- `app/src/main/kotlin/com/jcw/prisma/MainActivity.kt`: actividad launcher que delega en la interfaz Compose.
+- `app/src/main/kotlin/com/jcw/prisma/PrismaApp.kt`: navegación principal aprobada y tres destinos provisionales.
+- `app/src/androidTest/kotlin/com/jcw/prisma/MainNavigationTest.kt`: pruebas instrumentadas de la navegación.
 - `README.md`: instrucciones de compilación y límites actuales.
 
-La actividad solo muestra el nombre **Prisma** para comprobar que el proyecto inicia. No es la pantalla Inicio ni una implementación parcial de navegación o de otra función IDEA. No se han incorporado todavía base de datos, persistencia, peticiones TMDB, temas finales, pantallas de producto ni lógica funcional. La configuración visual predeterminada se considera temporal.
+La base técnica inicial mostraba únicamente el nombre **Prisma** como comprobación de arranque. Tras la aprobación de NAV-001 y NAV-002, `MainActivity` delega en `PrismaApp`, que implementa exclusivamente la píldora de navegación de los tres destinos principales y sus contenidos provisionales. No se han incorporado base de datos, persistencia de producto, peticiones TMDB, temas finales, fichas ni lógica funcional de biblioteca o catálogo. La configuración visual predeterminada se considera temporal.
 
 #### Integración continua
 
@@ -846,6 +857,7 @@ Se creó `.github/workflows/android-ci.yml`:
 - Usa JDK 17 y prepara Android SDK Platform 37.2 (Android 17 QPR2) y Build Tools 37.0.0 (`targetSdk` permanece en 36).
 - Valida el Gradle Wrapper.
 - Ejecuta `./gradlew --no-daemon :app:assembleDebug`.
+- Inicia un emulador Android 16 (API 36) y ejecuta `./gradlew --no-daemon :app:connectedDebugAndroidTest` para validar las interacciones principales.
 - Sus permisos de token se limitan a `contents: read`.
 - Las acciones de terceros están fijadas a SHA completos revisados.
 - No recibe secretos, no reconstruye el archivo PKCS12, no firma APK de release y no crea GitHub Releases.
@@ -874,6 +886,42 @@ La firma del APK de release y la automatización de publicaciones permanecen com
 - [Gradle — Release checksums (distribución y Wrapper JAR)](https://gradle.org/release-checksums/)
 
 
+
+### 6.12 Navegación principal (NAV-001 y NAV-002)
+
+**Estado:** EN DESARROLLO — alcance aprobado por el director el 2026-12-22.
+
+#### Comportamiento implementado en este incremento
+
+- Una única actividad Android muestra tres destinos principales: **Personal**, **Inicio** y **Buscar**, en ese orden.
+- La píldora permanece flotante, centrada horizontalmente y próxima al borde inferior, respetando las zonas seguras del sistema.
+- El destino activo se expone semánticamente como seleccionado y puede operarse mediante la interacción estándar de Compose.
+- Una instalación nueva comienza en **Inicio**. La selección actual se conserva durante la recreación de la actividad mediante `rememberSaveable`.
+- Los tres destinos contienen únicamente un título provisional centrado. No se simulan ni inventan pantallas funcionales para Personal o Buscar.
+- Material 3 conserva su esquema temporal predeterminado. No se definen paletas ni reglas de Obsidiana y Cuarzo.
+
+#### Decisión técnica: estado local para navegación de nivel superior
+
+Se revisó Navigation 3 de AndroidX. La versión estable verificada es **1.2.0** (publicada el 23 de septiembre de 2026; la página oficial reflejaba una actualización el 21 de octubre de 2026). Navigation 3 está diseñada para navegación con Compose y permite que la aplicación controle su pila.
+
+Para este alcance, Prisma solo tiene tres destinos raíz y todavía no tiene destinos secundarios ni reglas de retroceso aprobadas. Se elige por ahora un único estado de sección con `rememberSaveable`, en vez de añadir Navigation 3, una pila de navegación y serialización de rutas sin necesidad funcional presente. Esta decisión mantiene el cambio pequeño y no impide incorporar Navigation 3 cuando se aprueben fichas o pantallas secundarias.
+
+#### Pruebas y CI
+
+Se añaden pruebas instrumentadas de Compose que inician `MainActivity` y comprueban:
+1. Una instalación nueva muestra **Inicio** y marca esa opción como seleccionada.
+2. Pulsar **Personal**, **Buscar** e **Inicio** cambia el contenido principal y el estado seleccionado.
+
+Las pruebas usan `androidx.compose.ui:ui-test-junit4`, `androidx.test.ext:junit:1.3.0` y `androidx.test:runner:1.7.0`. CI arranca un emulador Android 16 (API 36) y ejecuta `:app:connectedDebugAndroidTest`, además de compilar el APK debug. No se firma ni se publica ningún artefacto.
+
+Fuentes técnicas consultadas el 2026-12-22:
+- [AndroidX Navigation 3 — versiones y notas de publicación](https://developer.android.com/jetpack/androidx/releases/navigation3)
+- [Android — fundamentos de Navigation 3](https://developer.android.com/guide/navigation/navigation-3/basics)
+- [Android — guardar y administrar el estado de navegación](https://developer.android.com/guide/navigation/navigation-3/save-state)
+- [Android — probar interfaces de Compose](https://developer.android.com/develop/ui/compose/testing)
+- [AndroidX Test — versiones estables de sus artefactos](https://developer.android.com/jetpack/androidx/releases/test)
+
+**Criterio para completar NAV-001 y NAV-002:** compilación correcta, ejecución satisfactoria de las dos pruebas instrumentadas en CI y revisión del diff sin cambios fuera del alcance aprobado.
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -934,3 +982,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director genera y verifica en Termux la clave de publicación `prisma-release.p12` (PKCS12, alias `prisma-release`, RSA 2048) y comprueba una copia cifrada con age mediante recuperación, comparación byte a byte y verificación de huella. Confirma además una copia externa segura. Se actualiza la propuesta de firma para usar PKCS12 y se añade `.gitignore` para excluir material de firma, respaldos cifrados, secretos locales y artefactos de compilación. La integración Gradle/GitHub Actions queda pendiente porque el repositorio aún no contiene proyecto Android/Gradle. |
 | 2026-12-22 | El director aprueba `com.jcw.prisma` como identificador permanente de Prisma. Se registra como `applicationId` y `namespace` iniciales; no se modificará sin autorización expresa y se conservará al distribuir la primera versión. |
 | 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. La compilación se configura para Android 17 QPR2 con `compileSdk` API 37.2 (`minorApiLevel = 2`), porque Compose requiere API 37 o posterior; `targetSdk = 36` se mantiene y `minSdk = 23` se establece provisionalmente tras el requisito de AndroidX Compose Animation 1.12.1; DEC-021 continúa pendiente. CI instala `platforms;android-37.2` y Build Tools 37.0.0. La ejecución de GitHub Actions `51022367099` terminó correctamente: validación del Wrapper y `:app:assembleDebug` completados. Se marca TEC-003 COMPLETADO únicamente para el esqueleto técnico y CI inicial; las funciones del producto y la firma/publicación de release siguen pendientes. |
+| 2026-12-22 | El director aprueba NAV-001 y NAV-002. Se inicia el desarrollo de la navegación de tres destinos; se conserva Inicio como destino inicial. Se limita el incremento a la píldora inferior, selección de sección y contenido provisional vacío. Se documenta el uso temporal de estado Compose guardable, pruebas instrumentadas y ejecución de CI en emulador; el estilo Material 3 sigue siendo provisional. |
