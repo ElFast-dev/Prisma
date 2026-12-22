@@ -157,7 +157,7 @@ La pantalla Buscar tendrá en la parte superior una barra de una sola línea que
 - Icono de **Filtros**
 - Icono de **Ajustes**
 
-Los tres elementos estarán integrados en la misma línea. La acción exacta del icono Ajustes está pendiente de definición; no debe asumirse que abre los ajustes generales sin confirmación.
+Los tres elementos estarán integrados en la misma línea. **Alcance aprobado parcialmente el 2026-12-22:** se autoriza únicamente el icono de engranaje previsto en la zona superior de Buscar y su acción de abrir la pantalla Ajustes. El campo de texto, el icono Filtros y el resto de la barra de búsqueda continúan en IDEA y no forman parte de este incremento.
 
 **BUS-002 — Cuadrícula de carátulas**  
 **Estado:** IDEA
@@ -376,7 +376,7 @@ Tema oscuro de Prisma, llamado **Obsidiana**. Se selecciona manualmente desde Aj
 Tema claro de Prisma, llamado **Cuarzo**. Se selecciona manualmente desde Ajustes → Apariencia.
 
 **THE-003 — Selector de apariencia**  
-**Estado:** APROBADO
+**Estado:** EN DESARROLLO
 
 En **Ajustes → Apariencia** habrá tres opciones excluyentes:
 
@@ -399,7 +399,7 @@ Quedan pendientes las paletas de color concretas, tipografía, formas, contraste
 La sección Ajustes estará organizada por subsecciones. Se incluye una subsección de configuración de TMDB para que cada usuario pueda introducir las credenciales propias requeridas para las consultas en línea (**requisito TMDB-001, APROBADO**).
 
 **AJU-002 — Subsección Apariencia**  
-**Estado:** APROBADO
+**Estado:** EN DESARROLLO
 
 Ajustes incluirá una subsección **Apariencia** con las tres opciones aprobadas en THE-003: Automático, Obsidiana y Cuarzo.
 
@@ -474,7 +474,21 @@ Jetpack Compose Material 3 permite personalizar esquema de color, tipografía y 
 Fuente:
 - [Android — Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)
 
-**Implicación para Prisma:** la base usa Material 3. El comportamiento de selección de apariencia quedó aprobado en THE-003: Automático debe seguir el tema del sistema; Obsidiana fuerza oscuro y Cuarzo fuerza claro. Antes de implementarlo se investigará la API actual de temas de Compose y el mecanismo adecuado para guardar la preferencia localmente. Las paletas, tipografía, formas, contraste e identidad visual de cada tema siguen pendientes; el esquema predeterminado actual es temporal.
+**Implicación técnica para Prisma (consulta: 2026-12-22):**
+
+- isSystemInDarkTheme() permite que Automático siga el modo oscuro/claro de Android en Compose. La preferencia Obsidiana/Cuarzo sustituye explícitamente ese resultado.
+- MaterialTheme recibe darkColorScheme() o lightColorScheme() para aplicar el modo correspondiente. Se conservan por ahora los esquemas predeterminados de Material 3: no se definen paletas, tipografía ni formas definitivas, y no se activa el color dinámico del fondo de pantalla.
+- Preferences DataStore **1.3.0** es la versión estable vigente consultada (publicada el 21 de octubre de 2026). La preferencia se almacena como clave de texto local, se expone mediante Flow y se observa en Compose respetando el ciclo de vida. La ausencia de valor significa Automático.
+- lifecycle-runtime-compose **2.11.0** es estable (17 de junio de 2026) y proporciona collectAsStateWithLifecycle() para observar el Flow desde la interfaz.
+- Al mantener la pantalla edge-to-edge, los iconos de las barras de estado y navegación se ajustan al modo efectivo de Prisma para conservar el contraste cuando una selección manual difiere del tema Android.
+
+Fuentes oficiales consultadas el 2026-12-22:
+- [Android — Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)
+- [Android — DataStore](https://developer.android.com/topic/libraries/architecture/datastore)
+- [AndroidX DataStore — versiones y notas de publicación (1.3.0 estable, 21-10-2026)](https://developer.android.com/jetpack/androidx/releases/datastore)
+- [AndroidX Lifecycle — versiones y notas de publicación (2.11.0 estable, 17-06-2026)](https://developer.android.com/jetpack/androidx/releases/lifecycle)
+- [Android — Estado y Jetpack Compose](https://developer.android.com/develop/ui/compose/state)
+- [Android — Configurar edge-to-edge en Compose](https://developer.android.com/develop/ui/compose/system/setup-e2e)
 
 ### 6.4 Datos locales y funcionamiento sin conexión
 
@@ -948,6 +962,41 @@ Fuentes técnicas consultadas el 2026-12-22:
 - [AndroidX Test — versiones estables de sus artefactos](https://developer.android.com/jetpack/androidx/releases/test)
 
 **Validación final:** el director confirmó el 2026-12-22 que instaló la compilación de depuración en su teléfono y que la navegación funciona correctamente. NAV-001 y NAV-002 quedan COMPLETADOS. La confirmación solo cubre el alcance de navegación aprobado; los destinos Personal y Buscar continúan mostrando contenido provisional vacío.
+### 6.13 Acceso a Ajustes y selector Apariencia (BUS-001 parcial, AJU-002, THE-003 y DEC-025)
+
+**Estado:** EN DESARROLLO — implementación en el repositorio; compilación y validación manual pendientes.
+
+#### Alcance aprobado
+
+- El destino Buscar muestra únicamente el icono de engranaje en su zona superior como acceso a Ajustes.
+- Al pulsarlo se abre la pantalla Ajustes.
+- En Ajustes se muestra únicamente la subsección Apariencia en este incremento.
+- Apariencia ofrece tres opciones mutuamente excluyentes: Automático, Obsidiana y Cuarzo.
+- Automático sigue el tema Android; Obsidiana fuerza oscuro; Cuarzo fuerza claro.
+- Automático es el valor inicial. La opción elegida se conserva localmente y se restaura al iniciar Prisma.
+- Se puede salir de Ajustes mediante el control de regreso y el gesto/botón Atrás del sistema. Al regresar se conserva el destino principal previamente seleccionado.
+- No se implementan el campo de búsqueda, Filtros ni ninguna otra subsección de Ajustes. Sus requisitos permanecen en IDEA o PENDIENTE DE DEFINICIÓN.
+
+#### Decisiones técnicas
+
+- Se utiliza Preferences DataStore 1.3.0 para persistir una clave local llamada appearance_mode. El enum de aplicación distingue automatic, obsidian y quartz; valores desconocidos o ausentes se interpretan como Automático. Los errores de lectura de tipo IOException se recuperan utilizando las preferencias vacías, sin impedir el arranque.
+- El Flow de preferencias se observa mediante collectAsStateWithLifecycle() de lifecycle-runtime-compose 2.11.0.
+- PrismaTheme resuelve el modo efectivo: Automático consulta isSystemInDarkTheme(), Obsidiana devuelve oscuro y Cuarzo devuelve claro.
+- Se usan los esquemas predeterminados darkColorScheme() y lightColorScheme() de Material 3. Esto implementa el comportamiento claro/oscuro, pero no constituye el diseño final de Obsidiana ni Cuarzo.
+- Los iconos edge-to-edge de las barras del sistema siguen el modo efectivo de Prisma.
+- No se incorpora una biblioteca de iconos: los dos recursos vectoriales locales corresponden al engranaje y al regreso.
+
+#### Comprobaciones que debe realizar el director
+
+1. Entrar en Buscar y abrir Ajustes mediante el engranaje.
+2. Verificar que Ajustes contiene únicamente Apariencia.
+3. Cambiar entre las tres opciones y comprobar el modo aplicado.
+4. Cerrar y volver a abrir Prisma, verificando que la opción manual se conserva.
+5. Con Automático, cambiar el tema del sistema Android y comprobar que Prisma responde al cambio.
+6. Regresar desde Ajustes y comprobar que vuelve al destino Buscar.
+
+La validación visual y funcional en dispositivo físico corresponde al director. No se usan emuladores ni pruebas instrumentadas de interfaz. El CI existente solo valida el Gradle Wrapper, compila el APK debug y lo publica como artefacto durante 14 días.
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -958,7 +1007,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-002 | País o región predeterminada para datos y disponibilidad de streaming. | PENDIENTE DE DEFINICIÓN |
 | DEC-003 | Categorías y orden de los carruseles de Inicio. | PENDIENTE DE DEFINICIÓN |
 | DEC-004 | Filtros disponibles en Buscar. | PENDIENTE DE DEFINICIÓN |
-| DEC-005 | Acción exacta del icono Ajustes situado dentro de la barra de búsqueda. | PENDIENTE DE DEFINICIÓN |
+| DEC-005 | El icono de engranaje en la zona superior de Buscar abre la pantalla Ajustes. Solo se implementa este acceso; el campo de búsqueda y Filtros siguen pendientes. | APROBADO |
 | DEC-006 | Acción al pulsar una carátula en los resultados o carruseles. | PENDIENTE DE DEFINICIÓN |
 | DEC-007 | Diseño y organización interna de Biblioteca y de las listas Vistas y Pendientes. | PENDIENTE DE DEFINICIÓN |
 | DEC-008 | Creación, edición, eliminación y acceso a las listas personales mencionadas en el menú de ficha. | PENDIENTE DE DEFINICIÓN |
@@ -972,7 +1021,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-016 | Diseño de las fichas de personas y detalle de sus créditos. | PENDIENTE DE DEFINICIÓN |
 | DEC-017 | Fuente y reglas de También podría gustarte. | PENDIENTE DE DEFINICIÓN |
 | DEC-018 | Paletas de color, tipografía, formas, contraste e identidad visual de Obsidiana y Cuarzo. | PENDIENTE DE DEFINICIÓN |
-| DEC-019 | Subsecciones y opciones de Ajustes. | PENDIENTE DE DEFINICIÓN |
+| DEC-019 | Resto de subsecciones y opciones de Ajustes. Apariencia está aprobada en AJU-002; no se incorporan otras subsecciones en este incremento. | PENDIENTE DE DEFINICIÓN |
 | DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidación de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
 | DEC-022 | Licencia de código abierto del código de Prisma: GNU General Public License versión 3, `GPL-3.0-only`. | APROBADO |
@@ -1014,4 +1063,5 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | Se añade a Android CI la subida del APK debug como artefacto `Prisma-debug-<commit>`, con 14 días de retención, para que el director pueda descargarlo e instalarlo en su teléfono. Se usa `actions/upload-artifact@v7.0.2` fijada a SHA completo. No es un GitHub Release ni utiliza la clave PKCS12. Se actualizan README y PRD con el procedimiento de descarga y prueba manual. |
 | 2026-12-22 | La ejecución de GitHub Actions `51109764016` termina correctamente (compilación y carga del artefacto). Se verifica el artefacto `Prisma-debug-cdfcc836138dda6151310d49b57685de47eaf9f1`, con tamaño 11.27 MB y caducidad 2027-01-05. NAV-001 y NAV-002 continúan EN DESARROLLO hasta que el director instale y valide manualmente la app. |
 | 2026-12-22 | El director confirma que instaló la compilación de Prisma en su teléfono y que la navegación funciona correctamente. NAV-001 y NAV-002 pasan a COMPLETADO según la validación manual del director. |
+| 2026-12-22 | El director confirma que el icono de engranaje previsto en la zona superior de Buscar abrirá Ajustes. DEC-005 pasa a APROBADO. Se autoriza parcialmente BUS-001 solo para ese icono y su navegación; el campo de búsqueda y Filtros no se incorporan. Apariencia continúa siendo la única subsección de Ajustes aprobada para este incremento. |
 | 2026-12-22 | El director aprueba THE-001, THE-002, THE-003 y AJU-002: Ajustes → Apariencia tendrá Automático (sigue el tema Android), Obsidiana (oscuro) y Cuarzo (claro). Automático será el valor inicial; la selección se guardará localmente y persistirá entre aperturas. Las paletas, tipografía, formas y detalles visuales siguen pendientes. Se registra DEC-025 como APROBADO; la funcionalidad todavía no está implementada.

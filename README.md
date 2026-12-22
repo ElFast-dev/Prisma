@@ -1,6 +1,6 @@
 # Prisma
 
-Aplicación Android de código abierto y gratuita. El repositorio contiene una base técnica y el primer bloque funcional aprobado de navegación, con compilación de depuración automatizada.
+Aplicación Android de código abierto y gratuita. El repositorio contiene la navegación principal y el acceso a Ajustes → Apariencia, con compilación de depuración automatizada. La revisión visual y funcional final corresponde al director en su teléfono.
 
 ## Identidad Android
 
@@ -64,18 +64,22 @@ La firma de release y la automatización de GitHub Releases permanecen como prop
 
 ## Estado funcional
 
-La navegación principal entre **Personal**, **Inicio** y **Buscar** está implementada y fue validada manualmente por el director en su teléfono. Los tres destinos muestran todavía un título provisional; la biblioteca, los carruseles, la búsqueda y las fichas no están implementados.
+La navegación principal entre **Personal**, **Inicio** y **Buscar** está implementada y fue validada manualmente por el director en su teléfono. Los tres destinos siguen mostrando contenido provisional; la biblioteca, los carruseles, el campo de búsqueda, los filtros y las fichas no están implementados.
 
-Está aprobada, pero aún pendiente de implementación, la subsección **Ajustes → Apariencia** con tres opciones: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático será el valor inicial y la selección se guardará localmente. Las paletas, tipografía y detalles visuales de los temas siguen pendientes de definición.
+En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. Esta pantalla contiene únicamente la subsección **Apariencia**, con tres opciones excluyentes: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático es el valor inicial; la preferencia se guarda localmente con Preferences DataStore y se restaura al iniciar Prisma. La validación visual y funcional de este incremento en un teléfono queda pendiente del director. Las paletas, tipografía y demás detalles visuales definitivos siguen pendientes; se utilizan temporalmente los esquemas predeterminados de Material 3.
 
 ## Validación funcional
 
 La validación visual y funcional la realiza el director del producto en su propio dispositivo Android. El agente no inicia emuladores ni instala la app para probar su interfaz.
 
-Para revisar la navegación aprobada:
-1. Comprueba que una instalación nueva abre en **Inicio**.
-2. Comprueba que la píldora inferior muestra **Personal**, **Inicio** y **Buscar**, en ese orden.
-3. Selecciona los tres destinos y verifica que cambia el título provisional y que la píldora permanece visible.
+Para revisar la navegación y Apariencia en el teléfono:
+1. Comprueba que una instalación nueva abre en **Inicio** y conserva la píldora inferior con **Personal**, **Inicio** y **Buscar**.
+2. Selecciona **Buscar** y comprueba que el engranaje aparece en la zona superior.
+3. Pulsa el engranaje y verifica que se abre **Ajustes → Apariencia**.
+4. Selecciona Automático, Obsidiana y Cuarzo; comprueba que cada elección aplica el modo correspondiente.
+5. Cierra y vuelve a abrir Prisma para comprobar que la selección persiste.
+6. Con Automático seleccionado, cambia el tema claro/oscuro de Android y comprueba que Prisma lo sigue.
+7. Regresa desde Ajustes y comprueba que se conserva Buscar como sección seleccionada.
 
 El CI valida el Gradle Wrapper, compila el APK debug con `./gradlew :app:assembleDebug` y lo sube como artefacto descargable por 14 días; no arranca emuladores ni ejecuta pruebas instrumentadas.
 

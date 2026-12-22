@@ -1,31 +1,42 @@
 package com.jcw.prisma
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 
 private enum class MainSection(val labelResource: Int) {
     PERSONAL(R.string.navigation_personal),
@@ -34,42 +45,101 @@ private enum class MainSection(val labelResource: Int) {
 }
 
 /**
- * Contenedor de los tres destinos principales aprobados.
+ * Contenedor de la navegación principal y de la pantalla secundaria de Ajustes.
  *
- * Cada destino conserva por ahora únicamente un título vacío; no se adelantan
- * las funciones de biblioteca, catálogo o búsqueda pendientes de aprobación.
+ * Ajustes se abre exclusivamente desde el engranaje del destino Buscar.
  */
 @Composable
 internal fun PrismaApp() {
+    val context = LocalContext.current
+    val appearanceModeFlow = remember(context) {
+        context.observeAppearanceMode()
+    }
+    val appearanceMode by appearanceModeFlow.collectAsStateWithLifecycle(
+        initialValue = AppearanceMode.AUTOMATIC
+    )
+    val coroutineScope = rememberCoroutineScope()
+
     var selectedSection by rememberSaveable {
         mutableStateOf(MainSection.HOME)
     }
+    var showingSettings by rememberSaveable {
+        mutableStateOf(false)
+    }
 
-    MaterialTheme {
+    BackHandler(enabled = showingSettings) {
+        showingSettings = false
+    }
+
+    PrismaTheme(appearanceMode = appearanceMode) {
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .safeDrawingPadding()
-            ) {
-                Text(
-                    text = stringResource(selectedSection.labelResource),
-                    modifier = Modifier.align(Alignment.Center),
-                    style = MaterialTheme.typography.headlineMedium
+            if (showingSettings) {
+                AppearanceSettingsScreen(
+                    selectedMode = appearanceMode,
+                    onModeSelected = { mode ->
+                        coroutineScope.launch {
+                            context.saveAppearanceMode(mode)
+                        }
+                    },
+                    onBack = { showingSettings = false }
                 )
-
-                MainNavigationPill(
+            } else {
+                MainContent(
                     selectedSection = selectedSection,
                     onSectionSelected = { selectedSection = it },
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(bottom = 16.dp)
+                    onOpenSettings = { showingSettings = true }
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun MainContent(
+    selectedSection: MainSection,
+    onSectionSelected: (MainSection) -> Unit,
+    onOpenSettings: () -> Unit
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .safeDrawingPadding()
+    ) {
+        Text(
+            text = stringResource(selectedSection.labelResource),
+            modifier = Modifier.align(Alignment.Center),
+            style = MaterialTheme.typography.headlineMedium
+        )
+
+        if (selectedSection == MainSection.SEARCH) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .align(Alignment.TopCenter)
+                    .padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onOpenSettings) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_settings),
+                        contentDescription = stringResource(R.string.open_settings)
+                    )
+                }
+            }
+        }
+
+        MainNavigationPill(
+            selectedSection = selectedSection,
+            onSectionSelected = onSectionSelected,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 16.dp)
+        )
     }
 }
 

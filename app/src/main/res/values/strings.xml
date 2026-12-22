@@ -4,4 +4,14 @@
     <string name="navigation_personal">Personal</string>
     <string name="navigation_home">Inicio</string>
     <string name="navigation_search">Buscar</string>
+    <string name="open_settings">Abrir Ajustes</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_back">Volver</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="appearance_automatic">Automático</string>
+    <string name="appearance_automatic_description">Sigue el tema configurado en Android</string>
+    <string name="appearance_obsidian">Obsidiana</string>
+    <string name="appearance_obsidian_description">Utiliza el tema oscuro</string>
+    <string name="appearance_quartz">Cuarzo</string>
+    <string name="appearance_quartz_description">Utiliza el tema claro</string>
 </resources>
