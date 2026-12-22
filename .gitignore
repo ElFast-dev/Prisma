@@ -1,0 +1,33 @@
+# Gradle y Android
+.gradle/
+**/build/
+local.properties
+.cxx/
+.externalNativeBuild/
+captures/
+
+# IDE
+.idea/
+*.iml
+
+# Artefactos de compilación
+*.apk
+*.aab
+
+# Material de firma: nunca versionar
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+keystore.properties
+signing.properties
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+
+# Respaldos cifrados locales: conservar fuera del repositorio
+*.age
+*.enc
