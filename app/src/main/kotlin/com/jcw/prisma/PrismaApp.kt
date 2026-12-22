@@ -38,6 +38,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 
+private enum class SettingsPage {
+    HOME,
+    APPEARANCE
+}
+
 private enum class MainSection(val labelResource: Int) {
     PERSONAL(R.string.navigation_personal),
     HOME(R.string.navigation_home),
@@ -50,13 +55,13 @@ private enum class MainSection(val labelResource: Int) {
  * Ajustes se abre exclusivamente desde el engranaje del destino Buscar.
  */
 @Composable
-internal fun PrismaApp() {
+internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
     val context = LocalContext.current
     val appearanceModeFlow = remember(context) {
         context.observeAppearanceMode()
     }
     val appearanceMode by appearanceModeFlow.collectAsStateWithLifecycle(
-        initialValue = AppearanceMode.AUTOMATIC
+        initialValue = initialAppearanceMode
     )
     val coroutineScope = rememberCoroutineScope()
 
@@ -66,9 +71,15 @@ internal fun PrismaApp() {
     var showingSettings by rememberSaveable {
         mutableStateOf(false)
     }
+    var settingsPage by rememberSaveable {
+        mutableStateOf(SettingsPage.HOME)
+    }
 
     BackHandler(enabled = showingSettings) {
-        showingSettings = false
+        when (settingsPage) {
+            SettingsPage.HOME -> showingSettings = false
+            SettingsPage.APPEARANCE -> settingsPage = SettingsPage.HOME
+        }
     }
 
     PrismaTheme(appearanceMode = appearanceMode) {
@@ -77,20 +88,32 @@ internal fun PrismaApp() {
             color = MaterialTheme.colorScheme.background
         ) {
             if (showingSettings) {
-                AppearanceSettingsScreen(
-                    selectedMode = appearanceMode,
-                    onModeSelected = { mode ->
-                        coroutineScope.launch {
-                            context.saveAppearanceMode(mode)
-                        }
-                    },
-                    onBack = { showingSettings = false }
-                )
+                when (settingsPage) {
+                    SettingsPage.HOME -> SettingsHomeScreen(
+                        onOpenAppearance = {
+                            settingsPage = SettingsPage.APPEARANCE
+                        },
+                        onBack = { showingSettings = false }
+                    )
+
+                    SettingsPage.APPEARANCE -> AppearanceSettingsScreen(
+                        selectedMode = appearanceMode,
+                        onModeSelected = { mode ->
+                            coroutineScope.launch {
+                                context.saveAppearanceMode(mode)
+                            }
+                        },
+                        onBack = { settingsPage = SettingsPage.HOME }
+                    )
+                }
             } else {
                 MainContent(
                     selectedSection = selectedSection,
                     onSectionSelected = { selectedSection = it },
-                    onOpenSettings = { showingSettings = true }
+                    onOpenSettings = {
+                        settingsPage = SettingsPage.HOME
+                        showingSettings = true
+                    }
                 )
             }
         }
