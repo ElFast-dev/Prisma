@@ -428,7 +428,7 @@ Fuentes:
 - [Android — Recommendations for Android architecture](https://developer.android.com/topic/architecture/recommendations)
 - [Android — Guide to app architecture](https://developer.android.com/topic/architecture)
 
-**Implicación para Prisma:** es una base técnica adecuada para estudiar cuando se apruebe el inicio del desarrollo. El framework y la arquitectura finales siguen pendientes de decisión técnica después de revisar los requisitos y herramientas disponibles.
+**Implicación para Prisma:** se ha seleccionado **Jetpack Compose** como toolkit de interfaz para la base Android descrita en 6.11. Esta elección técnica no aprueba las pantallas o comportamientos IDEA del producto ni fija todavía la arquitectura completa, las capas de datos o el sistema de persistencia.
 
 ### 6.2 Diseño adaptable
 
@@ -446,7 +446,7 @@ Jetpack Compose Material 3 permite personalizar esquema de color, tipografía y 
 Fuente:
 - [Android — Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)
 
-**Implicación para Prisma:** Obsidiana y Cuarzo pueden estudiarse como dos esquemas visuales propios. No se ha elegido todavía Material 3 ni se han aprobado los valores visuales concretos.
+**Implicación para Prisma:** el esqueleto técnico utiliza Material 3 con el esquema predeterminado únicamente para compilar una pantalla de comprobación. Obsidiana, Cuarzo, paletas, tipografía, formas y reglas de selección siguen pendientes de definición; el tema temporal no representa el diseño aprobado de Prisma.
 
 ### 6.4 Datos locales y funcionamiento sin conexión
 
@@ -764,6 +764,101 @@ La configuración Gradle y GitHub Actions se implementará cuando el proyecto An
 **Conclusión técnica:** conservar como única identidad de firma directa el archivo PKCS12 generado por el director, respaldado con age y verificado. La integración futura utilizará `storeType = "PKCS12"`, secretos de GitHub protegidos, verificación del APK y un workflow de publicación con privilegios mínimos.
 
 
+
+### 6.11 Base técnica inicial del proyecto Android
+
+**Estado:** EN DESARROLLO — estructura del proyecto y CI creados; compilación automática inicial en verificación.
+
+#### Identidad permanente y primera configuración
+
+El director ha aprobado el identificador permanente **`com.jcw.prisma`** (DEC-024). Se utiliza tanto en `applicationId` como en `namespace`. Debe conservarse en todas las versiones distribuidas; no cambiarlo sin autorización expresa.
+
+La configuración inicial de versión del módulo Android es:
+
+| Propiedad | Valor |
+| --- | --- |
+| `applicationId` | `com.jcw.prisma` |
+| `namespace` | `com.jcw.prisma` |
+| `versionName` | `0.1.0-alpha.1` |
+| `versionCode` | `1` |
+| `compileSdk` | `36` (Android 16) |
+| `targetSdk` | `36` (Android 16) |
+| `minSdk` | `21` (temporal; DEC-021 sigue pendiente) |
+
+Los dos primeros valores están aprobados como identidad permanente. La versión inicial reproduce la primera Alpha seleccionada por el director, pero la política completa SemVer y distribución sigue registrada como PROPUESTA en DEC-023.
+
+**Alcance provisional de `minSdk`:** se usa API 21 exclusivamente para construir el esqueleto Compose. No es todavía una promesa de compatibilidad ni una decisión final sobre dispositivos. La versión mínima, los dispositivos soportados y la adaptación a tabletas/plegables siguen pendientes en DEC-021. El valor deberá revisarse antes de publicar la primera versión a usuarios.
+
+Se utiliza API 36 como SDK estable actual. Android 17/API 37 se ofrece en la documentación de configuración como paquete de vista previa (Android Cinnamon Bun Preview), por lo que no se adopta como objetivo de compilación para esta base.
+
+#### Herramientas y versiones fijadas
+
+La combinación se eligió a partir de las matrices oficiales de compatibilidad de Android Gradle Plugin y Kotlin:
+
+| Componente | Versión |
+| --- | --- |
+| JDK para Gradle y compilación | 17 |
+| Android Gradle Plugin | 9.4.1 |
+| Gradle Wrapper | 9.8.1 |
+| Kotlin Gradle Plugin / lenguaje | 2.5.0 |
+| Compose Compiler Gradle Plugin | 2.5.0 |
+| Compose BOM | 2026.09.00 |
+| AndroidX Activity Compose | 1.13.0 |
+| Java/Kotlin bytecode target | 17 |
+| Android SDK Platform | 36 |
+| Android Build Tools | 36.0.0 |
+
+Kotlin 2.5.0 declara compatibilidad completa con Gradle 8.14–9.8.1 y AGP 8.8.2–9.4.1. Se fija Gradle 9.8.1 y AGP 9.4.1 dentro de ese rango, con JDK 17. El compilador de Compose se alinea con Kotlin 2.5.0 mediante `org.jetbrains.kotlin.plugin.compose`; AGP 9 incluye Kotlin integrado, por lo que no se añade el antiguo plugin `org.jetbrains.kotlin.android`.
+
+El Gradle Wrapper usa la distribución oficial `gradle-9.8.1-bin.zip` y comprueba su SHA-256 antes de utilizarla. La acción `gradle/actions/wrapper-validation` valida también el JAR del Wrapper en CI.
+
+#### Estructura creada
+
+- `settings.gradle.kts`: repositorios y módulo `:app`.
+- `build.gradle.kts` y `gradle/libs.versions.toml`: plugins y versiones centralizadas.
+- `gradle/wrapper/`, `gradlew`, `gradlew.bat`: Gradle Wrapper estándar.
+- `app/build.gradle.kts`: configuración Android y dependencias mínimas de Compose.
+- `app/src/main/AndroidManifest.xml`: aplicación y actividad de entrada.
+- `app/src/main/kotlin/com/jcw/prisma/MainActivity.kt`: punto de entrada temporal.
+- `README.md`: instrucciones de compilación y límites actuales.
+
+La actividad solo muestra el nombre **Prisma** para comprobar que el proyecto inicia. No es la pantalla Inicio ni una implementación parcial de navegación o de otra función IDEA. No se han incorporado todavía base de datos, persistencia, peticiones TMDB, temas finales, pantallas de producto ni lógica funcional. La configuración visual predeterminada se considera temporal.
+
+#### Integración continua
+
+Se creó `.github/workflows/android-ci.yml`:
+
+- Se ejecuta en cada push a `main` y en pull requests dirigidas a `main`.
+- Usa JDK 17 y prepara Android SDK Platform 36 y Build Tools 36.0.0.
+- Valida el Gradle Wrapper.
+- Ejecuta `./gradlew --no-daemon :app:assembleDebug`.
+- Sus permisos de token se limitan a `contents: read`.
+- Las acciones de terceros están fijadas a SHA completos revisados.
+- No recibe secretos, no reconstruye el archivo PKCS12, no firma APK de release y no crea GitHub Releases.
+
+El comando local de compilación es:
+
+```sh
+./gradlew :app:assembleDebug
+```
+
+El artefacto de depuración se produce en `app/build/outputs/apk/debug/app-debug.apk`. Este APK de depuración no es una versión de distribución y utiliza la firma de depuración gestionada por Gradle/Android.
+
+La firma del APK de release y la automatización de publicaciones permanecen como propuesta TEC-002. La clave privada PKCS12 continúa fuera del repositorio; la integración se hará después de aprobar e implementar el workflow de publicación. DEC-023 también continúa como PROPUESTA.
+
+#### Fuentes técnicas consultadas (2026-12-22)
+
+- [Android Developers — Android Gradle Plugin 9.4.1 release notes](https://developer.android.com/build/releases/agp-9-4-0-release-notes)
+- [Android Developers — Migrate to built-in Kotlin](https://developer.android.com/build/migrate-to-built-in-kotlin)
+- [Kotlin — Configure a Gradle project (compatibilidad KGP/Gradle/AGP)](https://kotlinlang.org/docs/gradle-configure-project.html)
+- [Kotlin — Compose compiler migration guide](https://kotlinlang.org/docs/compose-compiler-migration-guide.html)
+- [Android Developers — Compose BOM](https://developer.android.com/develop/ui/compose/bom)
+- [Android Developers — Activity releases](https://developer.android.com/jetpack/androidx/releases/activity)
+- [Android Developers — Configurar el SDK de Android 16](https://developer.android.com/about/versions/16/setup-sdk)
+- [Android Developers — Configurar el SDK de Android 17 (Preview)](https://developer.android.com/about/versions/17/setup-sdk)
+- [Gradle — Release checksums (distribución y Wrapper JAR)](https://gradle.org/release-checksums/)
+
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -796,6 +891,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-023 | Política de versionado y distribución mediante GitHub Releases, basada en SemVer 2.0.0 y con primera versión prevista `0.1.0-alpha.1`. | PROPUESTA |
 | DEC-024 | Identificador permanente de la aplicación Android (`applicationId` y `namespace`): `com.jcw.prisma`. | APROBADO |
 | TEC-002 | Custodia de una clave de firma Android y automatización de compilación, firma y publicación de APK mediante un workflow protegido de GitHub Actions. | PROPUESTA |
+| TEC-003 | Base técnica Android: Gradle, Android Gradle Plugin, Kotlin, Jetpack Compose y CI de compilación debug según 6.11. | EN DESARROLLO |
 
 ## 8. Criterios de aceptación y finalización
 
@@ -822,3 +918,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director selecciona SemVer 2.0.0 y la primera etapa Alpha `0.1.0-alpha.1` como base para revisar la propuesta de versionado. Se documentan la relación con `versionCode`, Git tags, GitHub Releases y una propuesta de firma Android desde Termux con automatización protegida de GitHub Actions. La política y el flujo de firma quedan en estado PROPUESTA, pendientes de aprobación. |
 | 2026-12-22 | El director genera y verifica en Termux la clave de publicación `prisma-release.p12` (PKCS12, alias `prisma-release`, RSA 2048) y comprueba una copia cifrada con age mediante recuperación, comparación byte a byte y verificación de huella. Confirma además una copia externa segura. Se actualiza la propuesta de firma para usar PKCS12 y se añade `.gitignore` para excluir material de firma, respaldos cifrados, secretos locales y artefactos de compilación. La integración Gradle/GitHub Actions queda pendiente porque el repositorio aún no contiene proyecto Android/Gradle. |
 | 2026-12-22 | El director aprueba `com.jcw.prisma` como identificador permanente de Prisma. Se registra como `applicationId` y `namespace` iniciales; no se modificará sin autorización expresa y se conservará al distribuir la primera versión. |
+| 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. Se ajusta el SDK de compilación al nivel estable Android 16/API 36; `minSdk = 21` queda temporal y DEC-021 sigue pendiente. La compilación automática está en validación. |
