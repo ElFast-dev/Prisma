@@ -49,18 +49,3 @@ jobs:
 
       - name: Compile debug APK
         run: ./gradlew --no-daemon :app:assembleDebug
-
-      - name: Install Android emulator image
-        run: |
-          sdkmanager "emulator" "system-images;android-36;google_apis;x86_64"
-          echo "no" | avdmanager create avd --force --name prisma-ui-tests --package "system-images;android-36;google_apis;x86_64" --device "pixel_2"
-
-      - name: Run Compose UI tests
-        run: |
-          nohup "$ANDROID_HOME/emulator/emulator" -avd prisma-ui-tests -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -no-metrics > "$RUNNER_TEMP/prisma-emulator.log" 2>&1 &
-          adb wait-for-device
-          timeout 300 bash -c 'until adb shell getprop sys.boot_completed 2>/dev/null | grep -q "1"; do sleep 2; done' || { cat "$RUNNER_TEMP/prisma-emulator.log"; exit 1; }
-          adb shell settings put global window_animation_scale 0
-          adb shell settings put global transition_animation_scale 0
-          adb shell settings put global animator_duration_scale 0
-          ./gradlew --no-daemon :app:connectedDebugAndroidTest

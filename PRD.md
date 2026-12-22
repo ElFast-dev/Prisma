@@ -844,7 +844,7 @@ El Gradle Wrapper usa la distribución oficial `gradle-9.8.1-bin.zip` y comprueb
 - `app/src/main/AndroidManifest.xml`: aplicación y actividad de entrada.
 - `app/src/main/kotlin/com/jcw/prisma/MainActivity.kt`: actividad launcher que delega en la interfaz Compose.
 - `app/src/main/kotlin/com/jcw/prisma/PrismaApp.kt`: navegación principal aprobada y tres destinos provisionales.
-- `app/src/androidTest/kotlin/com/jcw/prisma/MainNavigationTest.kt`: pruebas instrumentadas de la navegación.
+
 - `README.md`: instrucciones de compilación y límites actuales.
 
 La base técnica inicial mostraba únicamente el nombre **Prisma** como comprobación de arranque. Tras la aprobación de NAV-001 y NAV-002, `MainActivity` delega en `PrismaApp`, que implementa exclusivamente la píldora de navegación de los tres destinos principales y sus contenidos provisionales. No se han incorporado base de datos, persistencia de producto, peticiones TMDB, temas finales, fichas ni lógica funcional de biblioteca o catálogo. La configuración visual predeterminada se considera temporal.
@@ -857,7 +857,7 @@ Se creó `.github/workflows/android-ci.yml`:
 - Usa JDK 17 y prepara Android SDK Platform 37.2 (Android 17 QPR2) y Build Tools 37.0.0 (`targetSdk` permanece en 36).
 - Valida el Gradle Wrapper.
 - Ejecuta `./gradlew --no-daemon :app:assembleDebug`.
-- Inicia un emulador Android 16 (API 36) y ejecuta `./gradlew --no-daemon :app:connectedDebugAndroidTest` para validar las interacciones principales.
+- No inicia emuladores ni ejecuta pruebas de interfaz instrumentadas.
 - Sus permisos de token se limitan a `contents: read`.
 - Las acciones de terceros están fijadas a SHA completos revisados.
 - No recibe secretos, no reconstruye el archivo PKCS12, no firma APK de release y no crea GitHub Releases.
@@ -906,13 +906,18 @@ Se revisó Navigation 3 de AndroidX. La versión estable verificada es **1.2.0**
 
 Para este alcance, Prisma solo tiene tres destinos raíz y todavía no tiene destinos secundarios ni reglas de retroceso aprobadas. Se elige por ahora un único estado de sección con `rememberSaveable`, en vez de añadir Navigation 3, una pila de navegación y serialización de rutas sin necesidad funcional presente. Esta decisión mantiene el cambio pequeño y no impide incorporar Navigation 3 cuando se aprueben fichas o pantallas secundarias.
 
-#### Pruebas y CI
+#### Validación funcional y CI
 
-Se añaden pruebas instrumentadas de Compose que inician `MainActivity` y comprueban:
-1. Una instalación nueva muestra **Inicio** y marca esa opción como seleccionada.
-2. Pulsar **Personal**, **Buscar** e **Inicio** cambia el contenido principal y el estado seleccionado.
+La validación visual y funcional de Prisma la realiza el director del producto personalmente en un dispositivo Android físico. El agente no inicia emuladores, no instala la aplicación en dispositivos ni ejecuta pruebas automatizadas de interacción sobre la interfaz. Se retiran el código de pruebas instrumentadas y sus dependencias para no introducir ese flujo en el proyecto.
 
-Las pruebas usan `androidx.compose.ui:ui-test-junit4`, `androidx.test.ext:junit:1.3.0` y `androidx.test:runner:1.7.0`. CI arranca un emulador Android 16 (API 36) y ejecuta `:app:connectedDebugAndroidTest`, además de compilar el APK debug. No se firma ni se publica ningún artefacto.
+Comprobaciones manuales del alcance NAV-001 y NAV-002:
+1. Al abrir una instalación nueva, la sección visible es **Inicio**.
+2. La píldora está centrada horizontalmente en la zona inferior y muestra, de izquierda a derecha, **Personal**, **Inicio** y **Buscar**.
+3. La píldora permanece visible al seleccionar cualquiera de las tres secciones.
+4. Seleccionar cada opción actualiza el título provisional correspondiente y el destino activo.
+5. Volver a seleccionar **Inicio** muestra de nuevo ese destino.
+
+CI se limita a validar el Gradle Wrapper y compilar el APK debug mediante `./gradlew --no-daemon :app:assembleDebug`. No instala ni arranca emuladores, no ejecuta pruebas instrumentadas y no utiliza la clave privada de firma. El resultado de CI confirma la compilación, no sustituye la validación funcional del director.
 
 Fuentes técnicas consultadas el 2026-12-22:
 - [AndroidX Navigation 3 — versiones y notas de publicación](https://developer.android.com/jetpack/androidx/releases/navigation3)
@@ -963,8 +968,8 @@ Cada requisito deberá tener criterios de aceptación concretos antes de comenza
 1. El director ha aprobado explícitamente el alcance y el comportamiento.
 2. El comportamiento coincide con lo documentado, sin extras no aprobados.
 3. Los estados vacíos, errores y límites relevantes están tratados.
-4. Se han añadido y ejecutado pruebas pertinentes.
-5. La compilación y las comprobaciones disponibles terminan correctamente.
+4. Se añaden y ejecutan pruebas automatizadas pertinentes a la lógica cuando corresponda. La validación visual y funcional de la app en un dispositivo Android físico corresponde al director del producto.
+5. La compilación y las comprobaciones automatizadas disponibles terminan correctamente; el CI no inicia emuladores ni pruebas instrumentadas de UI.
 6. Se revisaron los cambios para descartar regresiones, secretos y archivos accidentales.
 7. Este PRD refleja el estado real.
 
@@ -983,3 +988,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba `com.jcw.prisma` como identificador permanente de Prisma. Se registra como `applicationId` y `namespace` iniciales; no se modificará sin autorización expresa y se conservará al distribuir la primera versión. |
 | 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. La compilación se configura para Android 17 QPR2 con `compileSdk` API 37.2 (`minorApiLevel = 2`), porque Compose requiere API 37 o posterior; `targetSdk = 36` se mantiene y `minSdk = 23` se establece provisionalmente tras el requisito de AndroidX Compose Animation 1.12.1; DEC-021 continúa pendiente. CI instala `platforms;android-37.2` y Build Tools 37.0.0. La ejecución de GitHub Actions `51022367099` terminó correctamente: validación del Wrapper y `:app:assembleDebug` completados. Se marca TEC-003 COMPLETADO únicamente para el esqueleto técnico y CI inicial; las funciones del producto y la firma/publicación de release siguen pendientes. |
 | 2026-12-22 | El director aprueba NAV-001 y NAV-002. Se inicia el desarrollo de la navegación de tres destinos; se conserva Inicio como destino inicial. Se limita el incremento a la píldora inferior, selección de sección y contenido provisional vacío. Se documenta el uso temporal de estado Compose guardable, pruebas instrumentadas y ejecución de CI en emulador; el estilo Material 3 sigue siendo provisional. |
+| 2026-12-22 | El director indica que la validación funcional de Prisma la realizará personalmente en su dispositivo Android y solicita eliminar el emulador del proceso. Se retiran el emulador, las pruebas instrumentadas de UI y sus dependencias. El CI queda limitado a validar el Gradle Wrapper y compilar el APK debug; NAV-001 y NAV-002 permanecen EN DESARROLLO hasta la revisión funcional del director. |

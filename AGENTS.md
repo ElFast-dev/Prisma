@@ -110,8 +110,9 @@ No afirmes que una integración funciona, que un dato está disponible o que una
 Una tarea solo puede pasar a **COMPLETADO** cuando corresponda y se haya verificado lo siguiente:
 
 - El comportamiento implementado coincide con el requisito aprobado y sus criterios de aceptación.
-- Se han añadido o actualizado pruebas para la lógica y las interacciones afectadas.
-- Se ejecutaron las pruebas disponibles y la compilación correspondiente; se registran los comandos y resultados relevantes.
+- Añade pruebas automatizadas de lógica cuando sean apropiadas y ejecuta las comprobaciones que no requieran validar la interfaz en un dispositivo.
+- La validación visual y funcional de la app en un dispositivo Android físico la realiza el director del producto. No inicies emuladores, no instales la app en dispositivos ni ejecutes pruebas interactivas de interfaz, salvo instrucción expresa posterior del director.
+- El CI de Prisma se limita a validar el Gradle Wrapper y compilar el APK debug; no debe iniciar emuladores ni ejecutar pruebas instrumentadas de UI sin autorización expresa.
 - No se conocen regresiones introducidas por el cambio.
 - Se revisó el diff para detectar cambios accidentales, archivos temporales, secretos o alcance no aprobado.
 - PRD.md refleja el estado real y cualquier decisión técnica relevante.

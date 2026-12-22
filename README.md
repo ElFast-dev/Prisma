@@ -1,6 +1,6 @@
 # Prisma
 
-Aplicación Android de código abierto y gratuita. El producto se encuentra en fase de definición; este repositorio incluye ahora una base técnica mínima para poder compilar y probar la aplicación.
+Aplicación Android de código abierto y gratuita. El repositorio contiene una base técnica y el primer bloque funcional aprobado de navegación, con compilación de depuración automatizada.
 
 ## Identidad Android
 
@@ -54,14 +54,15 @@ La firma de release y la automatización de GitHub Releases permanecen como prop
 
 La aplicación ya implementa el primer bloque funcional aprobado: navegación principal entre **Personal**, **Inicio** y **Buscar**, mediante una píldora flotante centrada en la zona inferior. Una instalación nueva comienza en **Inicio**. Los tres destinos muestran solo un título provisional; la biblioteca, los carruseles, la búsqueda, los ajustes y las fichas todavía no están implementados. El estilo Material 3 es temporal y no representa Obsidiana ni Cuarzo.
 
-## Pruebas de interfaz
+## Validación funcional
 
-Con un dispositivo Android o emulador conectado, ejecuta las pruebas instrumentadas de Compose:
+La validación visual y funcional la realiza el director del producto en su propio dispositivo Android. El agente no inicia emuladores ni instala la app para probar su interfaz.
 
-```sh
-./gradlew :app:connectedDebugAndroidTest
-```
+Para revisar la navegación aprobada:
+1. Comprueba que una instalación nueva abre en **Inicio**.
+2. Comprueba que la píldora inferior muestra **Personal**, **Inicio** y **Buscar**, en ese orden.
+3. Selecciona los tres destinos y verifica que cambia el título provisional y que la píldora permanece visible.
 
-El workflow de GitHub Actions prepara un emulador Android 16 (API 36) y ejecuta estas pruebas junto con la compilación debug.
+El CI valida el Gradle Wrapper y compila el APK debug con `./gradlew :app:assembleDebug`; no arranca emuladores ni ejecuta pruebas instrumentadas.
 
 La firma de release y la publicación siguen fuera del alcance de este incremento.

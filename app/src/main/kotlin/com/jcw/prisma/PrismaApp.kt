@@ -23,15 +23,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
-private enum class MainSection(val labelResource: Int, val testTag: String) {
-    PERSONAL(R.string.navigation_personal, "main_navigation_personal"),
-    HOME(R.string.navigation_home, "main_navigation_home"),
-    SEARCH(R.string.navigation_search, "main_navigation_search")
+private enum class MainSection(val labelResource: Int) {
+    PERSONAL(R.string.navigation_personal),
+    HOME(R.string.navigation_home),
+    SEARCH(R.string.navigation_search)
 }
 
 /**
@@ -58,9 +57,7 @@ internal fun PrismaApp() {
             ) {
                 Text(
                     text = stringResource(selectedSection.labelResource),
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .testTag("main_section_title"),
+                    modifier = Modifier.align(Alignment.Center),
                     style = MaterialTheme.typography.headlineMedium
                 )
 
@@ -119,8 +116,7 @@ private fun MainNavigationPill(
                             role = Role.Tab
                         )
                         .heightIn(min = 48.dp)
-                        .padding(horizontal = 16.dp)
-                        .testTag(section.testTag),
+                        .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
