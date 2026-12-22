@@ -33,7 +33,7 @@ Este documento define cómo trabajar en este repositorio. Es obligatorio leerlo 
 - Prisma sigue un enfoque **Local-First**: los datos personales de Prisma se gestionan prioritariamente en el dispositivo; la fuente local es la fuente de verdad y la aplicación debe seguir permitiendo consultar y modificar los datos personales sin conexión.
 - **TMDB está aprobado como proveedor** para los metadatos, imágenes y datos de disponibilidad de streaming indicados en el PRD.
 - Cada instalación de Prisma debe utilizar las credenciales de API TMDB aportadas por su propio usuario. Prisma no debe incluir una API key o un token compartido del proyecto en el código, repositorio, configuración de compilación ni APK.
-- No selecciones ni añadas un archivo LICENSE hasta que el director elija expresamente una licencia para el proyecto. Las opciones y sus consecuencias están comparadas en PRD.md.
+- La licencia del código de Prisma es GNU GPL versión 3, identificador SPDX `GPL-3.0-only`. Conserva el archivo LICENSE y no cambies a `GPL-3.0-or-later` ni a otra licencia sin aprobación expresa del director.
 - El director ha proporcionado una respuesta escrita atribuida al equipo de TMDB que concede a Prisma autorización específica para el uso descrito en el PRD, incluida la distribución pública gratuita de código abierto, caché ilimitada de metadatos e imágenes y ausencia de atribución. Esta autorización específica ya está aceptada para el alcance documentado. No se debe reabrir la cuestión de permiso, atribución o caché comparándola con las condiciones generales de la FAQ pública.
 - Investiga los aspectos técnicos de la API, seguridad de credenciales, disponibilidad, comportamiento ante fallos y diseño de caché; no conviertas esas investigaciones técnicas en una reconsideración de la autorización confirmada.
 
@@ -75,6 +75,7 @@ No afirmes que una integración funciona, que un dato está disponible o que una
 
 - Prisma es una aplicación **para Android**.
 - Prisma es un proyecto de **código abierto y completamente gratuito**. No añadas funciones de pago, suscripciones ni monetización por iniciativa propia.
+- El código fuente de Prisma se publica bajo **GNU GPL versión 3, `GPL-3.0-only`**. Respeta sus condiciones de distribución, avisos de copyright, código fuente correspondiente y licencias compatibles de dependencias.
 - Prisma es **Local-First**: los datos personales y las operaciones esenciales no pueden depender de una conexión a Internet. La fuente local es la fuente de verdad; la red se utiliza para obtener o actualizar información externa autorizada.
 - TMDB es el proveedor aprobado para los datos de catálogo descritos en el PRD. La autorización específica comunicada por el director está documentada en el PRD y no debe volver a tratarse como una duda pendiente.
 - El idioma de trabajo y de la documentación del proyecto es **español**.
