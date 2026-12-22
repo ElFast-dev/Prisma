@@ -394,16 +394,16 @@ Quedan pendientes las paletas de color concretas, tipografía, formas, contraste
 ### 4.13 Ajustes
 
 **AJU-001 — Organización por subsecciones**  
-**Estado:** IDEA
+**Estado:** EN DESARROLLO
 
-La sección Ajustes estará organizada por subsecciones. Se incluye una subsección de configuración de TMDB para que cada usuario pueda introducir las credenciales propias requeridas para las consultas en línea (**requisito TMDB-001, APROBADO**).
+La pantalla principal de Ajustes muestra las subsecciones disponibles como entradas independientes. En este incremento solo aparece la entrada **Apariencia**. La configuración de TMDB y otras subsecciones no se incorporan a esta pantalla en este incremento; sus requisitos y alcance visual se mantienen separados.
 
 **AJU-002 — Subsección Apariencia**  
 **Estado:** EN DESARROLLO
 
-Ajustes incluirá una subsección **Apariencia** con las tres opciones aprobadas en THE-003: Automático, Obsidiana y Cuarzo.
+Ajustes mostrará una entrada **Apariencia** en su pantalla principal. Al seleccionarla, se abrirá una pantalla propia que contendrá las tres opciones aprobadas en THE-003: Automático, Obsidiana y Cuarzo.
 
-Los nombres, el orden y las demás opciones de otras subsecciones todavía no han sido especificados. No se deben inventar apartados ni preferencias.
+Las opciones de tema no aparecerán directamente en la pantalla principal de Ajustes. Los nombres, el orden y las demás opciones de otras subsecciones todavía no han sido especificados. No se deben inventar apartados ni preferencias.
 
 ### 4.14 Credenciales propias de TMDB
 
@@ -489,6 +489,8 @@ Fuentes oficiales consultadas el 2026-12-22:
 - [Android — Guía de Preferences DataStore (declara 1.2.1)](https://developer.android.com/topic/libraries/architecture/datastore)
 - [AndroidX Lifecycle — versiones y notas de publicación (2.11.0 estable, 17-06-2026)](https://developer.android.com/jetpack/androidx/releases/lifecycle)
 - [Android — Estado y Jetpack Compose](https://developer.android.com/develop/ui/compose/state)
+- [Android — Pantallas de inicio y carga de preferencias locales antes del primer fotograma](https://developer.android.com/develop/ui/views/launch/splash-screen)
+- [AndroidX Core — SplashScreen 1.2.0 estable (5-11-2025)](https://developer.android.com/jetpack/androidx/releases/core)
 - [Android — Configurar edge-to-edge en Compose](https://developer.android.com/develop/ui/compose/system/setup-e2e)
 
 ### 6.4 Datos locales y funcionamiento sin conexión
@@ -964,25 +966,28 @@ Fuentes técnicas consultadas el 2026-12-22:
 
 **Validación final:** el director confirmó el 2026-12-22 que instaló la compilación de depuración en su teléfono y que la navegación funciona correctamente. NAV-001 y NAV-002 quedan COMPLETADOS. La confirmación solo cubre el alcance de navegación aprobado; los destinos Personal y Buscar continúan mostrando contenido provisional vacío.
 
-### 6.13 Acceso a Ajustes y selector Apariencia (BUS-001 parcial, AJU-002, THE-003 y DEC-025)
+### 6.13 Acceso a Ajustes y selector Apariencia (BUS-001 parcial, AJU-001, AJU-002, THE-003 y DEC-025)
 
 **Estado:** EN DESARROLLO — implementación y compilación debug verificadas por CI; artefacto generado para validación manual del director en su dispositivo.
 
 #### Alcance aprobado
 
 - El destino Buscar muestra únicamente el icono de engranaje en su zona superior como acceso a Ajustes.
-- Al pulsarlo se abre la pantalla Ajustes.
-- En Ajustes se muestra únicamente la subsección Apariencia en este incremento.
-- Apariencia ofrece tres opciones mutuamente excluyentes: Automático, Obsidiana y Cuarzo.
+- Al pulsarlo se abre la pantalla principal de Ajustes.
+- La pantalla principal de Ajustes muestra únicamente una entrada seleccionable: Apariencia.
+- Al pulsar Apariencia se abre su propia subsección, que ofrece tres opciones mutuamente excluyentes: Automático, Obsidiana y Cuarzo.
+- Las opciones de tema no se muestran directamente en la pantalla principal de Ajustes.
 - Automático sigue el tema Android; Obsidiana fuerza oscuro; Cuarzo fuerza claro.
 - Automático es el valor inicial. La opción elegida se conserva localmente y se restaura al iniciar Prisma.
-- Se puede salir de Ajustes mediante el control de regreso y el gesto/botón Atrás del sistema. Al regresar se conserva el destino principal previamente seleccionado.
+- Desde Apariencia, el control de regreso y Atrás del sistema vuelven a la pantalla principal de Ajustes. Desde esa pantalla, Atrás vuelve al destino principal previamente seleccionado.
 - No se implementan el campo de búsqueda, Filtros ni ninguna otra subsección de Ajustes. Sus requisitos permanecen en IDEA o PENDIENTE DE DEFINICIÓN.
 
 #### Decisiones técnicas
 
 - Se utiliza Preferences DataStore 1.2.1 para persistir una clave local llamada appearance_mode. El enum de aplicación distingue automatic, obsidian y quartz; valores desconocidos o ausentes se interpretan como Automático. Los errores de lectura de tipo IOException se recuperan utilizando las preferencias vacías, sin impedir el arranque.
 - El Flow de preferencias se observa mediante collectAsStateWithLifecycle() de lifecycle-runtime-compose 2.11.0.
+- La actividad carga la primera preferencia de apariencia de DataStore antes de crear el contenido Compose. collectAsStateWithLifecycle() usa esa preferencia cargada como valor inicial, sin mostrar Automático provisionalmente.
+- Se utiliza AndroidX Core SplashScreen 1.2.0. La pantalla de inicio permanece visible mediante setKeepOnScreenCondition() hasta que se recibe la primera lectura local de la preferencia; así se evita mostrar un fotograma con un tema distinto del guardado.
 - PrismaTheme resuelve el modo efectivo: Automático consulta isSystemInDarkTheme(), Obsidiana devuelve oscuro y Cuarzo devuelve claro.
 - Se usan los esquemas predeterminados darkColorScheme() y lightColorScheme() de Material 3. Esto implementa el comportamiento claro/oscuro, pero no constituye el diseño final de Obsidiana ni Cuarzo.
 - Los iconos edge-to-edge de las barras del sistema siguen el modo efectivo de Prisma.
@@ -991,11 +996,13 @@ Fuentes técnicas consultadas el 2026-12-22:
 #### Comprobaciones que debe realizar el director
 
 1. Entrar en Buscar y abrir Ajustes mediante el engranaje.
-2. Verificar que Ajustes contiene únicamente Apariencia.
-3. Cambiar entre las tres opciones y comprobar el modo aplicado.
-4. Cerrar y volver a abrir Prisma, verificando que la opción manual se conserva.
-5. Con Automático, cambiar el tema del sistema Android y comprobar que Prisma responde al cambio.
-6. Regresar desde Ajustes y comprobar que vuelve al destino Buscar.
+2. Verificar que la pantalla principal de Ajustes muestra únicamente la entrada Apariencia.
+3. Abrir Apariencia y comprobar que la pantalla propia contiene Automático, Obsidiana y Cuarzo.
+4. Cambiar entre las tres opciones y comprobar el modo aplicado.
+5. Cerrar y volver a abrir Prisma con Cuarzo seleccionado, comprobando que el primer fotograma de la interfaz ya es claro y que no aparece un destello negro.
+6. Repetir la comprobación de persistencia con Obsidiana.
+7. Con Automático, cambiar el tema del sistema Android y comprobar que Prisma responde al cambio.
+8. Desde Apariencia, regresar a Ajustes; desde Ajustes, regresar a Buscar.
 
 La validación visual y funcional en dispositivo físico corresponde al director. No se usan emuladores ni pruebas instrumentadas de interfaz. CI (ejecución 51117225186, commit e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5, 2026-12-22) terminó correctamente: validación del Gradle Wrapper, compilación :app:assembleDebug y carga del artefacto Prisma-debug-e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5 (12.18 MB; caduca el 2027-01-05). Esto verifica la compilación, no el comportamiento visual o funcional en el teléfono.
 
@@ -1068,3 +1075,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba THE-001, THE-002, THE-003 y AJU-002: Ajustes → Apariencia tendrá Automático (sigue el tema Android), Obsidiana (oscuro) y Cuarzo (claro). Automático será el valor inicial; la selección se guardará localmente y persistirá entre aperturas. Las paletas, tipografía, formas y detalles visuales siguen pendientes. Se registra DEC-025 como APROBADO; la funcionalidad todavía no está implementada.
 | 2026-12-22 | El director confirma que el icono de engranaje previsto en la zona superior de Buscar abrirá Ajustes. DEC-005 pasa a APROBADO. Se autoriza parcialmente BUS-001 solo para ese icono y su navegación; el campo de búsqueda y Filtros no se incorporan. Apariencia continúa siendo la única subsección de Ajustes aprobada para este incremento. |
 | 2026-12-22 | CI ejecuta correctamente sobre `e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5` (run `51117225186`): validación del Wrapper, `:app:assembleDebug` y subida del artefacto `Prisma-debug-e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5` (12,175,717 bytes; caduca 2027-01-05). Se mantiene el estado EN DESARROLLO hasta la validación manual de Ajustes → Apariencia por el director en su teléfono. |
+| 2026-12-22 | El director corrige la estructura de Ajustes: la pantalla principal debe mostrar la entrada Apariencia y el selector debe estar dentro de esa subsección. También informa de un destello negro al iniciar con Cuarzo guardado. Se implementa la navegación anidada y se mantiene la pantalla Splash mientras se carga la primera preferencia local; la validación de esta nueva compilación queda pendiente del director. |
