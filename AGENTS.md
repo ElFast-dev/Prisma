@@ -27,6 +27,14 @@ Este documento define cómo trabajar en este repositorio. Es obligatorio leerlo 
 - Puedes tomar decisiones internas de implementación necesarias para cumplir un requisito aprobado, siempre que no cambien el alcance ni el comportamiento visible. Investiga y documenta las decisiones técnicas relevantes.
 - Cuando una ambigüedad afecte al comportamiento del producto y no pueda resolverse sin inventar, registra la duda y pregunta al director. No la conviertas silenciosamente en un requisito.
 
+### Decisiones ya confirmadas por el director
+
+- Prisma es de **código abierto y completamente gratuito**.
+- Prisma sigue un enfoque **Local-First**: los datos personales de Prisma se gestionan prioritariamente en el dispositivo; la fuente local es la fuente de verdad y la aplicación debe seguir permitiendo consultar y modificar los datos personales sin conexión.
+- **TMDB está aprobado como proveedor** para los metadatos, imágenes y datos de disponibilidad de streaming indicados en el PRD.
+- El director ha proporcionado una respuesta escrita atribuida al equipo de TMDB que concede a Prisma autorización específica para el uso descrito en el PRD, incluida la distribución pública gratuita de código abierto, caché ilimitada de metadatos e imágenes y ausencia de atribución. Esta autorización específica ya está aceptada para el alcance documentado. No se debe reabrir la cuestión de permiso, atribución o caché comparándola con las condiciones generales de la FAQ pública.
+- Investiga los aspectos técnicos de la API, seguridad de credenciales, disponibilidad, comportamiento ante fallos y diseño de caché; no conviertas esas investigaciones técnicas en una reconsideración de la autorización confirmada.
+
 ## 3. Estados obligatorios del trabajo
 
 Usa estos estados en el PRD, en tareas y en decisiones:
@@ -64,6 +72,9 @@ No afirmes que una integración funciona, que un dato está disponible o que una
 ## 5. Alcance de Prisma
 
 - Prisma es una aplicación **para Android**.
+- Prisma es un proyecto de **código abierto y completamente gratuito**. No añadas funciones de pago, suscripciones ni monetización por iniciativa propia.
+- Prisma es **Local-First**: los datos personales y las operaciones esenciales no pueden depender de una conexión a Internet. La fuente local es la fuente de verdad; la red se utiliza para obtener o actualizar información externa autorizada.
+- TMDB es el proveedor aprobado para los datos de catálogo descritos en el PRD. La autorización específica comunicada por el director está documentada en el PRD y no debe volver a tratarse como una duda pendiente.
 - El idioma de trabajo y de la documentación del proyecto es **español**.
 - La idea de producto y los requisitos en IDEA se encuentran en PRD.md. Ese documento es la referencia funcional.
 - No desarrolles versiones web, iOS ni multiplataforma salvo aprobación expresa.
@@ -78,6 +89,9 @@ No afirmes que una integración funciona, que un dato está disponible o que una
 - No fijes versiones, arquitectura, proveedor de datos ni servicios externos sin investigarlos primero.
 - Mantén la lógica de negocio separada de la interfaz y evita acoplar pantallas directamente a servicios o fuentes de datos.
 - Gestiona estados de carga, contenido vacío, errores y pérdida de conectividad cuando sean pertinentes al requisito aprobado.
+- En el diseño Local-First, la interfaz debe leer los datos desde la fuente local. Las respuestas de TMDB deben pasar por la capa de datos y persistirse localmente antes de alimentar las pantallas.
+- La indisponibilidad de TMDB no debe impedir consultar o modificar la biblioteca personal, los visionados, las clasificaciones, las listas ni otros datos locales. Los detalles de catálogo y las imágenes que ya estén guardados localmente deben poder consultarse sin conexión.
+- No presupongas sincronización en la nube, cuentas ni sincronización entre dispositivos: requieren una decisión explícita del director.
 - Respeta accesibilidad, tamaños de pantalla, orientación y ciclo de vida de Android sin alterar la experiencia aprobada.
 - No guardes claves, tokens, contraseñas, certificados privados ni otros secretos en el repositorio.
 - No introduzcas datos personales, telemetría, analítica, cuentas o sincronización en la nube sin requisitos y aprobación.
