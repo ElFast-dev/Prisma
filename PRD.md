@@ -478,14 +478,15 @@ Fuente:
 
 - isSystemInDarkTheme() permite que Automático siga el modo oscuro/claro de Android en Compose. La preferencia Obsidiana/Cuarzo sustituye explícitamente ese resultado.
 - MaterialTheme recibe darkColorScheme() o lightColorScheme() para aplicar el modo correspondiente. Se conservan por ahora los esquemas predeterminados de Material 3: no se definen paletas, tipografía ni formas definitivas, y no se activa el color dinámico del fondo de pantalla.
-- Preferences DataStore **1.3.0** es la versión estable vigente consultada (publicada el 21 de octubre de 2026). La preferencia se almacena como clave de texto local, se expone mediante Flow y se observa en Compose respetando el ciclo de vida. La ausencia de valor significa Automático.
+- Preferences DataStore **1.2.1** es la versión estable indicada en la documentación oficial de Android consultada el 22 de diciembre de 2026. La versión 1.3.0 probada inicialmente declaró `minSdk 24` en su manifiesto y no es compatible con el `minSdk 23` provisional de Prisma; se selecciona 1.2.1 para mantener el mínimo actual sin forzar compatibilidad. La preferencia se almacena como clave de texto local, se expone mediante Flow y se observa en Compose respetando el ciclo de vida. La ausencia de valor significa Automático.
 - lifecycle-runtime-compose **2.11.0** es estable (17 de junio de 2026) y proporciona collectAsStateWithLifecycle() para observar el Flow desde la interfaz.
 - Al mantener la pantalla edge-to-edge, los iconos de las barras de estado y navegación se ajustan al modo efectivo de Prisma para conservar el contraste cuando una selección manual difiere del tema Android.
 
 Fuentes oficiales consultadas el 2026-12-22:
 - [Android — Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)
 - [Android — DataStore](https://developer.android.com/topic/libraries/architecture/datastore)
-- [AndroidX DataStore — versiones y notas de publicación (1.3.0 estable, 21-10-2026)](https://developer.android.com/jetpack/androidx/releases/datastore)
+- [AndroidX DataStore — versiones y notas de publicación (1.2.1 estable; 1.3.0-alpha11 en la tabla oficial consultada)](https://developer.android.com/jetpack/androidx/releases/datastore)
+- [Android — Guía de Preferences DataStore (declara 1.2.1)](https://developer.android.com/topic/libraries/architecture/datastore)
 - [AndroidX Lifecycle — versiones y notas de publicación (2.11.0 estable, 17-06-2026)](https://developer.android.com/jetpack/androidx/releases/lifecycle)
 - [Android — Estado y Jetpack Compose](https://developer.android.com/develop/ui/compose/state)
 - [Android — Configurar edge-to-edge en Compose](https://developer.android.com/develop/ui/compose/system/setup-e2e)
@@ -965,7 +966,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 
 ### 6.13 Acceso a Ajustes y selector Apariencia (BUS-001 parcial, AJU-002, THE-003 y DEC-025)
 
-**Estado:** EN DESARROLLO — implementación en el repositorio; compilación y validación manual pendientes.
+**Estado:** EN DESARROLLO — implementación en el repositorio; el primer CI detectó incompatibilidad de minSdk con DataStore 1.3.0; versión ajustada a 1.2.1, pendiente de nueva compilación y validación manual.
 
 #### Alcance aprobado
 
@@ -980,7 +981,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 
 #### Decisiones técnicas
 
-- Se utiliza Preferences DataStore 1.3.0 para persistir una clave local llamada appearance_mode. El enum de aplicación distingue automatic, obsidian y quartz; valores desconocidos o ausentes se interpretan como Automático. Los errores de lectura de tipo IOException se recuperan utilizando las preferencias vacías, sin impedir el arranque.
+- Se utiliza Preferences DataStore 1.2.1 para persistir una clave local llamada appearance_mode. El enum de aplicación distingue automatic, obsidian y quartz; valores desconocidos o ausentes se interpretan como Automático. Los errores de lectura de tipo IOException se recuperan utilizando las preferencias vacías, sin impedir el arranque.
 - El Flow de preferencias se observa mediante collectAsStateWithLifecycle() de lifecycle-runtime-compose 2.11.0.
 - PrismaTheme resuelve el modo efectivo: Automático consulta isSystemInDarkTheme(), Obsidiana devuelve oscuro y Cuarzo devuelve claro.
 - Se usan los esquemas predeterminados darkColorScheme() y lightColorScheme() de Material 3. Esto implementa el comportamiento claro/oscuro, pero no constituye el diseño final de Obsidiana ni Cuarzo.
