@@ -15,7 +15,7 @@ El identificador Android fue aprobado por el director y debe conservarse despué
 ## Herramientas
 
 - JDK 17
-- Android SDK Platform 37 Preview (solo para compileSdk)
+- Android SDK Platform 37.2 (Android 17 QPR2)
 - Android SDK Build Tools 37.0.0
 - Gradle Wrapper 9.8.1
 - Android Gradle Plugin 9.4.1
@@ -40,7 +40,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## SDK de compilación y compatibilidad mínima
 
-`compileSdk = 37` se utiliza provisionalmente porque las versiones actuales de Compose seleccionadas exigen compilar contra API 37 o posterior. `targetSdk = 36` permanece en Android 16 estable para no activar todavía los cambios de comportamiento de Android 17. La vista previa de API 37 se utiliza solo en tiempo de compilación; se revisará cuando Android 17 tenga un SDK estable.
+`compileSdk` usa Android 17 QPR2 (API 37.2), porque las versiones actuales de Compose seleccionadas exigen compilar contra API 37 o posterior. `targetSdk = 36` permanece en Android 16 para no optar a los cambios de compatibilidad que se activan al apuntar a API 37. QPR2 no añade cambios de comportamiento condicionados por target SDK, aunque sí tiene algunos cambios de ejecución que se aplican a todas las apps; deberán revisarse antes de una publicación.
 
 
 

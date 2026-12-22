@@ -37,8 +37,8 @@ jobs:
 
       - name: Install Android SDK platform and build tools
         run: |
-          yes | sdkmanager --licenses --channel=3 >/dev/null
-          sdkmanager --channel=3 "platforms;android-37" "build-tools;37.0.0"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
 
       - name: Validate Gradle Wrapper
