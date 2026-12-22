@@ -1,6 +1,8 @@
 package com.jcw.prisma
 
 import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -29,7 +31,7 @@ internal fun PrismaTheme(
 
     val view = LocalView.current
     SideEffect {
-        val activity = view.context as? Activity
+        val activity = view.context.findActivity()
         activity?.window?.let { window ->
             val insetsController = WindowCompat.getInsetsController(window, view)
             insetsController.isAppearanceLightStatusBars = !darkTheme
@@ -42,3 +44,10 @@ internal fun PrismaTheme(
         content = content
     )
 }
+
+private tailrec fun Context.findActivity(): Activity? =
+    when (this) {
+        is Activity -> this
+        is ContextWrapper -> baseContext.findActivity()
+        else -> null
+    }

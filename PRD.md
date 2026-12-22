@@ -962,6 +962,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 - [AndroidX Test — versiones estables de sus artefactos](https://developer.android.com/jetpack/androidx/releases/test)
 
 **Validación final:** el director confirmó el 2026-12-22 que instaló la compilación de depuración en su teléfono y que la navegación funciona correctamente. NAV-001 y NAV-002 quedan COMPLETADOS. La confirmación solo cubre el alcance de navegación aprobado; los destinos Personal y Buscar continúan mostrando contenido provisional vacío.
+
 ### 6.13 Acceso a Ajustes y selector Apariencia (BUS-001 parcial, AJU-002, THE-003 y DEC-025)
 
 **Estado:** EN DESARROLLO — implementación en el repositorio; compilación y validación manual pendientes.
@@ -1063,5 +1064,5 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | Se añade a Android CI la subida del APK debug como artefacto `Prisma-debug-<commit>`, con 14 días de retención, para que el director pueda descargarlo e instalarlo en su teléfono. Se usa `actions/upload-artifact@v7.0.2` fijada a SHA completo. No es un GitHub Release ni utiliza la clave PKCS12. Se actualizan README y PRD con el procedimiento de descarga y prueba manual. |
 | 2026-12-22 | La ejecución de GitHub Actions `51109764016` termina correctamente (compilación y carga del artefacto). Se verifica el artefacto `Prisma-debug-cdfcc836138dda6151310d49b57685de47eaf9f1`, con tamaño 11.27 MB y caducidad 2027-01-05. NAV-001 y NAV-002 continúan EN DESARROLLO hasta que el director instale y valide manualmente la app. |
 | 2026-12-22 | El director confirma que instaló la compilación de Prisma en su teléfono y que la navegación funciona correctamente. NAV-001 y NAV-002 pasan a COMPLETADO según la validación manual del director. |
-| 2026-12-22 | El director confirma que el icono de engranaje previsto en la zona superior de Buscar abrirá Ajustes. DEC-005 pasa a APROBADO. Se autoriza parcialmente BUS-001 solo para ese icono y su navegación; el campo de búsqueda y Filtros no se incorporan. Apariencia continúa siendo la única subsección de Ajustes aprobada para este incremento. |
 | 2026-12-22 | El director aprueba THE-001, THE-002, THE-003 y AJU-002: Ajustes → Apariencia tendrá Automático (sigue el tema Android), Obsidiana (oscuro) y Cuarzo (claro). Automático será el valor inicial; la selección se guardará localmente y persistirá entre aperturas. Las paletas, tipografía, formas y detalles visuales siguen pendientes. Se registra DEC-025 como APROBADO; la funcionalidad todavía no está implementada.
+| 2026-12-22 | El director confirma que el icono de engranaje previsto en la zona superior de Buscar abrirá Ajustes. DEC-005 pasa a APROBADO. Se autoriza parcialmente BUS-001 solo para ese icono y su navegación; el campo de búsqueda y Filtros no se incorporan. Apariencia continúa siendo la única subsección de Ajustes aprobada para este incremento. |
