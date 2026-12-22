@@ -84,6 +84,7 @@ No afirmes que una integración funciona, que un dato está disponible o que una
 - No desarrolles versiones web, iOS ni multiplataforma salvo aprobación expresa.
 - No conviertas Prisma en un reproductor de películas o series: la reproducción no forma parte de la idea descrita hasta ahora y no debe añadirse por inferencia.
 - El usuario ha indicado que no quiere imágenes generadas por IA. **No uses herramientas de generación de imágenes con IA** para este proyecto. Usa únicamente recursos proporcionados por el usuario o recursos de un proveedor autorizado después de verificar las condiciones de uso. No inventes derechos de uso para carátulas, fotografías o logotipos.
+- El selector de apariencia está **APROBADO**: en Ajustes → Apariencia existirán tres opciones excluyentes. **Automático** sigue el modo claro/oscuro del sistema Android; **Obsidiana** fuerza el tema oscuro; **Cuarzo** fuerza el tema claro. En una instalación nueva el valor inicial será Automático. La selección se guarda localmente y persiste al cerrar y abrir Prisma. Las paletas, tipografía, formas y demás detalles visuales todavía están pendientes; no inventes ese diseño ni lo implementes fuera de una tarea aprobada.
 
 ## 6. Calidad de implementación
 

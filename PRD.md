@@ -87,7 +87,7 @@ Todos los requisitos de esta sección tienen estado **IDEA** salvo que se indiqu
 ### 4.1 Navegación principal
 
 **NAV-001 — Píldora de navegación principal**  
-**Estado:** EN DESARROLLO
+**Estado:** COMPLETADO
 
 En las pantallas principales habrá una píldora flotante centrada horizontalmente en la zona inferior. Contendrá tres secciones, ordenadas de izquierda a derecha:
 
@@ -98,7 +98,7 @@ En las pantallas principales habrá una píldora flotante centrada horizontalmen
 La píldora estará presente en las tres secciones principales. No se ha especificado si debe ocultarse o transformarse al abrir una ficha u otra pantalla secundaria.
 
 **NAV-002 — Sección inicial**  
-**Estado:** EN DESARROLLO
+**Estado:** COMPLETADO
 
 Al iniciar la aplicación, la sección inicial será **Inicio**.
 
@@ -363,19 +363,33 @@ Al final de la ficha aparecerá el encabezado **También podría gustarte** y un
 
 El algoritmo, la fuente y el orden de las recomendaciones están pendientes de definición. No se debe introducir un sistema de recomendaciones por iniciativa propia.
 
-### 4.12 Temas visuales
+### 4.12 Temas visuales y apariencia
 
 **THE-001 — Obsidiana**  
-**Estado:** IDEA
+**Estado:** APROBADO
 
-Tema oscuro de Prisma, llamado **Obsidiana**.
+Tema oscuro de Prisma, llamado **Obsidiana**. Se selecciona manualmente desde Ajustes → Apariencia.
 
 **THE-002 — Cuarzo**  
-**Estado:** IDEA
+**Estado:** APROBADO
 
-Tema claro de Prisma, llamado **Cuarzo**.
+Tema claro de Prisma, llamado **Cuarzo**. Se selecciona manualmente desde Ajustes → Apariencia.
 
-Quedan pendientes las paletas de color, tipografía, formas, contraste y el comportamiento de selección del tema. No se presupone que el tema se cambie automáticamente según el sistema.
+**THE-003 — Selector de apariencia**  
+**Estado:** APROBADO
+
+En **Ajustes → Apariencia** habrá tres opciones excluyentes:
+
+1. **Automático:** Prisma seguirá el modo claro u oscuro configurado en Android. Si el sistema cambia de tema, Prisma actualizará su apariencia mientras esta opción esté seleccionada.
+2. **Obsidiana:** fuerza el tema oscuro de Prisma, independientemente del tema del dispositivo.
+3. **Cuarzo:** fuerza el tema claro de Prisma, independientemente del tema del dispositivo.
+
+Reglas aprobadas:
+- En una instalación nueva, la selección predeterminada será **Automático**.
+- La preferencia elegida se guardará localmente y se conservará al cerrar y volver a abrir Prisma.
+- La opción Automático seguirá los cambios de tema del sistema; las opciones Obsidiana y Cuarzo mantendrán la elección manual.
+
+Quedan pendientes las paletas de color concretas, tipografía, formas, contraste, iconografía y demás detalles visuales de ambos temas. La aprobación define el comportamiento de selección, no autoriza a inventar el diseño visual final.
 
 ### 4.13 Ajustes
 
@@ -384,7 +398,12 @@ Quedan pendientes las paletas de color, tipografía, formas, contraste y el comp
 
 La sección Ajustes estará organizada por subsecciones. Se incluye una subsección de configuración de TMDB para que cada usuario pueda introducir las credenciales propias requeridas para las consultas en línea (**requisito TMDB-001, APROBADO**).
 
-Los nombres, el orden y las demás opciones de las otras subsecciones todavía no han sido especificados. No se deben inventar apartados ni preferencias.
+**AJU-002 — Subsección Apariencia**  
+**Estado:** APROBADO
+
+Ajustes incluirá una subsección **Apariencia** con las tres opciones aprobadas en THE-003: Automático, Obsidiana y Cuarzo.
+
+Los nombres, el orden y las demás opciones de otras subsecciones todavía no han sido especificados. No se deben inventar apartados ni preferencias.
 
 ### 4.14 Credenciales propias de TMDB
 
@@ -455,7 +474,7 @@ Jetpack Compose Material 3 permite personalizar esquema de color, tipografía y 
 Fuente:
 - [Android — Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)
 
-**Implicación para Prisma:** el esqueleto técnico utiliza Material 3 con el esquema predeterminado únicamente para compilar una pantalla de comprobación. Obsidiana, Cuarzo, paletas, tipografía, formas y reglas de selección siguen pendientes de definición; el tema temporal no representa el diseño aprobado de Prisma.
+**Implicación para Prisma:** la base usa Material 3. El comportamiento de selección de apariencia quedó aprobado en THE-003: Automático debe seguir el tema del sistema; Obsidiana fuerza oscuro y Cuarzo fuerza claro. Antes de implementarlo se investigará la API actual de temas de Compose y el mecanismo adecuado para guardar la preferencia localmente. Las paletas, tipografía, formas, contraste e identidad visual de cada tema siguen pendientes; el esquema predeterminado actual es temporal.
 
 ### 6.4 Datos locales y funcionamiento sin conexión
 
@@ -891,7 +910,7 @@ La firma del APK de release y la automatización de publicaciones permanecen com
 
 ### 6.12 Navegación principal (NAV-001 y NAV-002)
 
-**Estado:** EN DESARROLLO — alcance aprobado por el director el 2026-12-22.
+**Estado:** COMPLETADO — implementado, compilado y validado manualmente por el director en su dispositivo Android el 2026-12-22.
 
 #### Comportamiento implementado en este incremento
 
@@ -928,7 +947,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 - [Android — probar interfaces de Compose](https://developer.android.com/develop/ui/compose/testing)
 - [AndroidX Test — versiones estables de sus artefactos](https://developer.android.com/jetpack/androidx/releases/test)
 
-**Criterio para completar NAV-001 y NAV-002:** compilación correcta, APK debug disponible como artefacto, revisión del diff sin cambios fuera del alcance aprobado y confirmación del director tras instalar y probar manualmente la aplicación en su dispositivo Android.
+**Validación final:** el director confirmó el 2026-12-22 que instaló la compilación de depuración en su teléfono y que la navegación funciona correctamente. NAV-001 y NAV-002 quedan COMPLETADOS. La confirmación solo cubre el alcance de navegación aprobado; los destinos Personal y Buscar continúan mostrando contenido provisional vacío.
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -952,7 +971,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-015 | País o región que se consultará para disponibilidad de streaming y cómo se mostrarán la fecha o vigencia de esos datos de JustWatch entregados por TMDB. El proveedor y el permiso de uso ya están aprobados. | PENDIENTE DE DEFINICIÓN |
 | DEC-016 | Diseño de las fichas de personas y detalle de sus créditos. | PENDIENTE DE DEFINICIÓN |
 | DEC-017 | Fuente y reglas de También podría gustarte. | PENDIENTE DE DEFINICIÓN |
-| DEC-018 | Paletas, tipografía y selección de Obsidiana y Cuarzo. | PENDIENTE DE DEFINICIÓN |
+| DEC-018 | Paletas de color, tipografía, formas, contraste e identidad visual de Obsidiana y Cuarzo. | PENDIENTE DE DEFINICIÓN |
 | DEC-019 | Subsecciones y opciones de Ajustes. | PENDIENTE DE DEFINICIÓN |
 | DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidación de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
@@ -962,6 +981,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-024 | Identificador permanente de la aplicación Android (`applicationId` y `namespace`): `com.jcw.prisma`. | APROBADO |
 | TEC-002 | Custodia de una clave de firma Android y automatización de compilación, firma y publicación de APK mediante un workflow protegido de GitHub Actions. | PROPUESTA |
 | TEC-003 | Base técnica Android: Gradle, Android Gradle Plugin, Kotlin, Jetpack Compose y CI de compilación debug según 6.11. | COMPLETADO |
+| DEC-025 | Comportamiento del selector Ajustes → Apariencia: Automático sigue el modo del sistema; Obsidiana fuerza oscuro; Cuarzo fuerza claro; Automático es el valor inicial y la selección se guarda localmente. | APROBADO |
 
 ## 8. Criterios de aceptación y finalización
 
@@ -993,3 +1013,5 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director indica que la validación funcional de Prisma la realizará personalmente en su dispositivo Android y solicita eliminar el emulador del proceso. Se retiran el emulador, las pruebas instrumentadas de UI y sus dependencias. El CI queda limitado a validar el Gradle Wrapper y compilar el APK debug; NAV-001 y NAV-002 permanecen EN DESARROLLO hasta la revisión funcional del director. |
 | 2026-12-22 | Se añade a Android CI la subida del APK debug como artefacto `Prisma-debug-<commit>`, con 14 días de retención, para que el director pueda descargarlo e instalarlo en su teléfono. Se usa `actions/upload-artifact@v7.0.2` fijada a SHA completo. No es un GitHub Release ni utiliza la clave PKCS12. Se actualizan README y PRD con el procedimiento de descarga y prueba manual. |
 | 2026-12-22 | La ejecución de GitHub Actions `51109764016` termina correctamente (compilación y carga del artefacto). Se verifica el artefacto `Prisma-debug-cdfcc836138dda6151310d49b57685de47eaf9f1`, con tamaño 11.27 MB y caducidad 2027-01-05. NAV-001 y NAV-002 continúan EN DESARROLLO hasta que el director instale y valide manualmente la app. |
+| 2026-12-22 | El director confirma que instaló la compilación de Prisma en su teléfono y que la navegación funciona correctamente. NAV-001 y NAV-002 pasan a COMPLETADO según la validación manual del director. |
+| 2026-12-22 | El director aprueba THE-001, THE-002, THE-003 y AJU-002: Ajustes → Apariencia tendrá Automático (sigue el tema Android), Obsidiana (oscuro) y Cuarzo (claro). Automático será el valor inicial; la selección se guardará localmente y persistirá entre aperturas. Las paletas, tipografía, formas y detalles visuales siguen pendientes. Se registra DEC-025 como APROBADO; la funcionalidad todavía no está implementada.

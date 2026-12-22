@@ -64,7 +64,9 @@ La firma de release y la automatización de GitHub Releases permanecen como prop
 
 ## Estado funcional
 
-La aplicación ya implementa el primer bloque funcional aprobado: navegación principal entre **Personal**, **Inicio** y **Buscar**, mediante una píldora flotante centrada en la zona inferior. Una instalación nueva comienza en **Inicio**. Los tres destinos muestran solo un título provisional; la biblioteca, los carruseles, la búsqueda, los ajustes y las fichas todavía no están implementados. El estilo Material 3 es temporal y no representa Obsidiana ni Cuarzo.
+La navegación principal entre **Personal**, **Inicio** y **Buscar** está implementada y fue validada manualmente por el director en su teléfono. Los tres destinos muestran todavía un título provisional; la biblioteca, los carruseles, la búsqueda y las fichas no están implementados.
+
+Está aprobada, pero aún pendiente de implementación, la subsección **Ajustes → Apariencia** con tres opciones: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático será el valor inicial y la selección se guardará localmente. Las paletas, tipografía y detalles visuales de los temas siguen pendientes de definición.
 
 ## Validación funcional
 
