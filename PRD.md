@@ -1,7 +1,7 @@
 # Prisma — Product Requirements Document (PRD)
 
 **Estado del documento:** BORRADOR  
-**Estado del producto:** IDEA — definición inicial  
+**Estado del producto:** definición inicial con decisiones de base APROBADAS  
 **Última actualización:** 2026-12-22  
 **Plataforma:** Android  
 **Nombre:** Prisma
@@ -15,6 +15,10 @@ Prisma será una aplicación Android centrada en descubrir, consultar y llevar u
 La ficha debe permitir registrar cuándo se vio un título, mantener una clasificación personal, consultar visionados, colecciones relacionadas, opciones de dónde verlo, reparto y equipo, y recomendaciones del mismo tipo de contenido.
 
 La interfaz contempla dos temas visuales: **Obsidiana** (oscuro) y **Cuarzo** (claro).
+
+Prisma será un proyecto de **código abierto y completamente gratuito** y seguirá un enfoque **Local-First**. Los datos personales y propios de la aplicación tendrán su fuente de verdad en el dispositivo; las funciones esenciales no dependerán de la conexión a Internet.
+
+**TMDB está aprobado como proveedor** de metadatos, imágenes y datos de disponibilidad de streaming de JustWatch obtenidos a través de TMDB, dentro de la autorización específica por escrito que el director ha proporcionado. Esa autorización permite el uso descrito, la caché ilimitada de metadatos e imágenes, la distribución pública gratuita de Prisma y la ausencia de obligaciones de atribución para este proyecto.
 
 La prioridad del proyecto es entregar pocas funciones, pero completas, fiables y bien verificadas. No se añadirán funcionalidades por iniciativa del agente.
 
@@ -38,6 +42,10 @@ El usuario es el director del producto y decide qué se incluye. El agente se en
 ### 2.2 Reglas de aprobación
 
 - El nombre **Prisma** y la plataforma **Android** se consideran confirmados por el director.
+- El carácter **de código abierto y completamente gratuito** está **APROBADO**.
+- El enfoque **Local-First** está **APROBADO**.
+- **TMDB está APROBADO como proveedor** para los metadatos, imágenes y datos de disponibilidad de streaming de JustWatch a través de TMDB, de acuerdo con la autorización específica aportada por el director.
+- La autorización específica de TMDB cubre el uso de los metadatos, las imágenes (carátulas, fondos, fotografías de reparto y equipo, logotipos y demás imágenes indicadas), la caché ilimitada, la distribución pública gratuita de Prisma y la ausencia de atribución para este proyecto. No se debe volver a cuestionar este permiso por referencia a condiciones generales de la FAQ pública.
 - Las funciones descritas en las secciones siguientes están registradas como **IDEA**, no como autorización automática para programarlas.
 - Las aclaraciones necesarias están registradas como **PENDIENTE DE DEFINICIÓN**.
 - Las recomendaciones técnicas o de producto del agente deben presentarse como **PROPUESTA** y esperar la decisión del director cuando afecten al producto.
@@ -61,8 +69,10 @@ Todos estos objetivos continúan en estado **IDEA** hasta que el director aprueb
 
 - Prisma se plantea como una aplicación Android.
 - No se ha solicitado reproducir películas ni episodios. No se debe construir un reproductor por inferencia.
-- No se han aprobado cuentas, perfiles de usuario, funciones sociales, sincronización en la nube, publicidad, suscripciones ni analítica.
-- No se ha seleccionado proveedor de catálogo, imágenes, reparto o disponibilidad de streaming.
+- No se han aprobado cuentas, perfiles de usuario, funciones sociales, sincronización en la nube, publicidad, suscripciones ni analítica. Local-First no implica por sí mismo sincronización entre dispositivos.
+- TMDB es el proveedor aprobado para metadatos, imágenes y disponibilidad de streaming de JustWatch a través de TMDB, bajo la autorización específica aportada por el director.
+- Los datos de usuario y las funciones esenciales deben permanecer disponibles localmente. La información de catálogo e imágenes ya guardadas localmente deben poder consultarse sin conexión.
+- Prisma es de código abierto y gratuito; la licencia concreta del código todavía debe seleccionarse.
 - No se deben generar imágenes con IA para este proyecto.
 
 ## 4. Requisitos funcionales iniciales
@@ -375,7 +385,11 @@ Estos criterios guían el trabajo técnico; no autorizan nuevas funciones de pro
 | CAL-005 | Probar los comportamientos implementados antes de marcarlos como completados. | APROBADO |
 | CAL-006 | No generar imágenes mediante IA. | APROBADO |
 | CAL-007 | No guardar secretos ni claves privadas en el repositorio. | APROBADO |
-| CAL-008 | Persistencia, funcionamiento sin conexión y sincronización de datos personales. | PENDIENTE DE DEFINICIÓN |
+| CAL-008 | Enfoque Local-First: los datos personales tienen su fuente de verdad local y las operaciones esenciales con esos datos funcionan sin conexión. | APROBADO |
+| CAL-009 | Datos de catálogo e imágenes de TMDB que ya estén guardados localmente se pueden consultar sin conexión; las respuestas de red se persisten localmente antes de alimentar la interfaz. | APROBADO |
+| CAL-010 | Prisma es de código abierto y completamente gratuito. | APROBADO |
+| CAL-011 | TMDB es el proveedor aprobado para metadatos, imágenes y datos de disponibilidad JustWatch entregados a través de TMDB, conforme a la autorización específica indicada en 6.7. | APROBADO |
+| CAL-012 | Sincronización en la nube o entre dispositivos. | NO APROBADO; requiere una decisión expresa posterior del director. |
 
 ## 6. Investigación técnica inicial
 
@@ -411,12 +425,19 @@ Fuente:
 
 ### 6.4 Datos locales y funcionamiento sin conexión
 
-La guía oficial de Android para aplicaciones offline-first recomienda una fuente de datos local como fuente de verdad para los datos que consume la interfaz y una fuente de red cuando el repositorio también usa datos remotos. Room se cita como una opción para datos estructurados.
+La guía oficial de Android define una aplicación offline-first como aquella que conserva todas o una parte crítica de sus funciones sin Internet. Recomienda que las lecturas procedan de una fuente de datos local que actúe como fuente de verdad; cuando un repositorio utiliza red, debe combinar una fuente local y otra de red. La interfaz y la capa de dominio no deben comunicarse directamente con la red: el repositorio obtiene los datos remotos y actualiza la fuente local. Android cita Room para datos estructurados, DataStore para datos clave-valor y archivos para otros recursos.
 
 Fuente:
 - [Android — Build an offline-first app](https://developer.android.com/topic/architecture/data-layer/offline-first)
+- [Android — Data layer](https://developer.android.com/topic/architecture/data-layer)
 
-**Implicación para Prisma:** se debe decidir cómo se guardarán la biblioteca, las fechas de visionado, las clasificaciones, las listas y las búsquedas recientes. No se ha decidido si los datos serán únicamente locales, si habrá cuentas o si existirá sincronización. No implementar estas opciones por suposición.
+**Implicación aprobada para Prisma:**
+- La biblioteca, los estados Vistas y Pendientes, los visionados, las clasificaciones, las listas personales, las búsquedas recientes y las preferencias propias de Prisma deben guardarse localmente y leerse desde esa fuente local.
+- Las acciones del usuario sobre esos datos deben guardarse localmente sin exigir una conexión.
+- TMDB es una fuente remota complementaria para descubrir y actualizar metadatos, imágenes y disponibilidad de streaming. Los resultados e imágenes que se incorporen al almacenamiento local deben seguir disponibles cuando no haya conexión.
+- Si TMDB está temporalmente fuera de servicio, Prisma debe seguir abriendo y permitiendo gestionar los datos locales. Solo la consulta de datos que nunca se han obtenido ni guardado localmente puede necesitar conexión.
+- La tecnología concreta de almacenamiento, el formato de caché y sus reglas de actualización se decidirán después de investigar las opciones técnicas. Room es una candidata documentada por Android, no una elección ya fijada.
+- El enfoque Local-First no autoriza por sí mismo cuentas ni sincronización en la nube o entre dispositivos; esas funciones no están aprobadas.
 
 ### 6.5 Pruebas de interfaz
 
@@ -427,11 +448,13 @@ Fuente:
 
 **Implicación para Prisma:** las interacciones de la píldora de navegación, la cuadrícula, los diálogos de visionado y clasificación, y los estados de búsqueda deberán contar con pruebas cuando se aprueben e implementen.
 
-### 6.6 Proveedores de datos audiovisuales
+### 6.6 Proveedor de catálogo, imágenes y disponibilidad: TMDB
 
-TMDB es un candidato que merece evaluación porque su API documenta búsquedas y consultas de películas, series y personas, además de datos e imágenes.
+**Estado:** APROBADO por el director.
 
-Fuentes:
+TMDB es el proveedor aprobado para los metadatos de películas, series y personas, las imágenes asociadas y los datos de disponibilidad de streaming de JustWatch que TMDB expone a través de su API.
+
+Documentación técnica del proveedor:
 - [TMDB — FAQ](https://developer.themoviedb.org/docs/faq)
 - [TMDB — Search & Query For Details](https://developer.themoviedb.org/docs/search-and-query-for-details)
 - [TMDB — Finding Data](https://developer.themoviedb.org/docs/finding-data)
@@ -439,16 +462,29 @@ Fuentes:
 - [TMDB — Discover Movies](https://developer.themoviedb.org/reference/discover-movie)
 - [TMDB — Discover TV](https://developer.themoviedb.org/reference/discover-tv)
 
-Hallazgos relevantes de la documentación consultada:
+#### Autorización específica de Prisma
 
-- La API permite consultar datos de películas, series y personas y sus imágenes.
-- Los flujos documentados distinguen búsqueda de títulos y consulta posterior de sus detalles.
-- La construcción de URL de imagen utiliza la configuración de imágenes, un tamaño y la ruta de archivo devuelta por la API.
-- TMDB indica que el uso gratuito de su API está destinado a usos no comerciales y sujeto a atribución. Para proyectos comerciales indica que se debe solicitar una licencia comercial.
-- La atribución indicada por TMDB incluye su logotipo aprobado y el aviso: “This product uses the TMDB API but is not endorsed or certified by TMDB.”
-- TMDB indica que actualmente no proporciona un SLA.
+El director ha proporcionado una respuesta escrita atribuida al equipo de TMDB. Esa respuesta confirma expresamente para Prisma:
 
-**Estado de la decisión:** TMDB es solo un candidato de investigación. No está aprobado como proveedor de Prisma. Antes de elegirlo será necesario comprobar la cobertura de títulos y traducciones en español latinoamericano, los derechos de uso de imágenes, los requisitos de atribución, el uso previsto de Prisma (comercial o no comercial), los límites y la disponibilidad regional. La información de dónde ver contenido necesita una investigación específica adicional.
+1. El uso de metadatos de TMDB está permitido.
+2. Se permite el almacenamiento en caché ilimitado de metadatos e imágenes.
+3. No se exige atribución, logotipo ni aviso de TMDB para Prisma.
+4. Se permite la distribución pública de Prisma, de código abierto y gratuitamente, sin monetización.
+5. La autorización de imágenes incluye carátulas y carteles, fondos, fotografías de actores y profesionales, logotipos y las demás imágenes señaladas en la respuesta.
+6. Se autoriza el uso de los datos de disponibilidad de streaming procedentes de JustWatch a través de TMDB, sin obligación adicional de atribución a JustWatch ni a otra fuente.
+7. TMDB reconoce que no ofrece actualmente un SLA formal y confirma que la autorización de uso sigue siendo válida; Prisma debe funcionar correctamente cuando TMDB esté temporalmente fuera de servicio.
+
+**Regla del proyecto:** esta respuesta específica es la autorización aplicable a Prisma y prevalece para este proyecto sobre las condiciones generales descritas en la FAQ pública. No se debe volver a plantear como pendiente la autorización, la atribución, la caché ilimitada ni el permiso para distribuir públicamente Prisma de forma gratuita. La fecha de recepción de esta confirmación por el proyecto es 2026-12-22; la fecha original de emisión de la respuesta no fue indicada en la conversación.
+
+#### Consecuencias técnicas
+
+- Las credenciales de acceso a TMDB deben protegerse y nunca deben incluirse en el control de versiones.
+- Todas las comunicaciones con TMDB deben quedar detrás de la capa de datos/repositorios; las pantallas no deben llamar directamente a la API.
+- Los metadatos e imágenes recuperados se deben persistir localmente para que el contenido ya consultado pueda verse sin conexión.
+- La aplicación debe tolerar errores, interrupciones, límites de consulta y ausencia temporal de TMDB sin perder ni bloquear los datos locales.
+- La autorización permite caché ilimitada; no obliga a usar una política de eliminación. La estrategia de actualización, invalidación y almacenamiento local de imágenes se definirá técnicamente sin reabrir la autorización.
+- La cobertura de localización al español latinoamericano, la disponibilidad regional y los campos realmente expuestos por los endpoints deberán comprobarse durante la implementación técnica. Estas comprobaciones no ponen en duda la autorización concedida.
+
 
 ## 7. Decisiones pendientes del director
 
@@ -456,7 +492,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 
 | ID | Decisión pendiente | Estado |
 | --- | --- | --- |
-| DEC-001 | Proveedor de datos para películas, series, personas e imágenes; naturaleza comercial o no comercial de Prisma. | PENDIENTE DE DEFINICIÓN |
+| DEC-001 | Reglas de selección y fallback para títulos y sinopsis en español latinoamericano cuando TMDB no devuelva una localización adecuada. | PENDIENTE DE DEFINICIÓN |
 | DEC-002 | País o región predeterminada para datos y disponibilidad de streaming. | PENDIENTE DE DEFINICIÓN |
 | DEC-003 | Categorías y orden de los carruseles de Inicio. | PENDIENTE DE DEFINICIÓN |
 | DEC-004 | Filtros disponibles en Buscar. | PENDIENTE DE DEFINICIÓN |
@@ -470,13 +506,14 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-012 | Si la clasificación es única por título o independiente para cada visionado. | PENDIENTE DE DEFINICIÓN |
 | DEC-013 | Qué fechas se muestran exactamente en Visionados: incorporación a Vistas, visionados individuales o ambas. | PENDIENTE DE DEFINICIÓN |
 | DEC-014 | Fuente y reglas de agrupación/ordenación de Colecciones. | PENDIENTE DE DEFINICIÓN |
-| DEC-015 | Proveedor, cobertura geográfica y enlaces de la función Donde ver. | PENDIENTE DE DEFINICIÓN |
+| DEC-015 | País o región que se consultará para disponibilidad de streaming y cómo se mostrarán la fecha o vigencia de esos datos de JustWatch entregados por TMDB. El proveedor y el permiso de uso ya están aprobados. | PENDIENTE DE DEFINICIÓN |
 | DEC-016 | Diseño de las fichas de personas y detalle de sus créditos. | PENDIENTE DE DEFINICIÓN |
 | DEC-017 | Fuente y reglas de También podría gustarte. | PENDIENTE DE DEFINICIÓN |
 | DEC-018 | Paletas, tipografía y selección de Obsidiana y Cuarzo. | PENDIENTE DE DEFINICIÓN |
 | DEC-019 | Subsecciones y opciones de Ajustes. | PENDIENTE DE DEFINICIÓN |
-| DEC-020 | Almacenamiento local, copias de seguridad, cuentas y sincronización. | PENDIENTE DE DEFINICIÓN |
+| DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidez de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
+| DEC-022 | Licencia de código abierto específica que se aplicará al código de Prisma. El carácter abierto y gratuito del proyecto ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
 
@@ -497,3 +534,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | Fecha | Cambio |
 | --- | --- |
 | 2026-12-22 | Creación del PRD inicial a partir de la idea descrita por el director. Se registran estados, requisitos iniciales, investigación técnica y decisiones pendientes. |
+| 2026-12-22 | El director confirma que Prisma será de código abierto, completamente gratuito y Local-First, y aporta autorización escrita específica de TMDB para metadatos, imágenes, caché ilimitada, disponibilidad JustWatch vía TMDB y distribución pública gratuita sin atribución. Se actualizan los requisitos y deja de figurar esta autorización como pendiente. |
