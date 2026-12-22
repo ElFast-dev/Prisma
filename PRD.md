@@ -391,6 +391,11 @@ Reglas aprobadas:
 
 La paleta cromática completa de ambos temas está aprobada y documentada en la sección 6.14. La aprobación de esa paleta no cierra el diseño visual completo: tipografía, formas, iconografía, estilo de componentes y otros detalles permanecen pendientes de definición (DEC-026).
 
+**THE-004 — Aplicación de la paleta cromática Océano**  
+**Estado:** EN DESARROLLO
+
+Se aplican los esquemas de color aprobados en DEC-018 para Obsidiana y Cuarzo en Material 3, junto con los tokens semánticos y auxiliares descritos en la sección 6.14. No se modifica el comportamiento de Automático ni se introducen colores dinámicos del fondo de pantalla. La implementación requiere compilación satisfactoria y validación visual y funcional manual del director en un dispositivo Android físico antes de pasar a COMPLETADO.
+
 ### 4.13 Ajustes
 
 **AJU-001 — Organización por subsecciones**  
@@ -477,7 +482,7 @@ Fuente:
 **Implicación técnica para Prisma (consulta: 2026-12-22):**
 
 - isSystemInDarkTheme() permite que Automático siga el modo oscuro/claro de Android en Compose. La preferencia Obsidiana/Cuarzo sustituye explícitamente ese resultado.
-- MaterialTheme recibe darkColorScheme() o lightColorScheme() para aplicar el modo correspondiente. Se conservan por ahora los esquemas predeterminados de Material 3: no se definen paletas, tipografía ni formas definitivas, y no se activa el color dinámico del fondo de pantalla.
+- `PrismaTheme` selecciona `ObsidianColorScheme` o `QuartzColorScheme` según el modo efectivo de apariencia. Los esquemas fijos y la paleta aprobada están definidos en `PrismaColors.kt` y descritos en 6.14. No se llama a `dynamicDarkColorScheme()` ni a `dynamicLightColorScheme()`: el color dinámico del fondo de pantalla permanece desactivado. La tipografía y las formas siguen usando los valores Material 3 mientras DEC-026 continúe pendiente.
 - Preferences DataStore **1.2.1** es la versión estable indicada en la documentación oficial de Android consultada el 22 de diciembre de 2026. La versión 1.3.0 probada inicialmente declaró `minSdk 24` en su manifiesto y no es compatible con el `minSdk 23` provisional de Prisma; se selecciona 1.2.1 para mantener el mínimo actual sin forzar compatibilidad. La preferencia se almacena como clave de texto local, se expone mediante Flow y se observa en Compose respetando el ciclo de vida. La ausencia de valor significa Automático.
 - lifecycle-runtime-compose **2.11.0** es estable (17 de junio de 2026) y proporciona collectAsStateWithLifecycle() para observar el Flow desde la interfaz.
 - Al mantener la pantalla edge-to-edge, los iconos de las barras de estado y navegación se ajustan al modo efectivo de Prisma para conservar el contraste cuando una selección manual difiere del tema Android.
@@ -883,7 +888,7 @@ El Gradle Wrapper usa la distribución oficial `gradle-9.8.1-bin.zip` y comprueb
 
 - `README.md`: instrucciones de compilación y límites actuales.
 
-La base técnica inicial mostraba únicamente el nombre **Prisma** como comprobación de arranque. Tras la aprobación de NAV-001 y NAV-002, `MainActivity` delega en `PrismaApp`, que implementa exclusivamente la píldora de navegación de los tres destinos principales y sus contenidos provisionales. No se han incorporado base de datos, persistencia de producto, peticiones TMDB, temas finales, fichas ni lógica funcional de biblioteca o catálogo. La configuración visual predeterminada se considera temporal.
+La base técnica inicial mostraba únicamente el nombre **Prisma** como comprobación de arranque. Tras la aprobación de NAV-001 y NAV-002, `MainActivity` delega en `PrismaApp`, que implementa exclusivamente la píldora de navegación de los tres destinos principales y sus contenidos provisionales. No se han incorporado base de datos, persistencia de producto, peticiones TMDB, fichas ni lógica funcional de biblioteca o catálogo. La paleta Océano de Obsidiana y Cuarzo se incorporó posteriormente en el incremento THE-004 (sección 6.14); la validación manual de ese incremento sigue pendiente.
 
 #### Integración continua
 
@@ -936,7 +941,7 @@ La firma del APK de release y la automatización de publicaciones permanecen com
 - El destino activo se expone semánticamente como seleccionado y puede operarse mediante la interacción estándar de Compose.
 - Una instalación nueva comienza en **Inicio**. La selección actual se conserva durante la recreación de la actividad mediante `rememberSaveable`.
 - Los tres destinos contienen únicamente un título provisional centrado. No se simulan ni inventan pantallas funcionales para Personal o Buscar.
-- Material 3 conserva su esquema temporal predeterminado. No se definen paletas ni reglas de Obsidiana y Cuarzo.
+- En el incremento inicial de navegación, Material 3 conservaba su esquema temporal predeterminado. Ese esquema fue sustituido posteriormente por las paletas Océano aprobadas en DEC-018 e implementadas en THE-004 (sección 6.14).
 
 #### Decisión técnica: estado local para navegación de nivel superior
 
@@ -989,7 +994,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 - La actividad carga la primera preferencia de apariencia de DataStore antes de crear el contenido Compose. collectAsStateWithLifecycle() usa esa preferencia cargada como valor inicial, sin mostrar Automático provisionalmente.
 - Se utiliza AndroidX Core SplashScreen 1.2.0. La pantalla de inicio permanece visible mediante setKeepOnScreenCondition() hasta que se recibe la primera lectura local de la preferencia; así se evita mostrar un fotograma con un tema distinto del guardado.
 - PrismaTheme resuelve el modo efectivo: Automático consulta isSystemInDarkTheme(), Obsidiana devuelve oscuro y Cuarzo devuelve claro.
-- Se usan los esquemas predeterminados darkColorScheme() y lightColorScheme() de Material 3. Esto implementa el comportamiento claro/oscuro, pero no constituye el diseño final de Obsidiana ni Cuarzo.
+- `PrismaTheme` utiliza `ObsidianColorScheme` y `QuartzColorScheme` definidos en `PrismaColors.kt`; los detalles de roles, colores y tokens semánticos están documentados en 6.14. El modo efectivo mantiene la lógica existente: Automático consulta `isSystemInDarkTheme()`, Obsidiana fuerza oscuro y Cuarzo fuerza claro.
 - Los iconos edge-to-edge de las barras del sistema siguen el modo efectivo de Prisma.
 - No se incorpora una biblioteca de iconos: los dos recursos vectoriales locales corresponden al engranaje y al regreso.
 
@@ -1009,7 +1014,7 @@ La validación visual y funcional en dispositivo físico corresponde al director
 
 ### 6.14 Paleta cromática aprobada — Océano para Obsidiana y Cuarzo
 
-**Estado:** APROBADA por el director el 2026-12-22 (DEC-018). La paleta queda definida, pero todavía no está implementada en el código de Prisma ni validada visualmente en un dispositivo.
+**Estado:** PALETA APROBADA (DEC-018); IMPLEMENTACIÓN EN DESARROLLO (THE-004). El director aprobó los valores el 2026-12-22. El código se incorporó y GitHub Actions #27 compiló el APK debug y publicó el artefacto; la validación visual y funcional del director en su teléfono todavía está pendiente.
 
 #### Dirección cromática
 
@@ -1104,6 +1109,19 @@ Los colores fijos conservan sus mismos valores en Cuarzo y Obsidiana:
 | `onTertiaryFixed` | `#3F0704` |
 | `onTertiaryFixedVariant` | `#73352C` |
 
+#### Implementación técnica
+
+- Los dos `ColorScheme` completos están centralizados en `app/src/main/kotlin/com/jcw/prisma/PrismaColors.kt` como `QuartzColorScheme` y `ObsidianColorScheme`. Se configuran los roles principales, superficies, contornos, errores y todos los roles fijos disponibles en Material 3.
+- Los roles semánticos propios de Prisma —éxito, advertencia e información— y los tokens auxiliares de texto deshabilitado, contorno fuerte y divisor se mantienen en `PrismaExtendedColors`. Se exponen dentro del árbol Compose mediante `LocalPrismaExtendedColors` y la propiedad `MaterialTheme.prismaColors`, sin añadir dependencias.
+- `PrismaTheme.kt` elige los esquemas y tokens extendidos según la preferencia persistida. Conserva la selección de iconos claros/oscuros de las barras del sistema y no modifica tipografía ni formas.
+- La píldora de navegación usa `surfaceContainer` como superficie y `primaryContainer` / `onPrimaryContainer` para la sección seleccionada.
+- `surfaceTint` se asigna al primario correspondiente para mantener coherencia en los componentes Material 3 con elevación tonal. En Cuarzo, `surfaceBright` reutiliza `#FFFFFF`, el mismo valor aprobado para `surfaceContainerLowest`, porque la paleta no definía un valor separado para ese rol. No se introduce un nuevo color fuera de los valores aprobados.
+- Los tokens semánticos están preparados para componentes futuros; no se añadieron pantallas ni estados de producto que todavía no estén aprobados.
+
+**Verificación automatizada:** GitHub Actions Android CI, ejecución #27 (run `51127315903`), sobre el commit `da83c499059ced649d458c04adc3f807967f2a39`, terminó correctamente. Pasaron la validación del Gradle Wrapper y `./gradlew --no-daemon :app:assembleDebug`; se subió el artefacto `Prisma-debug-da83c499059ced649d458c04adc3f807967f2a39` (12,282,797 bytes; artefacto ID `17576577955`; caducidad 2027-01-05). CI no utilizó emuladores ni pruebas instrumentadas.
+
+**Validación pendiente del director en dispositivo físico:** revisar Automático con el sistema claro y oscuro, Obsidiana forzado con sistema claro y oscuro, Cuarzo forzado con sistema claro y oscuro, la barra de estado y navegación, la pantalla de Ajustes y el estado seleccionado de la píldora de navegación. Confirmar que no aparecen colores ajenos a la paleta y que las pantallas existentes se leen correctamente.
+
 #### Reglas de aplicación aprobadas
 
 - Las acciones principales utilizan `primary` como fondo y `onPrimary` como contenido.
@@ -1145,7 +1163,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 - [Android — ColorScheme de Material 3 para Compose](https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme)
 - [W3C — Web Content Accessibility Guidelines (WCAG) 2.2, criterio 1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum)
 
-**Límite de esta decisión:** DEC-018 aprueba la paleta de color y sus reglas de uso. No aprueba todavía una tipografía, geometría de formas, estilo de iconos, animaciones, componentes adicionales ni nuevas pantallas. Esos elementos permanecen pendientes en DEC-026. La paleta no se considera implementada hasta modificar el tema en código, compilar y completar la validación manual que corresponde al director.
+**Límite de esta decisión:** DEC-018 aprueba la paleta de color y sus reglas de uso. No aprueba todavía una tipografía, geometría de formas, estilo de iconos, animaciones, componentes adicionales ni nuevas pantallas. Esos elementos permanecen pendientes en DEC-026. El código de la paleta y la compilación debug están realizados; THE-004 permanece EN DESARROLLO hasta que el director complete y confirme la validación manual indicada arriba.
 
 ## 7. Decisiones pendientes del director
 
@@ -1219,3 +1237,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | CI ejecuta correctamente sobre `e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5` (run `51117225186`): validación del Wrapper, `:app:assembleDebug` y subida del artefacto `Prisma-debug-e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5` (12,175,717 bytes; caduca 2027-01-05). Se mantiene el estado EN DESARROLLO hasta la validación manual de Ajustes → Apariencia por el director en su teléfono. |
 | 2026-12-22 | El director corrige la estructura de Ajustes: la pantalla principal debe mostrar la entrada Apariencia y el selector debe estar dentro de esa subsección. También informa de un destello negro al iniciar con Cuarzo guardado. Se implementan la navegación anidada y la pantalla Splash durante la lectura de la preferencia local. Tras instalar y probar la nueva compilación, el director confirma que todo funciona correctamente, incluido el arranque con Cuarzo sin destello negro; AJU-001, AJU-002 y THE-003 pasan a COMPLETADO. |
 | 2026-12-22 | El director aprueba la paleta cromática completa Océano para Obsidiana y Cuarzo: roles Material 3, superficies, textos, colores semánticos, roles fijos, reglas de aplicación y revisión estática de contraste. Se documenta en 6.14, DEC-018 pasa a APROBADO y los detalles restantes de tipografía, formas, iconografía y estilo de componentes se separan en DEC-026 (PENDIENTE DE DEFINICIÓN). La aprobación se registra sin modificar el código de la aplicación. |
+| 2026-12-22 | Se implementa la paleta Océano aprobada en `PrismaColors.kt` y `PrismaTheme.kt`; se adapta la píldora de navegación en `PrismaApp.kt` para utilizar la superficie de contenedor y el contenedor primario seleccionado. Se exponen tokens semánticos mediante CompositionLocal. CI Android #27 (run `51127315903`, commit `da83c499059ced649d458c04adc3f807967f2a39`) valida Wrapper y compila `:app:assembleDebug`; publica el artefacto `Prisma-debug-da83c499059ced649d458c04adc3f807967f2a39` (12,282,797 bytes; ID `17576577955`; vence 2027-01-05). Se añade THE-004 en estado EN DESARROLLO hasta la validación manual del director en su dispositivo. |
