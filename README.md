@@ -66,7 +66,7 @@ La firma de release y la automatización de GitHub Releases permanecen como prop
 
 La navegación principal entre **Personal**, **Inicio** y **Buscar** está implementada y fue validada manualmente por el director en su teléfono. Los tres destinos siguen mostrando contenido provisional; la biblioteca, los carruseles, el campo de búsqueda, los filtros y las fichas no están implementados.
 
-En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. La pantalla principal de Ajustes muestra únicamente la entrada **Apariencia**; al abrirla se accede a su propia pantalla, con tres opciones excluyentes: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático es el valor inicial; la preferencia se guarda localmente con Preferences DataStore. La pantalla de inicio de Android se mantiene visible hasta cargar esa preferencia, para que la primera interfaz ya aparezca con el tema guardado. El director confirmó el 2026-12-22 que instaló y validó esta versión en su teléfono, incluida la ausencia del destello negro al iniciar con Cuarzo. Las paletas, tipografía y demás detalles visuales definitivos siguen pendientes; se utilizan temporalmente los esquemas predeterminados de Material 3.
+En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. La pantalla principal de Ajustes muestra únicamente la entrada **Apariencia**; al abrirla se accede a su propia pantalla, con tres opciones excluyentes: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático es el valor inicial; la preferencia se guarda localmente con Preferences DataStore. La pantalla de inicio de Android se mantiene visible hasta cargar esa preferencia, para que la primera interfaz ya aparezca con el tema guardado. El director confirmó el 2026-12-22 que instaló y validó esta versión en su teléfono, incluida la ausencia del destello negro al iniciar con Cuarzo. La paleta cromática completa **Océano** ya está integrada: Cuarzo utiliza el esquema claro y Obsidiana el esquema oscuro, con roles Material 3 y tokens semánticos de éxito, advertencia e información. Los valores están centralizados en `PrismaColors.kt` y seleccionados por `PrismaTheme.kt`. La compilación debug está verificada por CI; la validación visual y funcional final de esta paleta todavía corresponde al director en su teléfono. Tipografía, formas, iconografía y estilo de componentes siguen pendientes de definición.
 
 ## Validación funcional
 
@@ -81,6 +81,16 @@ Comprobaciones de navegación y Apariencia realizadas y confirmadas por el direc
 6. Con Cuarzo seleccionado, Prisma vuelve a abrir directamente en tema claro, sin destello negro.
 7. Automático sigue los cambios del tema claro/oscuro de Android.
 8. Atrás desde Apariencia regresa a Ajustes y Atrás desde Ajustes regresa a Buscar.
+
+Comprobaciones pendientes de la paleta Océano, a realizar por el director:
+1. Probar Automático con Android en claro y oscuro.
+2. Probar Obsidiana con Android en claro y oscuro; Prisma debe permanecer oscuro.
+3. Probar Cuarzo con Android en claro y oscuro; Prisma debe permanecer claro.
+4. Revisar los colores de la píldora de navegación, las barras del sistema, fondos, superficies, texto y controles existentes.
+5. Comprobar que las imágenes y carátulas no reciben tintes ni filtros de la paleta.
+6. Confirmar que no aparecen colores dinámicos de Android ni tonalidades ajenas a Océano.
+7. Revisar que el contraste y la legibilidad se mantienen en ambas apariencias.
+
 
 El CI valida el Gradle Wrapper, compila el APK debug con `./gradlew :app:assembleDebug` y lo sube como artefacto descargable por 14 días; no arranca emuladores ni ejecuta pruebas instrumentadas.
 
