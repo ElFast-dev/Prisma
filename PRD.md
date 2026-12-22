@@ -993,7 +993,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 - Los iconos edge-to-edge de las barras del sistema siguen el modo efectivo de Prisma.
 - No se incorpora una biblioteca de iconos: los dos recursos vectoriales locales corresponden al engranaje y al regreso.
 
-#### Comprobaciones que debe realizar el director
+#### Comprobaciones realizadas y confirmadas por el director
 
 1. Entrar en Buscar y abrir Ajustes mediante el engranaje.
 2. Verificar que la pantalla principal de Ajustes muestra únicamente la entrada Apariencia.
