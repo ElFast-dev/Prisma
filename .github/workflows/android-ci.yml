@@ -49,3 +49,11 @@ jobs:
 
       - name: Compile debug APK
         run: ./gradlew --no-daemon :app:assembleDebug
+
+      - name: Upload debug APK for manual device testing
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Prisma-debug-${{ github.sha }}
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

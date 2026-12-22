@@ -38,6 +38,18 @@ El APK de depuración se genera en:
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
+## Descargar el APK de depuración para probar en tu teléfono
+
+Cada compilación correcta de GitHub Actions sube el archivo `app-debug.apk` como artefacto temporal con el nombre `Prisma-debug-<commit>`. Se conserva durante **14 días** y no es un GitHub Release.
+
+1. Abre [GitHub Actions — Android CI](https://github.com/ElFast-dev/Prisma/actions/workflows/android-ci.yml).
+2. Selecciona la ejecución más reciente que haya terminado correctamente en `main`.
+3. En la sección **Artifacts**, descarga `Prisma-debug-<commit>`.
+4. Descomprime el ZIP y localiza `app-debug.apk`.
+5. Copia el APK al teléfono e instálalo. Android puede pedir autorización para instalar aplicaciones desde el origen que hayas utilizado para abrirlo.
+
+Este APK utiliza la firma de depuración automática de Android. Sirve para la revisión personal del director; no es el APK oficial firmado con la clave privada de publicación y no debe tratarse como una versión distribuible.
+
 ## SDK de compilación y compatibilidad mínima
 
 `compileSdk` usa Android 17 QPR2 (API 37.2), porque las versiones actuales de Compose seleccionadas exigen compilar contra API 37 o posterior. `targetSdk = 36` permanece en Android 16; QPR2 no añade cambios de comportamiento condicionados por target SDK, aunque sí tiene algunos cambios de ejecución que se aplican a todas las apps y deberán revisarse antes de publicar.
@@ -63,6 +75,6 @@ Para revisar la navegación aprobada:
 2. Comprueba que la píldora inferior muestra **Personal**, **Inicio** y **Buscar**, en ese orden.
 3. Selecciona los tres destinos y verifica que cambia el título provisional y que la píldora permanece visible.
 
-El CI valida el Gradle Wrapper y compila el APK debug con `./gradlew :app:assembleDebug`; no arranca emuladores ni ejecuta pruebas instrumentadas.
+El CI valida el Gradle Wrapper, compila el APK debug con `./gradlew :app:assembleDebug` y lo sube como artefacto descargable por 14 días; no arranca emuladores ni ejecuta pruebas instrumentadas.
 
 La firma de release y la publicación siguen fuera del alcance de este incremento.

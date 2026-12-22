@@ -857,6 +857,8 @@ Se creó `.github/workflows/android-ci.yml`:
 - Usa JDK 17 y prepara Android SDK Platform 37.2 (Android 17 QPR2) y Build Tools 37.0.0 (`targetSdk` permanece en 36).
 - Valida el Gradle Wrapper.
 - Ejecuta `./gradlew --no-daemon :app:assembleDebug`.
+- Sube `app/build/outputs/apk/debug/app-debug.apk` como artefacto `Prisma-debug-<commit>` mediante `actions/upload-artifact@v7.0.2`, fijada al SHA completo `cf430e030ddbb5b0abf93d22962f4752f3646cd9`, con 14 días de retención e `if-no-files-found: error`.
+- El artefacto permite al director descargar el APK para instalarlo y validarlo manualmente en su teléfono. No es un Release ni un APK firmado para distribución.
 - No inicia emuladores ni ejecuta pruebas de interfaz instrumentadas.
 - Sus permisos de token se limitan a `contents: read`.
 - Las acciones de terceros están fijadas a SHA completos revisados.
@@ -917,7 +919,7 @@ Comprobaciones manuales del alcance NAV-001 y NAV-002:
 4. Seleccionar cada opción actualiza el título provisional correspondiente y el destino activo.
 5. Volver a seleccionar **Inicio** muestra de nuevo ese destino.
 
-CI se limita a validar el Gradle Wrapper y compilar el APK debug mediante `./gradlew --no-daemon :app:assembleDebug`. No instala ni arranca emuladores, no ejecuta pruebas instrumentadas y no utiliza la clave privada de firma. El resultado de CI confirma la compilación, no sustituye la validación funcional del director.
+CI se limita a validar el Gradle Wrapper y compilar el APK debug mediante `./gradlew --no-daemon :app:assembleDebug`. Después sube el APK como artefacto `Prisma-debug-<commit>` durante 14 días para que el director lo descargue. No instala ni arranca emuladores, no ejecuta pruebas instrumentadas y no utiliza la clave privada de firma. El resultado de CI confirma la compilación, no sustituye la validación funcional del director.
 
 Fuentes técnicas consultadas el 2026-12-22:
 - [AndroidX Navigation 3 — versiones y notas de publicación](https://developer.android.com/jetpack/androidx/releases/navigation3)
@@ -926,7 +928,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 - [Android — probar interfaces de Compose](https://developer.android.com/develop/ui/compose/testing)
 - [AndroidX Test — versiones estables de sus artefactos](https://developer.android.com/jetpack/androidx/releases/test)
 
-**Criterio para completar NAV-001 y NAV-002:** compilación correcta, ejecución satisfactoria de las dos pruebas instrumentadas en CI y revisión del diff sin cambios fuera del alcance aprobado.
+**Criterio para completar NAV-001 y NAV-002:** compilación correcta, APK debug disponible como artefacto, revisión del diff sin cambios fuera del alcance aprobado y confirmación del director tras instalar y probar manualmente la aplicación en su dispositivo Android.
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -989,3 +991,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. La compilación se configura para Android 17 QPR2 con `compileSdk` API 37.2 (`minorApiLevel = 2`), porque Compose requiere API 37 o posterior; `targetSdk = 36` se mantiene y `minSdk = 23` se establece provisionalmente tras el requisito de AndroidX Compose Animation 1.12.1; DEC-021 continúa pendiente. CI instala `platforms;android-37.2` y Build Tools 37.0.0. La ejecución de GitHub Actions `51022367099` terminó correctamente: validación del Wrapper y `:app:assembleDebug` completados. Se marca TEC-003 COMPLETADO únicamente para el esqueleto técnico y CI inicial; las funciones del producto y la firma/publicación de release siguen pendientes. |
 | 2026-12-22 | El director aprueba NAV-001 y NAV-002. Se inicia el desarrollo de la navegación de tres destinos; se conserva Inicio como destino inicial. Se limita el incremento a la píldora inferior, selección de sección y contenido provisional vacío. Se documenta el uso temporal de estado Compose guardable, pruebas instrumentadas y ejecución de CI en emulador; el estilo Material 3 sigue siendo provisional. |
 | 2026-12-22 | El director indica que la validación funcional de Prisma la realizará personalmente en su dispositivo Android y solicita eliminar el emulador del proceso. Se retiran el emulador, las pruebas instrumentadas de UI y sus dependencias. El CI queda limitado a validar el Gradle Wrapper y compilar el APK debug; NAV-001 y NAV-002 permanecen EN DESARROLLO hasta la revisión funcional del director. |
+| 2026-12-22 | Se añade a Android CI la subida del APK debug como artefacto `Prisma-debug-<commit>`, con 14 días de retención, para que el director pueda descargarlo e instalarlo en su teléfono. Se usa `actions/upload-artifact@v7.0.2` fijada a SHA completo. No es un GitHub Release ni utiliza la clave PKCS12. Se actualizan README y PRD con el procedimiento de descarga y prueba manual. |
