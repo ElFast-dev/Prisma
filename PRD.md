@@ -388,8 +388,8 @@ Estos criterios guían el trabajo técnico; no autorizan nuevas funciones de pro
 | CAL-008 | Enfoque Local-First: los datos personales tienen su fuente de verdad local y las operaciones esenciales con esos datos funcionan sin conexión. | APROBADO |
 | CAL-009 | Datos de catálogo e imágenes de TMDB que ya estén guardados localmente se pueden consultar sin conexión; las respuestas de red se persisten localmente antes de alimentar la interfaz. | APROBADO |
 | CAL-010 | Prisma es de código abierto y completamente gratuito. | APROBADO |
-| CAL-011 | TMDB es el proveedor aprobado para metadatos, imágenes y datos de disponibilidad JustWatch entregados a través de TMDB, conforme a la autorización específica indicada en 6.7. | APROBADO |
-| CAL-012 | Sincronización en la nube o entre dispositivos. | NO APROBADO; requiere una decisión expresa posterior del director. |
+| CAL-011 | TMDB es el proveedor aprobado para metadatos, imágenes y datos de disponibilidad JustWatch entregados a través de TMDB, conforme a la autorización específica indicada en 6.6. | APROBADO |
+| CAL-012 | La sincronización en la nube o entre dispositivos no forma parte del alcance aprobado. No implementarla sin una decisión expresa posterior del director. | FUERA DEL ALCANCE ACTUAL |
 
 ## 6. Investigación técnica inicial
 
@@ -511,7 +511,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-017 | Fuente y reglas de También podría gustarte. | PENDIENTE DE DEFINICIÓN |
 | DEC-018 | Paletas, tipografía y selección de Obsidiana y Cuarzo. | PENDIENTE DE DEFINICIÓN |
 | DEC-019 | Subsecciones y opciones de Ajustes. | PENDIENTE DE DEFINICIÓN |
-| DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidez de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
+| DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidación de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
 | DEC-022 | Licencia de código abierto específica que se aplicará al código de Prisma. El carácter abierto y gratuito del proyecto ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 
