@@ -767,7 +767,7 @@ La configuración Gradle y GitHub Actions se implementará cuando el proyecto An
 
 ### 6.11 Base técnica inicial del proyecto Android
 
-**Estado:** EN DESARROLLO — estructura del proyecto y CI creados; compilación automática en proceso de corrección tras identificar el requisito de minSdk 23 de Compose 1.12.1.
+**Estado:** COMPLETADO — esqueleto Android mínimo, validación del Gradle Wrapper y compilación del APK debug verificados en GitHub Actions (ejecución `51022367099`). Esto no significa que existan funciones de producto ni que Prisma esté lista para distribuirse.
 
 #### Identidad permanente y primera configuración
 
@@ -906,7 +906,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-023 | Política de versionado y distribución mediante GitHub Releases, basada en SemVer 2.0.0 y con primera versión prevista `0.1.0-alpha.1`. | PROPUESTA |
 | DEC-024 | Identificador permanente de la aplicación Android (`applicationId` y `namespace`): `com.jcw.prisma`. | APROBADO |
 | TEC-002 | Custodia de una clave de firma Android y automatización de compilación, firma y publicación de APK mediante un workflow protegido de GitHub Actions. | PROPUESTA |
-| TEC-003 | Base técnica Android: Gradle, Android Gradle Plugin, Kotlin, Jetpack Compose y CI de compilación debug según 6.11. | EN DESARROLLO |
+| TEC-003 | Base técnica Android: Gradle, Android Gradle Plugin, Kotlin, Jetpack Compose y CI de compilación debug según 6.11. | COMPLETADO |
 
 ## 8. Criterios de aceptación y finalización
 
@@ -933,4 +933,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director selecciona SemVer 2.0.0 y la primera etapa Alpha `0.1.0-alpha.1` como base para revisar la propuesta de versionado. Se documentan la relación con `versionCode`, Git tags, GitHub Releases y una propuesta de firma Android desde Termux con automatización protegida de GitHub Actions. La política y el flujo de firma quedan en estado PROPUESTA, pendientes de aprobación. |
 | 2026-12-22 | El director genera y verifica en Termux la clave de publicación `prisma-release.p12` (PKCS12, alias `prisma-release`, RSA 2048) y comprueba una copia cifrada con age mediante recuperación, comparación byte a byte y verificación de huella. Confirma además una copia externa segura. Se actualiza la propuesta de firma para usar PKCS12 y se añade `.gitignore` para excluir material de firma, respaldos cifrados, secretos locales y artefactos de compilación. La integración Gradle/GitHub Actions queda pendiente porque el repositorio aún no contiene proyecto Android/Gradle. |
 | 2026-12-22 | El director aprueba `com.jcw.prisma` como identificador permanente de Prisma. Se registra como `applicationId` y `namespace` iniciales; no se modificará sin autorización expresa y se conservará al distribuir la primera versión. |
-| 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. La compilación se configura para Android 17 QPR2 con `compileSdk` API 37.2 (`minorApiLevel = 2`), porque Compose requiere API 37 o posterior; `targetSdk = 36` se mantiene y `minSdk = 23` se establece provisionalmente tras el requisito de AndroidX Compose Animation 1.12.1; DEC-021 continúa pendiente. CI instala `platforms;android-37.2` y Build Tools 37.0.0. |
+| 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. La compilación se configura para Android 17 QPR2 con `compileSdk` API 37.2 (`minorApiLevel = 2`), porque Compose requiere API 37 o posterior; `targetSdk = 36` se mantiene y `minSdk = 23` se establece provisionalmente tras el requisito de AndroidX Compose Animation 1.12.1; DEC-021 continúa pendiente. CI instala `platforms;android-37.2` y Build Tools 37.0.0. La ejecución de GitHub Actions `51022367099` terminó correctamente: validación del Wrapper y `:app:assembleDebug` completados. Se marca TEC-003 COMPLETADO únicamente para el esqueleto técnico y CI inicial; las funciones del producto y la firma/publicación de release siguen pendientes. |
