@@ -66,7 +66,7 @@ La firma de release y la automatización de GitHub Releases permanecen como prop
 
 La navegación principal entre **Personal**, **Inicio** y **Buscar** está implementada y fue validada manualmente por el director en su teléfono. Los tres destinos siguen mostrando contenido provisional; la biblioteca, los carruseles, el campo de búsqueda, los filtros y las fichas no están implementados.
 
-En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. Esta pantalla contiene únicamente la subsección **Apariencia**, con tres opciones excluyentes: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático es el valor inicial; la preferencia se guarda localmente con Preferences DataStore y se restaura al iniciar Prisma. La validación visual y funcional de este incremento en un teléfono queda pendiente del director. Las paletas, tipografía y demás detalles visuales definitivos siguen pendientes; se utilizan temporalmente los esquemas predeterminados de Material 3.
+En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. La pantalla principal de Ajustes muestra únicamente la entrada **Apariencia**; al abrirla se accede a su propia pantalla, con tres opciones excluyentes: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático es el valor inicial; la preferencia se guarda localmente con Preferences DataStore. La pantalla de inicio de Android se mantiene visible hasta cargar esa preferencia, para que la primera interfaz ya aparezca con el tema guardado. La validación visual y funcional de este incremento en un teléfono queda pendiente del director. Las paletas, tipografía y demás detalles visuales definitivos siguen pendientes; se utilizan temporalmente los esquemas predeterminados de Material 3.
 
 ## Validación funcional
 
@@ -75,11 +75,12 @@ La validación visual y funcional la realiza el director del producto en su prop
 Para revisar la navegación y Apariencia en el teléfono:
 1. Comprueba que una instalación nueva abre en **Inicio** y conserva la píldora inferior con **Personal**, **Inicio** y **Buscar**.
 2. Selecciona **Buscar** y comprueba que el engranaje aparece en la zona superior.
-3. Pulsa el engranaje y verifica que se abre **Ajustes → Apariencia**.
-4. Selecciona Automático, Obsidiana y Cuarzo; comprueba que cada elección aplica el modo correspondiente.
-5. Cierra y vuelve a abrir Prisma para comprobar que la selección persiste.
-6. Con Automático seleccionado, cambia el tema claro/oscuro de Android y comprueba que Prisma lo sigue.
-7. Regresa desde Ajustes y comprueba que se conserva Buscar como sección seleccionada.
+3. Pulsa el engranaje y verifica que se abre la pantalla principal de **Ajustes**, con la entrada **Apariencia**.
+4. Abre **Apariencia** y verifica que ahí aparecen Automático, Obsidiana y Cuarzo.
+5. Selecciona cada opción y comprueba que aplica el modo correspondiente.
+6. Cierra y vuelve a abrir Prisma con Cuarzo seleccionado; verifica que no aparece un destello negro y que la primera interfaz ya es clara.
+7. Con Automático seleccionado, cambia el tema claro/oscuro de Android y comprueba que Prisma lo sigue.
+8. Regresa de Apariencia a Ajustes y de Ajustes a Buscar.
 
 El CI valida el Gradle Wrapper, compila el APK debug con `./gradlew :app:assembleDebug` y lo sube como artefacto descargable por 14 días; no arranca emuladores ni ejecuta pruebas instrumentadas.
 
