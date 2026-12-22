@@ -20,6 +20,8 @@ Prisma será un proyecto de **código abierto y completamente gratuito** y segui
 
 **TMDB está aprobado como proveedor** de metadatos, imágenes y datos de disponibilidad de streaming de JustWatch obtenidos a través de TMDB, dentro de la autorización específica por escrito que el director ha proporcionado. Esa autorización permite el uso descrito, la caché ilimitada de metadatos e imágenes, la distribución pública gratuita de Prisma y la ausencia de obligaciones de atribución para este proyecto.
 
+**Cada usuario deberá aportar sus propias credenciales de API de TMDB** en su instalación de Prisma. La aplicación no incluirá una API key o un token compartido del proyecto. La credencial se almacenará localmente y se utilizará para las peticiones de esa instalación.
+
 La prioridad del proyecto es entregar pocas funciones, pero completas, fiables y bien verificadas. No se añadirán funcionalidades por iniciativa del agente.
 
 ## 2. Autoridad y estados
@@ -45,6 +47,7 @@ El usuario es el director del producto y decide qué se incluye. El agente se en
 - El carácter **de código abierto y completamente gratuito** está **APROBADO**.
 - El enfoque **Local-First** está **APROBADO**.
 - **TMDB está APROBADO como proveedor** para los metadatos, imágenes y datos de disponibilidad de streaming de JustWatch a través de TMDB, de acuerdo con la autorización específica aportada por el director.
+- Está **APROBADO** que cada usuario configure sus propias credenciales de API TMDB en su instalación de Prisma. No se incluirá una credencial compartida en el código fuente ni en el APK.
 - La autorización específica de TMDB cubre el uso de los metadatos, las imágenes (carátulas, fondos, fotografías de reparto y equipo, logotipos y demás imágenes indicadas), la caché ilimitada, la distribución pública gratuita de Prisma y la ausencia de atribución para este proyecto. No se debe volver a cuestionar este permiso por referencia a condiciones generales de la FAQ pública.
 - Las funciones descritas en las secciones siguientes están registradas como **IDEA**, no como autorización automática para programarlas.
 - Las aclaraciones necesarias están registradas como **PENDIENTE DE DEFINICIÓN**.
@@ -69,7 +72,7 @@ Todos estos objetivos continúan en estado **IDEA** hasta que el director aprueb
 
 - Prisma se plantea como una aplicación Android.
 - No se ha solicitado reproducir películas ni episodios. No se debe construir un reproductor por inferencia.
-- No se han aprobado cuentas, perfiles de usuario, funciones sociales, sincronización en la nube, publicidad, suscripciones ni analítica. Local-First no implica por sí mismo sincronización entre dispositivos.
+- No se han aprobado cuentas propias de Prisma, perfiles, funciones sociales, sincronización en la nube, publicidad, suscripciones ni analítica. Local-First no implica por sí mismo sincronización entre dispositivos. Cada usuario sí necesitará una cuenta propia de TMDB para obtener sus credenciales de API; esto no equivale a iniciar sesión o sincronizar una cuenta TMDB dentro de Prisma.
 - TMDB es el proveedor aprobado para metadatos, imágenes y disponibilidad de streaming de JustWatch a través de TMDB, bajo la autorización específica aportada por el director.
 - Los datos de usuario y las funciones esenciales deben permanecer disponibles localmente. La información de catálogo e imágenes ya guardadas localmente deben poder consultarse sin conexión.
 - Prisma es de código abierto y gratuito; la licencia concreta del código todavía debe seleccionarse.
@@ -368,9 +371,27 @@ Quedan pendientes las paletas de color, tipografía, formas, contraste y el comp
 **AJU-001 — Organización por subsecciones**  
 **Estado:** IDEA
 
-La sección Ajustes estará organizada por subsecciones.
+La sección Ajustes estará organizada por subsecciones. Se incluye una subsección de configuración de TMDB para que cada usuario pueda introducir las credenciales propias requeridas para las consultas en línea (**requisito TMDB-001, APROBADO**).
 
-Los nombres, el orden y las opciones de cada subsección todavía no han sido especificados. No se deben inventar apartados ni preferencias.
+Los nombres, el orden y las demás opciones de las otras subsecciones todavía no han sido especificados. No se deben inventar apartados ni preferencias.
+
+### 4.14 Credenciales propias de TMDB
+
+**TMDB-001 — Cada usuario aporta sus propias credenciales**  
+**Estado:** APROBADO
+
+Cada persona que utilice Prisma tendrá que obtener y añadir sus propias credenciales de API TMDB en su instalación de la aplicación.
+
+- La configuración estará disponible en Ajustes, dentro de una subsección de TMDB.
+- Prisma no tendrá una API key ni un API Read Access Token compartido, propio del proyecto, incluido en el repositorio, recursos, configuración de compilación o APK.
+- Las credenciales introducidas pertenecen al usuario y se guardarán únicamente en el almacenamiento local de esa instalación, utilizando un mecanismo seguro de Android que se definirá tras investigar la solución vigente.
+- Las credenciales se usarán para autenticar las peticiones de lectura dirigidas a los endpoints oficiales de TMDB. No se enviarán a un servidor de Prisma ni a terceros.
+- Si no hay una credencial configurada o esta no es válida, las funciones personales y los datos que ya están guardados localmente seguirán disponibles. Las consultas en línea a TMDB necesitarán una credencial válida.
+- No se trata de iniciar sesión en TMDB desde Prisma ni de autorizar a Prisma a modificar favoritos, listas o valoraciones de una cuenta TMDB. La función aprobada es aportar una credencial de aplicación para que la instalación pueda consultar el catálogo.
+
+El tipo exacto de credencial que solicitará el campo se documenta en la investigación técnica 6.8. La recomendación preliminar es utilizar el **API Read Access Token** de TMDB mediante el encabezado HTTP **Authorization: Bearer**, pendiente de verificarlo con los endpoints de lectura que Prisma necesite.
+
+
 
 ## 5. Requisitos no funcionales y criterios de calidad
 
@@ -389,6 +410,8 @@ Estos criterios guían el trabajo técnico; no autorizan nuevas funciones de pro
 | CAL-009 | Datos de catálogo e imágenes de TMDB que ya estén guardados localmente se pueden consultar sin conexión; las respuestas de red se persisten localmente antes de alimentar la interfaz. | APROBADO |
 | CAL-010 | Prisma es de código abierto y completamente gratuito. | APROBADO |
 | CAL-011 | TMDB es el proveedor aprobado para metadatos, imágenes y datos de disponibilidad JustWatch entregados a través de TMDB, conforme a la autorización específica indicada en 6.6. | APROBADO |
+| CAL-013 | Cada instalación debe ser configurada con las credenciales TMDB que aporte su propio usuario; no se incluye una credencial compartida en Prisma. | APROBADO |
+| CAL-014 | La credencial TMDB del usuario se guarda localmente con protección adecuada y nunca se registra ni se transmite a un servidor de Prisma. | APROBADO |
 | CAL-012 | La sincronización en la nube o entre dispositivos no forma parte del alcance aprobado. No implementarla sin una decisión expresa posterior del director. | FUERA DEL ALCANCE ACTUAL |
 
 ## 6. Investigación técnica inicial
@@ -486,6 +509,64 @@ El director ha proporcionado una respuesta escrita atribuida al equipo de TMDB. 
 - La cobertura de localización al español latinoamericano, la disponibilidad regional y los campos realmente expuestos por los endpoints deberán comprobarse durante la implementación técnica. Estas comprobaciones no ponen en duda la autorización concedida.
 
 
+### 6.7 Investigación de licencias de código abierto
+
+La licencia de código abierto se aplica al **código que Prisma posee y publica**. No concede por sí misma derechos sobre marcas, contenido de terceros, imágenes, metadatos ni credenciales de TMDB. Las dependencias incluidas en la aplicación conservan sus propias licencias y deben revisarse por separado.
+
+La OSI mantiene la lista de licencias aprobadas. Las licencias más relevantes para evaluar en Prisma son:
+
+| Familia | Licencias representativas | Efecto principal | Encaje en Prisma |
+| --- | --- | --- | --- |
+| Permisiva | MIT, BSD-2-Clause, BSD-3-Clause | Permite usar, modificar, redistribuir e incluso crear derivados cerrados; conserva avisos de licencia y copyright. | Compatible. |
+| Permisiva con cláusulas de patentes | Apache-2.0 | Permisiva, con concesión expresa de patentes y condiciones de avisos y redistribución. | Compatible; candidata si se prioriza reutilización y claridad sobre patentes. |
+| Copyleft débil por archivo | MPL-2.0 | Las modificaciones de archivos cubiertos permanecen bajo MPL; permite combinar esos archivos con otros componentes bajo otras licencias. | Compatible; candidata intermedia. |
+| Copyleft de bibliotecas | LGPL-3.0 | Diseñada principalmente para bibliotecas; impone condiciones para modificaciones y para enlazar o distribuir software que la utiliza. | Compatible en ciertos escenarios; menos natural como licencia de toda una aplicación Android. |
+| Copyleft fuerte | GPL-3.0-only / GPL-3.0-or-later | Las obras derivadas cubiertas que se distribuyen deben respetar GPL y las obligaciones de código fuente correspondiente. | Compatible; candidata si se quiere mantener libre el software derivado distribuido. |
+| Copyleft fuerte para servicios de red | AGPL-3.0-only / AGPL-3.0-or-later | Similar a GPL y añade una obligación de ofrecer el código fuente de versiones modificadas utilizadas por usuarios a través de la red. | Es válida, pero su cláusula distintiva no aporta una ventaja clara al alcance actual de Prisma, que es una app Local-First sin servidor propio aprobado. |
+
+Fuentes:
+- [OSI — Licencias de código abierto aprobadas](https://opensource.org/licenses)
+- [OSI — Definición de código abierto](https://opensource.org/osd)
+- [OSI — MIT](https://opensource.org/license/mit)
+- [Apache Software Foundation — Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+- [OSI — BSD 3-Clause](https://opensource.org/license/bsd-3-clause)
+- [Mozilla — FAQ MPL 2.0](https://www.mozilla.org/en-US/MPL/2.0/FAQ/)
+- [OSI — GPL 3.0](https://opensource.org/license/gpl-3-0)
+- [OSI — AGPL 3.0](https://opensource.org/license/agpl-3-0)
+- [Creative Commons — FAQ sobre licencias para software](https://creativecommons.org/faq/)
+
+Aclaraciones importantes:
+
+- "Gratuito" se refiere al precio de la versión oficial de Prisma; "código abierto" se refiere a las libertades que ofrece la licencia. Son conceptos distintos.
+- Una licencia aprobada por OSI no puede prohibir usos comerciales. Por tanto, terceros pueden distribuir o vender sus propias copias o derivados si cumplen la licencia. Prisma puede mantener su distribución oficial gratuita, pero una licencia de código abierto no permite imponer una prohibición general de cobrar por derivados.
+- Creative Commons desaconseja sus licencias para el código de software. Pueden utilizarse para documentación, contenido visual u otras obras separadas cuando el titular tenga derechos para licenciarlas, pero no son la opción adecuada para el código fuente de Prisma.
+- Las licencias permisivas permiten que terceros distribuyan derivados cerrados. Las licencias copyleft obligan a mantener abiertas determinadas partes o las obras derivadas cubiertas cuando se distribuyen, según el alcance de cada licencia.
+- La elección de licencia no sustituye el análisis de licencias de dependencias. Antes de publicar binarios se debe generar y revisar un inventario de componentes y cumplir los avisos y obligaciones aplicables.
+
+**Estado de la decisión:** no se ha seleccionado todavía una licencia para Prisma. Apache-2.0, MPL-2.0 y GPL-3.0 son candidatas viables; la elección depende de cuánto se quiera exigir a los desarrolladores de versiones derivadas. No se añade todavía un archivo LICENSE ni se declara un identificador SPDX para el proyecto.
+
+### 6.8 Autenticación y credenciales de TMDB por usuario
+
+La documentación de TMDB distingue autenticación de aplicación y autenticación de usuario:
+
+- La autenticación de aplicación es la que identifica una aplicación o integración que consulta la API.
+- Se puede usar la API Key v3 como parámetro api_key o un API Read Access Token como credencial Bearer.
+- TMDB presenta el API Read Access Token como método predeterminado. Indica que tiene el mismo nivel de acceso que la API Key y que puede utilizarse tanto con métodos v3 como v4.
+- Las credenciales se solicitan desde una cuenta TMDB, en la sección de ajustes/API. La guía de inicio indica que el proceso de registro no está optimizado para móviles y recomienda utilizar un navegador de escritorio.
+- La autenticación de usuario TMDB es distinta: utiliza tokens/sesiones para permitir acciones sobre la cuenta TMDB del usuario, como gestionar listas y valoraciones. Esa integración no está aprobada ni es necesaria para la consulta de catálogo de Prisma.
+
+Fuentes:
+- [TMDB — Application authentication](https://developer.themoviedb.org/docs/authentication-application)
+- [TMDB — Getting started](https://developer.themoviedb.org/docs/getting-started)
+- [TMDB — User authentication](https://developer.themoviedb.org/docs/authentication-user)
+- [Android — Android Keystore system](https://developer.android.com/privacy-and-security/keystore)
+
+**Recomendación técnica preliminar (no decisión funcional nueva):** estudiar el uso del API Read Access Token en el encabezado HTTP Authorization: Bearer, en lugar de colocar la API Key v3 en el parámetro de la URL. La propia documentación de TMDB lo presenta como método predeterminado y compatible con las APIs v3/v4. Antes de implementarlo se verificará que todos los endpoints de lectura usados por Prisma aceptan ese método.
+
+**Protección local:** la credencial aportada debe almacenarse cifrada en el almacenamiento privado de la aplicación, protegiendo la clave de cifrado mediante Android Keystore. Android indica que el material de claves de Keystore no es exportable y que el sistema puede restringir los usos criptográficos. Esto reduce el riesgo de extracción, pero no debe describirse como protección absoluta frente a un dispositivo comprometido o modificado.
+
+**Flujo esperado:** el usuario obtiene sus credenciales desde su cuenta TMDB, las introduce en Prisma y la aplicación las conserva localmente. Prisma las usa directamente contra TMDB. No se debe registrar la credencial en logs ni incluirla en capturas de errores, telemetría o exportaciones.
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -513,7 +594,8 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-019 | Subsecciones y opciones de Ajustes. | PENDIENTE DE DEFINICIÓN |
 | DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidación de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
-| DEC-022 | Licencia de código abierto específica que se aplicará al código de Prisma. El carácter abierto y gratuito del proyecto ya está aprobado. | PENDIENTE DE DEFINICIÓN |
+| DEC-022 | Selección de licencia de código abierto para el código de Prisma entre las candidatas analizadas en 6.7. | PENDIENTE DE DEFINICIÓN |
+| TEC-001 | Credencial de autenticación que se usará en el cliente: API Key v3 o API Read Access Token (Bearer). La recomendación técnica inicial es Bearer; validar cobertura en todos los endpoints de lectura antes de implementarlo. | PENDIENTE DE INVESTIGACIÓN TÉCNICA |
 
 ## 8. Criterios de aceptación y finalización
 
@@ -535,3 +617,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | --- | --- |
 | 2026-12-22 | Creación del PRD inicial a partir de la idea descrita por el director. Se registran estados, requisitos iniciales, investigación técnica y decisiones pendientes. |
 | 2026-12-22 | El director confirma que Prisma será de código abierto, completamente gratuito y Local-First, y aporta autorización escrita específica de TMDB para metadatos, imágenes, caché ilimitada, disponibilidad JustWatch vía TMDB y distribución pública gratuita sin atribución. Se actualizan los requisitos y deja de figurar esta autorización como pendiente. |
+| 2026-12-22 | El director establece que cada usuario aportará sus propias credenciales de API TMDB. Se documentan la configuración local, la ausencia de una clave compartida en el APK y la investigación de autenticación y almacenamiento seguro. Se añade una comparación de licencias de código abierto sin seleccionar todavía una. |
