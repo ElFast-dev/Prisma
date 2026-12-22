@@ -175,7 +175,7 @@ private fun MainNavigationPill(
     Surface(
         modifier = modifier,
         shape = CircleShape,
-        color = MaterialTheme.colorScheme.surface,
+        color = MaterialTheme.colorScheme.surfaceContainer,
         shadowElevation = 6.dp,
         tonalElevation = 3.dp
     ) {
@@ -189,12 +189,12 @@ private fun MainNavigationPill(
             MainSection.entries.forEach { section ->
                 val isSelected = section == selectedSection
                 val backgroundColor = if (isSelected) {
-                    MaterialTheme.colorScheme.secondaryContainer
+                    MaterialTheme.colorScheme.primaryContainer
                 } else {
                     Color.Transparent
                 }
                 val contentColor = if (isSelected) {
-                    MaterialTheme.colorScheme.onSecondaryContainer
+                    MaterialTheme.colorScheme.onPrimaryContainer
                 } else {
                     MaterialTheme.colorScheme.onSurface
                 }

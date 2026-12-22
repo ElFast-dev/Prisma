@@ -5,18 +5,18 @@ import android.content.Context
 import android.content.ContextWrapper
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 /**
- * Selecciona el modo claro/oscuro sin fijar aún las paletas definitivas de Prisma.
+ * Aplica la paleta Océano correspondiente al modo efectivo de Prisma.
  *
- * Material 3 conserva aquí sus esquemas predeterminados hasta que el diseño visual
- * de Obsidiana y Cuarzo sea definido y aprobado.
+ * Automático sigue Android; Obsidiana y Cuarzo fuerzan sus esquemas de marca.
+ * La tipografía y las formas conservan Material 3 mientras sus valores finales
+ * permanecen pendientes de definición.
  */
 @Composable
 internal fun PrismaTheme(
@@ -29,6 +29,9 @@ internal fun PrismaTheme(
         AppearanceMode.QUARTZ -> false
     }
 
+    val colorScheme = if (darkTheme) ObsidianColorScheme else QuartzColorScheme
+    val extendedColors = if (darkTheme) ObsidianExtendedColors else QuartzExtendedColors
+
     val view = LocalView.current
     SideEffect {
         val activity = view.context.findActivity()
@@ -39,10 +42,12 @@ internal fun PrismaTheme(
         }
     }
 
-    MaterialTheme(
-        colorScheme = if (darkTheme) darkColorScheme() else lightColorScheme(),
-        content = content
-    )
+    MaterialTheme(colorScheme = colorScheme) {
+        CompositionLocalProvider(
+            LocalPrismaExtendedColors provides extendedColors,
+            content = content
+        )
+    }
 }
 
 private tailrec fun Context.findActivity(): Activity? =
