@@ -595,7 +595,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidación de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
 | DEC-022 | Selección de licencia de código abierto para el código de Prisma entre las candidatas analizadas en 6.7. | PENDIENTE DE DEFINICIÓN |
-| TEC-001 | Credencial de autenticación que se usará en el cliente: API Key v3 o API Read Access Token (Bearer). La recomendación técnica inicial es Bearer; validar cobertura en todos los endpoints de lectura antes de implementarlo. | PENDIENTE DE INVESTIGACIÓN TÉCNICA |
+| TEC-001 | Credencial de autenticación que se usará en el cliente: API Key v3 o API Read Access Token (Bearer). La recomendación técnica inicial es Bearer; validar cobertura en todos los endpoints de lectura antes de implementarlo. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
 
