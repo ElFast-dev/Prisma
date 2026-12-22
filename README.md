@@ -40,11 +40,9 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## SDK de compilación y compatibilidad mínima
 
-`compileSdk` usa Android 17 QPR2 (API 37.2), porque las versiones actuales de Compose seleccionadas exigen compilar contra API 37 o posterior. `targetSdk = 36` permanece en Android 16 para no optar a los cambios de compatibilidad que se activan al apuntar a API 37. QPR2 no añade cambios de comportamiento condicionados por target SDK, aunque sí tiene algunos cambios de ejecución que se aplican a todas las apps; deberán revisarse antes de una publicación.
+`compileSdk` usa Android 17 QPR2 (API 37.2), porque las versiones actuales de Compose seleccionadas exigen compilar contra API 37 o posterior. `targetSdk = 36` permanece en Android 16; QPR2 no añade cambios de comportamiento condicionados por target SDK, aunque sí tiene algunos cambios de ejecución que se aplican a todas las apps y deberán revisarse antes de publicar.
 
-
-
-El valor actual de `minSdk = 21` es **provisional**, utilizado únicamente para levantar y compilar el esqueleto de Compose. La decisión definitiva de versiones mínimas de Android y dispositivos soportados permanece pendiente en DEC-021 del PRD. No debe interpretarse como política de soporte del producto.
+El `minSdk = 23` actual es **provisional** y responde al requisito de AndroidX Compose Animation 1.12.1, que declara mínimo API 23. No es todavía una decisión de soporte del producto. La versión mínima de Android y los dispositivos soportados permanecen pendientes en DEC-021 del PRD. No se debe rebajar el valor de minSdk sin cambiar antes a versiones de dependencias compatibles y verificar el resultado.
 
 ## Firma y publicaciones
 

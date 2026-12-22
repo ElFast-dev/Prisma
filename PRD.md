@@ -767,7 +767,7 @@ La configuración Gradle y GitHub Actions se implementará cuando el proyecto An
 
 ### 6.11 Base técnica inicial del proyecto Android
 
-**Estado:** EN DESARROLLO — estructura del proyecto y CI creados; compilación automática inicial en verificación.
+**Estado:** EN DESARROLLO — estructura del proyecto y CI creados; compilación automática en proceso de corrección tras identificar el requisito de minSdk 23 de Compose 1.12.1.
 
 #### Identidad permanente y primera configuración
 
@@ -783,11 +783,11 @@ La configuración inicial de versión del módulo Android es:
 | `versionCode` | `1` |
 | `compileSdk` | `37.2` (Android 17 QPR2; requisito de las versiones actuales de Compose) |
 | `targetSdk` | `36` (Android 16 estable) |
-| `minSdk` | `21` (temporal; DEC-021 sigue pendiente) |
+| `minSdk` | `23` (temporal; requisito de Compose 1.12.1; DEC-021 sigue pendiente) |
 
 Los dos primeros valores están aprobados como identidad permanente. La versión inicial reproduce la primera Alpha seleccionada por el director, pero la política completa SemVer y distribución sigue registrada como PROPUESTA en DEC-023.
 
-**Alcance provisional de `minSdk`:** se usa API 21 exclusivamente para construir el esqueleto Compose. No es todavía una promesa de compatibilidad ni una decisión final sobre dispositivos. La versión mínima, los dispositivos soportados y la adaptación a tabletas/plegables siguen pendientes en DEC-021. El valor deberá revisarse antes de publicar la primera versión a usuarios.
+**Alcance provisional de `minSdk`:** la primera compilación de CI llegó a la fusión de manifiestos y detectó que `androidx.compose.animation:animation-core-android:1.12.1` declara un mínimo de API 23. Por ello, el esqueleto usa temporalmente `minSdk = 23` y no fuerza una compatibilidad inferior mediante `tools:overrideLibrary`, que podría ocultar llamadas a APIs no disponibles. Esto no es todavía una promesa de compatibilidad ni una decisión definitiva sobre dispositivos. La versión mínima, los dispositivos soportados y la adaptación a tabletas/plegables siguen pendientes en DEC-021. Si se decide soportar Android 21 o 22, habrá que reevaluar y seleccionar dependencias compatibles antes de cambiar este valor.
 
 La compilación necesita API 37 o posterior: en la primera ejecución de CI, la metadata de los módulos de Compose resueltos mediante la BOM seleccionada indicó que varios componentes (material-ripple, animation, foundation y UI) requieren compilar contra API 37 o posterior. Android 17 QPR2 (API 37.2) está disponible desde el 3 de diciembre de 2026 y se instala como `platforms;android-37.2`.
 
@@ -933,4 +933,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director selecciona SemVer 2.0.0 y la primera etapa Alpha `0.1.0-alpha.1` como base para revisar la propuesta de versionado. Se documentan la relación con `versionCode`, Git tags, GitHub Releases y una propuesta de firma Android desde Termux con automatización protegida de GitHub Actions. La política y el flujo de firma quedan en estado PROPUESTA, pendientes de aprobación. |
 | 2026-12-22 | El director genera y verifica en Termux la clave de publicación `prisma-release.p12` (PKCS12, alias `prisma-release`, RSA 2048) y comprueba una copia cifrada con age mediante recuperación, comparación byte a byte y verificación de huella. Confirma además una copia externa segura. Se actualiza la propuesta de firma para usar PKCS12 y se añade `.gitignore` para excluir material de firma, respaldos cifrados, secretos locales y artefactos de compilación. La integración Gradle/GitHub Actions queda pendiente porque el repositorio aún no contiene proyecto Android/Gradle. |
 | 2026-12-22 | El director aprueba `com.jcw.prisma` como identificador permanente de Prisma. Se registra como `applicationId` y `namespace` iniciales; no se modificará sin autorización expresa y se conservará al distribuir la primera versión. |
-| 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. La compilación se configura para Android 17 QPR2 con `compileSdk` API 37.2 (`minorApiLevel = 2`), porque Compose requiere API 37 o posterior; `targetSdk = 36` se mantiene y `minSdk = 21` sigue temporal con DEC-021 pendiente. CI instala `platforms;android-37.2` y Build Tools 37.0.0. |
+| 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. La compilación se configura para Android 17 QPR2 con `compileSdk` API 37.2 (`minorApiLevel = 2`), porque Compose requiere API 37 o posterior; `targetSdk = 36` se mantiene y `minSdk = 23` se establece provisionalmente tras el requisito de AndroidX Compose Animation 1.12.1; DEC-021 continúa pendiente. CI instala `platforms;android-37.2` y Build Tools 37.0.0. |

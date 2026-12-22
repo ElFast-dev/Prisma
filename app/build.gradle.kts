@@ -14,8 +14,8 @@ android {
     defaultConfig {
         applicationId = "com.jcw.prisma"
 
-        // Temporal: DEC-021 sigue pendiente de la decisión final de compatibilidad.
-        minSdk = 21
+        // Provisional: DEC-021 remains pending. Compose 1.12.1 requires API 23.
+        minSdk = 23
 
         targetSdk = 36
         versionCode = 1
