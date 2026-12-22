@@ -781,15 +781,19 @@ La configuración inicial de versión del módulo Android es:
 | `namespace` | `com.jcw.prisma` |
 | `versionName` | `0.1.0-alpha.1` |
 | `versionCode` | `1` |
-| `compileSdk` | `36` (Android 16) |
-| `targetSdk` | `36` (Android 16) |
+| `compileSdk` | `37` (Android 17 Preview; requisito de las versiones actuales de Compose) |
+| `targetSdk` | `36` (Android 16 estable) |
 | `minSdk` | `21` (temporal; DEC-021 sigue pendiente) |
 
 Los dos primeros valores están aprobados como identidad permanente. La versión inicial reproduce la primera Alpha seleccionada por el director, pero la política completa SemVer y distribución sigue registrada como PROPUESTA en DEC-023.
 
 **Alcance provisional de `minSdk`:** se usa API 21 exclusivamente para construir el esqueleto Compose. No es todavía una promesa de compatibilidad ni una decisión final sobre dispositivos. La versión mínima, los dispositivos soportados y la adaptación a tabletas/plegables siguen pendientes en DEC-021. El valor deberá revisarse antes de publicar la primera versión a usuarios.
 
-Se utiliza API 36 como SDK estable actual. Android 17/API 37 se ofrece en la documentación de configuración como paquete de vista previa (Android Cinnamon Bun Preview), por lo que no se adopta como objetivo de compilación para esta base.
+La compilación necesita `compileSdk = 37`: en la primera ejecución de CI, la metadata de los módulos de Compose resueltos mediante la BOM seleccionada indicó que varios componentes (por ejemplo, material-ripple, animation, foundation y UI) requieren API 37 o posterior. El SDK de Android 17/API 37 se distribuye actualmente como **Preview** y debe instalarse desde un canal de vista previa del SDK Manager.
+
+Se mantiene `targetSdk = 36` (Android 16 estable). Android distingue `compileSdk` de `targetSdk`: compilar contra API 37 permite resolver las dependencias que requieren esas APIs, pero no opta por sí mismo a Prisma a los nuevos comportamientos de ejecución de Android 17. La configuración se limita a usar API 37 en tiempo de compilación; no se publicará un APK con `targetSdk = 37` hasta revisar la versión estable y sus cambios de comportamiento.
+
+La instalación de CI solicita paquetes del canal 3 del Android SDK Manager para resolver la plataforma Preview y Build Tools 37.0.0. Esta dependencia temporal se debe revisar cuando Android 17 salga del canal Preview.
 
 #### Herramientas y versiones fijadas
 
@@ -805,8 +809,8 @@ La combinación se eligió a partir de las matrices oficiales de compatibilidad 
 | Compose BOM | 2026.09.00 |
 | AndroidX Activity Compose | 1.13.0 |
 | Java/Kotlin bytecode target | 17 |
-| Android SDK Platform | 36 |
-| Android Build Tools | 36.0.0 |
+| Android SDK Platform | 37 Preview (solo compilación) |
+| Android Build Tools | 37.0.0 |
 
 Kotlin 2.5.0 declara compatibilidad completa con Gradle 8.14–9.8.1 y AGP 8.8.2–9.4.1. Se fija Gradle 9.8.1 y AGP 9.4.1 dentro de ese rango, con JDK 17. El compilador de Compose se alinea con Kotlin 2.5.0 mediante `org.jetbrains.kotlin.plugin.compose`; AGP 9 incluye Kotlin integrado, por lo que no se añade el antiguo plugin `org.jetbrains.kotlin.android`.
 
@@ -829,7 +833,7 @@ La actividad solo muestra el nombre **Prisma** para comprobar que el proyecto in
 Se creó `.github/workflows/android-ci.yml`:
 
 - Se ejecuta en cada push a `main` y en pull requests dirigidas a `main`.
-- Usa JDK 17 y prepara Android SDK Platform 36 y Build Tools 36.0.0.
+- Usa JDK 17 y prepara Android SDK Platform 37 Preview y Build Tools 37.0.0 desde el canal Preview (solo para compilar; `targetSdk` permanece en 36).
 - Valida el Gradle Wrapper.
 - Ejecuta `./gradlew --no-daemon :app:assembleDebug`.
 - Sus permisos de token se limitan a `contents: read`.
@@ -918,4 +922,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director selecciona SemVer 2.0.0 y la primera etapa Alpha `0.1.0-alpha.1` como base para revisar la propuesta de versionado. Se documentan la relación con `versionCode`, Git tags, GitHub Releases y una propuesta de firma Android desde Termux con automatización protegida de GitHub Actions. La política y el flujo de firma quedan en estado PROPUESTA, pendientes de aprobación. |
 | 2026-12-22 | El director genera y verifica en Termux la clave de publicación `prisma-release.p12` (PKCS12, alias `prisma-release`, RSA 2048) y comprueba una copia cifrada con age mediante recuperación, comparación byte a byte y verificación de huella. Confirma además una copia externa segura. Se actualiza la propuesta de firma para usar PKCS12 y se añade `.gitignore` para excluir material de firma, respaldos cifrados, secretos locales y artefactos de compilación. La integración Gradle/GitHub Actions queda pendiente porque el repositorio aún no contiene proyecto Android/Gradle. |
 | 2026-12-22 | El director aprueba `com.jcw.prisma` como identificador permanente de Prisma. Se registra como `applicationId` y `namespace` iniciales; no se modificará sin autorización expresa y se conservará al distribuir la primera versión. |
-| 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. Se ajusta el SDK de compilación al nivel estable Android 16/API 36; `minSdk = 21` queda temporal y DEC-021 sigue pendiente. La compilación automática está en validación. |
+| 2026-12-22 | Se crea la estructura inicial Android con `com.jcw.prisma`, Gradle Wrapper 9.8.1, AGP 9.4.1, Kotlin 2.5.0 y Jetpack Compose. Se configura un CI para compilar APK debug sin secretos ni firma de release. La compilación pasa a `compileSdk = 37` (Android 17 Preview) porque la metadata de Compose requiere API 37; `targetSdk = 36` permanece estable y `minSdk = 21` sigue temporal con DEC-021 pendiente. La compilación automática vuelve a validarse con el SDK Preview. |

@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.jcw.prisma"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.jcw.prisma"

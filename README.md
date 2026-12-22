@@ -15,7 +15,8 @@ El identificador Android fue aprobado por el director y debe conservarse despué
 ## Herramientas
 
 - JDK 17
-- Android SDK Platform 36
+- Android SDK Platform 37 Preview (solo para compileSdk)
+- Android SDK Build Tools 37.0.0
 - Gradle Wrapper 9.8.1
 - Android Gradle Plugin 9.4.1
 - Kotlin 2.5.0
@@ -37,7 +38,11 @@ El APK de depuración se genera en:
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Compatibilidad mínima
+## SDK de compilación y compatibilidad mínima
+
+`compileSdk = 37` se utiliza provisionalmente porque las versiones actuales de Compose seleccionadas exigen compilar contra API 37 o posterior. `targetSdk = 36` permanece en Android 16 estable para no activar todavía los cambios de comportamiento de Android 17. La vista previa de API 37 se utiliza solo en tiempo de compilación; se revisará cuando Android 17 tenga un SDK estable.
+
+
 
 El valor actual de `minSdk = 21` es **provisional**, utilizado únicamente para levantar y compilar el esqueleto de Compose. La decisión definitiva de versiones mínimas de Android y dispositivos soportados permanece pendiente en DEC-021 del PRD. No debe interpretarse como política de soporte del producto.
 
