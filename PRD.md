@@ -966,7 +966,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 
 ### 6.13 Acceso a Ajustes y selector Apariencia (BUS-001 parcial, AJU-002, THE-003 y DEC-025)
 
-**Estado:** EN DESARROLLO — implementación en el repositorio; el primer CI detectó incompatibilidad de minSdk con DataStore 1.3.0; versión ajustada a 1.2.1, pendiente de nueva compilación y validación manual.
+**Estado:** EN DESARROLLO — implementación y compilación debug verificadas por CI; artefacto generado para validación manual del director en su dispositivo.
 
 #### Alcance aprobado
 
@@ -997,7 +997,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 5. Con Automático, cambiar el tema del sistema Android y comprobar que Prisma responde al cambio.
 6. Regresar desde Ajustes y comprobar que vuelve al destino Buscar.
 
-La validación visual y funcional en dispositivo físico corresponde al director. No se usan emuladores ni pruebas instrumentadas de interfaz. El CI existente solo valida el Gradle Wrapper, compila el APK debug y lo publica como artefacto durante 14 días.
+La validación visual y funcional en dispositivo físico corresponde al director. No se usan emuladores ni pruebas instrumentadas de interfaz. CI (ejecución 51117225186, commit e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5, 2026-12-22) terminó correctamente: validación del Gradle Wrapper, compilación :app:assembleDebug y carga del artefacto Prisma-debug-e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5 (12.18 MB; caduca el 2027-01-05). Esto verifica la compilación, no el comportamiento visual o funcional en el teléfono.
 
 ## 7. Decisiones pendientes del director
 
@@ -1067,3 +1067,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director confirma que instaló la compilación de Prisma en su teléfono y que la navegación funciona correctamente. NAV-001 y NAV-002 pasan a COMPLETADO según la validación manual del director. |
 | 2026-12-22 | El director aprueba THE-001, THE-002, THE-003 y AJU-002: Ajustes → Apariencia tendrá Automático (sigue el tema Android), Obsidiana (oscuro) y Cuarzo (claro). Automático será el valor inicial; la selección se guardará localmente y persistirá entre aperturas. Las paletas, tipografía, formas y detalles visuales siguen pendientes. Se registra DEC-025 como APROBADO; la funcionalidad todavía no está implementada.
 | 2026-12-22 | El director confirma que el icono de engranaje previsto en la zona superior de Buscar abrirá Ajustes. DEC-005 pasa a APROBADO. Se autoriza parcialmente BUS-001 solo para ese icono y su navegación; el campo de búsqueda y Filtros no se incorporan. Apariencia continúa siendo la única subsección de Ajustes aprobada para este incremento. |
+| 2026-12-22 | CI ejecuta correctamente sobre `e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5` (run `51117225186`): validación del Wrapper, `:app:assembleDebug` y subida del artefacto `Prisma-debug-e1142c129bc3ea3b5fbd2251fd9a925c27c2fed5` (12,175,717 bytes; caduca 2027-01-05). Se mantiene el estado EN DESARROLLO hasta la validación manual de Ajustes → Apariencia por el director en su teléfono. |
