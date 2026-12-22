@@ -368,7 +368,7 @@ Estos criterios guían el trabajo técnico; no autorizan nuevas funciones de pro
 
 | ID | Criterio | Estado |
 | --- | --- | --- |
-| CAL-001 | Aplicación nativa para Android. | APROBADO |
+| CAL-001 | Aplicación para Android; la tecnología y el grado de integración nativa quedan pendientes de investigación técnica. | APROBADO |
 | CAL-002 | Interfaz adaptable al espacio disponible; la cuadrícula ajusta el número de carátulas por fila. | IDEA |
 | CAL-003 | Mantener el alcance reducido y priorizar estabilidad, claridad y calidad. | APROBADO |
 | CAL-004 | Investigar tecnologías, dependencias, servicios y licencias antes de adoptarlos. | APROBADO |
