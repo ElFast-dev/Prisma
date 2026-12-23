@@ -510,7 +510,7 @@ El primer flujo funcional integrado de Prisma será:
 
 **Dependencias ya aprobadas:** TMDB-001 autoriza que cada usuario configure su propia credencial desde Ajustes → TMDB; CAL-008 y CAL-009 establecen el funcionamiento Local-First y la persistencia local de los datos e información de catálogo guardados.
 
-La interfaz inicial de Biblioteca puede implementarse con la aprobación PER-004/DEC-033. Antes de completar el flujo integrado FLU-001 (búsqueda, ficha, escritura/lectura de biblioteca y datos offline) deben cerrarse los detalles pendientes DEC-001, DEC-011, DEC-012, DEC-013, DEC-028, DEC-029 y DEC-031, además de la comprobación técnica TEC-004. Las reglas de visionado, Pendientes y clasificación están fijadas en PER-003, FIC-005, CLA-003, VIS-002 y DEC-030/032. No se deben inventar los detalles restantes ni marcarlos como completados.
+La interfaz inicial de Biblioteca puede implementarse con la aprobación PER-004/DEC-033. Antes de completar el flujo integrado FLU-001 (búsqueda, ficha, escritura/lectura de biblioteca y datos offline) deben cerrarse los detalles pendientes DEC-001, DEC-011, DEC-012, DEC-013, DEC-028, DEC-029 y DEC-031. La compatibilidad de compilación TEC-004 ya está COMPLETADA. Las reglas de visionado, Pendientes y clasificación están fijadas en PER-003, FIC-005, CLA-003, VIS-002 y DEC-030/032. No se deben inventar los detalles restantes ni marcarlos como completados.
 
 ## 5. Requisitos no funcionales y criterios de calidad
 
