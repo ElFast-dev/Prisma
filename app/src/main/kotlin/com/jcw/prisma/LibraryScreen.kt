@@ -91,31 +91,37 @@ internal fun LibraryScreen(
     onStatusSelected: (LibraryStatus) -> Unit,
     onOpenSettings: () -> Unit
 ) {
-    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        PrismaSearchToolbar(
-            query = query,
-            onQueryChange = onQueryChange,
-            showFilters = true,
-            onOpenSettings = onOpenSettings
-        )
-
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp)
-        ) {
-            LibraryMediaTypePill(
-                selected = selectedMediaType,
-                onSelected = onMediaTypeSelected
+    Box(Modifier.fillMaxSize().safeDrawingPadding()) {
+        Column(Modifier.fillMaxSize()) {
+            PrismaSearchToolbar(
+                query = query,
+                onQueryChange = onQueryChange,
+                showFilters = true,
+                onOpenSettings = onOpenSettings
             )
-            LibraryStatusSelector(
-                selected = selectedStatus,
-                onSelected = onStatusSelected
+
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                LibraryStatusSelector(
+                    selected = selectedStatus,
+                    onSelected = onStatusSelected
+                )
+            }
+
+            LibraryEmptyGrid(
+                emptyMessageResource = emptyMessageFor(selectedMediaType, selectedStatus),
+                modifier = Modifier.weight(1f)
             )
         }
 
-        LibraryEmptyGrid(
-            emptyMessageResource = emptyMessageFor(selectedMediaType, selectedStatus),
-            modifier = Modifier.weight(1f)
+        LibraryMediaTypePill(
+            selected = selectedMediaType,
+            onSelected = onMediaTypeSelected,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 16.dp)
         )
     }
 }
@@ -123,10 +129,11 @@ internal fun LibraryScreen(
 @Composable
 private fun LibraryMediaTypePill(
     selected: LibraryMediaType,
-    onSelected: (LibraryMediaType) -> Unit
+    onSelected: (LibraryMediaType) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     Box(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier,
         contentAlignment = Alignment.Center
     ) {
         PrismaSelectionPill(
@@ -194,7 +201,7 @@ private fun LibraryEmptyGrid(
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 112.dp),
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 24.dp),
+        contentPadding = PaddingValues(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 96.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {

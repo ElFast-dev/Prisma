@@ -161,11 +161,11 @@ En series, la unidad de visionado puede ser la serie completa, una temporada o u
 
 Desde el destino principal **Personal**, el usuario accede a una única entrada llamada **Biblioteca**. Al abrirla se presenta una pantalla secundaria con la barra de búsqueda compartida con Inicio y Descubrir. El campo de búsqueda, Filtros y Ajustes están integrados dentro de una sola superficie continua. Filtros permanece deshabilitado hasta definir BUS-004.
 
-Debajo de la barra se muestra **Películas / Series** dentro de una píldora flotante con el mismo contenedor, sombra, altura y tratamiento de selección que la píldora principal de navegación. La píldora se centra horizontalmente. Debajo aparecen dos controles compactos **Vistas / Pendientes**, alineados a la izquierda y con menor jerarquía visual, manteniendo áreas táctiles accesibles. La selección inicial es **Películas → Vistas**.
+La píldora **Películas / Series** reutiliza el mismo componente visual que la píldora principal de navegación y se sitúa flotando en la parte inferior de la pantalla, centrada horizontalmente y a la misma altura que aquella. No aparece debajo de la barra de búsqueda. Debajo de la barra, en la zona superior, permanecen los dos controles compactos **Vistas / Pendientes**, alineados a la izquierda y con menor jerarquía visual, manteniendo áreas táctiles accesibles. La selección inicial es **Películas → Vistas**.
 
 La pantalla secundaria oculta la píldora principal de navegación. No muestra una flecha de regreso junto a la barra de búsqueda; para salir se utiliza el botón o gesto Atrás de Android. La pantalla conserva la selección de ambos selectores mientras se navega entre sus cuatro combinaciones durante la sesión de la app.
 
-El contenido se presenta mediante una cuadrícula vertical adaptable. Cada tarjeta de contenido, cuando exista una fuente de datos conectada, mostrará una carátula vertical y el título. En esta fase no se muestran datos de ejemplo: los cuatro grupos muestran un mensaje vacío contextual hasta que se implemente la integración de biblioteca y catálogo local. Los títulos se ordenarán alfabéticamente. No se incluyen filtros ni ordenación manual.
+El contenido se presenta mediante una cuadrícula vertical adaptable. Cada tarjeta de contenido, cuando exista una fuente de datos conectada, mostrará una carátula vertical y el título. En esta fase no se muestran datos de ejemplo: los cuatro grupos muestran un mensaje vacío contextual hasta que se implemente la integración de biblioteca y catálogo local. Los títulos se ordenarán alfabéticamente. La cuadrícula reserva espacio inferior para que el contenido no quede oculto detrás de la píldora flotante. No se incluyen filtros ni ordenación manual.
 
 El alcance visual de esta actualización queda descrito en DEC-036. La conexión de datos, los títulos reales, la apertura de fichas y los historiales siguen sujetos a sus requisitos y decisiones propios.
 
@@ -1410,7 +1410,7 @@ La implementación usa un componente propio sobre APIs estables de Compose para 
 
 Dentro de Biblioteca:
 - La barra de búsqueda va primero en la parte superior.
-- **Películas / Series** se muestra en una píldora flotante centrada, que reutiliza exactamente el mismo componente visual que la píldora de navegación principal (contenedor, sombra, altura, separación y estilo de selección).
+- **Películas / Series** se muestra en una píldora flotante centrada en la parte inferior de la pantalla, en la misma posición que la píldora principal de navegación en las secciones principales. Reutiliza exactamente su componente visual (contenedor, sombra, altura, separación y estilo de selección).
 - **Vistas / Pendientes** se muestra debajo de la barra, alineado a la izquierda, mediante controles compactos de menor jerarquía visual.
 - Los controles compactos mantienen áreas táctiles adecuadas para accesibilidad aun cuando su representación gráfica sea más pequeña.
 - La selección de cada grupo es independiente y se conserva al regresar de Ajustes o al cambiar entre las cuatro combinaciones.
@@ -1434,11 +1434,24 @@ La animación debe mantener accesible la navegación: el desplazamiento hacia ar
 
 La revisión correctiva concreta tres reglas:
 
-1. **Píldora Películas / Series:** debe ser una píldora flotante como la navegación principal. Reutiliza el mismo componente de selección para mantener igualdad de forma, superficie, sombra, espaciado, altura y estilo de selección. No debe estirarse como un selector ancho independiente.
+1. **Píldora Películas / Series:** debe ser una píldora flotante como la navegación principal, colocada en la parte inferior y centrada, no debajo de la barra de búsqueda. Reutiliza el mismo componente de selección para mantener igualdad de forma, superficie, sombra, espaciado, altura y estilo de selección. No debe estirarse como un selector ancho independiente.
 2. **Barra de búsqueda integrada:** el campo de búsqueda y los iconos que correspondan a cada pantalla comparten una única superficie redondeada. Los iconos no aparecen separados fuera del buscador. En Inicio aparecen el campo y Ajustes; en Biblioteca y Descubrir aparecen el campo, Filtros y Ajustes. En Biblioteca no aparece una flecha de regreso a la izquierda de la barra. El botón/gesto Atrás de Android mantiene la salida de la pantalla secundaria.
 3. **Personal sin encabezado repetido:** la pantalla Personal no presenta un título textual "Personal" encima de su contenido, porque la sección activa ya está identificada mediante la píldora de navegación inferior. La entrada Biblioteca permanece visible.
 
 La corrección se implementa mediante un componente reutilizable para la píldora principal y la de Biblioteca, una única superficie para la búsqueda y la eliminación del encabezado redundante. No modifica la navegación principal, la paleta cromática, los estados de Biblioteca ni las reglas de Pendientes/Vistas.
+
+### 6.23 Posición inferior de la píldora Películas / Series (DEC-038)
+
+**Estado:** APROBADO por el director el 2026-12-22.
+
+La píldora **Películas / Series** de Biblioteca debe ocupar la zona inferior de la pantalla, centrada horizontalmente, exactamente como la píldora de navegación principal en Personal, Inicio y Descubrir. Es un control flotante anclado al borde inferior del área segura, con el mismo margen inferior de 16 dp utilizado por la navegación principal. No forma parte de la columna superior ni se coloca debajo del buscador.
+
+Los controles compactos **Vistas / Pendientes** permanecen debajo de la barra de búsqueda, alineados a la izquierda. La cuadrícula desplazable reserva espacio inferior suficiente para que sus elementos no queden tapados por la píldora flotante.
+
+La implementación utiliza un contenedor Box y Modifier.align(Alignment.BottomCenter), el mismo patrón de anclaje empleado por la píldora principal. La zona segura del sistema y el margen inferior se mantienen iguales. No se añade una nueva animación ni se modifica el comportamiento de la navegación principal.
+
+Fuente técnica oficial consultada el 2026-12-22:
+- [Android Developers — BoxScope / Modifier.align](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/BoxScope): Modifier.align(Alignment.BottomCenter) posiciona el elemento en la parte inferior y centrado dentro de Box.
 
 ## 7. Decisiones pendientes del director
 
@@ -1486,6 +1499,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-035 | La píldora inferior de navegación se oculta al desplazar hacia abajo y reaparece al desplazar hacia arriba. En Biblioteca, la navegación principal ya está oculta por ser una pantalla secundaria. | APROBADO |
 | DEC-036 | En Biblioteca, Películas/Series se presenta como una píldora segmentada principal y Vistas/Pendientes como controles compactos alineados a la izquierda bajo la barra de búsqueda. | APROBADO |
 | DEC-037 | Corrección de composición: Películas/Series reutiliza la misma píldora flotante que la navegación principal; buscador e iconos forman una única barra continua, sin flecha de salida en Biblioteca; Personal no repite el encabezado "Personal". | APROBADO |
+| DEC-038 | La píldora Películas/Series se ancla a la zona inferior centrada de Biblioteca, a la misma altura y margen inferior que la píldora principal; Vistas/Pendientes permanece bajo la búsqueda. La cuadrícula reserva espacio inferior. | APROBADO |
 | TEC-004 | Compatibilidad verificada entre la versión concreta de Room, KSP, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
@@ -1540,3 +1554,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director solicita una barra de búsqueda compartida en Inicio, Biblioteca y Descubrir; Filtros no se muestra en Inicio, mientras que Biblioteca y Descubrir muestran Filtros y Ajustes. Se aprueba el comportamiento de ocultar la píldora de navegación al desplazarse hacia abajo y mostrarla al desplazarse hacia arriba. El destino Buscar pasa a llamarse Descubrir sin añadir una sección principal. Se registran DEC-034 y DEC-035 como APROBADOS. |
 | 2026-12-22 | El director solicita que Películas/Series sea una píldora segmentada principal y que Vistas/Pendientes se reduzca a controles compactos bajo la barra de búsqueda, alineados a la izquierda. Se registra DEC-036 como APROBADO. |
 | 2026-12-22 | El director identifica tres errores visuales en el incremento anterior: la píldora Películas/Series no coincidía con la píldora principal, la búsqueda y sus iconos estaban visualmente separados y Biblioteca mostraba una flecha de salida no deseada; además Personal repetía su nombre como encabezado. Se aprueba la corrección: reutilizar el componente común de píldora flotante, integrar campo e iconos en una única superficie y eliminar la flecha de Biblioteca y el encabezado Personal. Se registra DEC-037 como APROBADO; la implementación queda en desarrollo hasta CI y validación del director. |
+| 2026-12-22 | El director aclara que la píldora Películas/Series debe estar en la parte inferior de Biblioteca, centrada y a la misma altura que la píldora principal de las tres secciones. Vistas/Pendientes permanece bajo la búsqueda. Se registra DEC-038 como APROBADO; la cuadrícula debe reservar espacio para no quedar tapada por el control flotante. |
