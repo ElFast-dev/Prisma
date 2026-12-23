@@ -1312,6 +1312,52 @@ Fuentes oficiales consultadas el 2026-12-22:
 - [Android — APIs Java 8+ disponibles mediante desugaring (incluye java.time.LocalDate)](https://developer.android.com/studio/write/java8-support-table)
 - [Android — Compatibilidad de lenguaje Java y API desugaring](https://developer.android.com/studio/write/java8-support)
 
+### 6.18 Propuesta de diseño visual y navegación de Biblioteca (DEC-033)
+
+**Estado:** PROPUESTA del responsable técnico; pendiente de aprobación del director. Esta propuesta no autoriza todavía la implementación.
+
+#### Acceso desde Personal
+
+- El destino principal **Personal** mostrará una única entrada visible llamada **Biblioteca**.
+- Al pulsarla, se abrirá una pantalla secundaria titulada **Biblioteca**.
+- La pantalla secundaria utilizará el mismo patrón de navegación ya empleado por Ajustes: flecha de regreso en la parte superior y retorno mediante el botón Atrás del sistema.
+- La píldora principal de navegación quedará oculta mientras se esté dentro de Biblioteca. Al regresar, se mostrará Personal como destino principal seleccionado.
+- No se añadirán en Personal otras entradas o subsecciones en este incremento.
+
+#### Organización de Biblioteca
+
+La pantalla secundaria tendrá esta jerarquía visual:
+
+1. **Encabezado:** flecha de regreso y título Biblioteca.
+2. **Selector de tipo:** dos opciones mutuamente excluyentes, **Películas** y **Series**.
+3. **Selector de estado:** dos opciones mutuamente excluyentes, **Vistas** y **Pendientes**.
+4. **Contenido:** cuadrícula de carátulas correspondiente a la combinación seleccionada.
+
+La selección inicial al abrir Biblioteca será **Películas → Vistas**. Cambiar entre los cuatro grupos no alterará ni eliminará registros personales.
+
+#### Presentación de títulos
+
+- Se propone una cuadrícula adaptable de carteles verticales, con proporción aproximada 2:3 y columnas calculadas según el ancho disponible, para aprovechar tanto teléfonos como pantallas más grandes.
+- Cada elemento mostrará la carátula de TMDB y el título debajo. No se añadirán puntuaciones generales, contadores de visionados, distintivos, botones rápidos ni metadatos secundarios en esta primera versión de Biblioteca.
+- Si no hay una carátula disponible o guardada, se mostrará un contenedor neutral de sustitución, sin inventar imágenes.
+- Cada película o serie aparecerá una sola vez dentro de Vistas, aunque tenga varios visionados.
+- En **Series → Vistas**, una serie aparecerá si tiene al menos un registro de serie completa, temporada o episodio. No se mostrarán temporadas ni episodios como tarjetas independientes en la cuadrícula principal de Biblioteca; sus historiales se consultarán desde la ficha/historial de la serie cuando esos detalles se definan.
+- Una película o serie con historial puede aparecer también en Pendientes si la marca se activa de nuevo. Son dos categorías de consulta, no dos copias del registro.
+- Al seleccionar una tarjeta, se propone abrir la ficha del título. Al regresar, Biblioteca conservará los selectores y la posición de desplazamiento anteriores.
+
+#### Estados vacíos y orden
+
+- Si el grupo seleccionado no contiene títulos, se mostrará un mensaje breve y contextual, por ejemplo: **Todavía no tienes películas vistas** o **No tienes series pendientes**.
+- El estado vacío no incluirá acciones o accesos nuevos; el usuario podrá volver a Personal y utilizar Buscar desde la navegación principal.
+- Se propone ordenar los títulos alfabéticamente por el título localizado que se muestre en cada tarjeta.
+- No se incluirán filtros ni controles de ordenación manual en el alcance inicial.
+
+#### Identidad visual y límites
+
+- La pantalla utilizará los temas Obsidiana y Cuarzo y los tokens aprobados en DEC-018/DEC-027. La selección activa utilizará el azul `#76B5F0`; fondos y superficies seguirán siendo neutrales.
+- No se fijan todavía tipografía, radios concretos, iconografía adicional ni animaciones: siguen bajo DEC-026.
+- Esta propuesta solo cubre el acceso, la organización y la lectura de Biblioteca. No aprueba todavía el diseño de la ficha, el historial, la edición de visionados o clasificaciones, ni el almacenamiento físico de Room.
+- Si el director aprueba la propuesta, DEC-033 pasará a APROBADO. Cualquier ajuste que solicite deberá reflejarse aquí antes de implementar.
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -1353,7 +1399,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-030 | Modelo de Vistas/Pendientes: cada nuevo visionado crea un registro con la fecha local actual y retira la marca activa de Pendientes; Pendientes puede añadirse de nuevo en cualquier momento, incluso con visionados anteriores. | APROBADO |
 | DEC-031 | Esquema de Room, relaciones, persistencia del catálogo consultado y reglas de vigencia, actualización e invalidación de caché. | PENDIENTE DE DEFINICIÓN |
 | DEC-032 | En series, Pendientes existe solo como una marca única de la serie completa; no hay Pendientes por temporada ni episodio. Registrar un visionado en cualquiera de los tres niveles elimina la marca única de la serie, que puede añadirse de nuevo manualmente. | APROBADO |
-| DEC-033 | Diseño visual y navegación concreta de Biblioteca: disposición de Películas/Series y Vistas/Pendientes, componentes de selección, presentación de títulos, filtros y ordenación. La jerarquía funcional está aprobada en DEC-007. | PENDIENTE DE DEFINICIÓN |
+| DEC-033 | Propuesta visual y navegación concreta de Biblioteca: acceso desde Personal, pantalla secundaria con Películas/Series y Vistas/Pendientes, cuadrícula adaptable de carátulas y estados vacíos. La propuesta está descrita en 6.18 y espera aprobación del director. | PROPUESTA |
 | TEC-004 | Compatibilidad verificada entre la versión concreta de Room, KSP, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
@@ -1403,3 +1449,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba las tres granularidades de visionado para series —serie completa, temporada y episodio— como opciones independientes y opcionales que el usuario puede combinar. Los registros no se propagan entre niveles ni marcan automáticamente otros niveles como vistos. DEC-009 pasa a APROBADO; se documenta en VIS-002 y en el modelo conceptual de persistencia. Se añade DEC-032 para definir cómo interactúa Pendientes con esa jerarquía. No se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director define Pendientes para series como una marca única de la serie completa: no se podrán marcar temporadas ni episodios como pendientes. Registrar un visionado en cualquiera de los tres niveles elimina esa única marca de la serie; se puede volver a añadir manualmente. DEC-032 pasa a APROBADO y se actualizan PER-003, VIS-002 y el modelo conceptual 6.17. Los historiales de serie completa, temporadas y episodios siguen siendo independientes. No se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director aprueba la organización funcional de Biblioteca: Personal → Biblioteca → Películas / Series; cada tipo de contenido contiene Vistas y Pendientes. En series, Vistas reúne los títulos con historial en cualquiera de los niveles de visionado y Pendientes corresponde solo a la marca única de la serie completa. DEC-007 pasa a APROBADO; los detalles visuales y de navegación específica se separan en DEC-033 (PENDIENTE DE DEFINICIÓN). Se actualizan PER-001 y FLU-001. No se modifica código ni se añaden dependencias. |
+| 2026-12-22 | Se prepara una propuesta de diseño para Biblioteca (DEC-033): acceso como subsección de Personal, pantalla secundaria con selectores Películas/Series y Vistas/Pendientes, cuadrícula adaptable de carátulas, mensajes vacíos y orden alfabético. Se registra como PROPUESTA, pendiente de aprobación; no se modifica código ni se añaden dependencias. |
