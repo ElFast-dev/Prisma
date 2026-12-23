@@ -1286,7 +1286,7 @@ El modelo debe preservar conceptos independientes:
 - **Clasificación independiente:** clasificación asociada al título sin necesidad de crear un visionado. La posibilidad de varias clasificaciones independientes y su nivel de aplicación en series siguen pendientes de DEC-012.
 - **Pendiente activo:** marca local independiente del historial. En una película, corresponde a la película; en una serie, existe una única marca asociada a la serie completa. No hay marcas Pendientes por temporada ni episodio. Puede añadirse aunque existan visionados anteriores. Al crear cualquier visionado de esa serie —a nivel de serie completa, temporada o episodio— se elimina la marca única de Pendientes; el usuario puede volver a activarla posteriormente.
 
-No se debe reducir el historial a un booleano `watched`, sobrescribir la fecha anterior al registrar otra vista ni almacenar Pendientes como un estado excluyente que elimine el historial. En series, tampoco se deben propagar automáticamente los registros entre serie completa, temporadas y episodios. La gestión de clasificaciones independientes permanece pendiente en DEC-012; la aplicación jerárquica de Pendientes permanece pendiente en DEC-032.
+No se debe reducir el historial a un booleano `watched`, sobrescribir la fecha anterior al registrar otra vista ni almacenar Pendientes como un estado excluyente que elimine el historial. En series, tampoco se deben propagar automáticamente los registros entre serie completa, temporadas y episodios. La gestión de clasificaciones independientes permanece pendiente en DEC-012. La regla de Pendientes de series queda definida en DEC-032: una única marca para la serie completa, retirada al registrar un visionado en cualquiera de sus niveles.
 
 #### Implicaciones para Room
 
