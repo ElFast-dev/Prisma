@@ -140,9 +140,7 @@ La regla se aplica tanto a películas como a series:
 - **Volver a Pendientes:** después de registrar un visionado, el usuario puede añadir otra vez el título a Pendientes. El historial de visionados anteriores se conserva.
 - **Vistas:** un título tiene historial en Vistas cuando dispone de uno o más registros de visionado. La presentación simultánea de un título con historial y marca Pendientes se concretará en la organización visual de Biblioteca (DEC-007).
 
-La fuente de verdad de estos registros y marcas será el almacenamiento local. Cada nuevo visionado crea un registro propio; no sobrescribe los anteriores. La fecha se establece automáticamente con el día local actual al registrar la vista. No se ha aprobado elegir la fecha de estreno ni introducir manualmente otra fecha dentro de este flujo.
-
-Las reglas para registros repetidos en el mismo día, edición o eliminación de visionados y detalles de series se mantienen en DEC-009 y DEC-011.
+La fuente de verdad de estos registros y marcas será el almacenamiento local. Cada nuevo visionado crea un registro propio; no sobrescribe los anteriores. La fecha se establece automáticamente con el día local actual al registrar la vista. No se utiliza la fecha de estreno como fecha del visionado. La posibilidad de seleccionar o corregir manualmente la fecha queda pendiente de definición en DEC-011.
 
 ### 4.3 Inicio
 
@@ -239,7 +237,7 @@ Debajo de los datos principales se mostrará el estado de la película o serie, 
 La ficha básica de películas y series ofrecerá acciones para registrar una vista y añadir el título a Pendientes. Se aplican estas reglas:
 
 - Añadir a **Pendientes** activa la marca de pendiente para ese título y puede hacerse en cualquier momento, incluso si tiene visionados anteriores.
-- Registrar una **vista** crea un nuevo registro de visionado con la fecha local del día actual. No se utiliza la fecha de estreno ni se pide elegir una fecha alternativa en este flujo.
+- Registrar una **vista** crea un nuevo registro de visionado con la fecha local del día actual. No se utiliza la fecha de estreno como fecha del visionado. La posibilidad de seleccionar o corregir manualmente otra fecha queda pendiente de DEC-011.
 - Cada nuevo visionado elimina la marca activa de Pendientes, sin borrar visionados anteriores.
 - El usuario puede volver a añadir a Pendientes el mismo título después de haber registrado una vista.
 
@@ -467,7 +465,7 @@ El primer flujo funcional integrado de Prisma será:
 - No incorpora listas personalizadas ni reseñas.
 - No incorpora colecciones, disponibilidad de streaming, reparto, equipo ni recomendaciones.
 - No incorpora cuentas Prisma, sincronización en la nube ni sincronización entre dispositivos.
-- Los visionados se registran por fecha del día en que el usuario realiza la acción; no se aprueba elegir una fecha pasada ni utilizar la fecha de estreno en este flujo.
+- La fecha inicial de cada visionado es automáticamente el día local actual en que se realiza la acción; no se utiliza la fecha de estreno. La posibilidad de seleccionar o corregir manualmente otra fecha queda pendiente de DEC-011.
 - La clasificación opcional asociada al visionado o independiente del historial se rige por CLA-003; la interfaz y la multiplicidad de clasificaciones independientes permanecen pendientes.
 - No altera la navegación principal ni los temas Obsidiana y Cuarzo.
 
