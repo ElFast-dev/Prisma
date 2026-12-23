@@ -159,15 +159,22 @@ En series, la unidad de visionado puede ser la serie completa, una temporada o u
 **PER-004 — Acceso y navegación a Biblioteca**  
 **Estado:** EN DESARROLLO
 
-Desde el destino principal **Personal**, el usuario accede a una única entrada llamada **Biblioteca**. Al abrirla se presenta una pantalla secundaria con selectores independientes de tipo de contenido (**Películas / Series**) y estado (**Vistas / Pendientes**). La selección inicial es **Películas → Vistas**.
+Desde el destino principal **Personal**, el usuario accede a una única entrada llamada **Biblioteca**. Al abrirla se presenta una pantalla secundaria con la barra de búsqueda compartida con Inicio y Descubrir. La barra incluye Filtros (deshabilitado hasta definir BUS-004) y Ajustes, además del acceso de regreso a Personal.
 
-La pantalla secundaria oculta la píldora principal de navegación y presenta un encabezado con regreso. El botón Atrás del sistema o la flecha de la pantalla regresan a Personal. La pantalla conserva la selección de ambos selectores mientras se navega entre sus cuatro combinaciones durante la sesión de la app.
+Debajo de la barra se muestra un selector segmentado en forma de píldora para **Películas / Series**, seguido de dos controles compactos **Vistas / Pendientes**, alineados a la izquierda. La selección inicial es **Películas → Vistas**. El selector Películas/Series tiene mayor jerarquía visual; Vistas/Pendientes son chips secundarios pequeños, manteniendo áreas táctiles accesibles.
+
+La pantalla secundaria oculta la píldora principal de navegación y presenta regreso mediante la flecha o Atrás de Android. La pantalla conserva la selección de ambos selectores mientras se navega entre sus cuatro combinaciones durante la sesión de la app.
 
 El contenido se presenta mediante una cuadrícula vertical adaptable. Cada tarjeta de contenido, cuando exista una fuente de datos conectada, mostrará una carátula vertical y el título. En esta fase no se muestran datos de ejemplo: los cuatro grupos muestran un mensaje vacío contextual hasta que se implemente la integración de biblioteca y catálogo local. Los títulos se ordenarán alfabéticamente. No se incluyen filtros ni ordenación manual.
 
-El alcance visual y de navegación fue aprobado mediante DEC-033. La conexión de datos, los títulos reales, la apertura de fichas y los historiales siguen sujetos a sus requisitos y decisiones propios.
+El alcance visual de esta actualización queda descrito en DEC-036. La conexión de datos, los títulos reales, la apertura de fichas y los historiales siguen sujetos a sus requisitos y decisiones propios.
 
 ### 4.3 Inicio
+
+**HOM-002 — Barra de búsqueda compartida**  
+**Estado:** APROBADO para su presentación visual.
+
+Inicio muestra en la parte superior la misma barra de búsqueda compartida con Biblioteca y Descubrir, junto al acceso a Ajustes. En Inicio no se muestra el icono Filtros. La introducción de texto se conserva en estado compartido con las otras superficies; la consulta efectiva y sus resultados siguen sujetos a FLU-001/BUS-001 y DEC-028.
 
 **HOM-001 — Carruseles de contenido**  
 **Estado:** IDEA
@@ -185,14 +192,14 @@ No se debe inventar contenido de carruseles ni reglas de recomendación.
 
 ### 4.4 Buscar
 
-**BUS-001 — Entrada de búsqueda textual**  
-**Estado:** APROBADO (alcance de FLU-001)
+**BUS-001 — Barra de búsqueda en Descubrir**  
+**Estado:** APROBADO para la entrada textual.
 
-La pantalla Buscar tendrá en la parte superior un campo de texto de una sola línea con el texto de ayuda **Buscar...** y conservará el icono de engranaje que abre Ajustes, ya aprobado mediante DEC-005.
+El destino principal **Descubrir** (antes etiquetado Buscar) muestra en la parte superior un campo de búsqueda de una sola línea con el texto de ayuda **Buscar...**, el icono Filtros y el icono Ajustes. La misma barra, con el mismo texto de consulta compartido, también aparece en Inicio y Biblioteca. En Inicio no se muestra Filtros.
 
-El campo permitirá introducir una consulta de texto para buscar películas y series en TMDB. La forma de iniciar la consulta (envío explícito o búsqueda mientras se escribe), el tratamiento de consultas vacías y la gestión de estados de carga y error quedan pendientes de definición (DEC-028).
+El campo permitirá introducir texto para buscar películas y series en TMDB. El momento de iniciar la consulta, el tratamiento de consultas vacías y los estados de carga/error quedan pendientes de DEC-028. La integración real de búsqueda permanece dentro de FLU-001.
 
-El icono Filtros, sus opciones y el comportamiento de búsqueda avanzada no forman parte de FLU-001 y continúan fuera del alcance aprobado.
+El icono Filtros aparece únicamente en Descubrir y Biblioteca; permanece visualmente presente pero deshabilitado mientras BUS-004 no defina los filtros disponibles y su comportamiento.
 
 **BUS-002 — Presentación de resultados de búsqueda**  
 **Estado:** PENDIENTE DE DEFINICIÓN
@@ -1327,6 +1334,8 @@ Fuentes oficiales consultadas el 2026-12-22:
 
 **Estado:** APROBADO por el director el 2026-12-22. La implementación de la interfaz está EN DESARROLLO; la conexión con datos reales sigue pendiente de FLU-001 y DEC-031.
 
+El director aprobó una revisión adicional el 2026-12-22: la barra de búsqueda compartida se sitúa en la parte superior de Biblioteca; Películas/Series se representa como una píldora segmentada principal; Vistas/Pendientes se presentan como chips compactos alineados a la izquierda bajo la barra. Estos ajustes de Biblioteca se detallan en DEC-036.
+
 #### Acceso desde Personal
 
 - El destino principal **Personal** mostrará una única entrada visible llamada **Biblioteca**.
@@ -1379,6 +1388,46 @@ La capa de catálogo y biblioteca local todavía no está implementada, por lo q
 Fuente técnica oficial consultada el 2026-12-22:
 - [Android Developers — Lazy lists and lazy grids en Jetpack Compose](https://developer.android.com/develop/ui/compose/lists): documenta LazyVerticalGrid y GridCells.Adaptive, que ajusta automáticamente el número de columnas al ancho disponible.
 
+### 6.19 Barra de búsqueda compartida y jerarquía de controles (DEC-034)
+
+**Estado:** APROBADO por el director el 2026-12-22.
+
+Se utiliza un único componente visual de barra de búsqueda compartida en las siguientes superficies:
+
+- **Inicio:** barra de búsqueda y acceso a Ajustes; no muestra Filtros.
+- **Biblioteca:** barra de búsqueda, Filtros y Ajustes. Incluye el acceso de regreso al destino Personal.
+- **Descubrir:** barra de búsqueda, Filtros y Ajustes. Este es el nuevo nombre visible del destino principal que antes se llamaba Buscar; no se crea un cuarto destino ni se cambia la estructura de tres secciones.
+
+La consulta escrita se mantiene en un estado compartido al cambiar entre Inicio, Biblioteca y Descubrir. La conexión de la consulta a TMDB, su activación y los resultados siguen dependiendo de FLU-001/DEC-028.
+
+El icono Filtros se muestra únicamente en Biblioteca y Descubrir. Hasta que BUS-004 defina los filtros y su comportamiento, el control permanece deshabilitado; no debe abrir una pantalla vacía ni ejecutar una acción ficticia. El acceso Ajustes funciona desde las tres superficies y debe conservar el destino de origen al regresar.
+
+La implementación usa un componente propio sobre APIs estables de Compose para controlar estilo, estado compartido y accesibilidad. No se adopta el componible Material 3 `SearchBar` porque la documentación oficial consultada lo identifica como experimental y su expansión/sugerencias no son necesarias para este alcance.
+
+### 6.20 Selector de Biblioteca compacto (DEC-036)
+
+**Estado:** APROBADO por el director el 2026-12-22.
+
+Dentro de Biblioteca:
+- La barra de búsqueda va primero en la parte superior.
+- **Películas / Series** se muestra como una píldora segmentada principal con dos opciones excluyentes.
+- **Vistas / Pendientes** se muestra debajo de la barra, alineado a la izquierda, mediante controles compactos de menor jerarquía visual.
+- Los controles compactos mantienen áreas táctiles adecuadas para accesibilidad aun cuando su representación gráfica sea más pequeña.
+- La selección de cada grupo es independiente y se conserva al regresar de Ajustes o al cambiar entre las cuatro combinaciones.
+
+### 6.21 Ocultar y mostrar la píldora de navegación con el desplazamiento (DEC-035)
+
+**Estado:** APROBADO por el director el 2026-12-22.
+
+La píldora inferior de navegación principal se comporta así en las superficies principales donde se muestra:
+- Al desplazar el contenido hacia abajo (el contenido avanza y el gesto mueve la lista hacia arriba), la píldora se oculta con una animación breve.
+- Al desplazar el contenido hacia arriba, la píldora vuelve a aparecer.
+- La detección usa el sistema de desplazamiento anidado de Compose, sin consumir los deltas del contenido. Un umbral pequeño evita cambios por movimientos mínimos accidentales.
+- En Biblioteca, la píldora principal ya está oculta por ser una pantalla secundaria; DEC-035 no la vuelve a mostrar ahí. Los selectores propios de Biblioteca no son la píldora de navegación principal.
+- La píldora inicia visible al abrir Prisma.
+
+La animación debe mantener accesible la navegación: el desplazamiento hacia arriba siempre debe poder volver a mostrar la píldora, incluso si el contenido llega a su límite superior.
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -1421,6 +1470,9 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-031 | Esquema de Room, relaciones, persistencia del catálogo consultado y reglas de vigencia, actualización e invalidación de caché. | PENDIENTE DE DEFINICIÓN |
 | DEC-032 | En series, Pendientes existe solo como una marca única de la serie completa; no hay Pendientes por temporada ni episodio. Registrar un visionado en cualquiera de los tres niveles elimina la marca única de la serie, que puede añadirse de nuevo manualmente. | APROBADO |
 | DEC-033 | Diseño visual y navegación aprobados para Biblioteca: acceso desde Personal, pantalla secundaria con Películas/Series y Vistas/Pendientes, cuadrícula adaptable de carátulas, estados vacíos y orden alfabético. Su implementación de interfaz está en desarrollo según PER-004. | APROBADO |
+| DEC-034 | Barra de búsqueda compartida en Inicio, Biblioteca y Descubrir; Inicio no muestra Filtros, Biblioteca y Descubrir sí (deshabilitado mientras BUS-004 siga pendiente). Ajustes funciona en las tres superficies. | APROBADO |
+| DEC-035 | La píldora inferior de navegación se oculta al desplazar hacia abajo y reaparece al desplazar hacia arriba. En Biblioteca, la navegación principal ya está oculta por ser una pantalla secundaria. | APROBADO |
+| DEC-036 | En Biblioteca, Películas/Series se presenta como una píldora segmentada principal y Vistas/Pendientes como controles compactos alineados a la izquierda bajo la barra de búsqueda. | APROBADO |
 | TEC-004 | Compatibilidad verificada entre la versión concreta de Room, KSP, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
@@ -1472,3 +1524,5 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba la organización funcional de Biblioteca: Personal → Biblioteca → Películas / Series; cada tipo de contenido contiene Vistas y Pendientes. En series, Vistas reúne los títulos con historial en cualquiera de los niveles de visionado y Pendientes corresponde solo a la marca única de la serie completa. DEC-007 pasa a APROBADO; los detalles visuales y de navegación específica se separan en DEC-033 (PENDIENTE DE DEFINICIÓN). Se actualizan PER-001 y FLU-001. No se modifica código ni se añaden dependencias. |
 | 2026-12-22 | Se prepara una propuesta de diseño para Biblioteca (DEC-033): acceso como subsección de Personal, pantalla secundaria con selectores Películas/Series y Vistas/Pendientes, cuadrícula adaptable de carátulas, mensajes vacíos y orden alfabético. Se registra como PROPUESTA, pendiente de aprobación; no se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director aprueba la propuesta de Biblioteca (DEC-033). Se implementa la entrada Biblioteca en Personal y una pantalla secundaria con selectores Películas/Series y Vistas/Pendientes, cuadrícula adaptable preparada para datos reales y mensajes vacíos contextuales. La pantalla conserva sus selectores durante la sesión, oculta la píldora principal y permite regresar mediante flecha o Atrás de Android. La conexión a catálogo/Room y los títulos reales no se incorporan en este incremento. PER-004 queda EN DESARROLLO hasta compilación y validación manual. Sin dependencias nuevas. |
+| 2026-12-22 | El director solicita una barra de búsqueda compartida en Inicio, Biblioteca y Descubrir; Filtros no se muestra en Inicio, mientras que Biblioteca y Descubrir muestran Filtros y Ajustes. Se aprueba el comportamiento de ocultar la píldora de navegación al desplazarse hacia abajo y mostrarla al desplazarse hacia arriba. El destino Buscar pasa a llamarse Descubrir sin añadir una sección principal. Se registran DEC-034 y DEC-035 como APROBADOS. |
+| 2026-12-22 | El director solicita que Películas/Series sea una píldora segmentada principal y que Vistas/Pendientes se reduzca a controles compactos bajo la barra de búsqueda, alineados a la izquierda. Se registra DEC-036 como APROBADO. |

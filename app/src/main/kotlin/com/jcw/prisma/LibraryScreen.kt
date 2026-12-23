@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -21,8 +22,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -32,8 +32,10 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 internal enum class LibraryMediaType(val labelResource: Int) {
     MOVIES(R.string.library_movies),
@@ -45,24 +47,12 @@ internal enum class LibraryStatus(val labelResource: Int) {
     PENDING(R.string.library_pending)
 }
 
-private data class LibraryOption(
-    val value: String,
-    val labelResource: Int
-)
-
 @Composable
 internal fun PersonalHomeScreen(onOpenLibrary: () -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxSize()
-    ) {
+    Column(Modifier.fillMaxSize()) {
         Text(
             text = stringResource(R.string.navigation_personal),
-            modifier = Modifier.padding(
-                start = 24.dp,
-                top = 28.dp,
-                end = 24.dp,
-                bottom = 20.dp
-            ),
+            modifier = Modifier.padding(start = 24.dp, top = 28.dp, end = 24.dp, bottom = 20.dp),
             style = MaterialTheme.typography.headlineMedium
         )
 
@@ -72,10 +62,7 @@ internal fun PersonalHomeScreen(onOpenLibrary: () -> Unit) {
                 .padding(horizontal = 20.dp)
                 .clip(RoundedCornerShape(20.dp))
                 .background(MaterialTheme.colorScheme.surfaceContainer)
-                .clickable(
-                    onClick = onOpenLibrary,
-                    role = Role.Button
-                )
+                .clickable(onClick = onOpenLibrary, role = Role.Button)
                 .heightIn(min = 68.dp)
                 .padding(horizontal = 20.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -89,9 +76,7 @@ internal fun PersonalHomeScreen(onOpenLibrary: () -> Unit) {
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_back),
                 contentDescription = null,
-                modifier = Modifier
-                    .padding(start = 12.dp)
-                    .rotate(180f),
+                modifier = Modifier.padding(start = 12.dp).rotate(180f),
                 tint = MaterialTheme.colorScheme.onSurface
             )
         }
@@ -100,120 +85,85 @@ internal fun PersonalHomeScreen(onOpenLibrary: () -> Unit) {
 
 @Composable
 internal fun LibraryScreen(
+    query: String,
+    onQueryChange: (String) -> Unit,
     selectedMediaType: LibraryMediaType,
     selectedStatus: LibraryStatus,
     onMediaTypeSelected: (LibraryMediaType) -> Unit,
     onStatusSelected: (LibraryStatus) -> Unit,
+    onOpenSettings: () -> Unit,
     onBack: () -> Unit
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .safeDrawingPadding()
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp)
-                .padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_arrow_back),
-                    contentDescription = stringResource(R.string.settings_back)
-                )
-            }
-            Text(
-                text = stringResource(R.string.library_title),
-                style = MaterialTheme.typography.titleLarge
-            )
-        }
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        PrismaSearchToolbar(
+            query = query,
+            onQueryChange = onQueryChange,
+            showFilters = true,
+            onOpenSettings = onOpenSettings,
+            onBack = onBack
+        )
 
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            LibrarySegmentedSelector(
-                options = LibraryMediaType.entries.map {
-                    LibraryOption(it.name, it.labelResource)
-                },
-                selectedValue = selectedMediaType.name,
-                onSelected = { value ->
-                    onMediaTypeSelected(LibraryMediaType.valueOf(value))
-                }
+            LibraryMediaTypePill(
+                selected = selectedMediaType,
+                onSelected = onMediaTypeSelected
             )
-
-            LibrarySegmentedSelector(
-                options = LibraryStatus.entries.map {
-                    LibraryOption(it.name, it.labelResource)
-                },
-                selectedValue = selectedStatus.name,
-                onSelected = { value ->
-                    onStatusSelected(LibraryStatus.valueOf(value))
-                }
+            LibraryStatusSelector(
+                selected = selectedStatus,
+                onSelected = onStatusSelected
             )
         }
 
         LibraryEmptyGrid(
-            emptyMessageResource = emptyMessageFor(
-                mediaType = selectedMediaType,
-                status = selectedStatus
-            )
+            emptyMessageResource = emptyMessageFor(selectedMediaType, selectedStatus),
+            modifier = Modifier.weight(1f)
         )
     }
 }
 
 @Composable
-private fun LibrarySegmentedSelector(
-    options: List<LibraryOption>,
-    selectedValue: String,
-    onSelected: (String) -> Unit
+private fun LibraryMediaTypePill(
+    selected: LibraryMediaType,
+    onSelected: (LibraryMediaType) -> Unit
 ) {
     Row(
         modifier = Modifier
+            .widthIn(max = 300.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(28.dp))
+            .clip(CircleShape)
             .background(MaterialTheme.colorScheme.surfaceContainer)
             .selectableGroup()
             .padding(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        options.forEach { option ->
-            val selected = option.value == selectedValue
-            val backgroundColor = if (selected) {
-                MaterialTheme.colorScheme.primaryContainer
-            } else {
-                androidx.compose.ui.graphics.Color.Transparent
-            }
-            val contentColor = if (selected) {
-                MaterialTheme.colorScheme.onPrimaryContainer
-            } else {
-                MaterialTheme.colorScheme.onSurface
-            }
-
+        LibraryMediaType.entries.forEach { mediaType ->
+            val isSelected = selected == mediaType
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .clip(CircleShape)
-                    .background(backgroundColor)
+                    .background(
+                        if (isSelected) MaterialTheme.colorScheme.primaryContainer
+                        else androidx.compose.ui.graphics.Color.Transparent
+                    )
                     .selectable(
-                        selected = selected,
-                        onClick = { onSelected(option.value) },
+                        selected = isSelected,
+                        onClick = { onSelected(mediaType) },
                         role = Role.Tab
                     )
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 8.dp),
+                    .height(48.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = stringResource(option.labelResource),
-                    color = contentColor,
+                    text = stringResource(mediaType.labelResource),
+                    color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
+                    else MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.labelLarge,
-                    textAlign = TextAlign.Center
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
                 )
             }
         }
@@ -221,28 +171,62 @@ private fun LibrarySegmentedSelector(
 }
 
 @Composable
-private fun LibraryEmptyGrid(emptyMessageResource: Int) {
+private fun LibraryStatusSelector(
+    selected: LibraryStatus,
+    onSelected: (LibraryStatus) -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        LibraryStatus.entries.forEach { status ->
+            val isSelected = selected == status
+            Box(
+                modifier = Modifier
+                    .height(48.dp)
+                    .selectable(
+                        selected = isSelected,
+                        onClick = { onSelected(status) },
+                        role = Role.Tab
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Surface(
+                    shape = CircleShape,
+                    color = if (isSelected) MaterialTheme.colorScheme.primaryContainer
+                    else MaterialTheme.colorScheme.surfaceContainerLow
+                ) {
+                    Text(
+                        text = stringResource(status.labelResource),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp),
+                        color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
+                        else MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontSize = 12.sp,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun LibraryEmptyGrid(
+    emptyMessageResource: Int,
+    modifier: Modifier = Modifier
+) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 112.dp),
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(top = 8.dp),
-        contentPadding = PaddingValues(
-            start = 20.dp,
-            top = 16.dp,
-            end = 20.dp,
-            bottom = 24.dp
-        ),
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(start = 20.dp, top = 16.dp, end = 20.dp, bottom = 24.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        item(
-            span = { GridItemSpan(maxLineSpan) }
-        ) {
+        item(span = { GridItemSpan(maxLineSpan) }) {
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 240.dp),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -265,7 +249,6 @@ private fun emptyMessageFor(
         LibraryStatus.SEEN -> R.string.library_empty_movies_seen
         LibraryStatus.PENDING -> R.string.library_empty_movies_pending
     }
-
     LibraryMediaType.SERIES -> when (status) {
         LibraryStatus.SEEN -> R.string.library_empty_series_seen
         LibraryStatus.PENDING -> R.string.library_empty_series_pending

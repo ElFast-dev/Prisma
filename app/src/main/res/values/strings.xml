@@ -3,7 +3,7 @@
     <string name="app_name">Prisma</string>
     <string name="navigation_personal">Personal</string>
     <string name="navigation_home">Inicio</string>
-    <string name="navigation_search">Buscar</string>
+    <string name="navigation_search">Descubrir</string>
     <string name="open_settings">Abrir Ajustes</string>
     <string name="settings_title">Ajustes</string>
     <string name="settings_back">Volver</string>
@@ -24,4 +24,7 @@
     <string name="library_empty_movies_pending">No tienes películas pendientes.</string>
     <string name="library_empty_series_seen">Todavía no tienes series vistas.</string>
     <string name="library_empty_series_pending">No tienes series pendientes.</string>
+    <string name="search_placeholder">Buscar...</string>
+    <string name="search_icon_description">Buscar</string>
+    <string name="search_filters_pending">Filtros, función pendiente de definir</string>
 </resources>

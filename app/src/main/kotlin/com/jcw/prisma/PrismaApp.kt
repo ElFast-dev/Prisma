@@ -1,13 +1,18 @@
 package com.jcw.prisma
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -29,8 +34,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -46,15 +56,9 @@ private enum class SettingsPage {
 private enum class MainSection(val labelResource: Int) {
     PERSONAL(R.string.navigation_personal),
     HOME(R.string.navigation_home),
-    SEARCH(R.string.navigation_search)
+    DISCOVER(R.string.navigation_search)
 }
 
-/**
- * Contenedor de la navegación principal y de sus pantallas secundarias.
- *
- * Ajustes se abre desde Buscar y Biblioteca desde Personal. Las pantallas
- * secundarias ocultan la píldora principal y conservan el destino de origen.
- */
 @Composable
 internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
     val context = LocalContext.current
@@ -84,6 +88,30 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
     var selectedLibraryStatus by rememberSaveable {
         mutableStateOf(LibraryStatus.SEEN.name)
     }
+    var searchQuery by rememberSaveable {
+        mutableStateOf("")
+    }
+
+    val navigationPillVisible = rememberSaveable {
+        mutableStateOf(true)
+    }
+    val scrollThresholdPx = with(LocalDensity.current) { 6.dp.toPx() }
+    val navigationScrollConnection = remember(scrollThresholdPx) {
+        object : NestedScrollConnection {
+            override fun onPreScroll(
+                available: Offset,
+                source: NestedScrollSource
+            ): Offset {
+                if (source == NestedScrollSource.UserInput) {
+                    when {
+                        available.y < -scrollThresholdPx -> navigationPillVisible.value = false
+                        available.y > scrollThresholdPx -> navigationPillVisible.value = true
+                    }
+                }
+                return Offset.Zero
+            }
+        }
+    }
 
     BackHandler(enabled = showingSettings || showingLibrary) {
         when {
@@ -91,7 +119,6 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
                 SettingsPage.HOME -> showingSettings = false
                 SettingsPage.APPEARANCE -> settingsPage = SettingsPage.HOME
             }
-
             showingLibrary -> showingLibrary = false
         }
     }
@@ -104,41 +131,44 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
             when {
                 showingSettings -> when (settingsPage) {
                     SettingsPage.HOME -> SettingsHomeScreen(
-                        onOpenAppearance = {
-                            settingsPage = SettingsPage.APPEARANCE
-                        },
+                        onOpenAppearance = { settingsPage = SettingsPage.APPEARANCE },
                         onBack = { showingSettings = false }
                     )
-
                     SettingsPage.APPEARANCE -> AppearanceSettingsScreen(
                         selectedMode = appearanceMode,
                         onModeSelected = { mode ->
-                            coroutineScope.launch {
-                                context.saveAppearanceMode(mode)
-                            }
+                            coroutineScope.launch { context.saveAppearanceMode(mode) }
                         },
                         onBack = { settingsPage = SettingsPage.HOME }
                     )
                 }
 
                 showingLibrary -> LibraryScreen(
+                    query = searchQuery,
+                    onQueryChange = { searchQuery = it },
                     selectedMediaType = LibraryMediaType.valueOf(selectedLibraryMedia),
                     selectedStatus = LibraryStatus.valueOf(selectedLibraryStatus),
                     onMediaTypeSelected = { selectedLibraryMedia = it.name },
                     onStatusSelected = { selectedLibraryStatus = it.name },
+                    onOpenSettings = {
+                        settingsPage = SettingsPage.HOME
+                        showingSettings = true
+                    },
                     onBack = { showingLibrary = false }
                 )
 
                 else -> MainContent(
                     selectedSection = selectedSection,
                     onSectionSelected = { selectedSection = it },
+                    searchQuery = searchQuery,
+                    onSearchQueryChange = { searchQuery = it },
+                    navigationPillVisible = navigationPillVisible.value,
+                    navigationScrollConnection = navigationScrollConnection,
                     onOpenSettings = {
                         settingsPage = SettingsPage.HOME
                         showingSettings = true
                     },
-                    onOpenLibrary = {
-                        showingLibrary = true
-                    }
+                    onOpenLibrary = { showingLibrary = true }
                 )
             }
         }
@@ -149,6 +179,10 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
 private fun MainContent(
     selectedSection: MainSection,
     onSectionSelected: (MainSection) -> Unit,
+    searchQuery: String,
+    onSearchQueryChange: (String) -> Unit,
+    navigationPillVisible: Boolean,
+    navigationScrollConnection: NestedScrollConnection,
     onOpenSettings: () -> Unit,
     onOpenLibrary: () -> Unit
 ) {
@@ -156,42 +190,55 @@ private fun MainContent(
         modifier = Modifier
             .fillMaxSize()
             .safeDrawingPadding()
+            .nestedScroll(navigationScrollConnection)
     ) {
-        if (selectedSection == MainSection.PERSONAL) {
-            PersonalHomeScreen(onOpenLibrary = onOpenLibrary)
-        } else {
-            Text(
-                text = stringResource(selectedSection.labelResource),
-                modifier = Modifier.align(Alignment.Center),
-                style = MaterialTheme.typography.headlineMedium
-            )
-        }
+        Column(modifier = Modifier.fillMaxSize()) {
+            if (selectedSection == MainSection.HOME ||
+                selectedSection == MainSection.DISCOVER
+            ) {
+                PrismaSearchToolbar(
+                    query = searchQuery,
+                    onQueryChange = onSearchQueryChange,
+                    showFilters = selectedSection == MainSection.DISCOVER,
+                    onOpenSettings = onOpenSettings
+                )
+            }
 
-        if (selectedSection == MainSection.SEARCH) {
-            Row(
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(56.dp)
-                    .align(Alignment.TopCenter)
-                    .padding(horizontal = 8.dp),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically
+                    .weight(1f)
             ) {
-                IconButton(onClick = onOpenSettings) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_settings),
-                        contentDescription = stringResource(R.string.open_settings)
-                    )
+                when (selectedSection) {
+                    MainSection.PERSONAL -> PersonalHomeScreen(onOpenLibrary = onOpenLibrary)
+                    MainSection.HOME -> MainSectionPlaceholder(R.string.navigation_home)
+                    MainSection.DISCOVER -> MainSectionPlaceholder(R.string.navigation_search)
                 }
             }
         }
 
-        MainNavigationPill(
-            selectedSection = selectedSection,
-            onSectionSelected = onSectionSelected,
+        AnimatedVisibility(
+            visible = navigationPillVisible,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 16.dp)
+                .padding(bottom = 16.dp),
+            enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
+            exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
+        ) {
+            MainNavigationPill(
+                selectedSection = selectedSection,
+                onSectionSelected = onSectionSelected
+            )
+        }
+    }
+}
+
+@Composable
+private fun MainSectionPlaceholder(titleResource: Int) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        Text(
+            text = stringResource(titleResource),
+            style = MaterialTheme.typography.headlineMedium
         )
     }
 }
@@ -199,11 +246,9 @@ private fun MainContent(
 @Composable
 private fun MainNavigationPill(
     selectedSection: MainSection,
-    onSectionSelected: (MainSection) -> Unit,
-    modifier: Modifier = Modifier
+    onSectionSelected: (MainSection) -> Unit
 ) {
     Surface(
-        modifier = modifier,
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceContainer,
         shadowElevation = 6.dp,
@@ -217,34 +262,31 @@ private fun MainNavigationPill(
             verticalAlignment = Alignment.CenterVertically
         ) {
             MainSection.entries.forEach { section ->
-                val isSelected = section == selectedSection
-                val backgroundColor = if (isSelected) {
-                    MaterialTheme.colorScheme.primaryContainer
-                } else {
-                    Color.Transparent
-                }
-                val contentColor = if (isSelected) {
-                    MaterialTheme.colorScheme.onPrimaryContainer
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                }
-
+                val selected = section == selectedSection
                 Box(
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(backgroundColor)
                         .selectable(
-                            selected = isSelected,
+                            selected = selected,
                             onClick = { onSectionSelected(section) },
                             role = Role.Tab
                         )
                         .heightIn(min = 48.dp)
+                        .background(
+                            if (selected) MaterialTheme.colorScheme.primaryContainer
+                            else Color.Transparent,
+                            CircleShape
+                        )
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
                         text = stringResource(section.labelResource),
-                        color = contentColor,
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
                         style = MaterialTheme.typography.labelLarge
                     )
                 }
