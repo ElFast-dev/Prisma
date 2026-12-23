@@ -21,6 +21,7 @@ El identificador Android fue aprobado por el director y debe conservarse despué
 - Android Gradle Plugin 9.4.1
 - Kotlin 2.5.0
 - Jetpack Compose
+- Persistencia elegida para la siguiente fase: Room 2.8.5 con KSP 2.3.15 (compatibilidad de compilación verificada en CI #48; las dependencias se incorporarán cuando se cierre el esquema DEC-031).
 
 Las versiones se mantienen dentro de la matriz de compatibilidad publicada por Kotlin para Kotlin 2.5.0 y Android Gradle Plugin 9.4.1.
 
@@ -73,7 +74,7 @@ En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. La pa
 La validación visual y funcional la realiza el director del producto en su propio dispositivo Android. El agente no inicia emuladores ni instala la app para probar su interfaz.
 
 Comprobaciones de navegación y Apariencia realizadas y confirmadas por el director:
-1. Se verificó que una instalación nueva abre en **Inicio** y conserva la píldora inferior con **Personal**, **Inicio** y **Buscar**.
+1. Se verificó que una instalación nueva abre en **Inicio** y conserva la píldora inferior con **Personal**, **Inicio** y **Descubrir**.
 2. Se comprobó que el engranaje aparece en la zona superior de **Buscar**.
 3. El engranaje abre la pantalla principal de **Ajustes**, con la entrada **Apariencia**.
 4. Al abrir **Apariencia**, aparecen Automático, Obsidiana y Cuarzo dentro de su propia pantalla.

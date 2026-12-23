@@ -1247,7 +1247,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 
 ### 6.15 Arquitectura aprobada de persistencia local (DEC-020)
 
-**Estado:** APROBADO para la selección de tecnologías y responsabilidades. El esquema de datos, las migraciones, la política de vigencia de caché y las versiones exactas todavía no están aprobados.
+**Estado:** APROBADO para la selección de tecnologías y responsabilidades. Room 2.8.5 y KSP 2.3.15 quedan seleccionados técnicamente y su compatibilidad de compilación está verificada mediante CI #48. El esquema de datos, las migraciones y la política de vigencia de caché siguen pendientes en DEC-031.
 
 La arquitectura local de Prisma utilizará:
 
@@ -1258,6 +1258,36 @@ La arquitectura local de Prisma utilizará:
 - **Operaciones personales:** las altas y cambios en Vistas/Pendientes se escribirán localmente y no dependerán de conexión.
 
 Esta elección no aprueba sincronización, cuentas propias de Prisma, almacenamiento remoto, una política de eliminación de caché ni un esquema de tablas definitivo.
+
+#### Versiones seleccionadas y comprobación de compatibilidad (TEC-004)
+
+La selección para Prisma Android es:
+
+- **Room 2.8.5** (androidx.room:room-runtime y androidx.room:room-compiler).
+- **KSP 2.3.15** (com.google.devtools.ksp).
+
+Se prefiere Room 2.8.5 frente a Room 3.0.3 porque Prisma está aprobado exclusivamente como aplicación Android. Room 3.0.3 también compiló en la prueba, pero su versión mayor cambia al paquete androidx.room3, elimina las API SupportSQLite y requiere SQLiteDriver; su principal ampliación se orienta a Kotlin Multiplatform. Esa complejidad y esa portabilidad adicional no aportan un requisito actual de Prisma. La serie Room 2.8 mantiene el modelo Android tradicional y su versión 2.8.5 figura estable en la documentación oficial.
+
+La combinación se comprobó en una rama/PR temporal que no se fusionó:
+- Kotlin/KGP 2.5.0.
+- KSP 2.3.15.
+- AGP 9.4.1.
+- Gradle Wrapper 9.8.1.
+- JDK 17.
+- minSdk 23.
+- Sondas mínimas independientes de Room 2.8.5 y Room 3.0.3, ambas con entidad, DAO y base de datos anotada para ejecutar los procesadores KSP.
+- GitHub Actions #48, run 51234553354, terminó correctamente: Gradle Wrapper, :app:assembleDebug y subida del artefacto. La prueba temporal se cerró sin fusionarse; no añadió dependencias a main.
+
+La documentación oficial de KSP presenta una discrepancia que se conserva como advertencia: la guía rápida muestra KGP 2.5.0 junto con KSP 2.3.15, mientras la tabla de requisitos de KSP 2.3.15 enumera KGP 2.3.20–2.4.x. La compilación controlada con el toolchain real de Prisma demuestra que la combinación concreta funciona para los procesadores Room probados; no se interpreta como certificación universal de todos los procesadores KSP ni como prueba de runtime de la base de datos.
+
+La dependencia no se añade aún a la aplicación: se incorporará junto con el esquema definitivo de DEC-031, para evitar tablas provisionales y migraciones innecesarias.
+
+Fuentes oficiales consultadas el 2026-12-22:
+- [AndroidX Room 2 — versiones y notas; Room 2.8.5 estable](https://developer.android.com/jetpack/androidx/releases/room)
+- [AndroidX Room 3 — versiones y notas; Room 3.0.3 estable y diferencias 3.0](https://developer.android.com/jetpack/androidx/releases/room3)
+- [Kotlin — KSP overview y matriz de compatibilidad](https://kotlinlang.org/docs/ksp-overview.html)
+- [Kotlin — KSP quick-start; ejemplo KGP 2.5.0/KSP 2.3.15](https://kotlinlang.org/docs/ksp-quickstart.html)
+- [Android — arquitectura de datos offline-first](https://developer.android.com/topic/architecture/data-layer/offline-first)
 
 #### Verificación de versiones y compatibilidad
 
@@ -1478,7 +1508,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-017 | Fuente y reglas de También podría gustarte. | PENDIENTE DE DEFINICIÓN |
 | DEC-018 | Paleta cromática completa vigente de Obsidiana y Cuarzo: acento azul moderado centrado en `#76B5F0`, familia secundaria/terciaria azul grisácea, superficies neutrales, roles Material 3 y semánticos, colores fijos, contraste y reglas de uso según 6.14. | APROBADO |
 | DEC-019 | Resto de subsecciones y opciones de Ajustes. Apariencia está aprobada en AJU-002; no se incorporan otras subsecciones en este incremento. | PENDIENTE DE DEFINICIÓN |
-| DEC-020 | Arquitectura de persistencia local: Room para datos estructurados; Preferences DataStore para preferencias pequeñas ya existentes; almacenamiento privado de archivos para imágenes descargadas. El esquema, la política de caché y las versiones exactas de dependencias se separan en DEC-031 y TEC-004. | APROBADO |
+| DEC-020 | Arquitectura de persistencia local: Room 2.8.5 + KSP 2.3.15 para datos estructurados (compatibilidad de compilación verificada en TEC-004); Preferences DataStore para preferencias pequeñas; archivos privados para imágenes. El esquema, migraciones y política de caché siguen en DEC-031. | APROBADO |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
 | DEC-022 | Licencia de código abierto del código de Prisma: GNU General Public License versión 3, `GPL-3.0-only`. | APROBADO |
 | TEC-001 | Credencial de autenticación del cliente: PROPUESTA de usar API Read Access Token mediante Authorization: Bearer, método que TMDB documenta como predeterminado para API v3 y v4. El tipo de credencial y su validación final siguen pendientes de confirmación técnica. | PROPUESTA |
@@ -1500,7 +1530,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-036 | En Biblioteca, Películas/Series se presenta como una píldora segmentada principal y Vistas/Pendientes como controles compactos alineados a la izquierda bajo la barra de búsqueda. | APROBADO |
 | DEC-037 | Corrección de composición: Películas/Series reutiliza la misma píldora flotante que la navegación principal; buscador e iconos forman una única barra continua, sin flecha de salida en Biblioteca; Personal no repite el encabezado "Personal". | APROBADO |
 | DEC-038 | La píldora Películas/Series se ancla a la zona inferior centrada de Biblioteca, a la misma altura y margen inferior que la píldora principal; Vistas/Pendientes permanece bajo la búsqueda. La cuadrícula reserva espacio inferior. | APROBADO |
-| TEC-004 | Compatibilidad verificada entre la versión concreta de Room, KSP, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. | PENDIENTE DE DEFINICIÓN |
+| TEC-004 | Compatibilidad de compilación verificada en CI #48 para Room 2.8.5 y Room 3.0.3 con KSP 2.3.15, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. Se selecciona Room 2.8.5 para la app Android-only; el esquema y caché permanecen en DEC-031. | COMPLETADO |
 
 ## 8. Criterios de aceptación y finalización
 
@@ -1555,3 +1585,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director solicita que Películas/Series sea una píldora segmentada principal y que Vistas/Pendientes se reduzca a controles compactos bajo la barra de búsqueda, alineados a la izquierda. Se registra DEC-036 como APROBADO. |
 | 2026-12-22 | El director identifica tres errores visuales en el incremento anterior: la píldora Películas/Series no coincidía con la píldora principal, la búsqueda y sus iconos estaban visualmente separados y Biblioteca mostraba una flecha de salida no deseada; además Personal repetía su nombre como encabezado. Se aprueba la corrección: reutilizar el componente común de píldora flotante, integrar campo e iconos en una única superficie y eliminar la flecha de Biblioteca y el encabezado Personal. Se registra DEC-037 como APROBADO; la implementación queda en desarrollo hasta CI y validación del director. |
 | 2026-12-22 | El director aclara que la píldora Películas/Series debe estar en la parte inferior de Biblioteca, centrada y a la misma altura que la píldora principal de las tres secciones. Vistas/Pendientes permanece bajo la búsqueda. Se registra DEC-038 como APROBADO; la cuadrícula debe reservar espacio para no quedar tapada por el control flotante. |
+| 2026-12-22 | Se resuelve TEC-004 mediante una prueba aislada en una rama/PR temporal no fusionada. CI #48 (run 51234553354) compila sondas de Room 2.8.5 y 3.0.3 con KSP 2.3.15, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23; ambos procesadores generan sus bases de datos. Se seleccionan técnicamente Room 2.8.5 y KSP 2.3.15 para Prisma Android-only por evitar los cambios de API de Room 3 y no necesitar el alcance KMP. La PR temporal #1 se cierra sin fusionarse y no se añaden dependencias a main. DEC-031 continúa PENDIENTE DE DEFINICIÓN para el esquema físico, migraciones y caché. |
