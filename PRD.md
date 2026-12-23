@@ -392,9 +392,9 @@ Reglas aprobadas:
 La paleta cromática completa de ambos temas está aprobada y documentada en la sección 6.14. La aprobación de esa paleta no cierra el diseño visual completo: tipografía, formas, iconografía, estilo de componentes y otros detalles permanecen pendientes de definición (DEC-026).
 
 **THE-004 — Aplicación de la paleta azul moderada**  
-**Estado:** EN DESARROLLO
+**Estado:** COMPLETADO
 
-Se aplican los esquemas de color vigentes aprobados en DEC-018 y revisados en DEC-027 para Obsidiana y Cuarzo en Material 3, junto con los tokens semánticos y auxiliares descritos en la sección 6.14. No se modifica el comportamiento de Automático, las superficies neutrales aprobadas ni se introducen colores dinámicos del fondo de pantalla. La implementación requiere compilación satisfactoria y validación visual y funcional manual del director en un dispositivo Android físico antes de pasar a COMPLETADO.
+Se aplicaron los esquemas de color vigentes aprobados en DEC-018 y revisados en DEC-027 para Obsidiana y Cuarzo en Material 3, junto con los tokens semánticos y auxiliares descritos en la sección 6.14. No se modificó el comportamiento de Automático, las superficies neutrales aprobadas ni se introdujeron colores dinámicos del fondo de pantalla. La compilación debug pasó en CI Android #32 (run `51214832610`) y el director confirmó que instaló esa versión en su teléfono y que el resultado de la paleta azul está correcto. La combinación anterior Océano queda sustituida por la identidad azul moderada centrada en `#76B5F0`.
 
 ### 4.13 Ajustes
 
@@ -1014,7 +1014,7 @@ La validación visual y funcional en dispositivo físico corresponde al director
 
 ### 6.14 Paleta cromática revisada — Azul moderado para Obsidiana y Cuarzo
 
-**Estado:** REVISIÓN APROBADA por el director (DEC-027); IMPLEMENTACIÓN EN DESARROLLO (THE-004). El director solicita sustituir la familia de acentos Océano porque no le agrada su combinación de azul petróleo, cian y coral. La nueva dirección utiliza como referencia principal **`#76B5F0`**: un azul medio y moderado, sin saturación excesiva. Esta revisión afecta a los acentos de toda la aplicación, no solo al elemento seleccionado de la navegación. El commit de código `a2ef5d2f93e288e4473db14a805ebb76b0e7deb1` compiló correctamente en CI Android #32 (run `51214832610`): validación del Wrapper, `:app:assembleDebug` y subida del artefacto `Prisma-debug-a2ef5d2f93e288e4473db14a805ebb76b0e7deb1` (12,282,765 bytes; artefacto ID `17612403252`; caduca `2027-01-06T01:06:27Z`). La validación visual y funcional manual en el teléfono del director continúa pendiente.
+**Estado:** COMPLETADA — DEC-027 APROBADA, implementación y compilación verificadas, validación manual confirmada por el director (THE-004). La nueva dirección utiliza como referencia principal **`#76B5F0`**: un azul medio y moderado, sin saturación excesiva, para los acentos de toda la aplicación. El commit de código `a2ef5d2f93e288e4473db14a805ebb76b0e7deb1` compiló correctamente en CI Android #32 (run `51214832610`): validación del Wrapper, `:app:assembleDebug` y subida del artefacto `Prisma-debug-a2ef5d2f93e288e4473db14a805ebb76b0e7deb1` (12,282,765 bytes; artefacto ID `17612403252`). El director instaló la compilación en su teléfono y confirmó que el resultado visual de la nueva paleta está correcto el 2026-12-22.
 
 #### Dirección cromática vigente
 
@@ -1151,7 +1151,7 @@ Relaciones calculadas sobre los valores hexadecimales aprobados. Los pares de te
 
 Los pares de éxito y advertencia conservan los ratios revisados en la propuesta anterior: éxito (6.73:1 en Cuarzo y 7.43:1 en Obsidiana), advertencia (6.53:1 y 8.34:1). En Obsidiana, el contorno normal `#454545` sobre `#1A1A1A` obtiene 1.82:1: no debe utilizarse como única señal visual de un límite interactivo. Cuando el borde de un control necesite distinguirse, se usará `#8A8A8A` (5.04:1) o un acento azul con contraste suficiente.
 
-La revisión es estática; no equivale a una certificación completa de accesibilidad. La compilación debug de CI #32 está verificada; la validación manual debe revisar los componentes reales, estados de foco, tamaños de texto e iconos cuando se prueben en el teléfono.
+La revisión es estática; no equivale a una certificación completa de accesibilidad. La compilación debug de CI #32 está verificada y el director confirmó la revisión manual del resultado visual en su teléfono el 2026-12-22. La confirmación del director cierra THE-004 para el alcance aprobado; no constituye una certificación externa de accesibilidad.
 
 Fuentes técnicas consultadas el 2026-12-22:
 - [Android — Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)
@@ -1159,7 +1159,7 @@ Fuentes técnicas consultadas el 2026-12-22:
 - [W3C — WCAG 2.2, criterio 1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum)
 - [W3C — WCAG 2.2, criterio 1.4.11 Non-text Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#non-text-contrast)
 
-**Límite de esta decisión:** la revisión de paleta aprueba únicamente el lenguaje cromático azul moderado y los tokens indicados. No aprueba todavía tipografía, geometría de formas, estilo de iconos, animaciones, componentes adicionales ni nuevas pantallas; esos elementos permanecen pendientes en DEC-026. THE-004 sigue EN DESARROLLO hasta que el cambio se compile y el director lo valide manualmente en su teléfono.
+**Límite de esta decisión:** la revisión de paleta aprueba únicamente el lenguaje cromático azul moderado y los tokens indicados. THE-004 queda COMPLETADO tras la compilación y la confirmación manual del director. No se aprueba todavía tipografía, geometría de formas, estilo de iconos, animaciones, componentes adicionales ni nuevas pantallas; esos elementos permanecen pendientes en DEC-026.
 
 ## 7. Decisiones pendientes del director
 
@@ -1239,3 +1239,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba que Obsidiana sustituya sus superficies azuladas por una escala neutral: fondo `#121212`, superficie `#1A1A1A`, contenedores `#1E1E1E` / `#242424` / `#2A2A2A` / `#303030`, texto `#E6E6E6`, texto secundario `#BDBDBD` y contorno `#454545`. Se conservan los acentos Océano (azul, cian y coral). Se documenta que `surfaceTint` pasa a gris para impedir elevación tonal cian y que el contorno normal `#454545` no alcanza por sí solo 3:1; el token de contorno fuerte queda en `#8A8A8A`. Se actualizan código y documentación; CI #30 compila correctamente el APK y la validación visual manual sigue pendiente. |
 | 2026-12-22 | El director solicita sustituir la identidad de acentos Océano porque no le agrada su combinación de azul petróleo, cian y coral. Se aprueba la nueva dirección azul moderada centrada en `#76B5F0` para toda la aplicación; los acentos secundarios y terciarios pasan a azules grisáceos, la píldora seleccionada usa `#76B5F0` en ambos temas y se conservan fondos neutrales, la escala gris `#121212` de Obsidiana y los colores semánticos de éxito, advertencia y error. Se registra DEC-027 APROBADO y se actualiza la paleta vigente de DEC-018; THE-004 continúa EN DESARROLLO hasta compilación y validación manual. |
 | 2026-12-22 | CI Android #32 (run `51214832610`) valida el Gradle Wrapper, compila `:app:assembleDebug` y sube el artefacto `Prisma-debug-a2ef5d2f93e288e4473db14a805ebb76b0e7deb1` (12,282,765 bytes; ID `17612403252`; vence `2027-01-06T01:06:27Z`). El APK contiene el acento azul `#76B5F0`; THE-004 permanece EN DESARROLLO hasta la validación manual del director. |
+| 2026-12-22 | El director confirma que instaló la compilación CI #32 con la paleta azul moderada y que el resultado visual está correcto. THE-004 pasa a COMPLETADO; DEC-027 y la paleta vigente de DEC-018 quedan implementadas y validadas para el alcance aprobado. Tipografía, formas e iconografía permanecen pendientes en DEC-026. |
