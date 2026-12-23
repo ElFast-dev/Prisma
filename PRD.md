@@ -114,14 +114,26 @@ Al iniciar la aplicación, la sección inicial será **Inicio**.
 ### 4.2 Personal y biblioteca
 
 **PER-001 — Biblioteca personal**  
-**Estado:** APROBADO (alcance mínimo de FLU-001)
+**Estado:** APROBADO
 
-La sección Personal contendrá una subsección llamada **Biblioteca**. En el alcance mínimo aprobado de FLU-001 se podrán consultar películas y series separadas, al menos, por estos estados:
+La sección **Personal** tendrá una subsección llamada **Biblioteca**, organizada por tipo de contenido:
 
-- **Vistas**
-- **Pendientes**
+1. **Películas**
+   - **Vistas**
+   - **Pendientes**
+2. **Series**
+   - **Vistas**
+   - **Pendientes**
 
-La sección **Vistas** reúne los títulos que tengan uno o más registros de visionado; cada visionado conserva su propia fecha y puede tener una clasificación opcional. **Pendientes** representa una marca activa que el usuario puede añadir cuando quiera, incluso si el título ya tiene visionados anteriores. Al registrar un nuevo visionado se elimina la marca activa de Pendientes; el usuario puede volver a añadirla después. La presentación visual, navegación, filtros y ordenación siguen pendientes (DEC-007). Las reglas confirmadas se detallan en PER-003, VIS-002 y CLA-003.
+Reglas de contenido:
+
+- **Películas → Vistas:** muestra películas con uno o más registros de visionado.
+- **Películas → Pendientes:** muestra películas cuya marca Pendientes esté activa.
+- **Series → Vistas:** muestra series que tengan al menos un visionado registrado, ya sea de la serie completa, de una temporada o de un episodio. Los historiales de los tres niveles se mantienen independientes, según VIS-002.
+- **Series → Pendientes:** muestra series con la única marca Pendientes de nivel de serie completa. No existen marcas Pendientes para temporadas ni episodios, según DEC-032.
+- Una película o serie puede aparecer simultáneamente en Vistas y Pendientes si conserva historial de visionados y el usuario vuelve a activar la marca Pendientes. La marca no borra el historial.
+
+Esta aprobación fija la jerarquía funcional de Biblioteca, no su diseño gráfico exacto. El aspecto, el orden visual, la forma de cambiar entre Películas/Series y Vistas/Pendientes, los filtros y la ordenación quedan pendientes de DEC-033.
 
 **PER-002 — Listas creadas por el usuario**  
 **Estado:** IDEA
@@ -138,7 +150,7 @@ La regla se aplica tanto a películas como a series:
 - **Pendientes:** el usuario puede añadir un título a Pendientes en cualquier momento, incluso si ya tiene uno o varios visionados registrados. Pendientes es una marca activa, no borra ni sustituye el historial.
 - **Registrar una vista:** cada vez que el usuario registra un nuevo visionado se crea un registro independiente con la fecha local del día en que realiza la acción. Al mismo tiempo se elimina la marca activa de Pendientes.
 - **Volver a Pendientes:** después de registrar un visionado, el usuario puede añadir otra vez el título a Pendientes. El historial de visionados anteriores se conserva.
-- **Vistas:** un título tiene historial en Vistas cuando dispone de uno o más registros de visionado. La presentación simultánea de un título con historial y marca Pendientes se concretará en la organización visual de Biblioteca (DEC-007).
+- **Vistas:** un título tiene historial en Vistas cuando dispone de uno o más registros de visionado. Una película o serie con historial puede aparecer también en Pendientes si el usuario vuelve a activar esa marca; la Biblioteca presenta ambas categorías según la jerarquía aprobada en PER-001 y DEC-007. Su disposición visual exacta queda pendiente de DEC-033.
 
 La fuente de verdad de estos registros y marcas será el almacenamiento local. Cada nuevo visionado crea un registro propio; no sobrescribe los anteriores. La fecha se establece automáticamente con el día local actual al registrar la vista. No se utiliza la fecha de estreno como fecha del visionado. La posibilidad de seleccionar o corregir manualmente la fecha queda pendiente de definición en DEC-011.
 
@@ -465,7 +477,7 @@ El primer flujo funcional integrado de Prisma será:
 4. Desde esa ficha, el usuario puede registrar un nuevo visionado o añadir el título a Pendientes.
 5. Cada visionado crea un registro con la fecha local del día actual. Cada registro puede tener una clasificación opcional de 1 a 10; también se puede clasificar un título sin registrar un visionado.
 6. Registrar un visionado elimina la marca activa de Pendientes, pero no borra visionados anteriores. El usuario puede volver a añadir el título a Pendientes más adelante.
-7. La Biblioteca de Personal permite consultar títulos con historial de visionados bajo Vistas y títulos con la marca activa bajo Pendientes.
+7. La Biblioteca de Personal se organiza en **Películas** y **Series**; dentro de cada grupo se puede consultar **Vistas** y **Pendientes**. En Series, Vistas incluye cualquier historial de serie completa, temporada o episodio; Pendientes es una única marca de la serie completa.
 8. Los registros personales se guardan localmente y se pueden consultar y gestionar sin conexión. La búsqueda de títulos que todavía no estén guardados requiere conexión y credenciales TMDB válidas.
 
 **Límites expresos de FLU-001:**
@@ -480,7 +492,7 @@ El primer flujo funcional integrado de Prisma será:
 
 **Dependencias ya aprobadas:** TMDB-001 autoriza que cada usuario configure su propia credencial desde Ajustes → TMDB; CAL-008 y CAL-009 establecen el funcionamiento Local-First y la persistencia local de los datos e información de catálogo guardados.
 
-**Antes de iniciar la implementación** deben cerrarse los detalles pendientes DEC-001, DEC-007, DEC-009, DEC-011, DEC-012, DEC-013, DEC-028, DEC-029 y DEC-031, además de la comprobación técnica TEC-004. Las reglas de visión, Pendientes y clasificación que el director ha aprobado quedan fijadas en PER-003, FIC-005, CLA-003 y VIS-002; el resto de los detalles no se debe inventar ni marcar como completado.
+**Antes de iniciar la implementación** deben cerrarse los detalles pendientes DEC-001, DEC-011, DEC-012, DEC-013, DEC-028, DEC-029, DEC-031 y DEC-033, además de la comprobación técnica TEC-004. La jerarquía de Biblioteca está aprobada en PER-001 y DEC-007; las reglas de visionado, Pendientes y clasificación están fijadas en PER-003, FIC-005, CLA-003, VIS-002 y DEC-030/032. No se deben inventar los detalles restantes ni marcarlos como completados.
 
 ## 5. Requisitos no funcionales y criterios de calidad
 
@@ -1312,7 +1324,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-004 | Filtros disponibles en Buscar. | PENDIENTE DE DEFINICIÓN |
 | DEC-005 | El icono de engranaje en la zona superior de Buscar abre la pantalla Ajustes. El campo de texto para la búsqueda del flujo FLU-001 también está aprobado; Filtros sigue fuera de alcance. | APROBADO |
 | DEC-006 | Al seleccionar un resultado de película o serie en FLU-001 se abre su ficha básica. La acción está aprobada; los campos de la ficha siguen pendientes en DEC-029. | APROBADO |
-| DEC-007 | Diseño y organización interna de Biblioteca y de las listas Vistas y Pendientes. | PENDIENTE DE DEFINICIÓN |
+| DEC-007 | Jerarquía funcional de Biblioteca: Personal → Biblioteca → Películas / Series; cada tipo contiene Vistas y Pendientes. En series, Vistas acepta historial de serie completa, temporada o episodio, mientras Pendientes es una marca única de la serie completa. | APROBADO |
 | DEC-008 | Creación, edición, eliminación y acceso a las listas personales mencionadas en el menú de ficha. | PENDIENTE DE DEFINICIÓN |
 | DEC-009 | En series se pueden registrar visionados en tres niveles independientes y opcionales: serie completa, temporada y episodio. El usuario puede usar cualquiera o combinarlos. Registrar un nivel no crea ni modifica visionados de los otros niveles. | APROBADO |
 | DEC-010 | Fecha de estreno regional para futuras funciones que la necesiten. No aplica al registro de visionados de FLU-001, que guarda el día local actual en que se registra la vista. | FUERA DEL ALCANCE DE FLU-001 |
@@ -1341,6 +1353,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-030 | Modelo de Vistas/Pendientes: cada nuevo visionado crea un registro con la fecha local actual y retira la marca activa de Pendientes; Pendientes puede añadirse de nuevo en cualquier momento, incluso con visionados anteriores. | APROBADO |
 | DEC-031 | Esquema de Room, relaciones, persistencia del catálogo consultado y reglas de vigencia, actualización e invalidación de caché. | PENDIENTE DE DEFINICIÓN |
 | DEC-032 | En series, Pendientes existe solo como una marca única de la serie completa; no hay Pendientes por temporada ni episodio. Registrar un visionado en cualquiera de los tres niveles elimina la marca única de la serie, que puede añadirse de nuevo manualmente. | APROBADO |
+| DEC-033 | Diseño visual y navegación concreta de Biblioteca: disposición de Películas/Series y Vistas/Pendientes, componentes de selección, presentación de títulos, filtros y ordenación. La jerarquía funcional está aprobada en DEC-007. | PENDIENTE DE DEFINICIÓN |
 | TEC-004 | Compatibilidad verificada entre la versión concreta de Room, KSP, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
@@ -1389,3 +1402,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director define y aprueba las reglas de visionados, Pendientes y clasificaciones para películas y series: cada acción de registrar una vista crea un registro independiente con la fecha local del día actual; cada visionado puede tener una clasificación opcional de 1 a 10; también se puede clasificar sin visionado; Pendientes puede añadirse en cualquier momento, y registrar una nueva vista elimina la marca activa sin borrar el historial. El usuario puede volver a añadir el título a Pendientes. Se actualizan PER-003, FIC-005, CLA-003, VIS-002, FLU-001 y DEC-030. La unidad de registro de series, las reglas de duplicados/edición, la multiplicidad de clasificaciones independientes y su presentación siguen pendientes. No se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director aprueba las tres granularidades de visionado para series —serie completa, temporada y episodio— como opciones independientes y opcionales que el usuario puede combinar. Los registros no se propagan entre niveles ni marcan automáticamente otros niveles como vistos. DEC-009 pasa a APROBADO; se documenta en VIS-002 y en el modelo conceptual de persistencia. Se añade DEC-032 para definir cómo interactúa Pendientes con esa jerarquía. No se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director define Pendientes para series como una marca única de la serie completa: no se podrán marcar temporadas ni episodios como pendientes. Registrar un visionado en cualquiera de los tres niveles elimina esa única marca de la serie; se puede volver a añadir manualmente. DEC-032 pasa a APROBADO y se actualizan PER-003, VIS-002 y el modelo conceptual 6.17. Los historiales de serie completa, temporadas y episodios siguen siendo independientes. No se modifica código ni se añaden dependencias. |
+| 2026-12-22 | El director aprueba la organización funcional de Biblioteca: Personal → Biblioteca → Películas / Series; cada tipo de contenido contiene Vistas y Pendientes. En series, Vistas reúne los títulos con historial en cualquiera de los niveles de visionado y Pendientes corresponde solo a la marca única de la serie completa. DEC-007 pasa a APROBADO; los detalles visuales y de navegación específica se separan en DEC-033 (PENDIENTE DE DEFINICIÓN). Se actualizan PER-001 y FLU-001. No se modifica código ni se añaden dependencias. |
