@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -50,13 +49,11 @@ internal enum class LibraryStatus(val labelResource: Int) {
 
 @Composable
 internal fun PersonalHomeScreen(onOpenLibrary: () -> Unit) {
-    Column(Modifier.fillMaxSize()) {
-        Text(
-            text = stringResource(R.string.navigation_personal),
-            modifier = Modifier.padding(start = 24.dp, top = 28.dp, end = 24.dp, bottom = 20.dp),
-            style = MaterialTheme.typography.headlineMedium
-        )
-
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 28.dp)
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -92,16 +89,14 @@ internal fun LibraryScreen(
     selectedStatus: LibraryStatus,
     onMediaTypeSelected: (LibraryMediaType) -> Unit,
     onStatusSelected: (LibraryStatus) -> Unit,
-    onOpenSettings: () -> Unit,
-    onBack: () -> Unit
+    onOpenSettings: () -> Unit
 ) {
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         PrismaSearchToolbar(
             query = query,
             onQueryChange = onQueryChange,
             showFilters = true,
-            onOpenSettings = onOpenSettings,
-            onBack = onBack
+            onOpenSettings = onOpenSettings
         )
 
         Column(
@@ -130,44 +125,22 @@ private fun LibraryMediaTypePill(
     selected: LibraryMediaType,
     onSelected: (LibraryMediaType) -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .widthIn(max = 300.dp)
-            .fillMaxWidth()
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .selectableGroup()
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+    Box(
+        modifier = Modifier.fillMaxWidth(),
+        contentAlignment = Alignment.Center
     ) {
-        LibraryMediaType.entries.forEach { mediaType ->
-            val isSelected = selected == mediaType
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(CircleShape)
-                    .background(
-                        if (isSelected) MaterialTheme.colorScheme.primaryContainer
-                        else androidx.compose.ui.graphics.Color.Transparent
-                    )
-                    .selectable(
-                        selected = isSelected,
-                        onClick = { onSelected(mediaType) },
-                        role = Role.Tab
-                    )
-                    .height(48.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(mediaType.labelResource),
-                    color = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer
-                    else MaterialTheme.colorScheme.onSurface,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
+        PrismaSelectionPill(
+            options = LibraryMediaType.entries.map { mediaType ->
+                PrismaSelectionPillOption(
+                    key = mediaType.name,
+                    labelResource = mediaType.labelResource
                 )
+            },
+            selectedKey = selected.name,
+            onOptionSelected = { key ->
+                onSelected(LibraryMediaType.valueOf(key))
             }
-        }
+        )
     }
 }
 

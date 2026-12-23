@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Barra reutilizable para Inicio, Biblioteca y Descubrir.
+ * El campo y los controles de acción comparten una única superficie.
  * Filtros permanece deshabilitado hasta que BUS-004 concrete su comportamiento.
  */
 @Composable
@@ -33,83 +34,71 @@ internal fun PrismaSearchToolbar(
     onQueryChange: (String) -> Unit,
     showFilters: Boolean,
     onOpenSettings: () -> Unit,
-    modifier: Modifier = Modifier,
-    onBack: (() -> Unit)? = null
+    modifier: Modifier = Modifier
 ) {
-    Row(
+    Surface(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .height(56.dp),
+        shape = RoundedCornerShape(18.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer
     ) {
-        if (onBack != null) {
-            IconButton(onClick = onBack) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_arrow_back),
-                    contentDescription = stringResource(R.string.settings_back),
-                    tint = MaterialTheme.colorScheme.onSurface
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_search),
+                contentDescription = stringResource(R.string.search_icon_description),
+                modifier = Modifier.padding(start = 8.dp),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Box(
+                modifier = Modifier.weight(1f),
+                contentAlignment = Alignment.CenterStart
+            ) {
+                if (query.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.search_placeholder),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+
+                BasicTextField(
+                    value = query,
+                    onValueChange = onQueryChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(
+                        color = MaterialTheme.colorScheme.onSurface
+                    ),
+                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search)
                 )
             }
-        }
 
-        Surface(
-            modifier = Modifier.weight(1f).height(52.dp),
-            shape = RoundedCornerShape(18.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_search),
-                    contentDescription = stringResource(R.string.search_icon_description),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                Box(
-                    modifier = Modifier.weight(1f),
-                    contentAlignment = Alignment.CenterStart
-                ) {
-                    if (query.isEmpty()) {
-                        Text(
-                            text = stringResource(R.string.search_placeholder),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    BasicTextField(
-                        value = query,
-                        onValueChange = onQueryChange,
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        textStyle = MaterialTheme.typography.bodyLarge.copy(
-                            color = MaterialTheme.colorScheme.onSurface
-                        ),
-                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search)
+            if (showFilters) {
+                IconButton(onClick = {}, enabled = false) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_filter),
+                        contentDescription = stringResource(R.string.search_filters_pending)
                     )
                 }
             }
-        }
 
-        if (showFilters) {
-            IconButton(onClick = {}, enabled = false) {
+            IconButton(onClick = onOpenSettings) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_filter),
-                    contentDescription = stringResource(R.string.search_filters_pending)
+                    painter = painterResource(R.drawable.ic_settings),
+                    contentDescription = stringResource(R.string.open_settings),
+                    tint = MaterialTheme.colorScheme.onSurface
                 )
             }
-        }
-
-        IconButton(onClick = onOpenSettings) {
-            Icon(
-                painter = painterResource(R.drawable.ic_settings),
-                contentDescription = stringResource(R.string.open_settings),
-                tint = MaterialTheme.colorScheme.onSurface
-            )
         }
     }
 }

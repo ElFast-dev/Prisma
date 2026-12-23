@@ -11,7 +11,7 @@
 
 ## 1. Resumen del producto
 
-Prisma será una aplicación Android centrada en descubrir, consultar y llevar un registro personal de películas y series. La idea incluye una navegación principal de tres secciones —Personal, Inicio y Buscar—, una biblioteca personal con títulos vistos y pendientes, un catálogo visual de carátulas y una ficha detallada para cada película o serie.
+Prisma será una aplicación Android centrada en descubrir, consultar y llevar un registro personal de películas y series. La idea incluye una navegación principal de tres secciones —Personal, Inicio y Descubrir (antes Buscar)—, una biblioteca personal con títulos vistos y pendientes, un catálogo visual de carátulas y una ficha detallada para cada película o serie.
 
 La ficha debe permitir registrar cuándo se vio un título, mantener una clasificación personal, consultar visionados, colecciones relacionadas, opciones de dónde verlo, reparto y equipo, y recomendaciones del mismo tipo de contenido.
 
@@ -93,7 +93,7 @@ En las pantallas principales habrá una píldora flotante centrada horizontalmen
 
 1. Personal
 2. Inicio
-3. Buscar
+3. Descubrir
 
 La píldora estará presente en las tres secciones principales. No se ha especificado si debe ocultarse o transformarse al abrir una ficha u otra pantalla secundaria.
 
@@ -104,7 +104,7 @@ Al iniciar la aplicación, la sección inicial será **Inicio**.
 
 **Alcance aprobado por el director (2026-12-22):**
 - Píldora flotante centrada horizontalmente en la zona inferior de las tres secciones principales.
-- Orden visible de izquierda a derecha: **Personal**, **Inicio** y **Buscar**.
+- Orden visible de izquierda a derecha: **Personal**, **Inicio** y **Descubrir**.
 - La selección cambia el contenido principal entre esas tres secciones y la píldora permanece visible.
 - Una instalación nueva abre en **Inicio**.
 - Cada sección muestra únicamente un contenido provisional vacío identificado por su nombre. No se añaden biblioteca, carruseles, búsqueda, ajustes ni otras funciones.
@@ -159,11 +159,11 @@ En series, la unidad de visionado puede ser la serie completa, una temporada o u
 **PER-004 — Acceso y navegación a Biblioteca**  
 **Estado:** EN DESARROLLO
 
-Desde el destino principal **Personal**, el usuario accede a una única entrada llamada **Biblioteca**. Al abrirla se presenta una pantalla secundaria con la barra de búsqueda compartida con Inicio y Descubrir. La barra incluye Filtros (deshabilitado hasta definir BUS-004) y Ajustes, además del acceso de regreso a Personal.
+Desde el destino principal **Personal**, el usuario accede a una única entrada llamada **Biblioteca**. Al abrirla se presenta una pantalla secundaria con la barra de búsqueda compartida con Inicio y Descubrir. El campo de búsqueda, Filtros y Ajustes están integrados dentro de una sola superficie continua. Filtros permanece deshabilitado hasta definir BUS-004.
 
-Debajo de la barra se muestra un selector segmentado en forma de píldora para **Películas / Series**, seguido de dos controles compactos **Vistas / Pendientes**, alineados a la izquierda. La selección inicial es **Películas → Vistas**. El selector Películas/Series tiene mayor jerarquía visual; Vistas/Pendientes son chips secundarios pequeños, manteniendo áreas táctiles accesibles.
+Debajo de la barra se muestra **Películas / Series** dentro de una píldora flotante con el mismo contenedor, sombra, altura y tratamiento de selección que la píldora principal de navegación. La píldora se centra horizontalmente. Debajo aparecen dos controles compactos **Vistas / Pendientes**, alineados a la izquierda y con menor jerarquía visual, manteniendo áreas táctiles accesibles. La selección inicial es **Películas → Vistas**.
 
-La pantalla secundaria oculta la píldora principal de navegación y presenta regreso mediante la flecha o Atrás de Android. La pantalla conserva la selección de ambos selectores mientras se navega entre sus cuatro combinaciones durante la sesión de la app.
+La pantalla secundaria oculta la píldora principal de navegación. No muestra una flecha de regreso junto a la barra de búsqueda; para salir se utiliza el botón o gesto Atrás de Android. La pantalla conserva la selección de ambos selectores mientras se navega entre sus cuatro combinaciones durante la sesión de la app.
 
 El contenido se presenta mediante una cuadrícula vertical adaptable. Cada tarjeta de contenido, cuando exista una fuente de datos conectada, mostrará una carátula vertical y el título. En esta fase no se muestran datos de ejemplo: los cuatro grupos muestran un mensaje vacío contextual hasta que se implemente la integración de biblioteca y catálogo local. Los títulos se ordenarán alfabéticamente. No se incluyen filtros ni ordenación manual.
 
@@ -195,7 +195,7 @@ No se debe inventar contenido de carruseles ni reglas de recomendación.
 **BUS-001 — Barra de búsqueda en Descubrir**  
 **Estado:** APROBADO para la entrada textual.
 
-El destino principal **Descubrir** (antes etiquetado Buscar) muestra en la parte superior un campo de búsqueda de una sola línea con el texto de ayuda **Buscar...**, el icono Filtros y el icono Ajustes. La misma barra, con el mismo texto de consulta compartido, también aparece en Inicio y Biblioteca. En Inicio no se muestra Filtros.
+El destino principal **Descubrir** (antes etiquetado Buscar) muestra en la parte superior una única barra continua que contiene el campo de búsqueda de una sola línea con el texto de ayuda **Buscar...**, el icono Filtros y el icono Ajustes. El campo y ambos iconos forman parte de la misma superficie visual, sin botones colocados fuera de ella. La misma barra, con el mismo texto de consulta compartido, también aparece en Inicio y Biblioteca. En Inicio no se muestra Filtros.
 
 El campo permitirá introducir texto para buscar películas y series en TMDB. El momento de iniciar la consulta, el tratamiento de consultas vacías y los estados de carga/error quedan pendientes de DEC-028. La integración real de búsqueda permanece dentro de FLU-001.
 
@@ -1340,7 +1340,7 @@ El director aprobó una revisión adicional el 2026-12-22: la barra de búsqueda
 
 - El destino principal **Personal** mostrará una única entrada visible llamada **Biblioteca**.
 - Al pulsarla, se abrirá una pantalla secundaria titulada **Biblioteca**.
-- La pantalla secundaria utilizará el mismo patrón de navegación ya empleado por Ajustes: flecha de regreso en la parte superior y retorno mediante el botón Atrás del sistema.
+- La pantalla secundaria no mostrará una flecha de regreso en la barra de búsqueda; se sale mediante el botón o gesto Atrás de Android.
 - La píldora principal de navegación quedará oculta mientras se esté dentro de Biblioteca. Al regresar, se mostrará Personal como destino principal seleccionado.
 - No se añadirán en Personal otras entradas o subsecciones en este incremento.
 
@@ -1348,9 +1348,9 @@ El director aprobó una revisión adicional el 2026-12-22: la barra de búsqueda
 
 La pantalla secundaria tendrá esta jerarquía visual:
 
-1. **Encabezado:** flecha de regreso y título Biblioteca.
-2. **Selector de tipo:** dos opciones mutuamente excluyentes, **Películas** y **Series**.
-3. **Selector de estado:** dos opciones mutuamente excluyentes, **Vistas** y **Pendientes**.
+1. **Barra de búsqueda:** una sola superficie para el campo y los iconos que correspondan; en Biblioteca no lleva flecha de regreso.
+2. **Selector de tipo:** píldora flotante, centrada y visualmente igual a la píldora principal, para **Películas** y **Series**.
+3. **Selector de estado:** controles compactos para **Vistas** y **Pendientes**, alineados a la izquierda debajo de la búsqueda.
 4. **Contenido:** cuadrícula de carátulas correspondiente a la combinación seleccionada.
 
 La selección inicial al abrir Biblioteca será **Películas → Vistas**. Cambiar entre los cuatro grupos no alterará ni eliminará registros personales.
@@ -1381,7 +1381,7 @@ La selección inicial al abrir Biblioteca será **Películas → Vistas**. Cambi
 
 #### Implementación inicial de la interfaz
 
-La pantalla se integra desde el destino Personal. La pantalla secundaria oculta la píldora principal, conserva los dos selectores mediante estado guardable y admite regreso tanto mediante su flecha como mediante Atrás de Android. Se utiliza LazyVerticalGrid con GridCells.Adaptive de Jetpack Compose para la cuadrícula desplazable adaptable. No se añade ninguna dependencia nueva.
+La pantalla se integra desde el destino Personal. La pantalla secundaria oculta la píldora principal y conserva los dos selectores mediante estado guardable. La salida se realiza mediante Atrás de Android; no se presenta flecha de regreso en la barra. Se utiliza LazyVerticalGrid con GridCells.Adaptive de Jetpack Compose para la cuadrícula desplazable adaptable. No se añade ninguna dependencia nueva.
 
 La capa de catálogo y biblioteca local todavía no está implementada, por lo que esta primera etapa no inventa películas, series ni carátulas de muestra. En su lugar, las cuatro combinaciones muestran sus mensajes de estado vacío. La conexión con Room, TMDB, las imágenes locales y la apertura de fichas se abordará dentro de los requisitos correspondientes de FLU-001.
 
@@ -1395,22 +1395,22 @@ Fuente técnica oficial consultada el 2026-12-22:
 Se utiliza un único componente visual de barra de búsqueda compartida en las siguientes superficies:
 
 - **Inicio:** barra de búsqueda y acceso a Ajustes; no muestra Filtros.
-- **Biblioteca:** barra de búsqueda, Filtros y Ajustes. Incluye el acceso de regreso al destino Personal.
+- **Biblioteca:** barra de búsqueda continua que contiene el campo, Filtros y Ajustes. No incluye flecha de regreso; la salida se realiza con Atrás de Android.
 - **Descubrir:** barra de búsqueda, Filtros y Ajustes. Este es el nuevo nombre visible del destino principal que antes se llamaba Buscar; no se crea un cuarto destino ni se cambia la estructura de tres secciones.
 
 La consulta escrita se mantiene en un estado compartido al cambiar entre Inicio, Biblioteca y Descubrir. La conexión de la consulta a TMDB, su activación y los resultados siguen dependiendo de FLU-001/DEC-028.
 
-El icono Filtros se muestra únicamente en Biblioteca y Descubrir. Hasta que BUS-004 defina los filtros y su comportamiento, el control permanece deshabilitado; no debe abrir una pantalla vacía ni ejecutar una acción ficticia. El acceso Ajustes funciona desde las tres superficies y debe conservar el destino de origen al regresar.
+El icono Filtros se muestra únicamente en Biblioteca y Descubrir. Hasta que BUS-004 defina los filtros y su comportamiento, el control permanece deshabilitado; no debe abrir una pantalla vacía ni ejecutar una acción ficticia. El acceso Ajustes funciona desde las tres superficies y debe conservar el destino de origen al regresar. En Biblioteca no se incluye una flecha de regreso dentro de la barra; la salida de la pantalla secundaria se realiza mediante Atrás de Android.
 
 La implementación usa un componente propio sobre APIs estables de Compose para controlar estilo, estado compartido y accesibilidad. No se adopta el componible Material 3 `SearchBar` porque la documentación oficial consultada lo identifica como experimental y su expansión/sugerencias no son necesarias para este alcance.
 
 ### 6.20 Selector de Biblioteca compacto (DEC-036)
 
-**Estado:** APROBADO por el director el 2026-12-22.
+**Estado:** APROBADO por el director el 2026-12-22 y precisado en DEC-037.
 
 Dentro de Biblioteca:
 - La barra de búsqueda va primero en la parte superior.
-- **Películas / Series** se muestra como una píldora segmentada principal con dos opciones excluyentes.
+- **Películas / Series** se muestra en una píldora flotante centrada, que reutiliza exactamente el mismo componente visual que la píldora de navegación principal (contenedor, sombra, altura, separación y estilo de selección).
 - **Vistas / Pendientes** se muestra debajo de la barra, alineado a la izquierda, mediante controles compactos de menor jerarquía visual.
 - Los controles compactos mantienen áreas táctiles adecuadas para accesibilidad aun cuando su representación gráfica sea más pequeña.
 - La selección de cada grupo es independiente y se conserva al regresar de Ajustes o al cambiar entre las cuatro combinaciones.
@@ -1427,6 +1427,18 @@ La píldora inferior de navegación principal se comporta así en las superficie
 - La píldora inicia visible al abrir Prisma.
 
 La animación debe mantener accesible la navegación: el desplazamiento hacia arriba siempre debe poder volver a mostrar la píldora, incluso si el contenido llega a su límite superior.
+
+### 6.22 Correcciones de composición visual de Biblioteca y Personal (DEC-037)
+
+**Estado:** APROBADO por el director el 2026-12-22.
+
+La revisión correctiva concreta tres reglas:
+
+1. **Píldora Películas / Series:** debe ser una píldora flotante como la navegación principal. Reutiliza el mismo componente de selección para mantener igualdad de forma, superficie, sombra, espaciado, altura y estilo de selección. No debe estirarse como un selector ancho independiente.
+2. **Barra de búsqueda integrada:** el campo de búsqueda y los iconos que correspondan a cada pantalla comparten una única superficie redondeada. Los iconos no aparecen separados fuera del buscador. En Inicio aparecen el campo y Ajustes; en Biblioteca y Descubrir aparecen el campo, Filtros y Ajustes. En Biblioteca no aparece una flecha de regreso a la izquierda de la barra. El botón/gesto Atrás de Android mantiene la salida de la pantalla secundaria.
+3. **Personal sin encabezado repetido:** la pantalla Personal no presenta un título textual "Personal" encima de su contenido, porque la sección activa ya está identificada mediante la píldora de navegación inferior. La entrada Biblioteca permanece visible.
+
+La corrección se implementa mediante un componente reutilizable para la píldora principal y la de Biblioteca, una única superficie para la búsqueda y la eliminación del encabezado redundante. No modifica la navegación principal, la paleta cromática, los estados de Biblioteca ni las reglas de Pendientes/Vistas.
 
 ## 7. Decisiones pendientes del director
 
@@ -1473,6 +1485,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-034 | Barra de búsqueda compartida en Inicio, Biblioteca y Descubrir; Inicio no muestra Filtros, Biblioteca y Descubrir sí (deshabilitado mientras BUS-004 siga pendiente). Ajustes funciona en las tres superficies. | APROBADO |
 | DEC-035 | La píldora inferior de navegación se oculta al desplazar hacia abajo y reaparece al desplazar hacia arriba. En Biblioteca, la navegación principal ya está oculta por ser una pantalla secundaria. | APROBADO |
 | DEC-036 | En Biblioteca, Películas/Series se presenta como una píldora segmentada principal y Vistas/Pendientes como controles compactos alineados a la izquierda bajo la barra de búsqueda. | APROBADO |
+| DEC-037 | Corrección de composición: Películas/Series reutiliza la misma píldora flotante que la navegación principal; buscador e iconos forman una única barra continua, sin flecha de salida en Biblioteca; Personal no repite el encabezado "Personal". | APROBADO |
 | TEC-004 | Compatibilidad verificada entre la versión concreta de Room, KSP, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
@@ -1526,3 +1539,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba la propuesta de Biblioteca (DEC-033). Se implementa la entrada Biblioteca en Personal y una pantalla secundaria con selectores Películas/Series y Vistas/Pendientes, cuadrícula adaptable preparada para datos reales y mensajes vacíos contextuales. La pantalla conserva sus selectores durante la sesión, oculta la píldora principal y permite regresar mediante flecha o Atrás de Android. La conexión a catálogo/Room y los títulos reales no se incorporan en este incremento. PER-004 queda EN DESARROLLO hasta compilación y validación manual. Sin dependencias nuevas. |
 | 2026-12-22 | El director solicita una barra de búsqueda compartida en Inicio, Biblioteca y Descubrir; Filtros no se muestra en Inicio, mientras que Biblioteca y Descubrir muestran Filtros y Ajustes. Se aprueba el comportamiento de ocultar la píldora de navegación al desplazarse hacia abajo y mostrarla al desplazarse hacia arriba. El destino Buscar pasa a llamarse Descubrir sin añadir una sección principal. Se registran DEC-034 y DEC-035 como APROBADOS. |
 | 2026-12-22 | El director solicita que Películas/Series sea una píldora segmentada principal y que Vistas/Pendientes se reduzca a controles compactos bajo la barra de búsqueda, alineados a la izquierda. Se registra DEC-036 como APROBADO. |
+| 2026-12-22 | El director identifica tres errores visuales en el incremento anterior: la píldora Películas/Series no coincidía con la píldora principal, la búsqueda y sus iconos estaban visualmente separados y Biblioteca mostraba una flecha de salida no deseada; además Personal repetía su nombre como encabezado. Se aprueba la corrección: reutilizar el componente común de píldora flotante, integrar campo e iconos en una única superficie y eliminar la flecha de Biblioteca y el encabezado Personal. Se registra DEC-037 como APROBADO; la implementación queda en desarrollo hasta CI y validación del director. |
