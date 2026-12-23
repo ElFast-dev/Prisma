@@ -1014,7 +1014,7 @@ La validación visual y funcional en dispositivo físico corresponde al director
 
 ### 6.14 Paleta cromática aprobada — Océano para Obsidiana y Cuarzo
 
-**Estado:** PALETA APROBADA (DEC-018); AJUSTE DE SUPERFICIES DE OBSIDIANA APROBADO; IMPLEMENTACIÓN EN DESARROLLO (THE-004). El director aprobó los valores Océano originales el 2026-12-22 y, el mismo día, aprobó sustituir las superficies oscuras azuladas por una escala de grises neutros con fondo `#121212`. Los acentos azul océano, cian y coral se conservan. La implementación original compiló en CI #27; esta revisión de superficies está pendiente de su propia compilación y de la validación visual y funcional del director en su teléfono.
+**Estado:** PALETA APROBADA (DEC-018); AJUSTE DE SUPERFICIES DE OBSIDIANA APROBADO; IMPLEMENTACIÓN EN DESARROLLO (THE-004). El director aprobó los valores Océano originales el 2026-12-22 y, el mismo día, aprobó sustituir las superficies oscuras azuladas por una escala de grises neutros con fondo `#121212`. Los acentos azul océano, cian y coral se conservan. La revisión de superficies compiló correctamente en CI Android #30 (run `51212488692`, commit `e5ad15aa2a5bad832c165ee3fbc21a0187229346`) y publicó el artefacto `Prisma-debug-e5ad15aa2a5bad832c165ee3fbc21a0187229346` (12,282,727 bytes; ID `17613180307`; vence 2027-01-06). La validación visual y funcional del director en su teléfono sigue pendiente.
 
 #### Dirección cromática
 
@@ -1126,7 +1126,9 @@ Los colores fijos conservan sus mismos valores en Cuarzo y Obsidiana:
 
 **Verificación automatizada:** GitHub Actions Android CI, ejecución #27 (run `51127315903`), sobre el commit `da83c499059ced649d458c04adc3f807967f2a39`, terminó correctamente. Pasaron la validación del Gradle Wrapper y `./gradlew --no-daemon :app:assembleDebug`; se subió el artefacto `Prisma-debug-da83c499059ced649d458c04adc3f807967f2a39` (12,282,797 bytes; artefacto ID `17576577955`; caducidad 2027-01-05). CI no utilizó emuladores ni pruebas instrumentadas.
 
-La ejecución #28 (run `51127876850`) volvió a compilar la punta de `main` (`7652b35763c2fd984af0c22e4a9ecc1f1e79660f`) y terminó correctamente. Publicó `Prisma-debug-7652b35763c2fd984af0c22e4a9ecc1f1e79660f` (12,282,802 bytes; artefacto ID `17575414162`; caducidad 2027-01-05). Esta ejecución confirma la compilación de la revisión actual del repositorio; no sustituye la validación manual de la interfaz.
+La ejecución #28 (run `51127876850`) volvió a compilar la punta de `main` (`7652b35763c2fd984af0c22e4a9ecc1f1e79660f`) y terminó correctamente. Publicó `Prisma-debug-7652b35763c2fd984af0c22e4a9ecc1f1e79660f` (12,282,802 bytes; artefacto ID `17575414162`; caducidad 2027-01-05). Esta ejecución confirma la compilación de la revisión de entonces; no sustituye la validación manual de la interfaz.
+
+La ejecución #30 (run `51212488692`) terminó correctamente sobre el commit `e5ad15aa2a5bad832c165ee3fbc21a0187229346`: validación del Wrapper y `:app:assembleDebug` completadas, con artefacto `Prisma-debug-e5ad15aa2a5bad832c165ee3fbc21a0187229346` (12,282,727 bytes; ID `17613180307`; caducidad 2027-01-06). No se utilizaron emuladores ni pruebas instrumentadas. Esta es la compilación que contiene la nueva escala gris de Obsidiana; su revisión manual sigue pendiente.
 
 **Validación pendiente del director en dispositivo físico:** revisar Automático con el sistema claro y oscuro, Obsidiana forzado con sistema claro y oscuro, Cuarzo forzado con sistema claro y oscuro, la barra de estado y navegación, la pantalla de Ajustes y el estado seleccionado de la píldora de navegación. Confirmar que no aparecen colores ajenos a la paleta y que las pantallas existentes se leen correctamente.
 
@@ -1157,11 +1159,11 @@ Se recalcularon las relaciones de contraste de los principales pares de texto y 
 | Texto sobre terciario | 5.50:1 | 7.65:1 |
 | Texto sobre contenedor terciario | 13.04:1 | 7.04:1 |
 | Texto principal sobre fondo | 15.83:1 | 15.01:1 |
-| Texto principal sobre superficie | 15.39:1 | 13.94:1 |
-| Texto secundario sobre contenedor bajo | 7.18:1 | 8.87:1 |
-| Texto secundario sobre contenedor | 7.18:1 | 8.26:1 |
-| Texto secundario sobre contenedor alto | 7.18:1 | 7.64:1 |
-| Texto secundario sobre contenedor más alto | 7.18:1 | 7.02:1 |
+| Texto principal sobre superficie | 16.28:1 | 13.94:1 |
+| Texto secundario sobre contenedor bajo | 8.36:1 | 8.87:1 |
+| Texto secundario sobre contenedor | 8.04:1 | 8.26:1 |
+| Texto secundario sobre contenedor alto | 7.62:1 | 7.64:1 |
+| Texto secundario sobre contenedor más alto | 7.24:1 | 7.02:1 |
 | Contorno normal sobre superficie | 4.74:1 | 1.82:1 |
 | Contorno fuerte sobre superficie | 4.74:1 | 5.04:1 |
 | Texto sobre error | 6.46:1 | 7.72:1 |
@@ -1254,4 +1256,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba la paleta cromática completa Océano para Obsidiana y Cuarzo: roles Material 3, superficies, textos, colores semánticos, roles fijos, reglas de aplicación y revisión estática de contraste. Se documenta en 6.14, DEC-018 pasa a APROBADO y los detalles restantes de tipografía, formas, iconografía y estilo de componentes se separan en DEC-026 (PENDIENTE DE DEFINICIÓN). La aprobación se registra sin modificar el código de la aplicación. |
 | 2026-12-22 | Se implementa la paleta Océano aprobada en `PrismaColors.kt` y `PrismaTheme.kt`; se adapta la píldora de navegación en `PrismaApp.kt` para utilizar la superficie de contenedor y el contenedor primario seleccionado. Se exponen tokens semánticos mediante CompositionLocal. CI Android #27 (run `51127315903`, commit `da83c499059ced649d458c04adc3f807967f2a39`) valida Wrapper y compila `:app:assembleDebug`; publica el artefacto `Prisma-debug-da83c499059ced649d458c04adc3f807967f2a39` (12,282,797 bytes; ID `17576577955`; vence 2027-01-05). Se añade THE-004 en estado EN DESARROLLO hasta la validación manual del director en su dispositivo. |
 | 2026-12-22 | CI Android #28 (run `51127876850`) vuelve a compilar correctamente la punta de `main` (`7652b35763c2fd984af0c22e4a9ecc1f1e79660f`) y publica el artefacto `Prisma-debug-7652b35763c2fd984af0c22e4a9ecc1f1e79660f` (12,282,802 bytes; ID `17575414162`; vence 2027-01-05). Se sincroniza README con el estado real de la paleta Océano: implementada y compilada, con validación visual manual pendiente. THE-004 sigue EN DESARROLLO. |
-| 2026-12-22 | El director aprueba que Obsidiana sustituya sus superficies azuladas por una escala neutral: fondo `#121212`, superficie `#1A1A1A`, contenedores `#1E1E1E` / `#242424` / `#2A2A2A` / `#303030`, texto `#E6E6E6`, texto secundario `#BDBDBD` y contorno `#454545`. Se conservan los acentos Océano (azul, cian y coral). Se documenta que `surfaceTint` pasa a gris para impedir elevación tonal cian y que el contorno normal `#454545` no alcanza por sí solo 3:1; el token de contorno fuerte queda en `#8A8A8A`. Se actualizan código y documentación, con compilación CI y validación manual todavía pendientes. |
+| 2026-12-22 | El director aprueba que Obsidiana sustituya sus superficies azuladas por una escala neutral: fondo `#121212`, superficie `#1A1A1A`, contenedores `#1E1E1E` / `#242424` / `#2A2A2A` / `#303030`, texto `#E6E6E6`, texto secundario `#BDBDBD` y contorno `#454545`. Se conservan los acentos Océano (azul, cian y coral). Se documenta que `surfaceTint` pasa a gris para impedir elevación tonal cian y que el contorno normal `#454545` no alcanza por sí solo 3:1; el token de contorno fuerte queda en `#8A8A8A`. Se actualizan código y documentación; CI #30 compila correctamente el APK y la validación visual manual sigue pendiente. |
