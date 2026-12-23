@@ -142,6 +142,8 @@ La regla se aplica tanto a películas como a series:
 
 La fuente de verdad de estos registros y marcas será el almacenamiento local. Cada nuevo visionado crea un registro propio; no sobrescribe los anteriores. La fecha se establece automáticamente con el día local actual al registrar la vista. No se utiliza la fecha de estreno como fecha del visionado. La posibilidad de seleccionar o corregir manualmente la fecha queda pendiente de definición en DEC-011.
 
+En series, la unidad de visionado puede ser la serie completa, una temporada o un episodio; las tres opciones son independientes, opcionales y combinables a elección del usuario (DEC-009). El alcance de Pendientes entre esos niveles sigue pendiente de DEC-032.
+
 ### 4.3 Inicio
 
 **HOM-001 — Carruseles de contenido**  
@@ -309,9 +311,16 @@ La pantalla o ventana para consultar el historial todavía no tiene diseño apro
 **VIS-002 — Registro individual de cada visionado**  
 **Estado:** APROBADO
 
-Cada acción explícita de registrar una vista crea un registro individual para la película o serie, con la fecha local del día en que se realizó esa acción. Un título puede acumular varios registros de visionado. Cada registro puede tener una clasificación opcional de 1 a 10; esa clasificación no es obligatoria.
+Cada acción explícita de registrar una vista crea un registro individual con la fecha local del día en que se realizó esa acción. Una película puede acumular varios registros de visionado.
 
-La marca activa de Pendientes se elimina cuando se crea un nuevo registro de visionado, pero los registros anteriores se conservan. La regla se aplica a películas y series. En series, la unidad de registro (serie completa, temporada o episodio) continúa pendiente de definición en DEC-009.
+En una serie, el usuario puede elegir libremente registrar visionados en cualquiera de estos tres niveles:
+- **Serie completa.**
+- **Temporada.**
+- **Episodio.**
+
+Los tres niveles son independientes y opcionales. El usuario puede utilizar solo uno, dos o los tres niveles, según prefiera. Registrar la serie completa no crea registros para sus temporadas ni episodios; registrar una temporada no registra automáticamente sus episodios ni la serie completa; registrar un episodio tampoco modifica los registros de la temporada ni de la serie. Cada registro conserva su propia fecha local y puede tener una clasificación opcional de 1 a 10.
+
+La regla de Pendientes ya aprobada se mantiene para el título de película o serie; cómo se aplica a la serie completa, temporadas y episodios, y qué nivel se retira al registrar un visionado, queda pendiente de DEC-032.
 
 ### 4.8 Colecciones
 
@@ -1270,13 +1279,14 @@ Fuentes oficiales de TMDB:
 
 El modelo debe preservar conceptos independientes:
 
-- **Elemento de catálogo:** identifica una película o serie mediante el tipo de medio y el identificador de TMDB.
-- **Visionado:** registro individual asociado a un elemento de catálogo. Cada acción explícita de registrar una vista crea un registro nuevo y guarda la fecha local del día de la acción. Un elemento puede tener varios registros.
+- **Elemento de catálogo y unidad de seguimiento:** identifica una película o una unidad de una serie. En películas, la unidad es la película. En series, puede ser la serie completa, una temporada o un episodio.
+- **Visionado:** registro individual asociado a una unidad de seguimiento. Cada acción explícita de registrar una vista crea un registro nuevo y guarda la fecha local del día de la acción. Una unidad puede tener varios registros.
+- **Independencia de niveles en series:** serie completa, temporadas y episodios mantienen sus historiales por separado. Los registros no se propagan ni se crean automáticamente entre niveles. El usuario puede escoger uno o combinar varios niveles libremente.
 - **Clasificación de un visionado:** relación opcional con un registro de visionado, con puntuación entre 1 y 10. Un visionado puede no tener clasificación.
-- **Clasificación independiente:** clasificación asociada al elemento de catálogo sin necesidad de crear un visionado.
-- **Pendiente activo:** marca local independiente del historial. Puede añadirse aunque existan visionados anteriores. Al crear un visionado se elimina esa marca; el usuario puede volver a activarla posteriormente.
+- **Clasificación independiente:** clasificación asociada al título sin necesidad de crear un visionado. La posibilidad de varias clasificaciones independientes y su nivel de aplicación en series siguen pendientes de DEC-012.
+- **Pendiente activo:** marca local independiente del historial. Puede añadirse aunque existan visionados anteriores. Al crear un visionado se elimina esa marca; el usuario puede volver a activarla posteriormente. Su alcance entre serie completa, temporada y episodio aún debe definirse en DEC-032.
 
-No se debe reducir el historial a un booleano `watched`, sobrescribir la fecha anterior al registrar otra vista ni almacenar Pendientes como un estado excluyente que elimine el historial. La posibilidad de una clasificación independiente adicional y su regla de edición se mantiene pendiente (DEC-012).
+No se debe reducir el historial a un booleano `watched`, sobrescribir la fecha anterior al registrar otra vista ni almacenar Pendientes como un estado excluyente que elimine el historial. En series, tampoco se deben propagar automáticamente los registros entre serie completa, temporadas y episodios. La gestión de clasificaciones independientes permanece pendiente en DEC-012; la aplicación jerárquica de Pendientes permanece pendiente en DEC-032.
 
 #### Implicaciones para Room
 
@@ -1304,7 +1314,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-006 | Al seleccionar un resultado de película o serie en FLU-001 se abre su ficha básica. La acción está aprobada; los campos de la ficha siguen pendientes en DEC-029. | APROBADO |
 | DEC-007 | Diseño y organización interna de Biblioteca y de las listas Vistas y Pendientes. | PENDIENTE DE DEFINICIÓN |
 | DEC-008 | Creación, edición, eliminación y acceso a las listas personales mencionadas en el menú de ficha. | PENDIENTE DE DEFINICIÓN |
-| DEC-009 | La regla de visionado se aplica a películas y series; falta decidir si en series se registra la serie completa, una temporada o cada episodio. | PENDIENTE DE DEFINICIÓN |
+| DEC-009 | En series se pueden registrar visionados en tres niveles independientes y opcionales: serie completa, temporada y episodio. El usuario puede usar cualquiera o combinarlos. Registrar un nivel no crea ni modifica visionados de los otros niveles. | APROBADO |
 | DEC-010 | Fecha de estreno regional para futuras funciones que la necesiten. No aplica al registro de visionados de FLU-001, que guarda el día local actual en que se registra la vista. | FUERA DEL ALCANCE DE FLU-001 |
 | DEC-011 | Reglas de visionados repetidos en un mismo día, corrección o eliminación de registros, y comportamiento ante una pulsación repetida accidental. Cada acción de registrar una vista crea un registro con la fecha local del día actual. | PENDIENTE DE DEFINICIÓN |
 | DEC-012 | Gestión de clasificaciones independientes del historial: si puede existir más de una por título, cómo se modifica/elimina y si se muestra una puntuación general. La escala 1–10 y su independencia opcional respecto a los visionados están aprobadas en CLA-003. | PENDIENTE DE DEFINICIÓN |
@@ -1330,6 +1340,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-029 | Campos y disposición de la ficha básica de película o serie que se abrirá desde un resultado en FLU-001. | PENDIENTE DE DEFINICIÓN |
 | DEC-030 | Modelo de Vistas/Pendientes: cada nuevo visionado crea un registro con la fecha local actual y retira la marca activa de Pendientes; Pendientes puede añadirse de nuevo en cualquier momento, incluso con visionados anteriores. | APROBADO |
 | DEC-031 | Esquema de Room, relaciones, persistencia del catálogo consultado y reglas de vigencia, actualización e invalidación de caché. | PENDIENTE DE DEFINICIÓN |
+| DEC-032 | Aplicación de Pendientes en series con seguimiento por serie completa, temporada y episodio: niveles a los que se puede añadir la marca y alcance de su eliminación al registrar un visionado en uno de esos niveles. | PENDIENTE DE DEFINICIÓN |
 | TEC-004 | Compatibilidad verificada entre la versión concreta de Room, KSP, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
@@ -1376,3 +1387,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director confirma que instaló la compilación CI #32 con la paleta azul moderada y que el resultado visual está correcto. THE-004 pasa a COMPLETADO; DEC-027 y la paleta vigente de DEC-018 quedan implementadas y validadas para el alcance aprobado. Tipografía, formas e iconografía permanecen pendientes en DEC-026. |
 | 2026-12-22 | El director aprueba definir el primer flujo integrado de catálogo a biblioteca. Se registra FLU-001 como APROBADO en su alcance general: búsqueda textual de películas/series, apertura de una ficha básica, incorporación a Vistas o Pendientes y lectura local sin conexión. Se aprueban el campo de texto de Buscar, la consulta a TMDB y el alcance mínimo de Biblioteca; los detalles de resultados, ficha y transición de estados quedan pendientes. El director acepta Room para datos estructurados, mantiene Preferences DataStore para preferencias y reserva archivos privados para imágenes; DEC-020 pasa a APROBADO. Se documenta la investigación vigente de TMDB, Room y KSP. No se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director define y aprueba las reglas de visionados, Pendientes y clasificaciones para películas y series: cada acción de registrar una vista crea un registro independiente con la fecha local del día actual; cada visionado puede tener una clasificación opcional de 1 a 10; también se puede clasificar sin visionado; Pendientes puede añadirse en cualquier momento, y registrar una nueva vista elimina la marca activa sin borrar el historial. El usuario puede volver a añadir el título a Pendientes. Se actualizan PER-003, FIC-005, CLA-003, VIS-002, FLU-001 y DEC-030. La unidad de registro de series, las reglas de duplicados/edición, la multiplicidad de clasificaciones independientes y su presentación siguen pendientes. No se modifica código ni se añaden dependencias. |
+| 2026-12-22 | El director aprueba las tres granularidades de visionado para series —serie completa, temporada y episodio— como opciones independientes y opcionales que el usuario puede combinar. Los registros no se propagan entre niveles ni marcan automáticamente otros niveles como vistos. DEC-009 pasa a APROBADO; se documenta en VIS-002 y en el modelo conceptual de persistencia. Se añade DEC-032 para definir cómo interactúa Pendientes con esa jerarquía. No se modifica código ni se añaden dependencias. |
