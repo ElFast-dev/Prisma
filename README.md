@@ -66,7 +66,7 @@ La firma de release y la automatización de GitHub Releases permanecen como prop
 
 La navegación principal entre **Personal**, **Inicio** y **Buscar** está implementada y fue validada manualmente por el director en su teléfono. Los tres destinos siguen mostrando contenido provisional; la biblioteca, los carruseles, el campo de búsqueda, los filtros y las fichas no están implementados.
 
-En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. La pantalla principal de Ajustes muestra únicamente la entrada **Apariencia**; al abrirla se accede a su propia pantalla, con tres opciones excluyentes: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático es el valor inicial; la preferencia se guarda localmente con Preferences DataStore. La pantalla de inicio de Android se mantiene visible hasta cargar esa preferencia, para que la primera interfaz ya aparezca con el tema guardado. El director confirmó el 2026-12-22 que instaló y validó esta versión en su teléfono, incluida la ausencia del destello negro al iniciar con Cuarzo. La paleta cromática **Océano** está integrada: Cuarzo conserva su esquema claro y Obsidiana utiliza ahora una escala neutral de grises con fondo `#121212`, superficies desde `#1A1A1A` hasta `#303030` y texto claro. Los acentos azul océano, cian y coral se mantienen en los componentes. Los esquemas Material 3 y los tokens semánticos están centralizados en `PrismaColors.kt` y seleccionados por `PrismaTheme.kt`. La nueva revisión de Obsidiana se compiló correctamente en CI #30 y su APK debug está disponible como artefacto; la validación visual y funcional final de ambas apariencias corresponde al director en su teléfono. Tipografía, formas, iconografía y estilo de componentes siguen pendientes de definición.
+En **Buscar**, el icono de engranaje de la zona superior abre **Ajustes**. La pantalla principal de Ajustes muestra únicamente la entrada **Apariencia**; al abrirla se accede a su propia pantalla, con tres opciones excluyentes: Automático (sigue el tema de Android), Obsidiana (oscuro) y Cuarzo (claro). Automático es el valor inicial; la preferencia se guarda localmente con Preferences DataStore. La pantalla de inicio de Android se mantiene visible hasta cargar esa preferencia, para que la primera interfaz ya aparezca con el tema guardado. El director confirmó el 2026-12-22 que instaló y validó esta versión en su teléfono, incluida la ausencia del destello negro al iniciar con Cuarzo. La identidad de color se está revisando hacia un azul moderado centrado en `#76B5F0`, usado como color de selección en Obsidiana y Cuarzo. Los secundarios y terciarios pasan a tonos azul grisáceos; se sustituye la combinación de acentos azul petróleo, cian y coral. Se mantienen los fondos neutrales de Cuarzo y la escala gris de Obsidiana con fondo `#121212`. La implementación está en curso y el director debe validar el resultado en su teléfono después de la compilación CI. Tipografía, formas, iconografía y estilo de componentes siguen pendientes de definición.
 
 ## Validación funcional
 
@@ -82,13 +82,13 @@ Comprobaciones de navegación y Apariencia realizadas y confirmadas por el direc
 7. Automático sigue los cambios del tema claro/oscuro de Android.
 8. Atrás desde Apariencia regresa a Ajustes y Atrás desde Ajustes regresa a Buscar.
 
-Comprobaciones pendientes de la paleta Océano, a realizar por el director:
+Comprobaciones pendientes de la paleta azul moderada, a realizar por el director:
 1. Probar Automático con Android en claro y oscuro.
 2. Probar Obsidiana con Android en claro y oscuro; Prisma debe permanecer oscuro.
 3. Probar Cuarzo con Android en claro y oscuro; Prisma debe permanecer claro.
 4. Revisar los colores de la píldora de navegación, las barras del sistema, fondos, superficies, texto y controles existentes.
 5. Comprobar que las imágenes y carátulas no reciben tintes ni filtros de la paleta.
-6. Confirmar que no aparecen colores dinámicos de Android ni tonalidades ajenas a Océano.
+6. Confirmar que no aparecen colores dinámicos de Android ni cian/coral de la paleta anterior.
 7. Revisar que el contraste y la legibilidad se mantienen en ambas apariencias.
 
 

@@ -391,10 +391,10 @@ Reglas aprobadas:
 
 La paleta cromática completa de ambos temas está aprobada y documentada en la sección 6.14. La aprobación de esa paleta no cierra el diseño visual completo: tipografía, formas, iconografía, estilo de componentes y otros detalles permanecen pendientes de definición (DEC-026).
 
-**THE-004 — Aplicación de la paleta cromática Océano**  
+**THE-004 — Aplicación de la paleta azul moderada**  
 **Estado:** EN DESARROLLO
 
-Se aplican los esquemas de color aprobados en DEC-018 para Obsidiana y Cuarzo en Material 3, junto con los tokens semánticos y auxiliares descritos en la sección 6.14. No se modifica el comportamiento de Automático ni se introducen colores dinámicos del fondo de pantalla. La implementación requiere compilación satisfactoria y validación visual y funcional manual del director en un dispositivo Android físico antes de pasar a COMPLETADO.
+Se aplican los esquemas de color vigentes aprobados en DEC-018 y revisados en DEC-027 para Obsidiana y Cuarzo en Material 3, junto con los tokens semánticos y auxiliares descritos en la sección 6.14. No se modifica el comportamiento de Automático, las superficies neutrales aprobadas ni se introducen colores dinámicos del fondo de pantalla. La implementación requiere compilación satisfactoria y validación visual y funcional manual del director en un dispositivo Android físico antes de pasar a COMPLETADO.
 
 ### 4.13 Ajustes
 
@@ -1012,38 +1012,39 @@ Fuentes técnicas consultadas el 2026-12-22:
 La validación visual y funcional en dispositivo físico corresponde al director; no se usan emuladores ni pruebas instrumentadas de interfaz. CI (ejecución #20, run `51121248456`, commit `c3842f98b567ee255ef6f591fb48259c1ff05516`, 2026-12-22) terminó correctamente: validación del Gradle Wrapper, compilación `:app:assembleDebug` y carga del artefacto `Prisma-debug-c3842f98b567ee255ef6f591fb48259c1ff05516` (12,276,047 bytes; artefacto ID `17573781399`; caduca el 2027-01-05). El director confirma que instaló y validó esta compilación en su teléfono: la pantalla principal de Ajustes muestra Apariencia como entrada independiente; el selector de los tres temas aparece dentro de esa subsección; la navegación Atrás respeta los dos niveles; la preferencia se conserva al reiniciar y Cuarzo abre sin el destello negro reportado. Con esta validación manual, AJU-001, AJU-002 y THE-003 quedan COMPLETADOS.
 
 
-### 6.14 Paleta cromática aprobada — Océano para Obsidiana y Cuarzo
+### 6.14 Paleta cromática revisada — Azul moderado para Obsidiana y Cuarzo
 
-**Estado:** PALETA APROBADA (DEC-018); AJUSTE DE SUPERFICIES DE OBSIDIANA APROBADO; IMPLEMENTACIÓN EN DESARROLLO (THE-004). El director aprobó los valores Océano originales el 2026-12-22 y, el mismo día, aprobó sustituir las superficies oscuras azuladas por una escala de grises neutros con fondo `#121212`. Los acentos azul océano, cian y coral se conservan. La revisión de superficies compiló correctamente en CI Android #30 (run `51212488692`, commit `e5ad15aa2a5bad832c165ee3fbc21a0187229346`) y publicó el artefacto `Prisma-debug-e5ad15aa2a5bad832c165ee3fbc21a0187229346` (12,282,727 bytes; ID `17613180307`; vence 2027-01-06). La validación visual y funcional del director en su teléfono sigue pendiente.
+**Estado:** REVISIÓN APROBADA por el director (DEC-027); IMPLEMENTACIÓN EN DESARROLLO (THE-004). El director solicita sustituir la familia de acentos Océano porque no le agrada su combinación de azul petróleo, cian y coral. La nueva dirección utiliza como referencia principal **`#76B5F0`**: un azul medio y moderado, sin saturación excesiva. Esta revisión afecta a los acentos de toda la aplicación, no solo al elemento seleccionado de la navegación.
 
-#### Dirección cromática
+#### Dirección cromática vigente
 
-La identidad cromática aprobada es **Océano**:
-- **Azul océano:** color primario de la aplicación.
-- **Cian:** color secundario.
-- **Coral:** color terciario y acento.
-- No se incorpora violeta a la paleta.
-- Cuarzo es el tema claro y Obsidiana el tema oscuro. Ambos comparten el mismo lenguaje cromático y los roles fijos, adaptando los tonos de superficie y texto al contraste de cada tema.
+- **Color de selección principal:** `#76B5F0`, utilizado como `primaryContainer` en Cuarzo y Obsidiana. El contenido sobre este fondo utiliza `#102A43` para conservar contraste.
+- **Azul de acción para Cuarzo:** `#356F9F`, tono más profundo de la misma familia que mantiene legibles los iconos y acciones sobre superficies claras.
+- **Azul de acción para Obsidiana:** `#76B5F0`, con contenido oscuro `#102A43`.
+- **Acentos secundarios y terciarios:** azules grisáceos apagados. No se usa cian ni coral como colores de marca.
+- **Fondos y superficies:** permanecen neutrales. Obsidiana conserva el fondo `#121212` y su escala gris; Cuarzo conserva sus fondos y superficies claros.
+- **Estados semánticos:** éxito, advertencia y error mantienen sus colores de significado (verde, ámbar y rojo). El estado informativo se integra a la familia azul aprobada.
+- No se incorpora violeta ni se activa el color dinámico del fondo de pantalla Android.
 
-Los valores hexadecimales de las tablas siguientes son los valores aprobados. No deben sustituirse por aproximaciones, colores dinámicos del sistema ni reinterpretaciones sin una nueva decisión del director.
+Los valores hexadecimales siguientes son los valores vigentes aprobados. La paleta Océano documentada en la primera aprobación de DEC-018 queda sustituida por esta revisión; no deben restaurarse sus acentos azul petróleo, cian ni coral.
 
 #### Roles Material 3, superficies y texto
 
 | Rol / token | Cuarzo — claro | Obsidiana — oscuro |
 | --- | --- | --- |
-| `primary` | `#176B87` | `#8CCFE0` |
-| `onPrimary` | `#FFFFFF` | `#003640` |
-| `primaryContainer` | `#C7EAF2` | `#004D5B` |
-| `onPrimaryContainer` | `#002F3B` | `#C7F1FA` |
-| `inversePrimary` | `#8CCFE0` | `#176B87` |
-| `secondary` | `#42636B` | `#A8CBD1` |
-| `onSecondary` | `#FFFFFF` | `#17343A` |
-| `secondaryContainer` | `#C5E8EC` | `#304E54` |
-| `onSecondaryContainer` | `#092F36` | `#C5E8EC` |
-| `tertiary` | `#A64F42` | `#FFB4A3` |
-| `onTertiary` | `#FFFFFF` | `#5F160F` |
-| `tertiaryContainer` | `#FFDAD2` | `#7D2F24` |
-| `onTertiaryContainer` | `#3F0704` | `#FFDAD2` |
+| `primary` | `#356F9F` | `#76B5F0` |
+| `onPrimary` | `#FFFFFF` | `#102A43` |
+| `primaryContainer` | `#76B5F0` | `#76B5F0` |
+| `onPrimaryContainer` | `#102A43` | `#102A43` |
+| `inversePrimary` | `#76B5F0` | `#356F9F` |
+| `secondary` | `#506F8C` | `#A8C1DA` |
+| `onSecondary` | `#FFFFFF` | `#24384C` |
+| `secondaryContainer` | `#D7E4F1` | `#394F66` |
+| `onSecondaryContainer` | `#1E3449` | `#DCE8F4` |
+| `tertiary` | `#59738D` | `#B2C3D4` |
+| `onTertiary` | `#FFFFFF` | `#263B50` |
+| `tertiaryContainer` | `#DFE7F0` | `#40566D` |
+| `onTertiaryContainer` | `#20364B` | `#E1EAF3` |
 | `background` | `#F4F7F8` | `#121212` |
 | `onBackground` | `#171D1F` | `#E6E6E6` |
 | `surface` | `#F8FAFB` | `#1A1A1A` |
@@ -1054,10 +1055,10 @@ Los valores hexadecimales de las tablas siguientes son los valores aprobados. No
 | `surfaceContainerHigh` | `#E4EAEC` | `#2A2A2A` |
 | `surfaceContainerHighest` | `#DDE5E7` | `#303030` |
 | `surfaceVariant` | `#DCE4E7` | `#303030` |
-| `surfaceTint` | `#176B87` | `#1A1A1A` |
+| `surfaceTint` | `#F8FAFB` | `#1A1A1A` |
 | `onSurfaceVariant` | `#3F494C` | `#BDBDBD` |
 | `surfaceDim` | `#D5DEE1` | `#121212` |
-| `surfaceBright` | No especificado | `#303030` |
+| `surfaceBright` | `#FFFFFF` | `#303030` |
 | `outline` | `#667276` | `#454545` |
 | `outlineVariant` | `#BFC9CC` | `#303030` |
 | Texto terciario | `#667276` | `#BDBDBD` |
@@ -1069,13 +1070,11 @@ Los valores hexadecimales de las tablas siguientes son los valores aprobados. No
 | `scrim` | `#000000` | `#000000` |
 | Barra de estado y navegación del sistema | `#F4F7F8` | `#121212` |
 
-En Obsidiana, los fondos y las superficies generales usan únicamente los grises neutros indicados: fondo `#121212`, superficie `#1A1A1A` y contenedores de `#1E1E1E` a `#303030`. El texto principal usa `#E6E6E6` y el secundario `#BDBDBD`. Este último es el color de texto secundario (`onSurfaceVariant`), no el rol Material 3 `secondary`: dicho rol conserva el cian Océano `#A8CBD1`. Los roles `primary`, `secondary`, `tertiary` y sus contenedores continúan siendo acentos de componentes, no sustitutos de los fondos generales.
-
-El rol `surfaceTint` de Obsidiana pasa a `#1A1A1A` para que la elevación tonal de Material 3 no aplique una capa cian sobre las superficies. Los acentos Océano permanecen disponibles en botones, selección y elementos semánticos.
+Las superficies permanecen neutrales y no reciben tintes azules mediante la elevación tonal: `surfaceTint` coincide con la base de superficie en ambos temas. Los acentos azules se aplican a acciones, selección y controles, no a todos los fondos de paneles.
 
 #### Colores semánticos de estado
 
-Estos roles son tokens semánticos de Prisma. Material 3 proporciona los roles cromáticos principales; los roles success, warning e info se añadirán como tokens propios sin alterar los roles estándar.
+Éxito, advertencia y error conservan sus colores de significado. Información utiliza el azul moderado para no mantener el azul petróleo anterior.
 
 | Rol / token | Cuarzo — claro | Obsidiana — oscuro |
 | --- | --- | --- |
@@ -1087,10 +1086,10 @@ Estos roles son tokens semánticos de Prisma. Material 3 proporciona los roles c
 | `onWarning` | `#FFFFFF` | `#3E2C07` |
 | `warningContainer` | `#FFE8B4` | `#5B420C` |
 | `onWarningContainer` | `#2E1B00` | `#FFE8B4` |
-| `info` | `#185E7C` | `#8FCBE8` |
-| `onInfo` | `#FFFFFF` | `#143446` |
-| `infoContainer` | `#D6EBF5` | `#204A61` |
-| `onInfoContainer` | `#003047` | `#D6EBF5` |
+| `info` | `#356F9F` | `#76B5F0` |
+| `onInfo` | `#FFFFFF` | `#102A43` |
+| `infoContainer` | `#D7E4F1` | `#294A68` |
+| `onInfoContainer` | `#1E3449` | `#E1EFFD` |
 | `error` | `#BA1A1A` | `#FFB4AB` |
 | `onError` | `#FFFFFF` | `#690005` |
 | `errorContainer` | `#FFDAD6` | `#93000A` |
@@ -1098,66 +1097,45 @@ Estos roles son tokens semánticos de Prisma. Material 3 proporciona los roles c
 
 #### Roles fijos compartidos por ambos temas
 
-Los colores fijos conservan sus mismos valores en Cuarzo y Obsidiana:
-
 | Rol / token | Valor compartido |
 | --- | --- |
-| `primaryFixed` | `#C7EAF2` |
-| `primaryFixedDim` | `#8CCFE0` |
-| `onPrimaryFixed` | `#002F3B` |
-| `onPrimaryFixedVariant` | `#28535F` |
-| `secondaryFixed` | `#C5E8EC` |
-| `secondaryFixedDim` | `#A7CCD2` |
-| `onSecondaryFixed` | `#092F36` |
-| `onSecondaryFixedVariant` | `#3A5C63` |
-| `tertiaryFixed` | `#FFDAD2` |
-| `tertiaryFixedDim` | `#FFB4A3` |
-| `onTertiaryFixed` | `#3F0704` |
-| `onTertiaryFixedVariant` | `#73352C` |
+| `primaryFixed` | `#D8E9F9` |
+| `primaryFixedDim` | `#B9D5F0` |
+| `onPrimaryFixed` | `#102A43` |
+| `onPrimaryFixedVariant` | `#315575` |
+| `secondaryFixed` | `#DCE6F0` |
+| `secondaryFixedDim` | `#C2D2E1` |
+| `onSecondaryFixed` | `#1E3449` |
+| `onSecondaryFixedVariant` | `#425B74` |
+| `tertiaryFixed` | `#E1E8F0` |
+| `tertiaryFixedDim` | `#C9D5E0` |
+| `onTertiaryFixed` | `#20364B` |
+| `onTertiaryFixedVariant` | `#4A6178` |
 
 #### Implementación técnica
 
-- Los dos `ColorScheme` completos están centralizados en `app/src/main/kotlin/com/jcw/prisma/PrismaColors.kt` como `QuartzColorScheme` y `ObsidianColorScheme`. Se configuran los roles principales, superficies, contornos, errores y todos los roles fijos disponibles en Material 3.
-- Los roles semánticos propios de Prisma —éxito, advertencia e información— y los tokens auxiliares de texto deshabilitado, contorno fuerte y divisor se mantienen en `PrismaExtendedColors`. Se exponen dentro del árbol Compose mediante `LocalPrismaExtendedColors` y la propiedad `MaterialTheme.prismaColors`, sin añadir dependencias.
-- `PrismaTheme.kt` elige los esquemas y tokens extendidos según la preferencia persistida. Conserva la selección de iconos claros/oscuros de las barras del sistema y no modifica tipografía ni formas.
-- La píldora de navegación usa `surfaceContainer` como superficie y `primaryContainer` / `onPrimaryContainer` para la sección seleccionada.
-- En Cuarzo, `surfaceTint` conserva el primario `#176B87`. En Obsidiana, `surfaceTint` usa el gris neutro `#1A1A1A`: Android documenta que este tono se superpone sobre la superficie y gana intensidad con la elevación tonal, por lo que mantener el cian aquí teñiría las superficies que el director pidió neutras. En Cuarzo, `surfaceBright` reutiliza `#FFFFFF`, el mismo valor aprobado para `surfaceContainerLowest`, porque la paleta no definía un valor separado para ese rol.
-- Los tokens semánticos están preparados para componentes futuros; no se añadieron pantallas ni estados de producto que todavía no estén aprobados.
-
-**Verificación automatizada:** GitHub Actions Android CI, ejecución #27 (run `51127315903`), sobre el commit `da83c499059ced649d458c04adc3f807967f2a39`, terminó correctamente. Pasaron la validación del Gradle Wrapper y `./gradlew --no-daemon :app:assembleDebug`; se subió el artefacto `Prisma-debug-da83c499059ced649d458c04adc3f807967f2a39` (12,282,797 bytes; artefacto ID `17576577955`; caducidad 2027-01-05). CI no utilizó emuladores ni pruebas instrumentadas.
-
-La ejecución #28 (run `51127876850`) volvió a compilar la punta de `main` (`7652b35763c2fd984af0c22e4a9ecc1f1e79660f`) y terminó correctamente. Publicó `Prisma-debug-7652b35763c2fd984af0c22e4a9ecc1f1e79660f` (12,282,802 bytes; artefacto ID `17575414162`; caducidad 2027-01-05). Esta ejecución confirma la compilación de la revisión de entonces; no sustituye la validación manual de la interfaz.
-
-La ejecución #30 (run `51212488692`) terminó correctamente sobre el commit `e5ad15aa2a5bad832c165ee3fbc21a0187229346`: validación del Wrapper y `:app:assembleDebug` completadas, con artefacto `Prisma-debug-e5ad15aa2a5bad832c165ee3fbc21a0187229346` (12,282,727 bytes; ID `17613180307`; caducidad 2027-01-06). No se utilizaron emuladores ni pruebas instrumentadas. Esta es la compilación que contiene la nueva escala gris de Obsidiana; su revisión manual sigue pendiente.
-
-**Validación pendiente del director en dispositivo físico:** revisar Automático con el sistema claro y oscuro, Obsidiana forzado con sistema claro y oscuro, Cuarzo forzado con sistema claro y oscuro, la barra de estado y navegación, la pantalla de Ajustes y el estado seleccionado de la píldora de navegación. Confirmar que no aparecen colores ajenos a la paleta y que las pantallas existentes se leen correctamente.
-
-#### Reglas de aplicación aprobadas
-
-- Las acciones principales utilizan `primary` como fondo y `onPrimary` como contenido.
-- El elemento seleccionado de la navegación utiliza `primaryContainer` y `onPrimaryContainer`. La superficie de la píldora utiliza el rol de superficie de contenedor correspondiente.
-- Los iconos normales utilizan `onSurfaceVariant`, salvo que su función requiera un color semántico o de acción.
-- Las tarjetas utilizan `surfaceContainer`.
-- Los campos de texto utilizan `surfaceContainerLow`; su contorno usa `outline` en estado normal y `primary` cuando están enfocados.
-- Las barras de progreso usan `primary`.
-- Los diálogos utilizan `surfaceContainerHigh`.
-- Los estados de éxito, advertencia, información y error utilizan sus tokens semánticos. El significado no debe comunicarse exclusivamente mediante el color: debe acompañarse de texto, icono u otra señal accesible.
-- Las carátulas, carteles y demás imágenes de catálogo se muestran sin tintes, filtros ni superposiciones cromáticas de tema.
-- No se activa el color dinámico basado en el fondo de pantalla Android. Prisma conserva su paleta de marca.
-- Las barras de estado y navegación del sistema adoptan el color de fondo del tema activo.
+- `QuartzColorScheme` y `ObsidianColorScheme` se mantienen centralizados en `app/src/main/kotlin/com/jcw/prisma/PrismaColors.kt`.
+- `primaryContainer` es exactamente `#76B5F0` en ambos temas; `onPrimaryContainer` es `#102A43`. Por tanto, la selección visible de la píldora usa ese azul en Cuarzo y Obsidiana.
+- Cuarzo usa el primario más profundo `#356F9F` para iconos y acciones sobre superficies claras; Obsidiana utiliza `#76B5F0` con contenido oscuro.
+- Los roles secundarios y terciarios se mantienen dentro de una familia de azules grisáceos, sin cian ni coral como colores de identidad.
+- Los roles semánticos de éxito, advertencia e información y los auxiliares de texto deshabilitado, contorno fuerte y divisor continúan disponibles mediante `PrismaExtendedColors` y `MaterialTheme.prismaColors`.
+- `PrismaTheme.kt` selecciona el esquema según la preferencia guardada; Automático sigue consultando `isSystemInDarkTheme()`. No se modifica el almacenamiento ni la navegación.
+- La píldora usa `surfaceContainer` para su fondo y `primaryContainer` / `onPrimaryContainer` para la sección seleccionada.
+- `surfaceTint` es neutral en ambos temas para no teñir tarjetas y superficies elevadas. Los acentos azules aparecen en las acciones y selecciones.
+- No se modifican tipografía, formas, navegación, pantallas, estados semánticos de éxito/advertencia/error ni imágenes y carátulas. Las imágenes se mantienen sin tintes ni filtros.
 
 #### Revisión de contraste
 
-Se recalcularon las relaciones de contraste de los principales pares de texto y fondo de ambos temas. Los pares de texto enumerados alcanzan el mínimo de **4.5:1** establecido por WCAG 2.2 para texto normal. Los contornos de controles se evalúan por separado con el criterio de contraste no textual de **3:1**. Los ratios se redondean a dos decimales:
+Relaciones calculadas sobre los valores hexadecimales aprobados. Los pares de texto normal enumerados superan 4.5:1, y el límite de controles se evalúa por separado con el criterio no textual de 3:1.
 
 | Par revisado | Cuarzo | Obsidiana |
 | --- | ---: | ---: |
-| Texto sobre primario | 6.02:1 | 7.56:1 |
-| Texto sobre contenedor primario | 11.21:1 | 7.86:1 |
-| Texto sobre secundario | 6.50:1 | 7.63:1 |
-| Texto sobre contenedor secundario | 10.96:1 | 6.88:1 |
-| Texto sobre terciario | 5.50:1 | 7.65:1 |
-| Texto sobre contenedor terciario | 13.04:1 | 7.04:1 |
+| Texto sobre primario | 5.35:1 | 6.72:1 |
+| Texto sobre contenedor primario / selección | 6.72:1 | 6.72:1 |
+| Texto sobre secundario | 5.26:1 | 6.48:1 |
+| Texto sobre contenedor secundario | 9.90:1 | 6.80:1 |
+| Texto sobre terciario | 4.93:1 | 6.39:1 |
+| Texto sobre contenedor terciario | 9.95:1 | 6.23:1 |
 | Texto principal sobre fondo | 15.83:1 | 15.01:1 |
 | Texto principal sobre superficie | 16.28:1 | 13.94:1 |
 | Texto secundario sobre contenedor bajo | 8.36:1 | 8.87:1 |
@@ -1166,21 +1144,22 @@ Se recalcularon las relaciones de contraste de los principales pares de texto y 
 | Texto secundario sobre contenedor más alto | 7.24:1 | 7.02:1 |
 | Contorno normal sobre superficie | 4.74:1 | 1.82:1 |
 | Contorno fuerte sobre superficie | 4.74:1 | 5.04:1 |
+| Texto sobre información | 5.35:1 | 6.72:1 |
+| Texto sobre contenedor de información | 9.90:1 | 7.90:1 |
 | Texto sobre error | 6.46:1 | 7.72:1 |
 | Texto sobre contenedor de error | 13.26:1 | 7.24:1 |
 
-También se revisaron los pares de texto y fondo de los estados semánticos: éxito (6.73:1 en Cuarzo y 7.43:1 en Obsidiana), advertencia (6.53:1 y 8.34:1) e información (7.16:1 y 7.38:1). Todos esos pares superan 4.5:1. En Obsidiana, el contorno normal aprobado `#454545` sobre la superficie `#1A1A1A` obtiene 1.82:1: no alcanza 3:1 y, por tanto, no debe ser la única señal visual para identificar un control activo. Cuando el límite de un control necesite contraste perceptible, se utilizará el token de contorno fuerte `#8A8A8A` (5.04:1) o el color primario; el estado enfocado conserva el primario según la regla aprobada.
+Los pares de éxito y advertencia conservan los ratios revisados en la propuesta anterior: éxito (6.73:1 en Cuarzo y 7.43:1 en Obsidiana), advertencia (6.53:1 y 8.34:1). En Obsidiana, el contorno normal `#454545` sobre `#1A1A1A` obtiene 1.82:1: no debe utilizarse como única señal visual de un límite interactivo. Cuando el borde de un control necesite distinguirse, se usará `#8A8A8A` (5.04:1) o un acento azul con contraste suficiente.
 
-Esta es una comprobación estática de los pares definidos, no una certificación completa de accesibilidad ni una validación de todos los componentes en pantalla. Al implementar la paleta se deberán revisar los estados reales, tamaños de texto, iconos, controles y cualquier combinación adicional que aparezca en la interfaz.
+La revisión es estática; no equivale a una certificación completa de accesibilidad. La compilación y la validación manual deben revisar los componentes reales, estados de foco, tamaños de texto e iconos cuando se prueben en el teléfono.
 
 Fuentes técnicas consultadas el 2026-12-22:
 - [Android — Material Design 3 in Compose](https://developer.android.com/develop/ui/compose/designsystems/material3)
 - [Android — ColorScheme de Material 3 para Compose](https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme)
-- [Android — Material Design 3 en Compose, elevación tonal](https://developer.android.com/develop/ui/compose/designsystems/material3)
-- [W3C — Web Content Accessibility Guidelines (WCAG) 2.2, criterio 1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum)
+- [W3C — WCAG 2.2, criterio 1.4.3 Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#contrast-minimum)
 - [W3C — WCAG 2.2, criterio 1.4.11 Non-text Contrast (Minimum)](https://www.w3.org/TR/WCAG22/#non-text-contrast)
 
-**Límite de esta decisión:** DEC-018 aprueba la paleta de color y sus reglas de uso. No aprueba todavía una tipografía, geometría de formas, estilo de iconos, animaciones, componentes adicionales ni nuevas pantallas. Esos elementos permanecen pendientes en DEC-026. El código de la paleta y la compilación debug están realizados; THE-004 permanece EN DESARROLLO hasta que el director complete y confirme la validación manual indicada arriba.
+**Límite de esta decisión:** la revisión de paleta aprueba únicamente el lenguaje cromático azul moderado y los tokens indicados. No aprueba todavía tipografía, geometría de formas, estilo de iconos, animaciones, componentes adicionales ni nuevas pantallas; esos elementos permanecen pendientes en DEC-026. THE-004 sigue EN DESARROLLO hasta que el cambio se compile y el director lo valide manualmente en su teléfono.
 
 ## 7. Decisiones pendientes del director
 
@@ -1205,7 +1184,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-015 | País o región que se consultará para disponibilidad de streaming y cómo se mostrarán la fecha o vigencia de esos datos de JustWatch entregados por TMDB. El proveedor y el permiso de uso ya están aprobados. | PENDIENTE DE DEFINICIÓN |
 | DEC-016 | Diseño de las fichas de personas y detalle de sus créditos. | PENDIENTE DE DEFINICIÓN |
 | DEC-017 | Fuente y reglas de También podría gustarte. | PENDIENTE DE DEFINICIÓN |
-| DEC-018 | Paleta cromática completa de Obsidiana y Cuarzo, dirección Océano, con fondos y superficies neutrales en Obsidiana (`#121212` y escala gris), acentos, roles Material 3 y semánticos, colores fijos, contraste revisado y reglas de uso según 6.14. | APROBADO |
+| DEC-018 | Paleta cromática completa vigente de Obsidiana y Cuarzo: acento azul moderado centrado en `#76B5F0`, familia secundaria/terciaria azul grisácea, superficies neutrales, roles Material 3 y semánticos, colores fijos, contraste y reglas de uso según 6.14. | APROBADO |
 | DEC-019 | Resto de subsecciones y opciones de Ajustes. Apariencia está aprobada en AJU-002; no se incorporan otras subsecciones en este incremento. | PENDIENTE DE DEFINICIÓN |
 | DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidación de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
@@ -1217,6 +1196,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | TEC-003 | Base técnica Android: Gradle, Android Gradle Plugin, Kotlin, Jetpack Compose y CI de compilación debug según 6.11. | COMPLETADO |
 | DEC-025 | Comportamiento del selector Ajustes → Apariencia: Automático sigue el modo del sistema; Obsidiana fuerza oscuro; Cuarzo fuerza claro; Automático es el valor inicial y la selección se guarda localmente. | APROBADO |
 | DEC-026 | Tipografía, formas, iconografía, estilo de componentes y demás detalles de identidad visual de Obsidiana y Cuarzo, fuera de la paleta cromática aprobada en DEC-018. | PENDIENTE DE DEFINICIÓN |
+| DEC-027 | Revisión de la identidad cromática: sustituir la familia de acentos Océano por un azul moderado alrededor de `#76B5F0` para toda la app, manteniendo grises neutrales de Obsidiana, neutrales de Cuarzo y colores semánticos de éxito, advertencia y error. | APROBADO |
 
 ## 8. Criterios de aceptación y finalización
 
@@ -1257,3 +1237,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | Se implementa la paleta Océano aprobada en `PrismaColors.kt` y `PrismaTheme.kt`; se adapta la píldora de navegación en `PrismaApp.kt` para utilizar la superficie de contenedor y el contenedor primario seleccionado. Se exponen tokens semánticos mediante CompositionLocal. CI Android #27 (run `51127315903`, commit `da83c499059ced649d458c04adc3f807967f2a39`) valida Wrapper y compila `:app:assembleDebug`; publica el artefacto `Prisma-debug-da83c499059ced649d458c04adc3f807967f2a39` (12,282,797 bytes; ID `17576577955`; vence 2027-01-05). Se añade THE-004 en estado EN DESARROLLO hasta la validación manual del director en su dispositivo. |
 | 2026-12-22 | CI Android #28 (run `51127876850`) vuelve a compilar correctamente la punta de `main` (`7652b35763c2fd984af0c22e4a9ecc1f1e79660f`) y publica el artefacto `Prisma-debug-7652b35763c2fd984af0c22e4a9ecc1f1e79660f` (12,282,802 bytes; ID `17575414162`; vence 2027-01-05). Se sincroniza README con el estado real de la paleta Océano: implementada y compilada, con validación visual manual pendiente. THE-004 sigue EN DESARROLLO. |
 | 2026-12-22 | El director aprueba que Obsidiana sustituya sus superficies azuladas por una escala neutral: fondo `#121212`, superficie `#1A1A1A`, contenedores `#1E1E1E` / `#242424` / `#2A2A2A` / `#303030`, texto `#E6E6E6`, texto secundario `#BDBDBD` y contorno `#454545`. Se conservan los acentos Océano (azul, cian y coral). Se documenta que `surfaceTint` pasa a gris para impedir elevación tonal cian y que el contorno normal `#454545` no alcanza por sí solo 3:1; el token de contorno fuerte queda en `#8A8A8A`. Se actualizan código y documentación; CI #30 compila correctamente el APK y la validación visual manual sigue pendiente. |
+| 2026-12-22 | El director solicita sustituir la identidad de acentos Océano porque no le agrada su combinación de azul petróleo, cian y coral. Se aprueba la nueva dirección azul moderada centrada en `#76B5F0` para toda la aplicación; los acentos secundarios y terciarios pasan a azules grisáceos, la píldora seleccionada usa `#76B5F0` en ambos temas y se conservan fondos neutrales, la escala gris `#121212` de Obsidiana y los colores semánticos de éxito, advertencia y error. Se registra DEC-027 APROBADO y se actualiza la paleta vigente de DEC-018; THE-004 continúa EN DESARROLLO hasta compilación y validación manual. |

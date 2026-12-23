@@ -12,7 +12,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 /**
- * Aplica la paleta Océano correspondiente al modo efectivo de Prisma.
+ * Aplica la paleta azul moderada correspondiente al modo efectivo de Prisma.
  *
  * Automático sigue Android; Obsidiana y Cuarzo fuerzan sus esquemas de marca.
  * La tipografía y las formas conservan Material 3 mientras sus valores finales

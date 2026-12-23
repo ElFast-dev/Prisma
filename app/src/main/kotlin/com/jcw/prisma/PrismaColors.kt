@@ -12,24 +12,24 @@ import androidx.compose.ui.graphics.Color
  * Esquemas cromáticos fijos de Prisma.
  *
  * No se utiliza color dinámico de Android: Cuarzo y Obsidiana conservan
- * siempre la identidad Océano aprobada en el PRD (DEC-018).
+ * la identidad azul moderada aprobada en DEC-018 y DEC-027.
  */
 internal val QuartzColorScheme = lightColorScheme(
-    primary = Color(0xFF176B87),
+    primary = Color(0xFF356F9F),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFC7EAF2),
-    onPrimaryContainer = Color(0xFF002F3B),
-    inversePrimary = Color(0xFF8CCFE0),
+    primaryContainer = Color(0xFF76B5F0),
+    onPrimaryContainer = Color(0xFF102A43),
+    inversePrimary = Color(0xFF76B5F0),
 
-    secondary = Color(0xFF42636B),
+    secondary = Color(0xFF506F8C),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFC5E8EC),
-    onSecondaryContainer = Color(0xFF092F36),
+    secondaryContainer = Color(0xFFD7E4F1),
+    onSecondaryContainer = Color(0xFF1E3449),
 
-    tertiary = Color(0xFFA64F42),
+    tertiary = Color(0xFF59738D),
     onTertiary = Color(0xFFFFFFFF),
-    tertiaryContainer = Color(0xFFFFDAD2),
-    onTertiaryContainer = Color(0xFF3F0704),
+    tertiaryContainer = Color(0xFFDFE7F0),
+    onTertiaryContainer = Color(0xFF20364B),
 
     background = Color(0xFFF4F7F8),
     onBackground = Color(0xFF171D1F),
@@ -37,7 +37,7 @@ internal val QuartzColorScheme = lightColorScheme(
     onSurface = Color(0xFF171D1F),
     surfaceVariant = Color(0xFFDCE4E7),
     onSurfaceVariant = Color(0xFF3F494C),
-    surfaceTint = Color(0xFF176B87),
+    surfaceTint = Color(0xFFF8FAFB),
     inverseSurface = Color(0xFF2C3336),
     inverseOnSurface = Color(0xFFEEF1F3),
     surfaceBright = Color(0xFFFFFFFF),
@@ -57,36 +57,36 @@ internal val QuartzColorScheme = lightColorScheme(
     outlineVariant = Color(0xFFBFC9CC),
     scrim = Color(0xFF000000),
 
-    primaryFixed = Color(0xFFC7EAF2),
-    primaryFixedDim = Color(0xFF8CCFE0),
-    onPrimaryFixed = Color(0xFF002F3B),
-    onPrimaryFixedVariant = Color(0xFF28535F),
-    secondaryFixed = Color(0xFFC5E8EC),
-    secondaryFixedDim = Color(0xFFA7CCD2),
-    onSecondaryFixed = Color(0xFF092F36),
-    onSecondaryFixedVariant = Color(0xFF3A5C63),
-    tertiaryFixed = Color(0xFFFFDAD2),
-    tertiaryFixedDim = Color(0xFFFFB4A3),
-    onTertiaryFixed = Color(0xFF3F0704),
-    onTertiaryFixedVariant = Color(0xFF73352C)
+    primaryFixed = Color(0xFFD8E9F9),
+    primaryFixedDim = Color(0xFFB9D5F0),
+    onPrimaryFixed = Color(0xFF102A43),
+    onPrimaryFixedVariant = Color(0xFF315575),
+    secondaryFixed = Color(0xFFDCE6F0),
+    secondaryFixedDim = Color(0xFFC2D2E1),
+    onSecondaryFixed = Color(0xFF1E3449),
+    onSecondaryFixedVariant = Color(0xFF425B74),
+    tertiaryFixed = Color(0xFFE1E8F0),
+    tertiaryFixedDim = Color(0xFFC9D5E0),
+    onTertiaryFixed = Color(0xFF20364B),
+    onTertiaryFixedVariant = Color(0xFF4A6178)
 )
 
 internal val ObsidianColorScheme = darkColorScheme(
-    primary = Color(0xFF8CCFE0),
-    onPrimary = Color(0xFF003640),
-    primaryContainer = Color(0xFF004D5B),
-    onPrimaryContainer = Color(0xFFC7F1FA),
-    inversePrimary = Color(0xFF176B87),
+    primary = Color(0xFF76B5F0),
+    onPrimary = Color(0xFF102A43),
+    primaryContainer = Color(0xFF76B5F0),
+    onPrimaryContainer = Color(0xFF102A43),
+    inversePrimary = Color(0xFF356F9F),
 
-    secondary = Color(0xFFA8CBD1),
-    onSecondary = Color(0xFF17343A),
-    secondaryContainer = Color(0xFF304E54),
-    onSecondaryContainer = Color(0xFFC5E8EC),
+    secondary = Color(0xFFA8C1DA),
+    onSecondary = Color(0xFF24384C),
+    secondaryContainer = Color(0xFF394F66),
+    onSecondaryContainer = Color(0xFFDCE8F4),
 
-    tertiary = Color(0xFFFFB4A3),
-    onTertiary = Color(0xFF5F160F),
-    tertiaryContainer = Color(0xFF7D2F24),
-    onTertiaryContainer = Color(0xFFFFDAD2),
+    tertiary = Color(0xFFB2C3D4),
+    onTertiary = Color(0xFF263B50),
+    tertiaryContainer = Color(0xFF40566D),
+    onTertiaryContainer = Color(0xFFE1EAF3),
 
     background = Color(0xFF121212),
     onBackground = Color(0xFFE6E6E6),
@@ -114,18 +114,18 @@ internal val ObsidianColorScheme = darkColorScheme(
     outlineVariant = Color(0xFF303030),
     scrim = Color(0xFF000000),
 
-    primaryFixed = Color(0xFFC7EAF2),
-    primaryFixedDim = Color(0xFF8CCFE0),
-    onPrimaryFixed = Color(0xFF002F3B),
-    onPrimaryFixedVariant = Color(0xFF28535F),
-    secondaryFixed = Color(0xFFC5E8EC),
-    secondaryFixedDim = Color(0xFFA7CCD2),
-    onSecondaryFixed = Color(0xFF092F36),
-    onSecondaryFixedVariant = Color(0xFF3A5C63),
-    tertiaryFixed = Color(0xFFFFDAD2),
-    tertiaryFixedDim = Color(0xFFFFB4A3),
-    onTertiaryFixed = Color(0xFF3F0704),
-    onTertiaryFixedVariant = Color(0xFF73352C)
+    primaryFixed = Color(0xFFD8E9F9),
+    primaryFixedDim = Color(0xFFB9D5F0),
+    onPrimaryFixed = Color(0xFF102A43),
+    onPrimaryFixedVariant = Color(0xFF315575),
+    secondaryFixed = Color(0xFFDCE6F0),
+    secondaryFixedDim = Color(0xFFC2D2E1),
+    onSecondaryFixed = Color(0xFF1E3449),
+    onSecondaryFixedVariant = Color(0xFF425B74),
+    tertiaryFixed = Color(0xFFE1E8F0),
+    tertiaryFixedDim = Color(0xFFC9D5E0),
+    onTertiaryFixed = Color(0xFF20364B),
+    onTertiaryFixedVariant = Color(0xFF4A6178)
 )
 
 /**
@@ -160,10 +160,10 @@ internal val QuartzExtendedColors = PrismaExtendedColors(
     onWarning = Color(0xFFFFFFFF),
     warningContainer = Color(0xFFFFE8B4),
     onWarningContainer = Color(0xFF2E1B00),
-    info = Color(0xFF185E7C),
+    info = Color(0xFF356F9F),
     onInfo = Color(0xFFFFFFFF),
-    infoContainer = Color(0xFFD6EBF5),
-    onInfoContainer = Color(0xFF003047),
+    infoContainer = Color(0xFFD7E4F1),
+    onInfoContainer = Color(0xFF1E3449),
     disabledText = Color(0xFF999FA2),
     strongOutline = Color(0xFF667276),
     divider = Color(0xFFDCE4E7)
@@ -178,10 +178,10 @@ internal val ObsidianExtendedColors = PrismaExtendedColors(
     onWarning = Color(0xFF3E2C07),
     warningContainer = Color(0xFF5B420C),
     onWarningContainer = Color(0xFFFFE8B4),
-    info = Color(0xFF8FCBE8),
-    onInfo = Color(0xFF143446),
-    infoContainer = Color(0xFF204A61),
-    onInfoContainer = Color(0xFFD6EBF5),
+    info = Color(0xFF76B5F0),
+    onInfo = Color(0xFF102A43),
+    infoContainer = Color(0xFF294A68),
+    onInfoContainer = Color(0xFFE1EFFD),
     disabledText = Color(0xFF6E6E6E),
     strongOutline = Color(0xFF8A8A8A),
     divider = Color(0xFF303030)
