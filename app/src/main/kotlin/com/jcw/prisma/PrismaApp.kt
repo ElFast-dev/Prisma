@@ -50,9 +50,10 @@ private enum class MainSection(val labelResource: Int) {
 }
 
 /**
- * Contenedor de la navegación principal y de la pantalla secundaria de Ajustes.
+ * Contenedor de la navegación principal y de sus pantallas secundarias.
  *
- * Ajustes se abre exclusivamente desde el engranaje del destino Buscar.
+ * Ajustes se abre desde Buscar y Biblioteca desde Personal. Las pantallas
+ * secundarias ocultan la píldora principal y conservan el destino de origen.
  */
 @Composable
 internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
@@ -71,14 +72,27 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
     var showingSettings by rememberSaveable {
         mutableStateOf(false)
     }
+    var showingLibrary by rememberSaveable {
+        mutableStateOf(false)
+    }
     var settingsPage by rememberSaveable {
         mutableStateOf(SettingsPage.HOME)
     }
+    var selectedLibraryMedia by rememberSaveable {
+        mutableStateOf(LibraryMediaType.MOVIES.name)
+    }
+    var selectedLibraryStatus by rememberSaveable {
+        mutableStateOf(LibraryStatus.SEEN.name)
+    }
 
-    BackHandler(enabled = showingSettings) {
-        when (settingsPage) {
-            SettingsPage.HOME -> showingSettings = false
-            SettingsPage.APPEARANCE -> settingsPage = SettingsPage.HOME
+    BackHandler(enabled = showingSettings || showingLibrary) {
+        when {
+            showingSettings -> when (settingsPage) {
+                SettingsPage.HOME -> showingSettings = false
+                SettingsPage.APPEARANCE -> settingsPage = SettingsPage.HOME
+            }
+
+            showingLibrary -> showingLibrary = false
         }
     }
 
@@ -87,8 +101,8 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
             modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
-            if (showingSettings) {
-                when (settingsPage) {
+            when {
+                showingSettings -> when (settingsPage) {
                     SettingsPage.HOME -> SettingsHomeScreen(
                         onOpenAppearance = {
                             settingsPage = SettingsPage.APPEARANCE
@@ -106,13 +120,24 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
                         onBack = { settingsPage = SettingsPage.HOME }
                     )
                 }
-            } else {
-                MainContent(
+
+                showingLibrary -> LibraryScreen(
+                    selectedMediaType = LibraryMediaType.valueOf(selectedLibraryMedia),
+                    selectedStatus = LibraryStatus.valueOf(selectedLibraryStatus),
+                    onMediaTypeSelected = { selectedLibraryMedia = it.name },
+                    onStatusSelected = { selectedLibraryStatus = it.name },
+                    onBack = { showingLibrary = false }
+                )
+
+                else -> MainContent(
                     selectedSection = selectedSection,
                     onSectionSelected = { selectedSection = it },
                     onOpenSettings = {
                         settingsPage = SettingsPage.HOME
                         showingSettings = true
+                    },
+                    onOpenLibrary = {
+                        showingLibrary = true
                     }
                 )
             }
@@ -124,18 +149,23 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
 private fun MainContent(
     selectedSection: MainSection,
     onSectionSelected: (MainSection) -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    onOpenLibrary: () -> Unit
 ) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .safeDrawingPadding()
     ) {
-        Text(
-            text = stringResource(selectedSection.labelResource),
-            modifier = Modifier.align(Alignment.Center),
-            style = MaterialTheme.typography.headlineMedium
-        )
+        if (selectedSection == MainSection.PERSONAL) {
+            PersonalHomeScreen(onOpenLibrary = onOpenLibrary)
+        } else {
+            Text(
+                text = stringResource(selectedSection.labelResource),
+                modifier = Modifier.align(Alignment.Center),
+                style = MaterialTheme.typography.headlineMedium
+            )
+        }
 
         if (selectedSection == MainSection.SEARCH) {
             Row(

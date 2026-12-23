@@ -14,4 +14,14 @@
     <string name="appearance_obsidian_description">Utiliza el tema oscuro</string>
     <string name="appearance_quartz">Cuarzo</string>
     <string name="appearance_quartz_description">Utiliza el tema claro</string>
+    <string name="personal_library">Biblioteca</string>
+    <string name="library_title">Biblioteca</string>
+    <string name="library_movies">Películas</string>
+    <string name="library_series">Series</string>
+    <string name="library_seen">Vistas</string>
+    <string name="library_pending">Pendientes</string>
+    <string name="library_empty_movies_seen">Todavía no tienes películas vistas.</string>
+    <string name="library_empty_movies_pending">No tienes películas pendientes.</string>
+    <string name="library_empty_series_seen">Todavía no tienes series vistas.</string>
+    <string name="library_empty_series_pending">No tienes series pendientes.</string>
 </resources>
