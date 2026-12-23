@@ -6,10 +6,14 @@ activityCompose = "1.13.0"
 datastore = "1.2.1"
 lifecycle = "2.11.0"
 coreSplashscreen = "1.2.0"
+ksp = "2.3.15"
+room2 = "2.8.5"
+room3 = "3.0.3"
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 
 [libraries]
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
@@ -20,3 +24,7 @@ androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", versi
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+room2-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room2" }
+room2-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room2" }
+room3-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room3" }
+room3-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room3" }

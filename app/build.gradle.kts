@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -46,6 +47,12 @@ dependencies {
     implementation(libs.datastore.preferences)
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.androidx.compose.ui.tooling.preview)
+
+    // Temporary TEC-004 compatibility probe; do not merge these dependencies.
+    implementation(libs.room2.runtime)
+    ksp(libs.room2.compiler)
+    implementation(libs.room3.runtime)
+    ksp(libs.room3.compiler)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 
