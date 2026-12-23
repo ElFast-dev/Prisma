@@ -114,14 +114,14 @@ Al iniciar la aplicación, la sección inicial será **Inicio**.
 ### 4.2 Personal y biblioteca
 
 **PER-001 — Biblioteca personal**  
-**Estado:** IDEA
+**Estado:** APROBADO (alcance mínimo de FLU-001)
 
-La sección Personal contendrá una subsección llamada **Biblioteca**. En ella se podrán consultar películas y series separadas, al menos, por estos estados:
+La sección Personal contendrá una subsección llamada **Biblioteca**. En el alcance mínimo aprobado de FLU-001 se podrán consultar películas y series separadas, al menos, por estos estados:
 
 - **Vistas**
 - **Pendientes**
 
-La organización visual, los filtros y las subsecciones adicionales todavía no están definidos.
+La organización visual, la navegación interna, los filtros, la ordenación y el comportamiento ante títulos repetidos o cambios entre estados siguen pendientes de definición (DEC-007 y DEC-030). La aprobación no incluye listas personalizadas, clasificaciones ni historial de visionados.
 
 **PER-002 — Listas creadas por el usuario**  
 **Estado:** IDEA
@@ -129,6 +129,13 @@ La organización visual, los filtros y las subsecciones adicionales todavía no 
 Desde el menú de opciones de una ficha se podrá agregar una película o serie a una lista creada por el usuario.
 
 No se ha especificado todavía cómo se crean, renombran, ordenan, editan o eliminan esas listas, ni cómo se accede a ellas.
+
+**PER-003 — Incorporar un título a Vistas o Pendientes**  
+**Estado:** PENDIENTE DE DEFINICIÓN
+
+Desde la ficha básica de FLU-001, el usuario podrá incorporar el título a la biblioteca personal bajo Vistas o Pendientes. La operación y la lectura posterior de la biblioteca deben utilizar el almacenamiento local como fuente de verdad.
+
+Antes de implementar deben definirse la exclusividad entre ambos estados, el comportamiento al volver a añadir un título, cómo mover un título de un estado al otro y si se conserva una fecha de incorporación (DEC-030). No se debe implementar todavía un historial de visionados ni una clasificación.
 
 ### 4.3 Inicio
 
@@ -148,27 +155,21 @@ No se debe inventar contenido de carruseles ni reglas de recomendación.
 
 ### 4.4 Buscar
 
-**BUS-001 — Pantalla de búsqueda**  
-**Estado:** IDEA
+**BUS-001 — Entrada de búsqueda textual**  
+**Estado:** APROBADO (alcance de FLU-001)
 
-La pantalla Buscar tendrá en la parte superior una barra de una sola línea que incluya:
+La pantalla Buscar tendrá en la parte superior un campo de texto de una sola línea con el texto de ayuda **Buscar...** y conservará el icono de engranaje que abre Ajustes, ya aprobado mediante DEC-005.
 
-- Campo de texto con el texto de ayuda **Buscar...**
-- Icono de **Filtros**
-- Icono de **Ajustes**
+El campo permitirá introducir una consulta de texto para buscar películas y series en TMDB. La forma de iniciar la consulta (envío explícito o búsqueda mientras se escribe), el tratamiento de consultas vacías y la gestión de estados de carga y error quedan pendientes de definición (DEC-028).
 
-Los tres elementos estarán integrados en la misma línea. **Alcance aprobado parcialmente el 2026-12-22:** se autoriza únicamente el icono de engranaje previsto en la zona superior de Buscar y su acción de abrir la pantalla Ajustes. El campo de texto, el icono Filtros y el resto de la barra de búsqueda continúan en IDEA y no forman parte de este incremento.
+El icono Filtros, sus opciones y el comportamiento de búsqueda avanzada no forman parte de FLU-001 y continúan fuera del alcance aprobado.
 
-**BUS-002 — Cuadrícula de carátulas**  
-**Estado:** IDEA
+**BUS-002 — Presentación de resultados de búsqueda**  
+**Estado:** PENDIENTE DE DEFINICIÓN
 
-Debajo de la barra se mostrarán carátulas de películas y series en una cuadrícula:
+FLU-001 requiere mostrar resultados de películas y series para que el usuario pueda seleccionar un título y abrir su ficha básica. La cuadrícula de carátulas descrita inicialmente es una IDEA, no una decisión visual aprobada.
 
-- Solo se mostrarán las carátulas, sin títulos ni descripciones debajo.
-- El número de columnas se adaptará al espacio disponible y al tamaño de pantalla.
-- El contenido podrá desplazarse verticalmente para consultar más resultados.
-
-Queda pendiente confirmar qué ocurre al pulsar una carátula y cómo se representa la carga, el error o la ausencia de resultados.
+Quedan pendientes el formato de presentación (cuadrícula o lista), los datos visibles en cada resultado, el orden, la paginación, el tratamiento de carátulas ausentes y los estados de carga, error y ausencia de resultados (DEC-028). La acción al seleccionar un resultado queda aprobada en DEC-006.
 
 **BUS-003 — Estado de búsqueda sin texto**  
 **Estado:** IDEA
@@ -260,6 +261,13 @@ Debajo de la sinopsis aparecerán cuatro accesos:
 - **Donde ver**
 
 Cada uno abrirá la información o interacción descrita en los requisitos siguientes.
+
+**FIC-008 — Ficha básica de catálogo para FLU-001**  
+**Estado:** PENDIENTE DE DEFINICIÓN
+
+Al seleccionar un resultado de película o serie, Prisma abrirá una ficha básica que permita identificar el título y decidir si se añade a Vistas o Pendientes.
+
+Todavía deben aprobarse los campos concretos, el orden, la presentación y el tratamiento de los datos ausentes (DEC-029). Este alcance no incorpora automáticamente las secciones de clasificación, visionados, colecciones, disponibilidad, reparto, equipo ni recomendaciones; sus requisitos conservan sus estados individuales.
 
 ### 4.6 Clasificación personal
 
@@ -427,6 +435,31 @@ Cada persona que utilice Prisma tendrá que obtener y añadir sus propias creden
 El tipo exacto de credencial que solicitará el campo se documenta en la investigación técnica 6.8. La recomendación preliminar es utilizar el **API Read Access Token** de TMDB mediante el encabezado HTTP **Authorization: Bearer**, pendiente de verificarlo con los endpoints de lectura que Prisma necesite.
 
 
+### 4.15 Primer flujo integrado de catálogo a biblioteca
+
+**FLU-001 — Buscar, consultar una ficha básica y guardar en la biblioteca local**  
+**Estado:** APROBADO (alcance funcional general; detalles de interfaz y comportamiento siguen pendientes)
+
+El primer flujo funcional integrado de Prisma será:
+
+1. El usuario introduce texto en Buscar.
+2. Prisma consulta TMDB para localizar películas y series; los resultados de personas no forman parte de este flujo.
+3. El usuario selecciona un resultado y abre la ficha básica correspondiente.
+4. Desde esa ficha, el usuario puede incorporar el título a Vistas o Pendientes.
+5. El título incorporado aparece en la Biblioteca de Personal, organizado al menos bajo Vistas y Pendientes.
+6. Los registros personales se guardan localmente y se pueden consultar y gestionar sin conexión. La búsqueda de títulos que todavía no estén guardados requiere conexión y credenciales TMDB válidas.
+
+**Límites expresos de FLU-001:**
+- No incorpora filtros, búsqueda avanzada ni historial de búsquedas recientes.
+- No incorpora los carruseles de Inicio.
+- No incorpora listas personalizadas, fechas de visionado, múltiples visionados, clasificaciones ni reseñas.
+- No incorpora colecciones, disponibilidad de streaming, reparto, equipo ni recomendaciones.
+- No incorpora cuentas Prisma, sincronización en la nube ni sincronización entre dispositivos.
+- No altera la navegación principal ni los temas Obsidiana y Cuarzo.
+
+**Dependencias ya aprobadas:** TMDB-001 autoriza que cada usuario configure su propia credencial desde Ajustes → TMDB; CAL-008 y CAL-009 establecen el funcionamiento Local-First y la persistencia local de los datos e información de catálogo guardados.
+
+**Antes de iniciar la implementación** deben cerrarse los detalles pendientes DEC-001, DEC-028, DEC-029 y DEC-030, además de la comprobación técnica TEC-004. Esta aprobación del flujo general no autoriza a inventar esos detalles ni a marcar los requisitos como completados.
 
 ## 5. Requisitos no funcionales y criterios de calidad
 
@@ -1161,6 +1194,64 @@ Fuentes técnicas consultadas el 2026-12-22:
 
 **Límite de esta decisión:** la revisión de paleta aprueba únicamente el lenguaje cromático azul moderado y los tokens indicados. THE-004 queda COMPLETADO tras la compilación y la confirmación manual del director. No se aprueba todavía tipografía, geometría de formas, estilo de iconos, animaciones, componentes adicionales ni nuevas pantallas; esos elementos permanecen pendientes en DEC-026.
 
+### 6.15 Arquitectura aprobada de persistencia local (DEC-020)
+
+**Estado:** APROBADO para la selección de tecnologías y responsabilidades. El esquema de datos, las migraciones, la política de vigencia de caché y las versiones exactas todavía no están aprobados.
+
+La arquitectura local de Prisma utilizará:
+
+- **Room:** almacenamiento relacional para datos estructurados de catálogo y registros personales de la biblioteca.
+- **Preferences DataStore:** preferencias pequeñas de la aplicación, incluida la opción de apariencia que ya está implementada. No se utilizará para almacenar listas o registros relacionales de la biblioteca.
+- **Almacenamiento privado de archivos de la aplicación:** imágenes descargadas de TMDB. Room almacenará referencias/metadata de esos archivos, no los bytes de imagen como grandes blobs.
+- **Repositorios:** coordinarán el origen remoto TMDB y la fuente local. La interfaz leerá desde la fuente local; una respuesta remota se guardará en Room antes de exponerse a las pantallas.
+- **Operaciones personales:** las altas y cambios en Vistas/Pendientes se escribirán localmente y no dependerán de conexión.
+
+Esta elección no aprueba sincronización, cuentas propias de Prisma, almacenamiento remoto, una política de eliminación de caché ni un esquema de tablas definitivo.
+
+#### Verificación de versiones y compatibilidad
+
+Consulta de documentación oficial: **2026-12-22**.
+
+- AndroidX Room **2.8.5** figura como versión estable; las notas de la línea 2.8 fijan minSdk 23, compatible con el mínimo provisional de Prisma.
+- AndroidX Room **3.0.3** también figura como estable. La guía de Room 3 prescribe `androidx.room3:room3-runtime` y `androidx.room3:room3-compiler`, y requiere KSP.
+- La guía oficial de KSP muestra un ejemplo con Kotlin **2.5.0** y KSP **2.3.15**. Sin embargo, la página de visión general de KSP presenta una matriz cuyo rango de KGP llega hasta **2.4.x**. Debido a esa discrepancia documental, no se declara todavía verificada la combinación Kotlin 2.5.0/KSP ni se fija una versión de Room en Gradle.
+- AGP, Gradle y JDK actuales de Prisma cumplen los mínimos generales que aparecen en esa página de KSP, pero la combinación completa debe demostrarse mediante una compilación controlada antes de añadir dependencias al proyecto.
+
+**Decisión de implementación pendiente:** elegir Room 2.x o Room 3.x y fijar KSP únicamente después de una prueba de compatibilidad con el toolchain real. Esa prueba no debe cambiar Kotlin, AGP, Gradle ni minSdk por iniciativa propia.
+
+Fuentes oficiales:
+- [AndroidX Room 2 — versiones y notas de publicación](https://developer.android.com/jetpack/androidx/releases/room)
+- [AndroidX Room 3 — versiones, dependencias y KSP](https://developer.android.com/jetpack/androidx/releases/room3)
+- [Kotlin — KSP overview y matriz de compatibilidad](https://kotlinlang.org/docs/ksp-overview.html)
+- [Kotlin — KSP quick-start, ejemplo Kotlin 2.5.0/KSP 2.3.15](https://kotlinlang.org/docs/ksp-quickstart.html)
+- [Android — Build an offline-first app](https://developer.android.com/topic/architecture/data-layer/offline-first)
+- [Android — Data layer](https://developer.android.com/topic/architecture/data-layer)
+
+### 6.16 Integración técnica de búsqueda y ficha básica con TMDB
+
+**Estado:** investigación técnica realizada para FLU-001; sin código ni dependencias añadidos.
+
+El flujo técnico propuesto es:
+
+1. **Autenticación:** cada petición utiliza la credencial configurada por el usuario en Ajustes → TMDB. TMDB documenta el API Read Access Token enviado como `Authorization: Bearer` como método predeterminado para API v3 y v4, con el mismo nivel de acceso que la API Key v3. Se mantiene TEC-001 como PROPUESTA hasta completar la verificación técnica.
+2. **Búsqueda:** el endpoint oficial `GET /3/search/multi` permite consultar películas, series y personas en una petición. Cada resultado distingue su tipo mediante `media_type`; FLU-001 conservará únicamente los tipos `movie` y `tv`, descartando resultados `person`. El parámetro `include_adult` tiene valor predeterminado `false`; el idioma y la paginación se resolverán según DEC-001 y DEC-028.
+3. **Detalle:** al elegir un resultado se consultará `GET /3/movie/{movie_id}` para películas o `GET /3/tv/{series_id}` para series. Ambos endpoints aceptan el parámetro `language`.
+4. **Imágenes:** TMDB entrega rutas de imagen. La URL de imagen se construye utilizando los datos de configuración de TMDB (`base_url` y tamaño admitido) junto con el `file_path` recibido. Los archivos descargados se guardarán en almacenamiento privado y su referencia se asociará al registro local.
+
+La clave primaria local de un elemento de catálogo deberá distinguir el tipo de medio además del identificador numérico de TMDB, ya que el flujo maneja dos tipos de entidad. La estructura exacta y sus relaciones quedan en DEC-031.
+
+La localización española de la búsqueda y de la ficha no se fija todavía: TMDB documenta códigos de idioma combinados con región (por ejemplo, `en-US` y `pt-BR`), y DEC-001 debe definir el locale preferido y la regla de fallback para títulos y sinopsis. No se debe asumir que una traducción existe para todos los campos.
+
+Fuentes oficiales de TMDB:
+- [Application authentication](https://developer.themoviedb.org/docs/authentication-application)
+- [Finding Data](https://developer.themoviedb.org/docs/finding-data)
+- [Search & Query For Details](https://developer.themoviedb.org/docs/search-and-query-for-details)
+- [Search Multi API reference](https://developer.themoviedb.org/reference/search-multi)
+- [Movie Details API reference](https://developer.themoviedb.org/reference/movie-details)
+- [TV Series Details API reference](https://developer.themoviedb.org/reference/tv-series-details)
+- [Languages](https://developer.themoviedb.org/docs/languages)
+- [Image Basics](https://developer.themoviedb.org/docs/image-basics)
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -1171,8 +1262,8 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-002 | País o región predeterminada para datos y disponibilidad de streaming. | PENDIENTE DE DEFINICIÓN |
 | DEC-003 | Categorías y orden de los carruseles de Inicio. | PENDIENTE DE DEFINICIÓN |
 | DEC-004 | Filtros disponibles en Buscar. | PENDIENTE DE DEFINICIÓN |
-| DEC-005 | El icono de engranaje en la zona superior de Buscar abre la pantalla Ajustes. Solo se implementa este acceso; el campo de búsqueda y Filtros siguen pendientes. | APROBADO |
-| DEC-006 | Acción al pulsar una carátula en los resultados o carruseles. | PENDIENTE DE DEFINICIÓN |
+| DEC-005 | El icono de engranaje en la zona superior de Buscar abre la pantalla Ajustes. El campo de texto para la búsqueda del flujo FLU-001 también está aprobado; Filtros sigue fuera de alcance. | APROBADO |
+| DEC-006 | Al seleccionar un resultado de película o serie en FLU-001 se abre su ficha básica. La acción está aprobada; los campos de la ficha siguen pendientes en DEC-029. | APROBADO |
 | DEC-007 | Diseño y organización interna de Biblioteca y de las listas Vistas y Pendientes. | PENDIENTE DE DEFINICIÓN |
 | DEC-008 | Creación, edición, eliminación y acceso a las listas personales mencionadas en el menú de ficha. | PENDIENTE DE DEFINICIÓN |
 | DEC-009 | Si el registro de series se realiza por serie completa, temporada o episodio. | PENDIENTE DE DEFINICIÓN |
@@ -1186,10 +1277,10 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-017 | Fuente y reglas de También podría gustarte. | PENDIENTE DE DEFINICIÓN |
 | DEC-018 | Paleta cromática completa vigente de Obsidiana y Cuarzo: acento azul moderado centrado en `#76B5F0`, familia secundaria/terciaria azul grisácea, superficies neutrales, roles Material 3 y semánticos, colores fijos, contraste y reglas de uso según 6.14. | APROBADO |
 | DEC-019 | Resto de subsecciones y opciones de Ajustes. Apariencia está aprobada en AJU-002; no se incorporan otras subsecciones en este incremento. | PENDIENTE DE DEFINICIÓN |
-| DEC-020 | Tecnología concreta de persistencia local, estructura de los datos y reglas técnicas de actualización/invalidación de caché. El enfoque Local-First ya está aprobado. | PENDIENTE DE DEFINICIÓN |
+| DEC-020 | Arquitectura de persistencia local: Room para datos estructurados; Preferences DataStore para preferencias pequeñas ya existentes; almacenamiento privado de archivos para imágenes descargadas. El esquema, la política de caché y las versiones exactas de dependencias se separan en DEC-031 y TEC-004. | APROBADO |
 | DEC-021 | Versiones mínimas de Android, dispositivos soportados y criterios de adaptación a tabletas y plegables. | PENDIENTE DE DEFINICIÓN |
 | DEC-022 | Licencia de código abierto del código de Prisma: GNU General Public License versión 3, `GPL-3.0-only`. | APROBADO |
-| TEC-001 | Credencial de autenticación que se usará en el cliente: API Key v3 o API Read Access Token (Bearer). La recomendación técnica inicial es Bearer; validar cobertura en todos los endpoints de lectura antes de implementarlo. | PENDIENTE DE DEFINICIÓN |
+| TEC-001 | Credencial de autenticación del cliente: PROPUESTA de usar API Read Access Token mediante Authorization: Bearer, método que TMDB documenta como predeterminado para API v3 y v4. El tipo de credencial y su validación final siguen pendientes de confirmación técnica. | PROPUESTA |
 | DEC-023 | Política de versionado y distribución mediante GitHub Releases, basada en SemVer 2.0.0 y con primera versión prevista `0.1.0-alpha.1`. | PROPUESTA |
 | DEC-024 | Identificador permanente de la aplicación Android (`applicationId` y `namespace`): `com.jcw.prisma`. | APROBADO |
 | TEC-002 | Custodia de una clave de firma Android y automatización de compilación, firma y publicación de APK mediante un workflow protegido de GitHub Actions. | PROPUESTA |
@@ -1197,6 +1288,11 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-025 | Comportamiento del selector Ajustes → Apariencia: Automático sigue el modo del sistema; Obsidiana fuerza oscuro; Cuarzo fuerza claro; Automático es el valor inicial y la selección se guarda localmente. | APROBADO |
 | DEC-026 | Tipografía, formas, iconografía, estilo de componentes y demás detalles de identidad visual de Obsidiana y Cuarzo, fuera de la paleta cromática aprobada en DEC-018. | PENDIENTE DE DEFINICIÓN |
 | DEC-027 | Revisión de la identidad cromática: sustituir la familia de acentos Océano por un azul moderado alrededor de `#76B5F0` para toda la app, manteniendo grises neutrales de Obsidiana, neutrales de Cuarzo y colores semánticos de éxito, advertencia y error. | APROBADO |
+| DEC-028 | Interacción de búsqueda: cuándo se dispara la consulta, tratamiento de consultas vacías, orden y paginación de resultados, formato de cada resultado y estados de carga, error y lista vacía. | PENDIENTE DE DEFINICIÓN |
+| DEC-029 | Campos y disposición de la ficha básica de película o serie que se abrirá desde un resultado en FLU-001. | PENDIENTE DE DEFINICIÓN |
+| DEC-030 | Modelo de pertenencia a Vistas/Pendientes: exclusividad, transición entre estados, reintentos/duplicados y fecha de incorporación. | PENDIENTE DE DEFINICIÓN |
+| DEC-031 | Esquema de Room, relaciones, persistencia del catálogo consultado y reglas de vigencia, actualización e invalidación de caché. | PENDIENTE DE DEFINICIÓN |
+| TEC-004 | Compatibilidad verificada entre la versión concreta de Room, KSP, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. | PENDIENTE DE DEFINICIÓN |
 
 ## 8. Criterios de aceptación y finalización
 
@@ -1240,3 +1336,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director solicita sustituir la identidad de acentos Océano porque no le agrada su combinación de azul petróleo, cian y coral. Se aprueba la nueva dirección azul moderada centrada en `#76B5F0` para toda la aplicación; los acentos secundarios y terciarios pasan a azules grisáceos, la píldora seleccionada usa `#76B5F0` en ambos temas y se conservan fondos neutrales, la escala gris `#121212` de Obsidiana y los colores semánticos de éxito, advertencia y error. Se registra DEC-027 APROBADO y se actualiza la paleta vigente de DEC-018; THE-004 continúa EN DESARROLLO hasta compilación y validación manual. |
 | 2026-12-22 | CI Android #32 (run `51214832610`) valida el Gradle Wrapper, compila `:app:assembleDebug` y sube el artefacto `Prisma-debug-a2ef5d2f93e288e4473db14a805ebb76b0e7deb1` (12,282,765 bytes; ID `17612403252`; vence `2027-01-06T01:06:27Z`). El APK contiene el acento azul `#76B5F0`; THE-004 permanece EN DESARROLLO hasta la validación manual del director. |
 | 2026-12-22 | El director confirma que instaló la compilación CI #32 con la paleta azul moderada y que el resultado visual está correcto. THE-004 pasa a COMPLETADO; DEC-027 y la paleta vigente de DEC-018 quedan implementadas y validadas para el alcance aprobado. Tipografía, formas e iconografía permanecen pendientes en DEC-026. |
+| 2026-12-22 | El director aprueba definir el primer flujo integrado de catálogo a biblioteca. Se registra FLU-001 como APROBADO en su alcance general: búsqueda textual de películas/series, apertura de una ficha básica, incorporación a Vistas o Pendientes y lectura local sin conexión. Se aprueban el campo de texto de Buscar, la consulta a TMDB y el alcance mínimo de Biblioteca; los detalles de resultados, ficha y transición de estados quedan pendientes. El director acepta Room para datos estructurados, mantiene Preferences DataStore para preferencias y reserva archivos privados para imágenes; DEC-020 pasa a APROBADO. Se documenta la investigación vigente de TMDB, Room y KSP. No se modifica código ni se añaden dependencias. |
