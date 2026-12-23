@@ -269,7 +269,7 @@ Debajo de los datos principales se mostrará el estado de la película o serie, 
 La ficha básica de películas y series ofrecerá acciones para registrar una vista y añadir el título a Pendientes. Se aplican estas reglas:
 
 - Añadir a **Pendientes** activa la marca de pendiente para ese título y puede hacerse en cualquier momento, incluso si tiene visionados anteriores.
-- Registrar una **vista** crea un nuevo registro de visionado con la fecha local del día actual. No se utiliza la fecha de estreno como fecha del visionado. La posibilidad de seleccionar o corregir manualmente otra fecha queda pendiente de DEC-011.
+- Registrar una **vista** crea un nuevo registro de visionado con la fecha local del día actual. Se permiten varios registros del mismo título en una misma fecha; cada acción explícita crea su propio registro y no se deduplica por día (DEC-039). No se utiliza la fecha de estreno como fecha del visionado. La posibilidad de corregir manualmente la fecha o eliminar un registro queda pendiente de DEC-011.
 - Cada nuevo visionado elimina la marca activa de Pendientes, sin borrar visionados anteriores.
 - El usuario puede volver a añadir a Pendientes el mismo título después de haber registrado una vista.
 
@@ -341,7 +341,7 @@ La pantalla o ventana para consultar el historial todavía no tiene diseño apro
 **VIS-002 — Registro individual de cada visionado**  
 **Estado:** APROBADO
 
-Cada acción explícita de registrar una vista crea un registro individual con la fecha local del día en que se realizó esa acción. Una película puede acumular varios registros de visionado.
+Cada acción explícita de registrar una vista crea un registro individual con la fecha local del día en que se realizó esa acción. Se permiten varios registros del mismo título en una misma fecha: el usuario decide si registra uno o varios visionados y Prisma conserva cada acción como un registro separado, sin límite diario ni deduplicación por fecha. Una película puede acumular varios registros de visionado incluso en el mismo día.
 
 En una serie, el usuario puede elegir libremente registrar visionados en cualquiera de estos tres niveles:
 - **Serie completa.**
@@ -504,7 +504,7 @@ El primer flujo funcional integrado de Prisma será:
 - No incorpora listas personalizadas ni reseñas.
 - No incorpora colecciones, disponibilidad de streaming, reparto, equipo ni recomendaciones.
 - No incorpora cuentas Prisma, sincronización en la nube ni sincronización entre dispositivos.
-- La fecha inicial de cada visionado es automáticamente el día local actual en que se realiza la acción; no se utiliza la fecha de estreno. La posibilidad de seleccionar o corregir manualmente otra fecha queda pendiente de DEC-011.
+- La fecha inicial de cada visionado es automáticamente el día local actual en que se realiza la acción; no se utiliza la fecha de estreno. Se permiten varios registros del mismo título el mismo día, uno por cada acción explícita del usuario (DEC-039). La corrección manual de fechas y la eliminación de registros siguen pendientes de DEC-011.
 - La clasificación opcional asociada al visionado o independiente del historial se rige por CLA-003; la interfaz y la multiplicidad de clasificaciones independientes permanecen pendientes.
 - No altera la navegación principal ni los temas Obsidiana y Cuarzo.
 
@@ -1340,13 +1340,13 @@ Fuentes oficiales de TMDB:
 El modelo debe preservar conceptos independientes:
 
 - **Elemento de catálogo y unidad de seguimiento:** identifica una película o una unidad de una serie. En películas, la unidad es la película. En series, puede ser la serie completa, una temporada o un episodio.
-- **Visionado:** registro individual asociado a una unidad de seguimiento. Cada acción explícita de registrar una vista crea un registro nuevo y guarda la fecha local del día de la acción. Una unidad puede tener varios registros.
+- **Visionado:** registro individual asociado a una unidad de seguimiento. Cada acción explícita de registrar una vista crea un registro nuevo y guarda la fecha local del día de la acción. Una unidad puede tener varios registros, incluso varios en una misma fecha; no se deduplican ni se impone un máximo diario (DEC-039).
 - **Independencia de niveles en series:** serie completa, temporadas y episodios mantienen sus historiales por separado. Los registros no se propagan ni se crean automáticamente entre niveles. El usuario puede escoger uno o combinar varios niveles libremente.
 - **Clasificación de un visionado:** relación opcional con un registro de visionado, con puntuación entre 1 y 10. Un visionado puede no tener clasificación.
 - **Clasificación independiente:** clasificación asociada al título sin necesidad de crear un visionado. La posibilidad de varias clasificaciones independientes y su nivel de aplicación en series siguen pendientes de DEC-012.
 - **Pendiente activo:** marca local independiente del historial. En una película, corresponde a la película; en una serie, existe una única marca asociada a la serie completa. No hay marcas Pendientes por temporada ni episodio. Puede añadirse aunque existan visionados anteriores. Al crear cualquier visionado de esa serie —a nivel de serie completa, temporada o episodio— se elimina la marca única de Pendientes; el usuario puede volver a activarla posteriormente.
 
-No se debe reducir el historial a un booleano `watched`, sobrescribir la fecha anterior al registrar otra vista ni almacenar Pendientes como un estado excluyente que elimine el historial. En series, tampoco se deben propagar automáticamente los registros entre serie completa, temporadas y episodios. La gestión de clasificaciones independientes permanece pendiente en DEC-012. La regla de Pendientes de series queda definida en DEC-032: una única marca para la serie completa, retirada al registrar un visionado en cualquiera de sus niveles.
+No se debe reducir el historial a un booleano `watched`, sobrescribir la fecha anterior al registrar otra vista, impedir varios registros en la misma fecha ni almacenar Pendientes como un estado excluyente que elimine el historial. En series, tampoco se deben propagar automáticamente los registros entre serie completa, temporadas y episodios. La gestión de clasificaciones independientes permanece pendiente en DEC-012. La regla de Pendientes de series queda definida en DEC-032: una única marca para la serie completa, retirada al registrar un visionado en cualquiera de sus niveles.
 
 #### Implicaciones para Room
 
@@ -1483,6 +1483,18 @@ La implementación utiliza un contenedor Box y Modifier.align(Alignment.BottomCe
 Fuente técnica oficial consultada el 2026-12-22:
 - [Android Developers — BoxScope / Modifier.align](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/BoxScope): Modifier.align(Alignment.BottomCenter) posiciona el elemento en la parte inferior y centrado dentro de Box.
 
+### 6.24 Varios visionados del mismo título en una misma fecha (DEC-039)
+
+**Estado:** APROBADO por el director el 2026-12-22.
+
+Se permite registrar varias veces la misma película o serie durante un mismo día local. Cada acción explícita de registrar una vista crea un registro independiente, aunque ya exista otro registro del mismo título con esa misma fecha. Prisma no aplica deduplicación por fecha ni establece un máximo diario; el usuario decide cuántas veces registra un visionado.
+
+La regla se aplica a películas y series. En series se conserva la independencia aprobada para serie completa, temporada y episodio (DEC-009): la regla de múltiples registros en la misma fecha se evalúa para la unidad de seguimiento elegida y no propaga registros a otros niveles. Cada registro mantiene su propia clasificación opcional de 1 a 10.
+
+Esta decisión no define todavía la corrección manual de fechas, la edición/eliminación de visionados ni una protección frente a una pulsación accidental repetida; esas cuestiones permanecen en DEC-011. No se añadirá confirmación, ventana de deduplicación o bloqueo diario sin aprobación del director.
+
+Implicación para DEC-031: el futuro esquema de Room no debe imponer una restricción única que impida más de un visionado de una misma unidad de seguimiento en la misma fecha.
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -1499,7 +1511,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-008 | Creación, edición, eliminación y acceso a las listas personales mencionadas en el menú de ficha. | PENDIENTE DE DEFINICIÓN |
 | DEC-009 | En series se pueden registrar visionados en tres niveles independientes y opcionales: serie completa, temporada y episodio. El usuario puede usar cualquiera o combinarlos. Registrar un nivel no crea ni modifica visionados de los otros niveles. | APROBADO |
 | DEC-010 | Fecha de estreno regional para futuras funciones que la necesiten. No aplica al registro de visionados de FLU-001, que guarda el día local actual en que se registra la vista. | FUERA DEL ALCANCE DE FLU-001 |
-| DEC-011 | Reglas de visionados repetidos en un mismo día, corrección o eliminación de registros, y comportamiento ante una pulsación repetida accidental. Cada acción de registrar una vista crea un registro con la fecha local del día actual. | PENDIENTE DE DEFINICIÓN |
+| DEC-011 | Corrección manual de la fecha, eliminación de registros de visionado y tratamiento de una pulsación repetida accidental. La posibilidad de varios visionados intencionales del mismo título en un día ya está aprobada en DEC-039. | PENDIENTE DE DEFINICIÓN |
 | DEC-012 | Gestión de clasificaciones independientes del historial: si puede existir más de una por título, cómo se modifica/elimina y si se muestra una puntuación general. La escala 1–10 y su independencia opcional respecto a los visionados están aprobadas en CLA-003. | PENDIENTE DE DEFINICIÓN |
 | DEC-013 | Presentación del historial de Visionados y si se mostrará además una fecha independiente de primera incorporación a Vistas. Cada registro individual ya conserva su fecha local de visionado. | PENDIENTE DE DEFINICIÓN |
 | DEC-014 | Fuente y reglas de agrupación/ordenación de Colecciones. | PENDIENTE DE DEFINICIÓN |
@@ -1530,6 +1542,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-036 | En Biblioteca, Películas/Series se presenta como una píldora segmentada principal y Vistas/Pendientes como controles compactos alineados a la izquierda bajo la barra de búsqueda. | APROBADO |
 | DEC-037 | Corrección de composición: Películas/Series reutiliza la misma píldora flotante que la navegación principal; buscador e iconos forman una única barra continua, sin flecha de salida en Biblioteca; Personal no repite el encabezado "Personal". | APROBADO |
 | DEC-038 | La píldora Películas/Series se ancla a la zona inferior centrada de Biblioteca, a la misma altura y margen inferior que la píldora principal; Vistas/Pendientes permanece bajo la búsqueda. La cuadrícula reserva espacio inferior. | APROBADO |
+| DEC-039 | Se permiten varios visionados intencionales del mismo título en una misma fecha local; cada acción explícita crea un registro independiente, sin deduplicación ni límite diario. | APROBADO |
 | TEC-004 | Compatibilidad de compilación verificada en CI #48 para Room 2.8.5 y Room 3.0.3 con KSP 2.3.15, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. Se selecciona Room 2.8.5 para la app Android-only; el esquema y caché permanecen en DEC-031. | COMPLETADO |
 
 ## 8. Criterios de aceptación y finalización
@@ -1586,3 +1599,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director identifica tres errores visuales en el incremento anterior: la píldora Películas/Series no coincidía con la píldora principal, la búsqueda y sus iconos estaban visualmente separados y Biblioteca mostraba una flecha de salida no deseada; además Personal repetía su nombre como encabezado. Se aprueba la corrección: reutilizar el componente común de píldora flotante, integrar campo e iconos en una única superficie y eliminar la flecha de Biblioteca y el encabezado Personal. Se registra DEC-037 como APROBADO; la implementación queda en desarrollo hasta CI y validación del director. |
 | 2026-12-22 | El director aclara que la píldora Películas/Series debe estar en la parte inferior de Biblioteca, centrada y a la misma altura que la píldora principal de las tres secciones. Vistas/Pendientes permanece bajo la búsqueda. Se registra DEC-038 como APROBADO; la cuadrícula debe reservar espacio para no quedar tapada por el control flotante. |
 | 2026-12-22 | Se resuelve TEC-004 mediante una prueba aislada en una rama/PR temporal no fusionada. CI #48 (run 51234553354) compila sondas de Room 2.8.5 y 3.0.3 con KSP 2.3.15, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23; ambos procesadores generan sus bases de datos. Se seleccionan técnicamente Room 2.8.5 y KSP 2.3.15 para Prisma Android-only por evitar los cambios de API de Room 3 y no necesitar el alcance KMP. La PR temporal #1 se cierra sin fusionarse y no se añaden dependencias a main. DEC-031 continúa PENDIENTE DE DEFINICIÓN para el esquema físico, migraciones y caché. |
+| 2026-12-22 | El director confirma que puede registrar la misma película o serie varias veces en un mismo día, según decida hacerlo. Cada acción explícita crea un registro independiente; Prisma no deduplica por fecha ni establece un máximo diario. Se registra DEC-039 como APROBADO. La corrección/eliminación de registros y el tratamiento de una pulsación accidental repetida permanecen pendientes en DEC-011. |
