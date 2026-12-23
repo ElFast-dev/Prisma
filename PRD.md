@@ -329,7 +329,7 @@ La regla se aplica tanto a películas como a series:
 - Se puede registrar un visionado sin asignarle ninguna clasificación.
 - Por tanto, ni el visionado obliga a clasificar ni la clasificación obliga a registrar un visionado.
 
-La puntuación asociada a un visionado pertenece a ese registro de visionado concreto. Una clasificación realizada sin visionado es independiente del historial. La interfaz, la posibilidad de tener varias clasificaciones independientes para el mismo título y la forma de mostrar una puntuación general quedan pendientes de DEC-012 y DEC-026.
+La puntuación asociada a un visionado pertenece a ese registro de visionado concreto. Una clasificación realizada sin visionado es independiente del historial. Se permiten varias clasificaciones independientes para una misma película o serie; cada acción de guardar una nueva clasificación crea un registro separado y conserva las anteriores, sin sobrescribirlas (DEC-040). La interfaz y la forma de mostrar una puntuación general siguen pendientes de DEC-012 y DEC-026. La aplicación de clasificaciones a los distintos niveles de una serie también sigue pendiente de DEC-012.
 
 ### 4.7 Historial de visionados
 
@@ -1343,14 +1343,14 @@ El modelo debe preservar conceptos independientes:
 - **Visionado:** registro individual asociado a una unidad de seguimiento. Cada acción explícita de registrar una vista crea un registro nuevo y guarda la fecha local del día de la acción. Una unidad puede tener varios registros, incluso varios en una misma fecha; no se deduplican ni se impone un máximo diario (DEC-039).
 - **Independencia de niveles en series:** serie completa, temporadas y episodios mantienen sus historiales por separado. Los registros no se propagan ni se crean automáticamente entre niveles. El usuario puede escoger uno o combinar varios niveles libremente.
 - **Clasificación de un visionado:** relación opcional con un registro de visionado, con puntuación entre 1 y 10. Un visionado puede no tener clasificación.
-- **Clasificación independiente:** clasificación asociada al título sin necesidad de crear un visionado. La posibilidad de varias clasificaciones independientes y su nivel de aplicación en series siguen pendientes de DEC-012.
+- **Clasificación independiente:** clasificación asociada al título sin necesidad de crear un visionado. Un mismo título puede tener varias clasificaciones independientes; cada clasificación guardada se conserva como un registro separado y no sustituye las anteriores (DEC-040). La interfaz, la edición/eliminación, la presentación de una puntuación general y el nivel al que se aplican las clasificaciones en series siguen pendientes de DEC-012.
 - **Pendiente activo:** marca local independiente del historial. En una película, corresponde a la película; en una serie, existe una única marca asociada a la serie completa. No hay marcas Pendientes por temporada ni episodio. Puede añadirse aunque existan visionados anteriores. Al crear cualquier visionado de esa serie —a nivel de serie completa, temporada o episodio— se elimina la marca única de Pendientes; el usuario puede volver a activarla posteriormente.
 
-No se debe reducir el historial a un booleano `watched`, sobrescribir la fecha anterior al registrar otra vista, impedir varios registros en la misma fecha ni almacenar Pendientes como un estado excluyente que elimine el historial. En series, tampoco se deben propagar automáticamente los registros entre serie completa, temporadas y episodios. La gestión de clasificaciones independientes permanece pendiente en DEC-012. La regla de Pendientes de series queda definida en DEC-032: una única marca para la serie completa, retirada al registrar un visionado en cualquiera de sus niveles.
+No se debe reducir el historial a un booleano `watched`, sobrescribir la fecha anterior al registrar otra vista, impedir varios registros en la misma fecha ni almacenar Pendientes como un estado excluyente que elimine el historial. En series, tampoco se deben propagar automáticamente los registros entre serie completa, temporadas y episodios. El modelo debe admitir varios registros de clasificación independiente asociados al mismo título, sin sobrescritura de los anteriores. La gestión de edición/eliminación, la presentación y la aplicación por niveles de serie permanecen pendientes en DEC-012. La regla de Pendientes de series queda definida en DEC-032: una única marca para la serie completa, retirada al registrar un visionado en cualquiera de sus niveles.
 
 #### Implicaciones para Room
 
-La documentación oficial de Room describe relaciones uno-a-varios en las que una entidad principal se relaciona con múltiples entidades secundarias. Esto encaja conceptualmente con un elemento de catálogo que tenga varios registros de visionado. La clasificación opcional de cada registro puede vincularse a ese registro; una clasificación sin visionado debe permanecer vinculada directamente al elemento de catálogo. Esta es una guía de modelado, no una decisión final de tablas, claves ni restricciones.
+La documentación oficial de Room describe relaciones uno-a-varios en las que una entidad principal se relaciona con múltiples entidades secundarias. Esto encaja conceptualmente con un elemento de catálogo que tenga varios registros de visionado. La clasificación opcional de cada registro puede vincularse a ese registro; una clasificación sin visionado debe permanecer vinculada directamente al elemento de catálogo. Un mismo elemento de catálogo debe poder asociarse a varios registros de clasificación independiente. Esta es una guía de modelado, no una decisión final de tablas, claves ni restricciones físicas.
 
 Para fechas de calendario, la regla del producto es guardar el día local, no reemplazarlo por la fecha de estreno ni inferirlo a partir del momento de sincronización. Android documenta que `java.time.LocalDate` está disponible en dispositivos antiguos mediante Core Library Desugaring cuando se configura el soporte correspondiente. Como Prisma conserva `minSdk 23`, la configuración y versión exactas de desugaring deben verificarse antes de elegir el tipo y formato físico de almacenamiento.
 
@@ -1495,6 +1495,22 @@ Esta decisión no define todavía la corrección manual de fechas, la edición/e
 
 Implicación para DEC-031: el futuro esquema de Room no debe imponer una restricción única que impida más de un visionado de una misma unidad de seguimiento en la misma fecha.
 
+### 6.25 Varias clasificaciones independientes por título (DEC-040)
+
+**Estado:** APROBADO por el director el 2026-12-22.
+
+Para películas y series, el usuario puede guardar varias clasificaciones independientes del historial de visionados para un mismo título. Cada acción explícita de guardar una clasificación independiente crea un registro de clasificación separado. Una clasificación nueva no sobrescribe ni elimina las anteriores.
+
+Esta regla se aplica a clasificaciones independientes, es decir, las que no están vinculadas a un registro concreto de visionado. Las clasificaciones asociadas a visionados siguen perteneciendo a su registro individual y mantienen su opcionalidad conforme a CLA-003.
+
+Esta decisión no define:
+- La edición o eliminación de una clasificación ya guardada.
+- Si Prisma mostrará una puntuación general/resumen y cómo la calculará o representará.
+- Si en una serie las clasificaciones independientes se aplican a la serie completa, a temporadas, a episodios o a una combinación de esos niveles.
+- La interfaz concreta para añadir, consultar y gestionar las clasificaciones.
+
+Estos puntos permanecen en DEC-012 y DEC-026. La regla de persistencia obliga a que el futuro esquema DEC-031 admita más de un registro independiente de clasificación asociado al mismo título, sin una restricción única que los sustituya entre sí.
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -1512,7 +1528,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-009 | En series se pueden registrar visionados en tres niveles independientes y opcionales: serie completa, temporada y episodio. El usuario puede usar cualquiera o combinarlos. Registrar un nivel no crea ni modifica visionados de los otros niveles. | APROBADO |
 | DEC-010 | Fecha de estreno regional para futuras funciones que la necesiten. No aplica al registro de visionados de FLU-001, que guarda el día local actual en que se registra la vista. | FUERA DEL ALCANCE DE FLU-001 |
 | DEC-011 | Corrección manual de la fecha, eliminación de registros de visionado y tratamiento de una pulsación repetida accidental. La posibilidad de varios visionados intencionales del mismo título en un día ya está aprobada en DEC-039. | PENDIENTE DE DEFINICIÓN |
-| DEC-012 | Gestión de clasificaciones independientes del historial: si puede existir más de una por título, cómo se modifica/elimina y si se muestra una puntuación general. La escala 1–10 y su independencia opcional respecto a los visionados están aprobadas en CLA-003. | PENDIENTE DE DEFINICIÓN |
+| DEC-012 | Gestión restante de clasificaciones independientes: edición y eliminación de registros, presentación de una puntuación general, y nivel de aplicación en series (serie completa, temporada o episodio). La escala 1–10, su independencia opcional respecto a visionados y la posibilidad de guardar varias clasificaciones separadas por título están aprobadas en CLA-003/DEC-040. | PENDIENTE DE DEFINICIÓN |
 | DEC-013 | Presentación del historial de Visionados y si se mostrará además una fecha independiente de primera incorporación a Vistas. Cada registro individual ya conserva su fecha local de visionado. | PENDIENTE DE DEFINICIÓN |
 | DEC-014 | Fuente y reglas de agrupación/ordenación de Colecciones. | PENDIENTE DE DEFINICIÓN |
 | DEC-015 | País o región que se consultará para disponibilidad de streaming y cómo se mostrarán la fecha o vigencia de esos datos de JustWatch entregados por TMDB. El proveedor y el permiso de uso ya están aprobados. | PENDIENTE DE DEFINICIÓN |
@@ -1543,6 +1559,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-037 | Corrección de composición: Películas/Series reutiliza la misma píldora flotante que la navegación principal; buscador e iconos forman una única barra continua, sin flecha de salida en Biblioteca; Personal no repite el encabezado "Personal". | APROBADO |
 | DEC-038 | La píldora Películas/Series se ancla a la zona inferior centrada de Biblioteca, a la misma altura y margen inferior que la píldora principal; Vistas/Pendientes permanece bajo la búsqueda. La cuadrícula reserva espacio inferior. | APROBADO |
 | DEC-039 | Se permiten varios visionados intencionales del mismo título en una misma fecha local; cada acción explícita crea un registro independiente, sin deduplicación ni límite diario. | APROBADO |
+| DEC-040 | Se permiten varias clasificaciones independientes por película o serie; cada clasificación guardada crea un registro separado y no sobrescribe las anteriores. Edición/eliminación, puntuación general y aplicación por niveles de serie siguen pendientes en DEC-012. | APROBADO |
 | TEC-004 | Compatibilidad de compilación verificada en CI #48 para Room 2.8.5 y Room 3.0.3 con KSP 2.3.15, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. Se selecciona Room 2.8.5 para la app Android-only; el esquema y caché permanecen en DEC-031. | COMPLETADO |
 
 ## 8. Criterios de aceptación y finalización
@@ -1600,3 +1617,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aclara que la píldora Películas/Series debe estar en la parte inferior de Biblioteca, centrada y a la misma altura que la píldora principal de las tres secciones. Vistas/Pendientes permanece bajo la búsqueda. Se registra DEC-038 como APROBADO; la cuadrícula debe reservar espacio para no quedar tapada por el control flotante. |
 | 2026-12-22 | Se resuelve TEC-004 mediante una prueba aislada en una rama/PR temporal no fusionada. CI #48 (run 51234553354) compila sondas de Room 2.8.5 y 3.0.3 con KSP 2.3.15, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23; ambos procesadores generan sus bases de datos. Se seleccionan técnicamente Room 2.8.5 y KSP 2.3.15 para Prisma Android-only por evitar los cambios de API de Room 3 y no necesitar el alcance KMP. La PR temporal #1 se cierra sin fusionarse y no se añaden dependencias a main. DEC-031 continúa PENDIENTE DE DEFINICIÓN para el esquema físico, migraciones y caché. |
 | 2026-12-22 | El director confirma que puede registrar la misma película o serie varias veces en un mismo día, según decida hacerlo. Cada acción explícita crea un registro independiente; Prisma no deduplica por fecha ni establece un máximo diario. Se registra DEC-039 como APROBADO. La corrección/eliminación de registros y el tratamiento de una pulsación accidental repetida permanecen pendientes en DEC-011. |
+| 2026-12-22 | El director aprueba que una misma película o serie pueda tener varias clasificaciones independientes del historial. Cada clasificación nueva se guarda como registro separado y conserva las anteriores, sin sobrescribirlas. DEC-040 pasa a APROBADO. La edición/eliminación, la presentación de una puntuación general y la aplicación de clasificaciones a los niveles de una serie siguen pendientes en DEC-012/DEC-026. Se actualizan CLA-003, el modelo conceptual de 6.17 y las implicaciones para DEC-031; no se modifica código ni se añaden dependencias. |
