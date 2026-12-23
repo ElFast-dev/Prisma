@@ -121,7 +121,7 @@ La sección Personal contendrá una subsección llamada **Biblioteca**. En el al
 - **Vistas**
 - **Pendientes**
 
-La organización visual, la navegación interna, los filtros, la ordenación y el comportamiento ante títulos repetidos o cambios entre estados siguen pendientes de definición (DEC-007 y DEC-030). La aprobación no incluye listas personalizadas, clasificaciones ni historial de visionados.
+La sección **Vistas** reúne los títulos que tengan uno o más registros de visionado; cada visionado conserva su propia fecha y puede tener una clasificación opcional. **Pendientes** representa una marca activa que el usuario puede añadir cuando quiera, incluso si el título ya tiene visionados anteriores. Al registrar un nuevo visionado se elimina la marca activa de Pendientes; el usuario puede volver a añadirla después. La presentación visual, navegación, filtros y ordenación siguen pendientes (DEC-007). Las reglas confirmadas se detallan en PER-003, VIS-002 y CLA-003.
 
 **PER-002 — Listas creadas por el usuario**  
 **Estado:** IDEA
@@ -131,11 +131,18 @@ Desde el menú de opciones de una ficha se podrá agregar una película o serie 
 No se ha especificado todavía cómo se crean, renombran, ordenan, editan o eliminan esas listas, ni cómo se accede a ellas.
 
 **PER-003 — Incorporar un título a Vistas o Pendientes**  
-**Estado:** PENDIENTE DE DEFINICIÓN
+**Estado:** APROBADO
 
-Desde la ficha básica de FLU-001, el usuario podrá incorporar el título a la biblioteca personal bajo Vistas o Pendientes. La operación y la lectura posterior de la biblioteca deben utilizar el almacenamiento local como fuente de verdad.
+La regla se aplica tanto a películas como a series:
 
-Antes de implementar deben definirse la exclusividad entre ambos estados, el comportamiento al volver a añadir un título, cómo mover un título de un estado al otro y si se conserva una fecha de incorporación (DEC-030). No se debe implementar todavía un historial de visionados ni una clasificación.
+- **Pendientes:** el usuario puede añadir un título a Pendientes en cualquier momento, incluso si ya tiene uno o varios visionados registrados. Pendientes es una marca activa, no borra ni sustituye el historial.
+- **Registrar una vista:** cada vez que el usuario registra un nuevo visionado se crea un registro independiente con la fecha local del día en que realiza la acción. Al mismo tiempo se elimina la marca activa de Pendientes.
+- **Volver a Pendientes:** después de registrar un visionado, el usuario puede añadir otra vez el título a Pendientes. El historial de visionados anteriores se conserva.
+- **Vistas:** un título tiene historial en Vistas cuando dispone de uno o más registros de visionado. La presentación simultánea de un título con historial y marca Pendientes se concretará en la organización visual de Biblioteca (DEC-007).
+
+La fuente de verdad de estos registros y marcas será el almacenamiento local. Cada nuevo visionado crea un registro propio; no sobrescribe los anteriores. La fecha se establece automáticamente con el día local actual al registrar la vista. No se ha aprobado elegir la fecha de estreno ni introducir manualmente otra fecha dentro de este flujo.
+
+Las reglas para registros repetidos en el mismo día, edición o eliminación de visionados y detalles de series se mantienen en DEC-009 y DEC-011.
 
 ### 4.3 Inicio
 
@@ -227,23 +234,16 @@ La disponibilidad de cada dato depende del tipo de contenido y de la fuente que 
 Debajo de los datos principales se mostrará el estado de la película o serie, por ejemplo estrenada o en postproducción. La lista de estados y su traducción al español están pendientes de la fuente de datos.
 
 **FIC-005 — Acciones Vistas y Pendientes**  
-**Estado:** IDEA
+**Estado:** APROBADO para las reglas de negocio; la disposición visual de las acciones sigue pendiente de definición.
 
-Debajo de los datos principales aparecerán dos botones:
+La ficha básica de películas y series ofrecerá acciones para registrar una vista y añadir el título a Pendientes. Se aplican estas reglas:
 
-- **AÑADIR A VISTAS**
-- **PENDIENTES**
+- Añadir a **Pendientes** activa la marca de pendiente para ese título y puede hacerse en cualquier momento, incluso si tiene visionados anteriores.
+- Registrar una **vista** crea un nuevo registro de visionado con la fecha local del día actual. No se utiliza la fecha de estreno ni se pide elegir una fecha alternativa en este flujo.
+- Cada nuevo visionado elimina la marca activa de Pendientes, sin borrar visionados anteriores.
+- El usuario puede volver a añadir a Pendientes el mismo título después de haber registrado una vista.
 
-Al pulsar PENDIENTES, el título se añadirá a la lista de pendientes.
-
-Al pulsar AÑADIR A VISTAS, aparecerá una ventana con estas opciones:
-
-1. **Ahora:** registrar el visionado con la fecha del momento en que se pulsa.
-2. **Día de estreno:** registrar el visionado con la fecha de estreno.
-3. **Seleccionar fecha:** permitir que el usuario elija manualmente la fecha.
-4. **Cancelar:** cerrar la ventana sin registrar el visionado.
-
-Las reglas para títulos sin fecha de estreno conocida, fechas futuras, cambios de fecha, duplicados y nuevos visionados están pendientes de definición.
+La ubicación, el estilo, los textos definitivos y el tipo de control visual de estas acciones no quedan aprobados por esta regla funcional.
 
 **FIC-006 — Sinopsis expandible**  
 **Estado:** IDEA
@@ -267,7 +267,7 @@ Cada uno abrirá la información o interacción descrita en los requisitos sigui
 
 Al seleccionar un resultado de película o serie, Prisma abrirá una ficha básica que permita identificar el título y decidir si se añade a Vistas o Pendientes.
 
-Todavía deben aprobarse los campos concretos, el orden, la presentación y el tratamiento de los datos ausentes (DEC-029). Este alcance no incorpora automáticamente las secciones de clasificación, visionados, colecciones, disponibilidad, reparto, equipo ni recomendaciones; sus requisitos conservan sus estados individuales.
+Todavía deben aprobarse los campos concretos, el orden, la presentación y el tratamiento de los datos ausentes (DEC-029). La ficha básica permitirá acceder a las acciones de Vistas y Pendientes definidas en FIC-005. No incorpora automáticamente colecciones, disponibilidad, reparto, equipo ni recomendaciones; esos requisitos conservan sus estados individuales. La clasificación puede registrarse independientemente del visionado conforme a CLA-003, pero su interfaz sigue pendiente.
 
 ### 4.6 Clasificación personal
 
@@ -285,25 +285,35 @@ La puntuación se expresará sobre 10.
 **CLA-002 — Cambiar o eliminar una clasificación**  
 **Estado:** IDEA
 
-Una vez clasificado un título, el acceso de la ficha cambiará de **Clasificar** a un valor como **8/10**.
+Una vez clasificado un título, el acceso de la ficha podrá mostrar su puntuación. El diseño de ese acceso, la edición y la eliminación de una clasificación todavía no están aprobados y deben definirse antes de implementar esa interacción.
 
-Al pulsar la puntuación se abrirá de nuevo la ventana de clasificación, mostrando la puntuación existente y un botón adicional **Eliminar**. Este botón quitará la clasificación existente.
+La relación funcional entre clasificación y visionado queda definida en CLA-003. La cantidad y gestión de clasificaciones independientes del historial siguen pendientes en DEC-012.
 
-Queda pendiente definir si la clasificación pertenece al título en general o a cada visionado individual. Esta decisión afecta también al historial de visionados.
+**CLA-003 — Clasificación opcional e independiente del visionado**  
+**Estado:** APROBADO
+
+La regla se aplica tanto a películas como a series:
+
+- Cada visionado puede tener una clasificación asociada en una escala de **1 a 10**; añadirla es opcional.
+- Se puede registrar una clasificación para un título aunque no exista ningún visionado.
+- Se puede registrar un visionado sin asignarle ninguna clasificación.
+- Por tanto, ni el visionado obliga a clasificar ni la clasificación obliga a registrar un visionado.
+
+La puntuación asociada a un visionado pertenece a ese registro de visionado concreto. Una clasificación realizada sin visionado es independiente del historial. La interfaz, la posibilidad de tener varias clasificaciones independientes para el mismo título y la forma de mostrar una puntuación general quedan pendientes de DEC-012 y DEC-026.
 
 ### 4.7 Historial de visionados
 
 **VIS-001 — Consulta de visionados**  
 **Estado:** IDEA
 
-Al pulsar **Visionados** se abrirá una ventana donde se podrán consultar las fechas asociadas a la película o serie y las clasificaciones de los visionados.
+La pantalla o ventana para consultar el historial todavía no tiene diseño aprobado. Cuando se defina, deberá poder representar los registros individuales de visionado y la clasificación opcional que corresponda a cada uno.
 
-La descripción inicial también menciona la fecha en que el título se añadió a Vistas. Se debe aclarar si se quiere mostrar:
-- La fecha de incorporación a la lista Vistas.
-- Cada fecha en que se vio el título.
-- Ambas fechas.
+**VIS-002 — Registro individual de cada visionado**  
+**Estado:** APROBADO
 
-También queda pendiente definir si se permiten múltiples visionados y cómo se asocia una clasificación a cada uno.
+Cada acción explícita de registrar una vista crea un registro individual para la película o serie, con la fecha local del día en que se realizó esa acción. Un título puede acumular varios registros de visionado. Cada registro puede tener una clasificación opcional de 1 a 10; esa clasificación no es obligatoria.
+
+La marca activa de Pendientes se elimina cuando se crea un nuevo registro de visionado, pero los registros anteriores se conservan. La regla se aplica a películas y series. En series, la unidad de registro (serie completa, temporada o episodio) continúa pendiente de definición en DEC-009.
 
 ### 4.8 Colecciones
 
@@ -445,21 +455,25 @@ El primer flujo funcional integrado de Prisma será:
 1. El usuario introduce texto en Buscar.
 2. Prisma consulta TMDB para localizar películas y series; los resultados de personas no forman parte de este flujo.
 3. El usuario selecciona un resultado y abre la ficha básica correspondiente.
-4. Desde esa ficha, el usuario puede incorporar el título a Vistas o Pendientes.
-5. El título incorporado aparece en la Biblioteca de Personal, organizado al menos bajo Vistas y Pendientes.
-6. Los registros personales se guardan localmente y se pueden consultar y gestionar sin conexión. La búsqueda de títulos que todavía no estén guardados requiere conexión y credenciales TMDB válidas.
+4. Desde esa ficha, el usuario puede registrar un nuevo visionado o añadir el título a Pendientes.
+5. Cada visionado crea un registro con la fecha local del día actual. Cada registro puede tener una clasificación opcional de 1 a 10; también se puede clasificar un título sin registrar un visionado.
+6. Registrar un visionado elimina la marca activa de Pendientes, pero no borra visionados anteriores. El usuario puede volver a añadir el título a Pendientes más adelante.
+7. La Biblioteca de Personal permite consultar títulos con historial de visionados bajo Vistas y títulos con la marca activa bajo Pendientes.
+8. Los registros personales se guardan localmente y se pueden consultar y gestionar sin conexión. La búsqueda de títulos que todavía no estén guardados requiere conexión y credenciales TMDB válidas.
 
 **Límites expresos de FLU-001:**
 - No incorpora filtros, búsqueda avanzada ni historial de búsquedas recientes.
 - No incorpora los carruseles de Inicio.
-- No incorpora listas personalizadas, fechas de visionado, múltiples visionados, clasificaciones ni reseñas.
+- No incorpora listas personalizadas ni reseñas.
 - No incorpora colecciones, disponibilidad de streaming, reparto, equipo ni recomendaciones.
 - No incorpora cuentas Prisma, sincronización en la nube ni sincronización entre dispositivos.
+- Los visionados se registran por fecha del día en que el usuario realiza la acción; no se aprueba elegir una fecha pasada ni utilizar la fecha de estreno en este flujo.
+- La clasificación opcional asociada al visionado o independiente del historial se rige por CLA-003; la interfaz y la multiplicidad de clasificaciones independientes permanecen pendientes.
 - No altera la navegación principal ni los temas Obsidiana y Cuarzo.
 
 **Dependencias ya aprobadas:** TMDB-001 autoriza que cada usuario configure su propia credencial desde Ajustes → TMDB; CAL-008 y CAL-009 establecen el funcionamiento Local-First y la persistencia local de los datos e información de catálogo guardados.
 
-**Antes de iniciar la implementación** deben cerrarse los detalles pendientes DEC-001, DEC-028, DEC-029 y DEC-030, además de la comprobación técnica TEC-004. Esta aprobación del flujo general no autoriza a inventar esos detalles ni a marcar los requisitos como completados.
+**Antes de iniciar la implementación** deben cerrarse los detalles pendientes DEC-001, DEC-007, DEC-009, DEC-011, DEC-012, DEC-013, DEC-028, DEC-029 y DEC-031, además de la comprobación técnica TEC-004. Las reglas de visión, Pendientes y clasificación que el director ha aprobado quedan fijadas en PER-003, FIC-005, CLA-003 y VIS-002; el resto de los detalles no se debe inventar ni marcar como completado.
 
 ## 5. Requisitos no funcionales y criterios de calidad
 
@@ -1252,6 +1266,32 @@ Fuentes oficiales de TMDB:
 - [Languages](https://developer.themoviedb.org/docs/languages)
 - [Image Basics](https://developer.themoviedb.org/docs/image-basics)
 
+### 6.17 Modelo conceptual de visionados, Pendientes y clasificaciones
+
+**Estado:** reglas funcionales aprobadas por el director; el esquema físico de Room sigue pendiente en DEC-031.
+
+El modelo debe preservar conceptos independientes:
+
+- **Elemento de catálogo:** identifica una película o serie mediante el tipo de medio y el identificador de TMDB.
+- **Visionado:** registro individual asociado a un elemento de catálogo. Cada acción explícita de registrar una vista crea un registro nuevo y guarda la fecha local del día de la acción. Un elemento puede tener varios registros.
+- **Clasificación de un visionado:** relación opcional con un registro de visionado, con puntuación entre 1 y 10. Un visionado puede no tener clasificación.
+- **Clasificación independiente:** clasificación asociada al elemento de catálogo sin necesidad de crear un visionado.
+- **Pendiente activo:** marca local independiente del historial. Puede añadirse aunque existan visionados anteriores. Al crear un visionado se elimina esa marca; el usuario puede volver a activarla posteriormente.
+
+No se debe reducir el historial a un booleano `watched`, sobrescribir la fecha anterior al registrar otra vista ni almacenar Pendientes como un estado excluyente que elimine el historial. La posibilidad de una clasificación independiente adicional y su regla de edición se mantiene pendiente (DEC-012).
+
+#### Implicaciones para Room
+
+La documentación oficial de Room describe relaciones uno-a-varios en las que una entidad principal se relaciona con múltiples entidades secundarias. Esto encaja conceptualmente con un elemento de catálogo que tenga varios registros de visionado. La clasificación opcional de cada registro puede vincularse a ese registro; una clasificación sin visionado debe permanecer vinculada directamente al elemento de catálogo. Esta es una guía de modelado, no una decisión final de tablas, claves ni restricciones.
+
+Para fechas de calendario, la regla del producto es guardar el día local, no reemplazarlo por la fecha de estreno ni inferirlo a partir del momento de sincronización. Android documenta que `java.time.LocalDate` está disponible en dispositivos antiguos mediante Core Library Desugaring cuando se configura el soporte correspondiente. Como Prisma conserva `minSdk 23`, la configuración y versión exactas de desugaring deben verificarse antes de elegir el tipo y formato físico de almacenamiento.
+
+Fuentes oficiales consultadas el 2026-12-22:
+- [Android — Relaciones uno-a-varios en Room](https://developer.android.com/training/data-storage/room/relationships/one-to-many)
+- [Android — Relaciones de Room](https://developer.android.com/training/data-storage/room/relationships)
+- [Android — APIs Java 8+ disponibles mediante desugaring (incluye java.time.LocalDate)](https://developer.android.com/studio/write/java8-support-table)
+- [Android — Compatibilidad de lenguaje Java y API desugaring](https://developer.android.com/studio/write/java8-support)
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -1266,11 +1306,11 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-006 | Al seleccionar un resultado de película o serie en FLU-001 se abre su ficha básica. La acción está aprobada; los campos de la ficha siguen pendientes en DEC-029. | APROBADO |
 | DEC-007 | Diseño y organización interna de Biblioteca y de las listas Vistas y Pendientes. | PENDIENTE DE DEFINICIÓN |
 | DEC-008 | Creación, edición, eliminación y acceso a las listas personales mencionadas en el menú de ficha. | PENDIENTE DE DEFINICIÓN |
-| DEC-009 | Si el registro de series se realiza por serie completa, temporada o episodio. | PENDIENTE DE DEFINICIÓN |
-| DEC-010 | Qué fecha se utiliza como día de estreno cuando existen varias fechas o regiones. | PENDIENTE DE DEFINICIÓN |
-| DEC-011 | Comportamiento de nuevos visionados, fechas repetidas y títulos sin fecha de estreno. | PENDIENTE DE DEFINICIÓN |
-| DEC-012 | Si la clasificación es única por título o independiente para cada visionado. | PENDIENTE DE DEFINICIÓN |
-| DEC-013 | Qué fechas se muestran exactamente en Visionados: incorporación a Vistas, visionados individuales o ambas. | PENDIENTE DE DEFINICIÓN |
+| DEC-009 | La regla de visionado se aplica a películas y series; falta decidir si en series se registra la serie completa, una temporada o cada episodio. | PENDIENTE DE DEFINICIÓN |
+| DEC-010 | Fecha de estreno regional para futuras funciones que la necesiten. No aplica al registro de visionados de FLU-001, que guarda el día local actual en que se registra la vista. | FUERA DEL ALCANCE DE FLU-001 |
+| DEC-011 | Reglas de visionados repetidos en un mismo día, corrección o eliminación de registros, y comportamiento ante una pulsación repetida accidental. Cada acción de registrar una vista crea un registro con la fecha local del día actual. | PENDIENTE DE DEFINICIÓN |
+| DEC-012 | Gestión de clasificaciones independientes del historial: si puede existir más de una por título, cómo se modifica/elimina y si se muestra una puntuación general. La escala 1–10 y su independencia opcional respecto a los visionados están aprobadas en CLA-003. | PENDIENTE DE DEFINICIÓN |
+| DEC-013 | Presentación del historial de Visionados y si se mostrará además una fecha independiente de primera incorporación a Vistas. Cada registro individual ya conserva su fecha local de visionado. | PENDIENTE DE DEFINICIÓN |
 | DEC-014 | Fuente y reglas de agrupación/ordenación de Colecciones. | PENDIENTE DE DEFINICIÓN |
 | DEC-015 | País o región que se consultará para disponibilidad de streaming y cómo se mostrarán la fecha o vigencia de esos datos de JustWatch entregados por TMDB. El proveedor y el permiso de uso ya están aprobados. | PENDIENTE DE DEFINICIÓN |
 | DEC-016 | Diseño de las fichas de personas y detalle de sus créditos. | PENDIENTE DE DEFINICIÓN |
@@ -1290,7 +1330,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-027 | Revisión de la identidad cromática: sustituir la familia de acentos Océano por un azul moderado alrededor de `#76B5F0` para toda la app, manteniendo grises neutrales de Obsidiana, neutrales de Cuarzo y colores semánticos de éxito, advertencia y error. | APROBADO |
 | DEC-028 | Interacción de búsqueda: cuándo se dispara la consulta, tratamiento de consultas vacías, orden y paginación de resultados, formato de cada resultado y estados de carga, error y lista vacía. | PENDIENTE DE DEFINICIÓN |
 | DEC-029 | Campos y disposición de la ficha básica de película o serie que se abrirá desde un resultado en FLU-001. | PENDIENTE DE DEFINICIÓN |
-| DEC-030 | Modelo de pertenencia a Vistas/Pendientes: exclusividad, transición entre estados, reintentos/duplicados y fecha de incorporación. | PENDIENTE DE DEFINICIÓN |
+| DEC-030 | Modelo de Vistas/Pendientes: cada nuevo visionado crea un registro con la fecha local actual y retira la marca activa de Pendientes; Pendientes puede añadirse de nuevo en cualquier momento, incluso con visionados anteriores. | APROBADO |
 | DEC-031 | Esquema de Room, relaciones, persistencia del catálogo consultado y reglas de vigencia, actualización e invalidación de caché. | PENDIENTE DE DEFINICIÓN |
 | TEC-004 | Compatibilidad verificada entre la versión concreta de Room, KSP, Kotlin 2.5.0, AGP 9.4.1, Gradle 9.8.1, JDK 17 y minSdk 23. | PENDIENTE DE DEFINICIÓN |
 
@@ -1337,3 +1377,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | CI Android #32 (run `51214832610`) valida el Gradle Wrapper, compila `:app:assembleDebug` y sube el artefacto `Prisma-debug-a2ef5d2f93e288e4473db14a805ebb76b0e7deb1` (12,282,765 bytes; ID `17612403252`; vence `2027-01-06T01:06:27Z`). El APK contiene el acento azul `#76B5F0`; THE-004 permanece EN DESARROLLO hasta la validación manual del director. |
 | 2026-12-22 | El director confirma que instaló la compilación CI #32 con la paleta azul moderada y que el resultado visual está correcto. THE-004 pasa a COMPLETADO; DEC-027 y la paleta vigente de DEC-018 quedan implementadas y validadas para el alcance aprobado. Tipografía, formas e iconografía permanecen pendientes en DEC-026. |
 | 2026-12-22 | El director aprueba definir el primer flujo integrado de catálogo a biblioteca. Se registra FLU-001 como APROBADO en su alcance general: búsqueda textual de películas/series, apertura de una ficha básica, incorporación a Vistas o Pendientes y lectura local sin conexión. Se aprueban el campo de texto de Buscar, la consulta a TMDB y el alcance mínimo de Biblioteca; los detalles de resultados, ficha y transición de estados quedan pendientes. El director acepta Room para datos estructurados, mantiene Preferences DataStore para preferencias y reserva archivos privados para imágenes; DEC-020 pasa a APROBADO. Se documenta la investigación vigente de TMDB, Room y KSP. No se modifica código ni se añaden dependencias. |
+| 2026-12-22 | El director define y aprueba las reglas de visionados, Pendientes y clasificaciones para películas y series: cada acción de registrar una vista crea un registro independiente con la fecha local del día actual; cada visionado puede tener una clasificación opcional de 1 a 10; también se puede clasificar sin visionado; Pendientes puede añadirse en cualquier momento, y registrar una nueva vista elimina la marca activa sin borrar el historial. El usuario puede volver a añadir el título a Pendientes. Se actualizan PER-003, FIC-005, CLA-003, VIS-002, FLU-001 y DEC-030. La unidad de registro de series, las reglas de duplicados/edición, la multiplicidad de clasificaciones independientes y su presentación siguen pendientes. No se modifica código ni se añaden dependencias. |
