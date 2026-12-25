@@ -26,7 +26,10 @@ interface SeriesMetadataDao {
     ): SeriesSeasonEntity?
 
     @Upsert
-    suspend fun upsertEpisodes(episodes: List<SeriesEpisodeEntity>)
+    suspend fun upsertEpisode(episode: SeriesEpisodeEntity)
+
+    @Query("SELECT * FROM series_episodes WHERE tmdb_episode_id = :tmdbEpisodeId LIMIT 1")
+    suspend fun getEpisode(tmdbEpisodeId: Long): SeriesEpisodeEntity?
 
     @Query(
         """
