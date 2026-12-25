@@ -51,4 +51,9 @@ data class RatingEntity(
 
     @ColumnInfo(name = "created_at_epoch_ms")
     val createdAtEpochMillis: Long
-)
+) {
+    init {
+        require(score in 1..10) { "La clasificación debe estar entre 1 y 10." }
+        require(ratingId.isNotBlank())
+    }
+}
