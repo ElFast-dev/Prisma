@@ -5,6 +5,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.jcw.prisma.data.model.CatalogMediaType
+import com.jcw.prisma.data.model.CatalogItemKey
 
 /**
  * Copia local de los metadatos mínimos de un título de catálogo.
@@ -53,8 +54,8 @@ data class CatalogItemEntity(
     val metadataFetchedAtEpochMillis: Long
 ) {
     init {
-        require(catalogItemId.isNotBlank())
         require(tmdbId > 0)
+        require(catalogItemId == CatalogItemKey.create(mediaType, tmdbId).value)
         require(title.isNotBlank())
     }
 }
