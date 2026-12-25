@@ -2,7 +2,7 @@
 
 **Estado del documento:** BORRADOR  
 **Estado del producto:** definición inicial con decisiones de base APROBADAS  
-**Última actualización:** 2026-12-22  
+**Última actualización:** 2026-12-25  
 **Plataforma:** Android  
 **Nombre:** Prisma  
 **Identificador permanente Android (`applicationId` / `namespace`):** `com.jcw.prisma`
@@ -174,7 +174,7 @@ El alcance visual de esta actualización queda descrito en DEC-036. La conexión
 **HOM-002 — Barra de búsqueda compartida**  
 **Estado:** APROBADO para su presentación visual.
 
-Inicio muestra en la parte superior la misma barra de búsqueda compartida con Biblioteca y Descubrir, junto al acceso a Ajustes. En Inicio no se muestra el icono Filtros. La introducción de texto se conserva en estado compartido con las otras superficies; la consulta efectiva y sus resultados siguen sujetos a FLU-001/BUS-001 y DEC-028.
+Inicio muestra en la parte superior la misma barra de búsqueda compartida con Biblioteca y Descubrir, junto al acceso a Ajustes. En Inicio no se muestra el icono Filtros. La introducción de texto se conserva en estado compartido con las otras superficies; la consulta a TMDB solo se inicia al pulsar Buscar/Enter en el teclado, conforme a BUS-001. La presentación de resultados sigue sujeta a BUS-002/DEC-028.
 
 **HOM-001 — Carruseles de contenido**  
 **Estado:** IDEA
@@ -197,16 +197,18 @@ No se debe inventar contenido de carruseles ni reglas de recomendación.
 
 El destino principal **Descubrir** (antes etiquetado Buscar) muestra en la parte superior una única barra continua que contiene el campo de búsqueda de una sola línea con el texto de ayuda **Buscar...**, el icono Filtros y el icono Ajustes. El campo y ambos iconos forman parte de la misma superficie visual, sin botones colocados fuera de ella. La misma barra, con el mismo texto de consulta compartido, también aparece en Inicio y Biblioteca. En Inicio no se muestra Filtros.
 
-El campo permitirá introducir texto para buscar películas y series en TMDB. El momento de iniciar la consulta, el tratamiento de consultas vacías y los estados de carga/error quedan pendientes de DEC-028. La integración real de búsqueda permanece dentro de FLU-001.
+El campo permite introducir texto para buscar películas y series en TMDB. La consulta se inicia únicamente al pulsar Buscar/Enter en el teclado: escribir o modificar el texto no realiza peticiones. Este comportamiento se aplica desde las barras compartidas de Inicio, Biblioteca y Descubrir. Una consulta vacía no se envía a TMDB. Los estados iniciales de carga, error y lista sin resultados ya están implementados; su presentación definitiva sigue pendiente de DEC-028. La integración de búsqueda pertenece a FLU-001.
 
 El icono Filtros aparece únicamente en Descubrir y Biblioteca; permanece visualmente presente pero deshabilitado mientras BUS-004 no defina los filtros disponibles y su comportamiento.
 
 **BUS-002 — Presentación de resultados de búsqueda**  
-**Estado:** PENDIENTE DE DEFINICIÓN
+**Estado:** APROBADO PARCIALMENTE
 
-FLU-001 requiere mostrar resultados de películas y series para que el usuario pueda seleccionar un título y abrir su ficha básica. La cuadrícula de carátulas descrita inicialmente es una IDEA, no una decisión visual aprobada.
+El director aprueba presentar los resultados en una **lista vertical**. Cada fila muestra el título y el tipo de contenido (película o serie) para identificar el resultado. Se conserva el orden en el que TMDB devuelve los elementos; Prisma no aplica una ordenación local en esta fase. La lista utiliza carga diferida y claves estables basadas en el identificador local de catálogo para mantener el comportamiento eficiente y coherente al actualizar sus elementos.
 
-Quedan pendientes el formato de presentación (cuadrícula o lista), los datos visibles en cada resultado, el orden, la paginación, el tratamiento de carátulas ausentes y los estados de carga, error y ausencia de resultados (DEC-028). La acción al seleccionar un resultado queda aprobada en DEC-006.
+La presentación aprobada no incluye todavía carátulas, sinopsis ni título original. Tampoco añade interacción de selección mientras permanezca pendiente la ficha básica y su conjunto de campos (DEC-029). Se muestran estados operativos mínimos para búsqueda en curso, error de petición y lista sin resultados; su estilo y tratamiento definitivo siguen sujetos a revisión.
+
+Quedan pendientes la ficha visual completa de cada fila, el tratamiento de carátulas e imágenes ausentes, la política de ordenación, la paginación visible y el diseño definitivo de los estados de carga, error y ausencia de resultados (DEC-028). La acción de abrir una ficha al seleccionar un resultado está aprobada en DEC-006, pero su presentación sigue pendiente de DEC-029.
 
 **BUS-003 — Estado de búsqueda sin texto**  
 **Estado:** IDEA
@@ -1310,7 +1312,7 @@ Fuentes oficiales:
 
 ### 6.16 Integración técnica de búsqueda y ficha básica con TMDB
 
-**Estado:** investigación técnica realizada para FLU-001; sin código ni dependencias añadidos.
+**Estado:** cliente de búsqueda, caché local, activación desde Buscar/Enter y lista vertical inicial implementados en la rama `feat/room-local-data-layer`; la interacción de selección y la ficha básica siguen pendientes de DEC-029.
 
 El flujo técnico propuesto es:
 
@@ -1335,7 +1337,7 @@ Fuentes oficiales de TMDB:
 
 ### 6.17 Modelo conceptual de visionados, Pendientes y clasificaciones
 
-**Estado:** reglas funcionales aprobadas por el director; el esquema físico de Room sigue pendiente en DEC-031.
+**Estado:** reglas funcionales aprobadas por el director; el esquema físico Room v1 está EN DESARROLLO en DEC-031.
 
 El modelo debe preservar conceptos independientes:
 
@@ -1428,7 +1430,7 @@ Se utiliza un único componente visual de barra de búsqueda compartida en las s
 - **Biblioteca:** barra de búsqueda continua que contiene el campo, Filtros y Ajustes. No incluye flecha de regreso; la salida se realiza con Atrás de Android.
 - **Descubrir:** barra de búsqueda, Filtros y Ajustes. Este es el nuevo nombre visible del destino principal que antes se llamaba Buscar; no se crea un cuarto destino ni se cambia la estructura de tres secciones.
 
-La consulta escrita se mantiene en un estado compartido al cambiar entre Inicio, Biblioteca y Descubrir. La conexión de la consulta a TMDB, su activación y los resultados siguen dependiendo de FLU-001/DEC-028.
+La consulta escrita se mantiene en un estado compartido al cambiar entre Inicio, Biblioteca y Descubrir. La consulta a TMDB se activa únicamente al pulsar Buscar/Enter. La página recibida se cachea en Room y se presenta como una lista vertical inicial con título y tipo de medio; la ficha y los detalles visuales definitivos permanecen en FLU-001/DEC-028 y DEC-029.
 
 El icono Filtros se muestra únicamente en Biblioteca y Descubrir. Hasta que BUS-004 defina los filtros y su comportamiento, el control permanece deshabilitado; no debe abrir una pantalla vacía ni ejecutar una acción ficticia. El acceso Ajustes funciona desde las tres superficies y debe conservar el destino de origen al regresar. En Biblioteca no se incluye una flecha de regreso dentro de la barra; la salida de la pantalla secundaria se realiza mediante Atrás de Android.
 
@@ -1520,6 +1522,141 @@ Cada nivel es opcional y funciona de forma independiente. El usuario puede usar 
 
 Cada clasificación guardada se conserva como un registro separado, sin sobrescribir las anteriores, conforme a DEC-040. La escala sigue siendo de 1 a 10 según CLA-003. La edición/eliminación, la presentación de una puntuación general y la interfaz concreta permanecen pendientes de DEC-012/DEC-026.
 
+### 6.27 Esquema físico de persistencia local (DEC-031)
+
+**Estado:** EN DESARROLLO. El modelo Room, los DAO, el repositorio y la conexión reactiva de Biblioteca están implementados en `feat/room-local-data-layer`. El esquema JSON generado por Room ya está validado y versionado en `app/schemas/com.jcw.prisma.data.local.PrismaDatabase/1.json`. CI #68 compiló el APK y exportó el esquema para el commit `a829e06180e75aafcec495b507f9b2e320592260`; la ejecución CI #69 verifica el commit que incorpora el JSON. La suite de pruebas JVM está añadida al código, pero todavía no se ha ejecutado.
+
+#### Componentes y responsabilidades
+
+La base de datos se denomina `prisma_local.db`, utiliza Room 2.8.5 y se exporta desde KSP a `app/schemas`. La primera versión del esquema es la versión 1. El acceso se centraliza en `PrismaDatabaseProvider`; las pantallas no deben acceder directamente a los DAO. `RoomLibraryRepository` proporciona las operaciones locales y agrupa escrituras relacionadas en transacciones.
+
+#### Tablas
+
+| Tabla | Responsabilidad | Clave / relaciones |
+| --- | --- | --- |
+| `catalog_items` | Metadatos básicos cacheados de películas y series, rutas remotas de imágenes y rutas locales de archivos descargados. | ID estable `movie:{tmdbId}` o `tv:{tmdbId}`; combinación tipo + ID TMDB única. |
+| `series_seasons` | Metadatos locales de temporadas. | Clave compuesta serie + número de temporada; FK a `catalog_items`. |
+| `series_episodes` | Metadatos locales de episodios. | ID de episodio TMDB; FK compuesta a su temporada y unicidad serie + temporada + episodio. |
+| `tracking_units` | Unidad personal que puede recibir visionados y clasificaciones. | Clave estable por título, temporada o episodio; FK a `catalog_items`. |
+| `viewings` | Cada acción explícita de registrar una vista. | UUID independiente; FK a `tracking_units`. |
+| `ratings` | Clasificaciones asociadas a un visionado o independientes. | UUID independiente; FK a `tracking_units` y FK compuesta opcional al visionado de esa misma unidad. |
+| `pending_items` | Marca activa de Pendientes. | El ID del elemento de catálogo es la clave primaria; máximo una marca por película o serie completa. |
+
+#### Invariantes de negocio preservadas
+
+- Vistas se deriva de la existencia de uno o más registros en `viewings`; no se almacena un booleano `watched`.
+- Cada nuevo visionado crea un UUID nuevo. No hay restricción única por fecha, por lo que se conservan varios visionados intencionales del mismo título en un mismo día.
+- La fecha de visionado se guarda como `LocalDate` en formato ISO `YYYY-MM-DD`, separado del instante técnico de creación en milisegundos. El instante se captura una sola vez para mantener coherencia entre fecha local y orden de inserción.
+- Las unidades de serie completa, temporada y episodio tienen claves independientes. La capa de dominio rechaza temporadas y episodios para películas, y valida los números de temporada/episodio.
+- Cada clasificación se conserva como una fila nueva. `viewing_id = null` significa clasificación independiente del historial; cuando no es nulo, una FK compuesta garantiza que el visionado pertenezca a la misma unidad de seguimiento.
+- La puntuación se valida en el rango inclusivo 1–10 tanto en el objeto de dominio como en la entidad de persistencia.
+- Pendientes no depende del historial. Su clave primaria es el elemento de catálogo, de modo que solo puede existir una marca por título. En una transacción de registro de visionado se elimina esa marca, incluso si el visionado corresponde a una temporada o episodio de una serie.
+- La Biblioteca ordena los resultados alfabéticamente y deriva Películas/Series → Vistas/Pendientes mediante consultas que comprueban la existencia de registros.
+
+#### Integridad, caché e imágenes
+
+Las relaciones utilizan claves foráneas e índices en columnas de relación y consulta. El borrado en cascada se reserva para dependencias de catálogo jerárquicas (temporada → episodios) y para registros que pertenecen a una unidad de seguimiento. En cambio, las referencias desde unidades de seguimiento y Pendientes hacia el título de catálogo utilizan `RESTRICT`: una limpieza accidental del catálogo no debe borrar el historial personal ni las marcas activas. La política de eliminación explícita de títulos y sus datos personales todavía no está definida; no se añade una operación para hacerlo. Las consultas de Biblioteca e historiales incluyen claves de desempate para mantener un orden determinista. Las escrituras que afectan a más de una tabla usan `RoomDatabase.withTransaction`. Antes de guardar episodios, el repositorio exige que los metadatos de su temporada ya existan localmente.
+
+Los metadatos guardan el instante de obtención `metadata_fetched_at_epoch_ms`. No se aplica caducidad automática ni expulsión por antigüedad. Las actualizaciones parciales se combinan con el registro local existente: los campos no presentes en una respuesta no borran sin querer sinopsis, fechas ni otros detalles ya guardados. Si cambia una ruta remota de imagen, se invalida su ruta local para evitar mostrar el archivo anterior; si la ruta remota no cambia, se conserva la copia local. Las imágenes no se guardan como BLOB en SQLite; las tablas conservan la ruta relativa del proveedor y la ruta al archivo dentro del almacenamiento privado de la aplicación. El ciclo de descarga, sustitución y limpieza de esos archivos se implementará junto con la integración de TMDB; no se debe borrar un archivo que todavía esté referenciado.
+
+No se configura `fallbackToDestructiveMigration`. Todo cambio futuro de esquema debe aumentar la versión, añadir una migración explícita y probar que los datos personales se conservan. Los JSON exportados de Room deben versionarse en `app/schemas` y utilizarse como referencia para futuras migraciones.
+
+#### Fechas en dispositivos compatibles
+
+Como `minSdk` permanece provisional en 23, se habilita core library desugaring 2.1.5 para utilizar `java.time.LocalDate` y `Clock` sin elevar el mínimo técnico de Android. La fecha personal se interpreta en la zona horaria local del dispositivo; no se almacena como instante UTC.
+
+#### Verificación
+
+Se añaden pruebas JVM para la generación de claves estables de seguimiento y la escala de clasificación. El CI seguirá sin iniciar emuladores ni ejecutar pruebas instrumentadas de interfaz, conforme a las instrucciones del proyecto. La verificación de integración ya comprobó que Room exporta siete tablas y que las referencias de `tracking_units` y `pending_items` a `catalog_items` usan `ON DELETE RESTRICT`. El JSON de esquema versión 1 quedó versionado en la ruta indicada. CI #68 compiló `:app:assembleDebug` y subió el APK de depuración y el esquema generado para el commit `a829e06180e75aafcec495b507f9b2e320592260`; CI #69 está ejecutándose sobre el commit que añade el esquema versionado. La Biblioteca observa ya los listados locales de Room para Películas/Series y Vistas/Pendientes. Las pruebas JVM están escritas, pero no se han ejecutado, por lo que DEC-031 permanece EN DESARROLLO. No se ejecutan emuladores ni pruebas instrumentadas de interfaz.
+
+#### Fuentes técnicas consultadas el 2026-12-24
+
+- [Android Developers — Room](https://developer.android.com/training/data-storage/room)
+- [Android Developers — Definir entidades](https://developer.android.com/training/data-storage/room/defining-data)
+- [Android Developers — Relaciones en Room](https://developer.android.com/training/data-storage/room/relationships)
+- [Android Developers — Migraciones de Room](https://developer.android.com/training/data-storage/room/migrating-db-versions)
+- [Android Developers — Versiones de Room (2.8.5)](https://developer.android.com/jetpack/androidx/releases/room)
+- [Android Developers — Core library desugaring](https://developer.android.com/studio/write/java8-support)
+- [Google KSP — Release 2.3.15](https://github.com/google/ksp/releases/tag/2.3.15)
+
+
+
+### 6.28 Almacenamiento seguro de credenciales TMDB (TMDB-001)
+
+**Estado:** EN DESARROLLO.
+
+La credencial de aplicación seleccionada para la integración será el **API Read Access Token** de TMDB. El cliente HTTP la enviará en el encabezado `Authorization: Bearer`; no se incluirá una credencial compartida en el código fuente, los recursos, la configuración Gradle ni el APK. Este token pertenece al usuario que lo proporciona y no implica autenticación de usuario TMDB ni acceso para modificar su cuenta.
+
+#### Protección local
+
+- La clave de cifrado AES de 256 bits se genera y conserva en **Android Keystore**, con permisos limitados a cifrar y descifrar mediante AES-GCM.
+- El token se cifra con `AES/GCM/NoPadding` y una IV aleatoria nueva para cada escritura. La IV y el texto cifrado se guardan juntos en un archivo de formato versionado, con etiqueta de autenticación GCM.
+- El archivo se almacena en `Context.noBackupFilesDir`, excluido de las copias automáticas Android. Esto evita restaurar un texto cifrado en otro dispositivo sin la clave correspondiente.
+- Las escrituras se realizan mediante `AtomicFile` para evitar dejar un archivo parcial si el proceso se interrumpe.
+- El token no se guarda en Room, Preferences DataStore, preferencias de texto plano ni logs. Tampoco se envía a servidores de Prisma.
+- La pantalla de Ajustes lo oculta mientras se introduce y permite reemplazarlo o eliminarlo. El estado de “guardado” solo confirma la persistencia local: no afirma que TMDB haya aceptado la credencial.
+- Si el usuario elimina la app o pierde la clave del Keystore, puede ser necesario volver a introducir su token. No existe recuperación automática de esta credencial desde una copia del archivo cifrado.
+
+No se utiliza `EncryptedSharedPreferences` ni `EncryptedFile` de AndroidX Security Crypto: la documentación oficial marca esas APIs y su `MasterKey` como obsoletas. Se usa directamente Android Keystore, disponible desde API 23 mediante `KeyGenParameterSpec`, y el almacenamiento privado del sistema.
+
+La protección reduce la exposición del token en reposo, pero no es una garantía frente a un dispositivo comprometido, código malicioso ejecutado con los permisos de la aplicación o inspección de memoria mientras la credencial se utiliza.
+
+#### Verificación y límites
+
+La pantalla puede guardar, sustituir y eliminar la credencial de forma local, pero no realiza solicitudes de red desde Ajustes. La credencial se utiliza al iniciar una búsqueda con Buscar/Enter, según la sección 6.29. La presentación de resultados sigue sujeta a BUS-002/DEC-028 y la ficha básica a FIC-008/DEC-029.
+
+Fuentes oficiales consultadas el 2026-12-25:
+- [TMDB — Application authentication](https://developer.themoviedb.org/docs/authentication-application)
+- [Android — KeyGenParameterSpec](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec)
+- [Android — Context.noBackupFilesDir](https://developer.android.com/reference/android/content/Context#getNoBackupFilesDir())
+- [Android — AtomicFile](https://developer.android.com/reference/android/util/AtomicFile)
+- [AndroidX Security Crypto — APIs obsoletas](https://developer.android.com/reference/androidx/security/crypto/package-summary)
+
+### 6.29 Cliente de búsqueda TMDB y persistencia de resultados (FLU-001)
+
+**Estado:** cliente de red, mapeo, persistencia local, disparo desde Buscar/Enter y lista vertical inicial de resultados implementados en `feat/room-local-data-layer`. La interacción para abrir la ficha y la presentación visual definitiva siguen pendientes de DEC-029/DEC-028.
+
+#### Petición y autenticación
+
+- Prisma utiliza el endpoint oficial `GET https://api.themoviedb.org/3/search/multi`, que devuelve películas, series y personas en una misma respuesta.
+- Cada consulta lee el API Read Access Token desde `TmdbTokenStore` y lo envía exclusivamente en el encabezado `Authorization: Bearer`. No se incluye como query parameter ni se registra en logs.
+- Se envían `query`, `include_adult=false` y `page`. El campo `language` es opcional y, por ahora, se omite: DEC-001 debe concretar el idioma preferido y la regla de fallback antes de fijarlo en la interfaz.
+- La página se valida dentro del rango permitido por la API (1 a 500). La petición se ejecuta fuera del hilo principal y utiliza tiempos límite finitos de conexión, lectura y llamada.
+- Se filtran los resultados por `media_type`: solo `movie` y `tv` entran en Prisma; los resultados `person` se descartan.
+- Los campos de búsqueda se transforman a `CatalogItemEntity`: ID de TMDB con prefijo de tipo, título, título original, sinopsis y rutas remotas de carátula/fondo. Un resultado sin ID positivo o sin título visible se omite.
+
+#### Persistencia Local-First
+
+- Los títulos de una página se guardan en Room antes de devolver la página al llamador.
+- El guardado de lote se agrupa en una transacción y reutiliza la fusión de metadatos existente: una respuesta resumida no elimina sinopsis, detalles o rutas locales ya guardados.
+- No se guardan personas, parámetros de búsqueda ni credenciales en Room.
+- La consulta local de Biblioteca sigue leyendo exclusivamente Room; el cliente remoto no se conecta directamente a la UI.
+- Se distinguen los errores de credencial ausente, token rechazado, acceso denegado, límite de consultas (429), servicio temporalmente no disponible, otros estados HTTP, fallo de red y respuesta JSON no válida. Los mensajes no contienen el token.
+
+#### Alcance que permanece pendiente
+
+La barra inicia una consulta solo cuando el usuario pulsa Buscar/Enter; no hay peticiones por cada cambio de texto. La consulta se ejecuta con el token local y los resultados se cachean en Room antes de conservar la página recibida en la sesión. Una consulta vacía se descarta como validación técnica y no se envía a TMDB. La lista vertical inicial muestra el título y el tipo de medio y conserva el orden recibido de TMDB. Se presentan mensajes operativos mínimos de carga, error y ausencia de resultados. Siguen pendientes en DEC-028 el diseño definitivo de filas, tratamiento de imágenes, política de ordenación, paginación visible y estilo definitivo de esos estados. La apertura de la ficha no se conecta hasta resolver DEC-029. Tampoco se establece el idioma final/fallback (DEC-001) ni los campos y diseño de la ficha básica (DEC-029). No se ha validado todavía una petición real con una credencial TMDB del director.
+
+#### Verificación técnica
+
+Se añaden pruebas JVM con un servidor HTTP simulado para comprobar:
+- El método y ruta de búsqueda y los parámetros enviados.
+- El encabezado Bearer y que la credencial no forma parte de la URL.
+- El filtrado de personas y el mapeo de películas/series.
+- La omisión del parámetro de idioma mientras DEC-001 siga abierto.
+- El rechazo local cuando no existe token y el mapeo de errores 401/429 sin exponer la credencial.
+
+El CI del proyecto sigue limitado a compilar el APK debug y subir el artefacto/esquema; no ejecuta emuladores. Las pruebas JVM están escritas pero deberán ejecutarse en un flujo autorizado antes de marcar el requisito como COMPLETADO.
+
+Fuentes oficiales consultadas el 2026-12-24:
+- [Android Developers — Lazy lists and grids in Jetpack Compose](https://developer.android.com/develop/ui/compose/lists)
+- [Android Developers — Compose performance best practices](https://developer.android.com/develop/ui/compose/performance/bestpractices)
+- [TMDB — Search Multi](https://developer.themoviedb.org/reference/search-multi)
+- [TMDB — Application authentication](https://developer.themoviedb.org/docs/authentication-application)
+- [TMDB — Errors](https://developer.themoviedb.org/docs/errors)
+- [OkHttp — documentación oficial y plataformas compatibles](https://okhttp.org/)
+- [Moshi — documentación oficial y code generation](https://github.com/square/moshi)
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -1556,10 +1693,10 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-025 | Comportamiento del selector Ajustes → Apariencia: Automático sigue el modo del sistema; Obsidiana fuerza oscuro; Cuarzo fuerza claro; Automático es el valor inicial y la selección se guarda localmente. | APROBADO |
 | DEC-026 | Tipografía, formas, iconografía, estilo de componentes y demás detalles de identidad visual de Obsidiana y Cuarzo, fuera de la paleta cromática aprobada en DEC-018. | PENDIENTE DE DEFINICIÓN |
 | DEC-027 | Revisión de la identidad cromática: sustituir la familia de acentos Océano por un azul moderado alrededor de `#76B5F0` para toda la app, manteniendo grises neutrales de Obsidiana, neutrales de Cuarzo y colores semánticos de éxito, advertencia y error. | APROBADO |
-| DEC-028 | Interacción de búsqueda: cuándo se dispara la consulta, tratamiento de consultas vacías, orden y paginación de resultados, formato de cada resultado y estados de carga, error y lista vacía. | PENDIENTE DE DEFINICIÓN |
+| DEC-028 | Interacción de búsqueda: Buscar/Enter, descarte de consultas vacías, lista vertical inicial con título/tipo y estados operativos mínimos ya implementados; permanecen pendientes el estilo definitivo de filas y estados, carátulas, ordenación manual y paginación visible. La ficha se rige por DEC-029. | PENDIENTE DE DEFINICIÓN |
 | DEC-029 | Campos y disposición de la ficha básica de película o serie que se abrirá desde un resultado en FLU-001. | PENDIENTE DE DEFINICIÓN |
 | DEC-030 | Modelo de Vistas/Pendientes: cada nuevo visionado crea un registro con la fecha local actual y retira la marca activa de Pendientes; Pendientes puede añadirse de nuevo en cualquier momento, incluso con visionados anteriores. | APROBADO |
-| DEC-031 | Esquema de Room, relaciones, persistencia del catálogo consultado y reglas de vigencia, actualización e invalidación de caché. | PENDIENTE DE DEFINICIÓN |
+| DEC-031 | Esquema Room v1, relaciones, DAO, repositorio local, timestamps de caché e imágenes mediante rutas privadas; implementación y verificación en curso. | EN DESARROLLO |
 | DEC-032 | En series, Pendientes existe solo como una marca única de la serie completa; no hay Pendientes por temporada ni episodio. Registrar un visionado en cualquiera de los tres niveles elimina la marca única de la serie, que puede añadirse de nuevo manualmente. | APROBADO |
 | DEC-033 | Diseño visual y navegación aprobados para Biblioteca: acceso desde Personal, pantalla secundaria con Películas/Series y Vistas/Pendientes, cuadrícula adaptable de carátulas, estados vacíos y orden alfabético. Su implementación de interfaz está en desarrollo según PER-004. | APROBADO |
 | DEC-034 | Barra de búsqueda compartida en Inicio, Biblioteca y Descubrir; Inicio no muestra Filtros, Biblioteca y Descubrir sí (deshabilitado mientras BUS-004 siga pendiente). Ajustes funciona en las tres superficies. | APROBADO |
@@ -1629,3 +1766,6 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director confirma que puede registrar la misma película o serie varias veces en un mismo día, según decida hacerlo. Cada acción explícita crea un registro independiente; Prisma no deduplica por fecha ni establece un máximo diario. Se registra DEC-039 como APROBADO. La corrección/eliminación de registros y el tratamiento de una pulsación accidental repetida permanecen pendientes en DEC-011. |
 | 2026-12-22 | El director aprueba que una misma película o serie pueda tener varias clasificaciones independientes del historial. Cada clasificación nueva se guarda como registro separado y conserva las anteriores, sin sobrescribirlas. DEC-040 pasa a APROBADO. La edición/eliminación, la presentación de una puntuación general y la aplicación de clasificaciones a los niveles de una serie siguen pendientes en DEC-012/DEC-026. Se actualizan CLA-003, el modelo conceptual de 6.17 y las implicaciones para DEC-031; no se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director aprueba que las clasificaciones independientes de series tengan tres niveles opcionales e independientes: serie completa, temporada y episodio. El usuario puede registrar clasificaciones en cualquiera de ellos o combinarlos, sin que una clasificación en un nivel cree o modifique las de otros niveles. Se registra DEC-041 como APROBADO. Se actualizan CLA-003, el modelo conceptual 6.17, DEC-012 y el registro de decisiones; la edición/eliminación y la puntuación general siguen pendientes. No se modifica código ni se añaden dependencias. |
+| 2026-12-24 | Se inicia la implementación de DEC-031 en la rama `feat/room-local-data-layer`: se incorporan Room 2.8.5, KSP 2.3.15, core library desugaring para fechas locales, tablas normalizadas para catálogo/series/seguimiento/visionados/clasificaciones/Pendientes, DAO, repositorio transaccional y pruebas JVM de invariantes. DEC-031 pasa a EN DESARROLLO hasta la compilación de CI y la revisión del esquema exportado. |
+| 2026-12-24 | El director aprueba que la búsqueda compartida se inicie únicamente al pulsar Buscar/Enter. Se conectan Inicio, Biblioteca y Descubrir con el cliente autenticado TMDB; cada consulta se realiza sin enviar el token en parámetros, cancela el trabajo anterior y persiste la página obtenida en Room. El formato y la presentación de resultados permanecen pendientes de BUS-002/DEC-028. CI #73 compila correctamente el APK debug del commit `319cf02bc7bc427ccdef6fb4a0f63819ad039dba`; se actualiza README y PRD. |
+| 2026-12-24 | El director aprueba el formato de lista vertical para los resultados. Se implementa una fila por título con su tipo de medio, conservación del orden de TMDB y estados operativos iniciales de carga, error y lista vacía en Inicio, Biblioteca y Descubrir. Se mantienen pendientes el diseño definitivo, carátulas, paginación visible y ficha básica; no se añaden interacciones de selección antes de DEC-029. Se documenta la implementación técnica con LazyColumn y claves estables conforme a la guía oficial de Jetpack Compose. |

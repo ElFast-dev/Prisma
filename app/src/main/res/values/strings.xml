@@ -8,6 +8,25 @@
     <string name="settings_title">Ajustes</string>
     <string name="settings_back">Volver</string>
     <string name="settings_appearance">Apariencia</string>
+    <string name="settings_tmdb">TMDB</string>
+    <string name="settings_tmdb_description">Configura tu credencial personal de lectura</string>
+    <string name="tmdb_token_explanation">Introduce el API Read Access Token de tu cuenta TMDB. Prisma lo utilizará para consultar el catálogo directamente con TMDB.</string>
+    <string name="tmdb_token_label">API Read Access Token</string>
+    <string name="tmdb_token_placeholder">Pega aquí tu token de lectura</string>
+    <string name="tmdb_token_loading">Comprobando el almacenamiento local…</string>
+    <string name="tmdb_token_status_configured">Hay un token guardado en este dispositivo.</string>
+    <string name="tmdb_token_status_missing">Todavía no has configurado un token.</string>
+    <string name="tmdb_token_not_verified_note">El estado guardado no confirma que TMDB haya validado el token. La comprobación se realizará cuando Prisma haga su primera petición autenticada.</string>
+    <string name="tmdb_token_save">Guardar token</string>
+    <string name="tmdb_token_replace">Reemplazar token</string>
+    <string name="tmdb_token_delete">Eliminar token</string>
+    <string name="tmdb_token_delete_title">¿Eliminar el token de TMDB?</string>
+    <string name="tmdb_token_delete_message">Se eliminará la credencial guardada en este dispositivo. Puedes volver a introducirla más adelante.</string>
+    <string name="tmdb_token_delete_confirm">Eliminar</string>
+    <string name="tmdb_token_cancel">Cancelar</string>
+    <string name="tmdb_token_saved">Token guardado de forma cifrada en este dispositivo.</string>
+    <string name="tmdb_token_deleted">Token eliminado de este dispositivo.</string>
+    <string name="tmdb_token_storage_error">No se pudo acceder al almacenamiento seguro. Comprueba el dispositivo e inténtalo de nuevo.</string>
     <string name="appearance_automatic">Automático</string>
     <string name="appearance_automatic_description">Sigue el tema configurado en Android</string>
     <string name="appearance_obsidian">Obsidiana</string>
@@ -27,4 +46,9 @@
     <string name="search_placeholder">Buscar...</string>
     <string name="search_icon_description">Buscar</string>
     <string name="search_filters_pending">Filtros, función pendiente de definir</string>
+    <string name="search_loading">Buscando en TMDB…</string>
+    <string name="search_results_empty">No se encontraron resultados.</string>
+    <string name="search_result_movie">Película</string>
+    <string name="search_result_series">Serie</string>
+    <string name="search_error_fallback">No se pudo completar la búsqueda.</string>
 </resources>

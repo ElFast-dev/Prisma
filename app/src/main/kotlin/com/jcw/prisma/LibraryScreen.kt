@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
@@ -36,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jcw.prisma.data.local.entity.CatalogItemEntity
 
 internal enum class LibraryMediaType(val labelResource: Int) {
     MOVIES(R.string.library_movies),
@@ -85,8 +88,14 @@ internal fun PersonalHomeScreen(onOpenLibrary: () -> Unit) {
 internal fun LibraryScreen(
     query: String,
     onQueryChange: (String) -> Unit,
+    onSearchSubmit: (String) -> Unit,
+    submittedSearchQuery: String?,
+    searchResults: List<CatalogItemEntity>,
+    isSearching: Boolean,
+    searchErrorMessage: String?,
     selectedMediaType: LibraryMediaType,
     selectedStatus: LibraryStatus,
+    items: List<CatalogItemEntity>,
     onMediaTypeSelected: (LibraryMediaType) -> Unit,
     onStatusSelected: (LibraryStatus) -> Unit,
     onOpenSettings: () -> Unit
@@ -96,33 +105,47 @@ internal fun LibraryScreen(
             PrismaSearchToolbar(
                 query = query,
                 onQueryChange = onQueryChange,
+                onSearchSubmit = onSearchSubmit,
                 showFilters = true,
                 onOpenSettings = onOpenSettings
             )
 
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                LibraryStatusSelector(
-                    selected = selectedStatus,
-                    onSelected = onStatusSelected
+            if (submittedSearchQuery != null) {
+                SearchResultsContent(
+                    results = searchResults,
+                    isLoading = isSearching,
+                    errorMessage = searchErrorMessage,
+                    bottomContentPadding = 24.dp,
+                    modifier = Modifier.weight(1f)
+                )
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    LibraryStatusSelector(
+                        selected = selectedStatus,
+                        onSelected = onStatusSelected
+                    )
+                }
+
+                LibraryItemsGrid(
+                    items = items,
+                    emptyMessageResource = emptyMessageFor(selectedMediaType, selectedStatus),
+                    modifier = Modifier.weight(1f)
                 )
             }
-
-            LibraryEmptyGrid(
-                emptyMessageResource = emptyMessageFor(selectedMediaType, selectedStatus),
-                modifier = Modifier.weight(1f)
-            )
         }
 
-        LibraryMediaTypePill(
-            selected = selectedMediaType,
-            onSelected = onMediaTypeSelected,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 16.dp)
-        )
+        if (submittedSearchQuery == null) {
+            LibraryMediaTypePill(
+                selected = selectedMediaType,
+                onSelected = onMediaTypeSelected,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 16.dp)
+            )
+        }
     }
 }
 
@@ -194,7 +217,8 @@ private fun LibraryStatusSelector(
 }
 
 @Composable
-private fun LibraryEmptyGrid(
+private fun LibraryItemsGrid(
+    items: List<CatalogItemEntity>,
     emptyMessageResource: Int,
     modifier: Modifier = Modifier
 ) {
@@ -205,18 +229,55 @@ private fun LibraryEmptyGrid(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        item(span = { GridItemSpan(maxLineSpan) }) {
-            Box(
-                modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(emptyMessageResource),
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
+        if (items.isEmpty()) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                Box(
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 240.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(emptyMessageResource),
+                        modifier = Modifier.padding(horizontal = 20.dp),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+        } else {
+            items(items = items, key = { it.catalogItemId }) { item ->
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow
+                ) {
+                    Column(modifier = Modifier.padding(8.dp)) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .aspectRatio(0.72f)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = item.title,
+                                modifier = Modifier.padding(8.dp),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                textAlign = TextAlign.Center,
+                                maxLines = 4
+                            )
+                        }
+                        Text(
+                            text = item.title,
+                            modifier = Modifier.padding(top = 8.dp, start = 2.dp, end = 2.dp),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 2
+                        )
+                    }
+                }
             }
         }
     }
