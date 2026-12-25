@@ -197,7 +197,7 @@ No se debe inventar contenido de carruseles ni reglas de recomendación.
 
 El destino principal **Descubrir** (antes etiquetado Buscar) muestra en la parte superior una única barra continua que contiene el campo de búsqueda de una sola línea con el texto de ayuda **Buscar...**, el icono Filtros y el icono Ajustes. El campo y ambos iconos forman parte de la misma superficie visual, sin botones colocados fuera de ella. La misma barra, con el mismo texto de consulta compartido, también aparece en Inicio y Biblioteca. En Inicio no se muestra Filtros.
 
-El campo permite introducir texto para buscar películas y series en TMDB. La consulta se inicia únicamente al pulsar Buscar/Enter en el teclado: escribir o modificar el texto no realiza peticiones. Este comportamiento se aplica desde las barras compartidas de Inicio, Biblioteca y Descubrir. Las consultas vacías y los estados de carga/error siguen pendientes de DEC-028. La integración de búsqueda pertenece a FLU-001.
+El campo permite introducir texto para buscar películas y series en TMDB. La consulta se inicia únicamente al pulsar Buscar/Enter en el teclado: escribir o modificar el texto no realiza peticiones. Este comportamiento se aplica desde las barras compartidas de Inicio, Biblioteca y Descubrir. Una consulta vacía no se envía a TMDB. Los estados iniciales de carga, error y lista sin resultados ya están implementados; su presentación definitiva sigue pendiente de DEC-028. La integración de búsqueda pertenece a FLU-001.
 
 El icono Filtros aparece únicamente en Descubrir y Biblioteca; permanece visualmente presente pero deshabilitado mientras BUS-004 no defina los filtros disponibles y su comportamiento.
 
@@ -1312,7 +1312,7 @@ Fuentes oficiales:
 
 ### 6.16 Integración técnica de búsqueda y ficha básica con TMDB
 
-**Estado:** cliente de búsqueda, caché local y activación desde la barra al pulsar Buscar/Enter implementados en la rama `feat/room-local-data-layer`; la presentación visual de resultados sigue pendiente de DEC-028.
+**Estado:** cliente de búsqueda, caché local, activación desde Buscar/Enter y lista vertical inicial implementados en la rama `feat/room-local-data-layer`; la interacción de selección y la ficha básica siguen pendientes de DEC-029.
 
 El flujo técnico propuesto es:
 
@@ -1430,7 +1430,7 @@ Se utiliza un único componente visual de barra de búsqueda compartida en las s
 - **Biblioteca:** barra de búsqueda continua que contiene el campo, Filtros y Ajustes. No incluye flecha de regreso; la salida se realiza con Atrás de Android.
 - **Descubrir:** barra de búsqueda, Filtros y Ajustes. Este es el nuevo nombre visible del destino principal que antes se llamaba Buscar; no se crea un cuarto destino ni se cambia la estructura de tres secciones.
 
-La consulta escrita se mantiene en un estado compartido al cambiar entre Inicio, Biblioteca y Descubrir. La consulta a TMDB se activa únicamente al pulsar Buscar/Enter; la presentación de resultados sigue dependiendo de FLU-001/DEC-028.
+La consulta escrita se mantiene en un estado compartido al cambiar entre Inicio, Biblioteca y Descubrir. La consulta a TMDB se activa únicamente al pulsar Buscar/Enter. La página recibida se cachea en Room y se presenta como una lista vertical inicial con título y tipo de medio; la ficha y los detalles visuales definitivos permanecen en FLU-001/DEC-028 y DEC-029.
 
 El icono Filtros se muestra únicamente en Biblioteca y Descubrir. Hasta que BUS-004 defina los filtros y su comportamiento, el control permanece deshabilitado; no debe abrir una pantalla vacía ni ejecutar una acción ficticia. El acceso Ajustes funciona desde las tres superficies y debe conservar el destino de origen al regresar. En Biblioteca no se incluye una flecha de regreso dentro de la barra; la salida de la pantalla secundaria se realiza mediante Atrás de Android.
 
@@ -1693,7 +1693,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-025 | Comportamiento del selector Ajustes → Apariencia: Automático sigue el modo del sistema; Obsidiana fuerza oscuro; Cuarzo fuerza claro; Automático es el valor inicial y la selección se guarda localmente. | APROBADO |
 | DEC-026 | Tipografía, formas, iconografía, estilo de componentes y demás detalles de identidad visual de Obsidiana y Cuarzo, fuera de la paleta cromática aprobada en DEC-018. | PENDIENTE DE DEFINICIÓN |
 | DEC-027 | Revisión de la identidad cromática: sustituir la familia de acentos Océano por un azul moderado alrededor de `#76B5F0` para toda la app, manteniendo grises neutrales de Obsidiana, neutrales de Cuarzo y colores semánticos de éxito, advertencia y error. | APROBADO |
-| DEC-028 | Interacción de búsqueda: disparo con Buscar/Enter y presentación inicial en lista vertical con título y tipo de medio aprobados; permanecen pendientes el estilo definitivo de filas, carátulas, tratamiento de consultas vacías, ordenación, paginación visible y diseño definitivo de estados. | PENDIENTE DE DEFINICIÓN |
+| DEC-028 | Interacción de búsqueda: Buscar/Enter, descarte de consultas vacías, lista vertical inicial con título/tipo y estados operativos mínimos ya implementados; permanecen pendientes el estilo definitivo de filas y estados, carátulas, ordenación manual y paginación visible. La ficha se rige por DEC-029. | PENDIENTE DE DEFINICIÓN |
 | DEC-029 | Campos y disposición de la ficha básica de película o serie que se abrirá desde un resultado en FLU-001. | PENDIENTE DE DEFINICIÓN |
 | DEC-030 | Modelo de Vistas/Pendientes: cada nuevo visionado crea un registro con la fecha local actual y retira la marca activa de Pendientes; Pendientes puede añadirse de nuevo en cualquier momento, incluso con visionados anteriores. | APROBADO |
 | DEC-031 | Esquema Room v1, relaciones, DAO, repositorio local, timestamps de caché e imágenes mediante rutas privadas; implementación y verificación en curso. | EN DESARROLLO |
