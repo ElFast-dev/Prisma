@@ -4,8 +4,8 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
-import com.jcw.prisma.data.model.CatalogMediaType
 import com.jcw.prisma.data.model.CatalogItemKey
+import com.jcw.prisma.data.model.CatalogMediaType
 
 /**
  * Copia local de los metadatos mínimos de un título de catálogo.
@@ -58,4 +58,35 @@ data class CatalogItemEntity(
         require(catalogItemId == CatalogItemKey.create(mediaType, tmdbId).value)
         require(title.isNotBlank())
     }
+}
+
+/**
+ * Combina una respuesta de catálogo con el registro existente sin perder
+ * campos omitidos por respuestas parciales ni rutas locales de imágenes.
+ */
+internal fun CatalogItemEntity.mergeWith(existing: CatalogItemEntity?): CatalogItemEntity {
+    if (existing == null) return this
+
+    require(catalogItemId == existing.catalogItemId)
+    require(mediaType == existing.mediaType && tmdbId == existing.tmdbId)
+
+    val mergedPosterPath = posterPath ?: existing.posterPath
+    val mergedBackdropPath = backdropPath ?: existing.backdropPath
+
+    return copy(
+        originalTitle = originalTitle ?: existing.originalTitle,
+        overview = overview ?: existing.overview,
+        posterPath = mergedPosterPath,
+        backdropPath = mergedBackdropPath,
+        posterLocalPath = posterLocalPath ?: if (mergedPosterPath == existing.posterPath) {
+            existing.posterLocalPath
+        } else {
+            null
+        },
+        backdropLocalPath = backdropLocalPath ?: if (mergedBackdropPath == existing.backdropPath) {
+            existing.backdropLocalPath
+        } else {
+            null
+        }
+    )
 }
