@@ -18,7 +18,7 @@ import androidx.room.PrimaryKey
             entity = CatalogItemEntity::class,
             parentColumns = ["catalog_item_id"],
             childColumns = ["catalog_item_id"],
-            onDelete = ForeignKey.CASCADE
+            onDelete = ForeignKey.RESTRICT
         )
     ]
 )
