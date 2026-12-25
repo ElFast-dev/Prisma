@@ -9,6 +9,7 @@ import com.jcw.prisma.data.local.entity.SeriesEpisodeEntity
 import com.jcw.prisma.data.local.entity.SeriesSeasonEntity
 import com.jcw.prisma.data.local.entity.TrackingUnitEntity
 import com.jcw.prisma.data.local.entity.ViewingEntity
+import com.jcw.prisma.data.local.entity.mergeWith
 import com.jcw.prisma.data.model.CatalogMediaType
 import com.jcw.prisma.data.model.LibrarySection
 import com.jcw.prisma.data.model.RatingScore
@@ -45,7 +46,9 @@ class RoomLibraryRepository(
         libraryDao.observeRatings(catalogItemId)
 
     override suspend fun cacheCatalogItem(item: CatalogItemEntity) {
-        catalogDao.upsert(item)
+        database.withTransaction {
+            upsertCatalogItemPreservingCache(item)
+        }
     }
 
     override suspend fun cacheSeason(
@@ -60,8 +63,9 @@ class RoomLibraryRepository(
         }
 
         database.withTransaction {
-            catalogDao.upsert(series)
-            seriesMetadataDao.upsertSeason(season)
+            upsertCatalogItemPreservingCache(series)
+            val existing = seriesMetadataDao.getSeason(season.seriesCatalogItemId, season.seasonNumber)
+            seriesMetadataDao.upsertSeason(season.mergeWith(existing))
         }
     }
 
@@ -82,19 +86,20 @@ class RoomLibraryRepository(
         }
 
         database.withTransaction {
-            catalogDao.upsert(series)
+            upsertCatalogItemPreservingCache(series)
             requireNotNull(seriesMetadataDao.getSeason(series.catalogItemId, seasonNumber)) {
                 "Primero deben guardarse los metadatos de la temporada."
             }
-            if (episodes.isNotEmpty()) {
-                seriesMetadataDao.upsertEpisodes(episodes)
+            episodes.forEach { incoming ->
+                val existing = seriesMetadataDao.getEpisode(incoming.tmdbEpisodeId)
+                seriesMetadataDao.upsertEpisode(incoming.mergeWith(existing))
             }
         }
     }
 
     override suspend fun addToPending(item: CatalogItemEntity) {
         database.withTransaction {
-            catalogDao.upsert(item)
+            upsertCatalogItemPreservingCache(item)
             libraryDao.addPending(
                 PendingEntity(
                     catalogItemId = item.catalogItemId,
@@ -127,7 +132,7 @@ class RoomLibraryRepository(
         val watchedOn = now.atZone(clock.zone).toLocalDate()
 
         database.withTransaction {
-            catalogDao.upsert(item)
+            upsertCatalogItemPreservingCache(item)
             libraryDao.upsertTrackingUnit(
                 TrackingUnitEntity(
                     trackingUnitId = unitKey.value,
@@ -184,7 +189,7 @@ class RoomLibraryRepository(
         val ratingId = idGenerator()
 
         database.withTransaction {
-            catalogDao.upsert(item)
+            upsertCatalogItemPreservingCache(item)
             libraryDao.upsertTrackingUnit(
                 TrackingUnitEntity(
                     trackingUnitId = unitKey.value,
@@ -206,5 +211,14 @@ class RoomLibraryRepository(
         }
 
         return ratingId
+    }
+
+    /**
+     * Actualiza metadatos dentro de la transacción de la operación principal,
+     * conservando campos locales o detalles omitidos por respuestas parciales.
+     */
+    private suspend fun upsertCatalogItemPreservingCache(item: CatalogItemEntity) {
+        val existing = catalogDao.getById(item.catalogItemId)
+        catalogDao.upsert(item.mergeWith(existing))
     }
 }
