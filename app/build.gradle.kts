@@ -55,11 +55,16 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.tooling)
 
+    implementation(libs.okhttp)
+    implementation(libs.moshi)
+    ksp(libs.moshi.codegen)
+
     implementation(libs.room.runtime)
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
 
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     testImplementation(libs.junit)
+    testImplementation(libs.mockwebserver3)
 
 }

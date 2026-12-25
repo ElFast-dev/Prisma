@@ -29,7 +29,7 @@ import kotlinx.coroutines.withContext
  * cifrado se guarda en noBackupFilesDir para que Android no lo restaure sin
  * la clave vinculada al dispositivo. El token nunca se escribe en logs.
  */
-internal class TmdbTokenStore(context: Context) {
+internal class TmdbTokenStore(context: Context) : TmdbAccessTokenProvider {
     private val encryptedFile = AtomicFile(
         File(context.applicationContext.noBackupFilesDir, FILE_NAME)
     )
@@ -83,7 +83,7 @@ internal class TmdbTokenStore(context: Context) {
      * Devuelve el token para el cliente HTTP de TMDB; nunca debe mostrarse
      * en pantalla ni registrarse en logs.
      */
-    suspend fun readToken(): String? = processMutex.withLock {
+    override suspend fun readAccessToken(): String? = processMutex.withLock {
         withContext(Dispatchers.IO) {
             val input = try {
                 encryptedFile.openRead()

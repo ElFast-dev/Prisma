@@ -29,6 +29,9 @@ interface LibraryRepository {
 
     suspend fun cacheCatalogItem(item: CatalogItemEntity)
 
+    /** Guarda una página de metadatos de búsqueda en una única transacción local. */
+    suspend fun cacheCatalogItems(items: List<CatalogItemEntity>)
+
     suspend fun cacheSeason(series: CatalogItemEntity, season: SeriesSeasonEntity)
 
     suspend fun cacheEpisodes(

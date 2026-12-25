@@ -46,8 +46,15 @@ class RoomLibraryRepository(
         libraryDao.observeRatings(catalogItemId)
 
     override suspend fun cacheCatalogItem(item: CatalogItemEntity) {
+        cacheCatalogItems(listOf(item))
+    }
+
+    override suspend fun cacheCatalogItems(items: List<CatalogItemEntity>) {
+        if (items.isEmpty()) return
         database.withTransaction {
-            upsertCatalogItemPreservingCache(item)
+            items.forEach { item ->
+                upsertCatalogItemPreservingCache(item)
+            }
         }
     }
 

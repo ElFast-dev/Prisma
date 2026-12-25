@@ -1310,7 +1310,7 @@ Fuentes oficiales:
 
 ### 6.16 Integración técnica de búsqueda y ficha básica con TMDB
 
-**Estado:** investigación técnica realizada para FLU-001; sin código ni dependencias añadidos.
+**Estado:** cliente de búsqueda y caché local implementados en la rama `feat/room-local-data-layer`; presentación de resultados y activación desde la barra pendientes de DEC-028.
 
 El flujo técnico propuesto es:
 
@@ -1577,6 +1577,50 @@ Se añaden pruebas JVM para la generación de claves estables de seguimiento y l
 - [Android Developers — Core library desugaring](https://developer.android.com/studio/write/java8-support)
 - [Google KSP — Release 2.3.15](https://github.com/google/ksp/releases/tag/2.3.15)
 
+
+
+### 6.29 Cliente de búsqueda TMDB y persistencia de resultados (FLU-001)
+
+**Estado:** cliente de red, mapeo y persistencia local implementados en `feat/room-local-data-layer`. La conexión con la barra de búsqueda y la presentación visual siguen pendientes de DEC-028.
+
+#### Petición y autenticación
+
+- Prisma utiliza el endpoint oficial `GET https://api.themoviedb.org/3/search/multi`, que devuelve películas, series y personas en una misma respuesta.
+- Cada consulta lee el API Read Access Token desde `TmdbTokenStore` y lo envía exclusivamente en el encabezado `Authorization: Bearer`. No se incluye como query parameter ni se registra en logs.
+- Se envían `query`, `include_adult=false` y `page`. El campo `language` es opcional y, por ahora, se omite: DEC-001 debe concretar el idioma preferido y la regla de fallback antes de fijarlo en la interfaz.
+- La página se valida dentro del rango permitido por la API (1 a 500). La petición se ejecuta fuera del hilo principal y utiliza tiempos límite finitos de conexión, lectura y llamada.
+- Se filtran los resultados por `media_type`: solo `movie` y `tv` entran en Prisma; los resultados `person` se descartan.
+- Los campos de búsqueda se transforman a `CatalogItemEntity`: ID de TMDB con prefijo de tipo, título, título original, sinopsis y rutas remotas de carátula/fondo. Un resultado sin ID positivo o sin título visible se omite.
+
+#### Persistencia Local-First
+
+- Los títulos de una página se guardan en Room antes de devolver la página al llamador.
+- El guardado de lote se agrupa en una transacción y reutiliza la fusión de metadatos existente: una respuesta resumida no elimina sinopsis, detalles o rutas locales ya guardados.
+- No se guardan personas, parámetros de búsqueda ni credenciales en Room.
+- La consulta local de Biblioteca sigue leyendo exclusivamente Room; el cliente remoto no se conecta directamente a la UI.
+- Se distinguen los errores de credencial ausente, token rechazado, acceso denegado, límite de consultas (429), servicio temporalmente no disponible, otros estados HTTP, fallo de red y respuesta JSON no válida. Los mensajes no contienen el token.
+
+#### Alcance que permanece pendiente
+
+Esta capa técnica no decide cuándo la barra inicia una consulta (escritura, botón/tecla de búsqueda o debounce), cómo se representan los resultados, cómo se muestran carga/error/sin resultados ni las reglas de paginación visibles. Eso permanece en DEC-028. Tampoco establece el idioma final/fallback de títulos y sinopsis, que permanece en DEC-001, ni los campos y diseño de la ficha básica, que permanecen en DEC-029. No se presenta todavía ningún resultado en pantalla ni se ha realizado una petición real usando la credencial privada del director.
+
+#### Verificación técnica
+
+Se añaden pruebas JVM con un servidor HTTP simulado para comprobar:
+- El método y ruta de búsqueda y los parámetros enviados.
+- El encabezado Bearer y que la credencial no forma parte de la URL.
+- El filtrado de personas y el mapeo de películas/series.
+- La omisión del parámetro de idioma mientras DEC-001 siga abierto.
+- El rechazo local cuando no existe token y el mapeo de errores 401/429 sin exponer la credencial.
+
+El CI del proyecto sigue limitado a compilar el APK debug y subir el artefacto/esquema; no ejecuta emuladores. Las pruebas JVM están escritas pero deberán ejecutarse en un flujo autorizado antes de marcar el requisito como COMPLETADO.
+
+Fuentes oficiales consultadas el 2026-12-25:
+- [TMDB — Search Multi](https://developer.themoviedb.org/reference/search-multi)
+- [TMDB — Application authentication](https://developer.themoviedb.org/docs/authentication-application)
+- [TMDB — Errors](https://developer.themoviedb.org/docs/errors)
+- [OkHttp — documentación oficial y plataformas compatibles](https://okhttp.org/)
+- [Moshi — documentación oficial y code generation](https://github.com/square/moshi)
 
 ### 6.28 Almacenamiento seguro de credenciales TMDB (TMDB-001)
 
