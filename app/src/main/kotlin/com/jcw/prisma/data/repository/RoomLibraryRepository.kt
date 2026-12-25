@@ -121,7 +121,7 @@ class RoomLibraryRepository(
         )
         val viewingId = idGenerator()
         val now = clock.instant()
-        val watchedOn = LocalDate.ofInstant(now, clock.zone)
+        val watchedOn = now.atZone(clock.zone).toLocalDate()
 
         database.withTransaction {
             catalogDao.upsert(item)
