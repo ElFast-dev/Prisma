@@ -34,7 +34,9 @@ data class TrackingUnitKey private constructor(
             seasonNumber: Int? = null,
             episodeNumber: Int? = null
         ): TrackingUnitKey {
-            require(catalogItemId.isNotBlank()) { "El identificador de catálogo no puede estar vacío." }
+            require(catalogItemId.startsWith("${mediaType.databaseValue}:")) {
+                "El identificador de catálogo no coincide con el tipo de contenido."
+            }
 
             when (level) {
                 TrackingLevel.TITLE -> {
