@@ -19,7 +19,6 @@ import java.time.LocalDate
         )
     ],
     indices = [
-        Index(value = ["series_catalog_item_id", "season_number"]),
         Index(
             value = ["series_catalog_item_id", "season_number", "episode_number"],
             unique = true
