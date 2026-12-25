@@ -38,9 +38,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jcw.prisma.data.local.PrismaDatabaseProvider
 import com.jcw.prisma.data.model.CatalogMediaType
+import com.jcw.prisma.data.remote.tmdb.TmdbCatalogSearchRepository
+import com.jcw.prisma.data.remote.tmdb.TmdbSearchApi
+import com.jcw.prisma.data.remote.tmdb.TmdbSearchPage
 import com.jcw.prisma.data.model.LibrarySection
 import com.jcw.prisma.data.repository.RoomLibraryRepository
 import com.jcw.prisma.data.security.TmdbTokenStore
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 private enum class SettingsPage {
@@ -95,6 +100,35 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
     }
     val tmdbTokenStore = remember(context) {
         TmdbTokenStore(context)
+    }
+    val tmdbSearchRepository = remember(libraryRepository, tmdbTokenStore) {
+        TmdbCatalogSearchRepository(
+            searchApi = TmdbSearchApi(tokenProvider = tmdbTokenStore),
+            libraryRepository = libraryRepository
+        )
+    }
+    var activeSearchJob by remember { mutableStateOf<Job?>(null) }
+    var latestSearchPage by remember { mutableStateOf<TmdbSearchPage?>(null) }
+    var latestSearchFailure by remember { mutableStateOf<Exception?>(null) }
+
+    // Buscar/Enter es el único disparador. La presentación de resultados y sus
+    // estados siguen pendientes de BUS-002/DEC-028.
+    val onSearchSubmit: (String) -> Unit = { rawQuery ->
+        val normalizedQuery = rawQuery.trim()
+        if (normalizedQuery.isNotEmpty()) {
+            activeSearchJob?.cancel()
+            latestSearchFailure = null
+            activeSearchJob = coroutineScope.launch {
+                try {
+                    latestSearchPage = tmdbSearchRepository.search(normalizedQuery)
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (failure: Exception) {
+                    // DEC-028 definirá cómo se comunica el error en pantalla.
+                    latestSearchFailure = failure
+                }
+            }
+        }
     }
     val libraryItemsFlow = remember(
         libraryRepository,
@@ -174,6 +208,7 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
                 showingLibrary -> LibraryScreen(
                     query = searchQuery,
                     onQueryChange = { searchQuery = it },
+                    onSearchSubmit = onSearchSubmit,
                     selectedMediaType = LibraryMediaType.valueOf(selectedLibraryMedia),
                     selectedStatus = LibraryStatus.valueOf(selectedLibraryStatus),
                     items = libraryItems,
@@ -190,6 +225,7 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
                     onSectionSelected = { selectedSection = it },
                     searchQuery = searchQuery,
                     onSearchQueryChange = { searchQuery = it },
+                    onSearchSubmit = onSearchSubmit,
                     navigationPillVisible = navigationPillVisible.value,
                     navigationScrollConnection = navigationScrollConnection,
                     onOpenSettings = {
@@ -209,6 +245,7 @@ private fun MainContent(
     onSectionSelected: (MainSection) -> Unit,
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
+    onSearchSubmit: (String) -> Unit,
     navigationPillVisible: Boolean,
     navigationScrollConnection: NestedScrollConnection,
     onOpenSettings: () -> Unit,
@@ -227,6 +264,7 @@ private fun MainContent(
                 PrismaSearchToolbar(
                     query = searchQuery,
                     onQueryChange = onSearchQueryChange,
+                    onSearchSubmit = onSearchSubmit,
                     showFilters = selectedSection == MainSection.DISCOVER,
                     onOpenSettings = onOpenSettings
                 )

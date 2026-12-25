@@ -174,7 +174,7 @@ El alcance visual de esta actualización queda descrito en DEC-036. La conexión
 **HOM-002 — Barra de búsqueda compartida**  
 **Estado:** APROBADO para su presentación visual.
 
-Inicio muestra en la parte superior la misma barra de búsqueda compartida con Biblioteca y Descubrir, junto al acceso a Ajustes. En Inicio no se muestra el icono Filtros. La introducción de texto se conserva en estado compartido con las otras superficies; la consulta efectiva y sus resultados siguen sujetos a FLU-001/BUS-001 y DEC-028.
+Inicio muestra en la parte superior la misma barra de búsqueda compartida con Biblioteca y Descubrir, junto al acceso a Ajustes. En Inicio no se muestra el icono Filtros. La introducción de texto se conserva en estado compartido con las otras superficies; la consulta a TMDB solo se inicia al pulsar Buscar/Enter en el teclado, conforme a BUS-001. La presentación de resultados sigue sujeta a BUS-002/DEC-028.
 
 **HOM-001 — Carruseles de contenido**  
 **Estado:** IDEA
@@ -197,7 +197,7 @@ No se debe inventar contenido de carruseles ni reglas de recomendación.
 
 El destino principal **Descubrir** (antes etiquetado Buscar) muestra en la parte superior una única barra continua que contiene el campo de búsqueda de una sola línea con el texto de ayuda **Buscar...**, el icono Filtros y el icono Ajustes. El campo y ambos iconos forman parte de la misma superficie visual, sin botones colocados fuera de ella. La misma barra, con el mismo texto de consulta compartido, también aparece en Inicio y Biblioteca. En Inicio no se muestra Filtros.
 
-El campo permitirá introducir texto para buscar películas y series en TMDB. El momento de iniciar la consulta, el tratamiento de consultas vacías y los estados de carga/error quedan pendientes de DEC-028. La integración real de búsqueda permanece dentro de FLU-001.
+El campo permite introducir texto para buscar películas y series en TMDB. La consulta se inicia únicamente al pulsar Buscar/Enter en el teclado: escribir o modificar el texto no realiza peticiones. Este comportamiento se aplica desde las barras compartidas de Inicio, Biblioteca y Descubrir. Las consultas vacías y los estados de carga/error siguen pendientes de DEC-028. La integración de búsqueda pertenece a FLU-001.
 
 El icono Filtros aparece únicamente en Descubrir y Biblioteca; permanece visualmente presente pero deshabilitado mientras BUS-004 no defina los filtros disponibles y su comportamiento.
 
@@ -1428,7 +1428,7 @@ Se utiliza un único componente visual de barra de búsqueda compartida en las s
 - **Biblioteca:** barra de búsqueda continua que contiene el campo, Filtros y Ajustes. No incluye flecha de regreso; la salida se realiza con Atrás de Android.
 - **Descubrir:** barra de búsqueda, Filtros y Ajustes. Este es el nuevo nombre visible del destino principal que antes se llamaba Buscar; no se crea un cuarto destino ni se cambia la estructura de tres secciones.
 
-La consulta escrita se mantiene en un estado compartido al cambiar entre Inicio, Biblioteca y Descubrir. La conexión de la consulta a TMDB, su activación y los resultados siguen dependiendo de FLU-001/DEC-028.
+La consulta escrita se mantiene en un estado compartido al cambiar entre Inicio, Biblioteca y Descubrir. La consulta a TMDB se activa únicamente al pulsar Buscar/Enter; la presentación de resultados sigue dependiendo de FLU-001/DEC-028.
 
 El icono Filtros se muestra únicamente en Biblioteca y Descubrir. Hasta que BUS-004 defina los filtros y su comportamiento, el control permanece deshabilitado; no debe abrir una pantalla vacía ni ejecutar una acción ficticia. El acceso Ajustes funciona desde las tres superficies y debe conservar el destino de origen al regresar. En Biblioteca no se incluye una flecha de regreso dentro de la barra; la salida de la pantalla secundaria se realiza mediante Atrás de Android.
 
@@ -1579,49 +1579,6 @@ Se añaden pruebas JVM para la generación de claves estables de seguimiento y l
 
 
 
-### 6.29 Cliente de búsqueda TMDB y persistencia de resultados (FLU-001)
-
-**Estado:** cliente de red, mapeo y persistencia local implementados en `feat/room-local-data-layer`. La conexión con la barra de búsqueda y la presentación visual siguen pendientes de DEC-028.
-
-#### Petición y autenticación
-
-- Prisma utiliza el endpoint oficial `GET https://api.themoviedb.org/3/search/multi`, que devuelve películas, series y personas en una misma respuesta.
-- Cada consulta lee el API Read Access Token desde `TmdbTokenStore` y lo envía exclusivamente en el encabezado `Authorization: Bearer`. No se incluye como query parameter ni se registra en logs.
-- Se envían `query`, `include_adult=false` y `page`. El campo `language` es opcional y, por ahora, se omite: DEC-001 debe concretar el idioma preferido y la regla de fallback antes de fijarlo en la interfaz.
-- La página se valida dentro del rango permitido por la API (1 a 500). La petición se ejecuta fuera del hilo principal y utiliza tiempos límite finitos de conexión, lectura y llamada.
-- Se filtran los resultados por `media_type`: solo `movie` y `tv` entran en Prisma; los resultados `person` se descartan.
-- Los campos de búsqueda se transforman a `CatalogItemEntity`: ID de TMDB con prefijo de tipo, título, título original, sinopsis y rutas remotas de carátula/fondo. Un resultado sin ID positivo o sin título visible se omite.
-
-#### Persistencia Local-First
-
-- Los títulos de una página se guardan en Room antes de devolver la página al llamador.
-- El guardado de lote se agrupa en una transacción y reutiliza la fusión de metadatos existente: una respuesta resumida no elimina sinopsis, detalles o rutas locales ya guardados.
-- No se guardan personas, parámetros de búsqueda ni credenciales en Room.
-- La consulta local de Biblioteca sigue leyendo exclusivamente Room; el cliente remoto no se conecta directamente a la UI.
-- Se distinguen los errores de credencial ausente, token rechazado, acceso denegado, límite de consultas (429), servicio temporalmente no disponible, otros estados HTTP, fallo de red y respuesta JSON no válida. Los mensajes no contienen el token.
-
-#### Alcance que permanece pendiente
-
-Esta capa técnica no decide cuándo la barra inicia una consulta (escritura, botón/tecla de búsqueda o debounce), cómo se representan los resultados, cómo se muestran carga/error/sin resultados ni las reglas de paginación visibles. Eso permanece en DEC-028. Tampoco establece el idioma final/fallback de títulos y sinopsis, que permanece en DEC-001, ni los campos y diseño de la ficha básica, que permanecen en DEC-029. No se presenta todavía ningún resultado en pantalla ni se ha realizado una petición real usando la credencial privada del director.
-
-#### Verificación técnica
-
-Se añaden pruebas JVM con un servidor HTTP simulado para comprobar:
-- El método y ruta de búsqueda y los parámetros enviados.
-- El encabezado Bearer y que la credencial no forma parte de la URL.
-- El filtrado de personas y el mapeo de películas/series.
-- La omisión del parámetro de idioma mientras DEC-001 siga abierto.
-- El rechazo local cuando no existe token y el mapeo de errores 401/429 sin exponer la credencial.
-
-El CI del proyecto sigue limitado a compilar el APK debug y subir el artefacto/esquema; no ejecuta emuladores. Las pruebas JVM están escritas pero deberán ejecutarse en un flujo autorizado antes de marcar el requisito como COMPLETADO.
-
-Fuentes oficiales consultadas el 2026-12-25:
-- [TMDB — Search Multi](https://developer.themoviedb.org/reference/search-multi)
-- [TMDB — Application authentication](https://developer.themoviedb.org/docs/authentication-application)
-- [TMDB — Errors](https://developer.themoviedb.org/docs/errors)
-- [OkHttp — documentación oficial y plataformas compatibles](https://okhttp.org/)
-- [Moshi — documentación oficial y code generation](https://github.com/square/moshi)
-
 ### 6.28 Almacenamiento seguro de credenciales TMDB (TMDB-001)
 
 **Estado:** EN DESARROLLO.
@@ -1644,7 +1601,7 @@ La protección reduce la exposición del token en reposo, pero no es una garant�
 
 #### Verificación y límites
 
-La pantalla puede guardar, sustituir y eliminar la credencial de forma local. Todavía no realiza una petición a TMDB; la validez de la credencial solo podrá comprobarse al integrar el cliente de red. La búsqueda, la presentación de resultados y la ficha básica continúan sujetas a BUS-002/DEC-028 y FIC-008/DEC-029, respectivamente.
+La pantalla puede guardar, sustituir y eliminar la credencial de forma local, pero no realiza solicitudes de red desde Ajustes. La credencial se utiliza al iniciar una búsqueda con Buscar/Enter, según la sección 6.29. La presentación de resultados sigue sujeta a BUS-002/DEC-028 y la ficha básica a FIC-008/DEC-029.
 
 Fuentes oficiales consultadas el 2026-12-25:
 - [TMDB — Application authentication](https://developer.themoviedb.org/docs/authentication-application)
@@ -1652,6 +1609,49 @@ Fuentes oficiales consultadas el 2026-12-25:
 - [Android — Context.noBackupFilesDir](https://developer.android.com/reference/android/content/Context#getNoBackupFilesDir())
 - [Android — AtomicFile](https://developer.android.com/reference/android/util/AtomicFile)
 - [AndroidX Security Crypto — APIs obsoletas](https://developer.android.com/reference/androidx/security/crypto/package-summary)
+
+### 6.29 Cliente de búsqueda TMDB y persistencia de resultados (FLU-001)
+
+**Estado:** cliente de red, mapeo, persistencia local y disparo desde Buscar/Enter implementados en `feat/room-local-data-layer`. La presentación visual de resultados y sus estados siguen pendientes de DEC-028.
+
+#### Petición y autenticación
+
+- Prisma utiliza el endpoint oficial `GET https://api.themoviedb.org/3/search/multi`, que devuelve películas, series y personas en una misma respuesta.
+- Cada consulta lee el API Read Access Token desde `TmdbTokenStore` y lo envía exclusivamente en el encabezado `Authorization: Bearer`. No se incluye como query parameter ni se registra en logs.
+- Se envían `query`, `include_adult=false` y `page`. El campo `language` es opcional y, por ahora, se omite: DEC-001 debe concretar el idioma preferido y la regla de fallback antes de fijarlo en la interfaz.
+- La página se valida dentro del rango permitido por la API (1 a 500). La petición se ejecuta fuera del hilo principal y utiliza tiempos límite finitos de conexión, lectura y llamada.
+- Se filtran los resultados por `media_type`: solo `movie` y `tv` entran en Prisma; los resultados `person` se descartan.
+- Los campos de búsqueda se transforman a `CatalogItemEntity`: ID de TMDB con prefijo de tipo, título, título original, sinopsis y rutas remotas de carátula/fondo. Un resultado sin ID positivo o sin título visible se omite.
+
+#### Persistencia Local-First
+
+- Los títulos de una página se guardan en Room antes de devolver la página al llamador.
+- El guardado de lote se agrupa en una transacción y reutiliza la fusión de metadatos existente: una respuesta resumida no elimina sinopsis, detalles o rutas locales ya guardados.
+- No se guardan personas, parámetros de búsqueda ni credenciales en Room.
+- La consulta local de Biblioteca sigue leyendo exclusivamente Room; el cliente remoto no se conecta directamente a la UI.
+- Se distinguen los errores de credencial ausente, token rechazado, acceso denegado, límite de consultas (429), servicio temporalmente no disponible, otros estados HTTP, fallo de red y respuesta JSON no válida. Los mensajes no contienen el token.
+
+#### Alcance que permanece pendiente
+
+La barra inicia una consulta solo cuando el usuario pulsa Buscar/Enter; no hay peticiones por cada cambio de texto. La consulta se ejecuta con el token local y los resultados se cachean en Room antes de conservar la página recibida en la sesión. Una consulta vacía se descarta como validación técnica y no se envía a TMDB. Siguen pendientes en DEC-028 el diseño de resultados, orden, paginación visible y presentación de carga/error/lista vacía. Tampoco se establece el idioma final/fallback (DEC-001) ni los campos y diseño de la ficha básica (DEC-029). No se ha validado todavía una petición real con una credencial TMDB del director.
+
+#### Verificación técnica
+
+Se añaden pruebas JVM con un servidor HTTP simulado para comprobar:
+- El método y ruta de búsqueda y los parámetros enviados.
+- El encabezado Bearer y que la credencial no forma parte de la URL.
+- El filtrado de personas y el mapeo de películas/series.
+- La omisión del parámetro de idioma mientras DEC-001 siga abierto.
+- El rechazo local cuando no existe token y el mapeo de errores 401/429 sin exponer la credencial.
+
+El CI del proyecto sigue limitado a compilar el APK debug y subir el artefacto/esquema; no ejecuta emuladores. Las pruebas JVM están escritas pero deberán ejecutarse en un flujo autorizado antes de marcar el requisito como COMPLETADO.
+
+Fuentes oficiales consultadas el 2026-12-24:
+- [TMDB — Search Multi](https://developer.themoviedb.org/reference/search-multi)
+- [TMDB — Application authentication](https://developer.themoviedb.org/docs/authentication-application)
+- [TMDB — Errors](https://developer.themoviedb.org/docs/errors)
+- [OkHttp — documentación oficial y plataformas compatibles](https://okhttp.org/)
+- [Moshi — documentación oficial y code generation](https://github.com/square/moshi)
 
 ## 7. Decisiones pendientes del director
 
@@ -1689,7 +1689,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-025 | Comportamiento del selector Ajustes → Apariencia: Automático sigue el modo del sistema; Obsidiana fuerza oscuro; Cuarzo fuerza claro; Automático es el valor inicial y la selección se guarda localmente. | APROBADO |
 | DEC-026 | Tipografía, formas, iconografía, estilo de componentes y demás detalles de identidad visual de Obsidiana y Cuarzo, fuera de la paleta cromática aprobada en DEC-018. | PENDIENTE DE DEFINICIÓN |
 | DEC-027 | Revisión de la identidad cromática: sustituir la familia de acentos Océano por un azul moderado alrededor de `#76B5F0` para toda la app, manteniendo grises neutrales de Obsidiana, neutrales de Cuarzo y colores semánticos de éxito, advertencia y error. | APROBADO |
-| DEC-028 | Interacción de búsqueda: cuándo se dispara la consulta, tratamiento de consultas vacías, orden y paginación de resultados, formato de cada resultado y estados de carga, error y lista vacía. | PENDIENTE DE DEFINICIÓN |
+| DEC-028 | Interacción de búsqueda: el disparo únicamente al pulsar Buscar/Enter está aprobado; siguen pendientes el tratamiento de consultas vacías, orden y paginación, formato de resultados y estados de carga, error y lista vacía. | PENDIENTE DE DEFINICIÓN |
 | DEC-029 | Campos y disposición de la ficha básica de película o serie que se abrirá desde un resultado en FLU-001. | PENDIENTE DE DEFINICIÓN |
 | DEC-030 | Modelo de Vistas/Pendientes: cada nuevo visionado crea un registro con la fecha local actual y retira la marca activa de Pendientes; Pendientes puede añadirse de nuevo en cualquier momento, incluso con visionados anteriores. | APROBADO |
 | DEC-031 | Esquema Room v1, relaciones, DAO, repositorio local, timestamps de caché e imágenes mediante rutas privadas; implementación y verificación en curso. | EN DESARROLLO |

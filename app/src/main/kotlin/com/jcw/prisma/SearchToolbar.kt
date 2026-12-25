@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -32,6 +33,7 @@ import androidx.compose.ui.unit.dp
 internal fun PrismaSearchToolbar(
     query: String,
     onQueryChange: (String) -> Unit,
+    onSearchSubmit: (String) -> Unit,
     showFilters: Boolean,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
@@ -79,7 +81,10 @@ internal fun PrismaSearchToolbar(
                         color = MaterialTheme.colorScheme.onSurface
                     ),
                     cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search)
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(
+                        onSearch = { onSearchSubmit(query) }
+                    )
                 )
             }
 

@@ -88,6 +88,7 @@ internal fun PersonalHomeScreen(onOpenLibrary: () -> Unit) {
 internal fun LibraryScreen(
     query: String,
     onQueryChange: (String) -> Unit,
+    onSearchSubmit: (String) -> Unit,
     selectedMediaType: LibraryMediaType,
     selectedStatus: LibraryStatus,
     items: List<CatalogItemEntity>,
@@ -100,6 +101,7 @@ internal fun LibraryScreen(
             PrismaSearchToolbar(
                 query = query,
                 onQueryChange = onQueryChange,
+                onSearchSubmit = onSearchSubmit,
                 showFilters = true,
                 onOpenSettings = onOpenSettings
             )
