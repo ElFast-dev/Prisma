@@ -17,7 +17,7 @@ import com.jcw.prisma.data.model.CatalogItemKey
     tableName = "catalog_items",
     indices = [
         Index(value = ["media_type", "tmdb_id"], unique = true),
-        Index(value = ["title"])
+        Index(value = ["media_type", "title"])
     ]
 )
 data class CatalogItemEntity(
