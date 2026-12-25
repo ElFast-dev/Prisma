@@ -30,7 +30,7 @@ import androidx.room.PrimaryKey
         )
     ],
     indices = [
-        Index(value = ["tracking_unit_id"]),
+        Index(value = ["tracking_unit_id", "created_at_epoch_ms"]),
         Index(value = ["viewing_id", "tracking_unit_id"])
     ]
 )
