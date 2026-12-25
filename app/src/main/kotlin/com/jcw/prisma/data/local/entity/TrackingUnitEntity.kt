@@ -15,7 +15,7 @@ import com.jcw.prisma.data.model.TrackingLevel
             entity = CatalogItemEntity::class,
             parentColumns = ["catalog_item_id"],
             childColumns = ["catalog_item_id"],
-            onDelete = ForeignKey.CASCADE
+            onDelete = ForeignKey.RESTRICT
         )
     ],
     indices = [
