@@ -36,6 +36,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.jcw.prisma.data.local.PrismaDatabaseProvider
+import com.jcw.prisma.data.model.CatalogMediaType
+import com.jcw.prisma.data.model.LibrarySection
+import com.jcw.prisma.data.repository.RoomLibraryRepository
 import kotlinx.coroutines.launch
 
 private enum class SettingsPage {
@@ -81,6 +85,30 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
     var searchQuery by rememberSaveable {
         mutableStateOf("")
     }
+
+    // Room es la fuente de verdad de la Biblioteca; los cambios se reflejan
+    // automáticamente al añadir o retirar visionados y marcas Pendientes.
+    val libraryRepository = remember(context) {
+        RoomLibraryRepository(PrismaDatabaseProvider.get(context))
+    }
+    val libraryItemsFlow = remember(
+        libraryRepository,
+        selectedLibraryMedia,
+        selectedLibraryStatus
+    ) {
+        val mediaType = when (LibraryMediaType.valueOf(selectedLibraryMedia)) {
+            LibraryMediaType.MOVIES -> CatalogMediaType.MOVIE
+            LibraryMediaType.SERIES -> CatalogMediaType.SERIES
+        }
+        val section = when (LibraryStatus.valueOf(selectedLibraryStatus)) {
+            LibraryStatus.SEEN -> LibrarySection.VIEWED
+            LibraryStatus.PENDING -> LibrarySection.PENDING
+        }
+        libraryRepository.observeLibrary(mediaType, section)
+    }
+    val libraryItems by libraryItemsFlow.collectAsStateWithLifecycle(
+        initialValue = emptyList()
+    )
 
     val navigationPillVisible = rememberSaveable {
         mutableStateOf(true)
@@ -138,6 +166,7 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
                     onQueryChange = { searchQuery = it },
                     selectedMediaType = LibraryMediaType.valueOf(selectedLibraryMedia),
                     selectedStatus = LibraryStatus.valueOf(selectedLibraryStatus),
+                    items = libraryItems,
                     onMediaTypeSelected = { selectedLibraryMedia = it.name },
                     onStatusSelected = { selectedLibraryStatus = it.name },
                     onOpenSettings = {
