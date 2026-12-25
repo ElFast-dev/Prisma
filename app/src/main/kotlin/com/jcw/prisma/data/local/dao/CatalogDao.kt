@@ -27,7 +27,7 @@ interface CatalogDao {
                   ON viewings.tracking_unit_id = tracking_units.tracking_unit_id
               WHERE tracking_units.catalog_item_id = catalog_items.catalog_item_id
           )
-        ORDER BY title COLLATE NOCASE ASC
+        ORDER BY title COLLATE NOCASE ASC, catalog_item_id ASC
         """
     )
     fun observeViewedItems(mediaType: CatalogMediaType): Flow<List<CatalogItemEntity>>
@@ -39,7 +39,7 @@ interface CatalogDao {
         INNER JOIN pending_items
             ON pending_items.catalog_item_id = catalog_items.catalog_item_id
         WHERE catalog_items.media_type = :mediaType
-        ORDER BY catalog_items.title COLLATE NOCASE ASC
+        ORDER BY catalog_items.title COLLATE NOCASE ASC, catalog_items.catalog_item_id ASC
         """
     )
     fun observePendingItems(mediaType: CatalogMediaType): Flow<List<CatalogItemEntity>>
