@@ -35,7 +35,7 @@ interface LibraryDao {
         INNER JOIN tracking_units
             ON tracking_units.tracking_unit_id = viewings.tracking_unit_id
         WHERE tracking_units.catalog_item_id = :catalogItemId
-        ORDER BY viewings.watched_on DESC, viewings.created_at_epoch_ms DESC
+        ORDER BY viewings.watched_on DESC, viewings.created_at_epoch_ms DESC, viewings.viewing_id DESC
         """
     )
     fun observeViewings(catalogItemId: String): Flow<List<ViewingEntity>>
@@ -47,7 +47,7 @@ interface LibraryDao {
         INNER JOIN tracking_units
             ON tracking_units.tracking_unit_id = ratings.tracking_unit_id
         WHERE tracking_units.catalog_item_id = :catalogItemId
-        ORDER BY ratings.created_at_epoch_ms DESC
+        ORDER BY ratings.created_at_epoch_ms DESC, ratings.rating_id DESC
         """
     )
     fun observeRatings(catalogItemId: String): Flow<List<RatingEntity>>
