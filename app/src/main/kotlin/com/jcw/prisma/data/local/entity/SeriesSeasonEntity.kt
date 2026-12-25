@@ -17,8 +17,7 @@ import java.time.LocalDate
             childColumns = ["series_catalog_item_id"],
             onDelete = ForeignKey.CASCADE
         )
-    ],
-    indices = [Index(value = ["series_catalog_item_id"])]
+    ]
 )
 data class SeriesSeasonEntity(
     @ColumnInfo(name = "series_catalog_item_id")
