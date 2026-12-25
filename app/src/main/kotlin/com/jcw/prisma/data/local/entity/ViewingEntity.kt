@@ -19,8 +19,7 @@ import java.time.LocalDate
         )
     ],
     indices = [
-        Index(value = ["tracking_unit_id"]),
-        Index(value = ["watched_on", "created_at_epoch_ms"]),
+        Index(value = ["tracking_unit_id", "watched_on", "created_at_epoch_ms"]),
         Index(value = ["viewing_id", "tracking_unit_id"], unique = true)
     ]
 )
@@ -39,4 +38,9 @@ data class ViewingEntity(
     /** Instante técnico usado para ordenar acciones del mismo día. */
     @ColumnInfo(name = "created_at_epoch_ms")
     val createdAtEpochMillis: Long
-)
+) {
+    init {
+        require(viewingId.isNotBlank())
+        require(trackingUnitId.isNotBlank())
+    }
+}
