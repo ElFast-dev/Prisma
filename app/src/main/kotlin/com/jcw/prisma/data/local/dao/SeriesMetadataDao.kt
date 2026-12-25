@@ -12,6 +12,19 @@ interface SeriesMetadataDao {
     @Upsert
     suspend fun upsertSeason(season: SeriesSeasonEntity)
 
+    @Query(
+        """
+        SELECT * FROM series_seasons
+        WHERE series_catalog_item_id = :seriesCatalogItemId
+          AND season_number = :seasonNumber
+        LIMIT 1
+        """
+    )
+    suspend fun getSeason(
+        seriesCatalogItemId: String,
+        seasonNumber: Int
+    ): SeriesSeasonEntity?
+
     @Upsert
     suspend fun upsertEpisodes(episodes: List<SeriesEpisodeEntity>)
 
