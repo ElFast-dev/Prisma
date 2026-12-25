@@ -1522,7 +1522,7 @@ Cada clasificación guardada se conserva como un registro separado, sin sobrescr
 
 ### 6.27 Esquema físico de persistencia local (DEC-031)
 
-**Estado:** EN DESARROLLO. El modelo, los DAO y el repositorio están implementados en la rama `feat/room-local-data-layer`; la compilación de integración, el esquema JSON generado y la revisión final siguen pendientes.
+**Estado:** EN DESARROLLO. El modelo Room, los DAO, el repositorio y la conexión reactiva de Biblioteca están implementados en `feat/room-local-data-layer`. El esquema JSON generado por Room ya está validado y versionado en `app/schemas/com.jcw.prisma.data.local.PrismaDatabase/1.json`. CI #68 compiló el APK y exportó el esquema para el commit `a829e06180e75aafcec495b507f9b2e320592260`; la ejecución CI #69 verifica el commit que incorpora el JSON. La suite de pruebas JVM está añadida al código, pero todavía no se ha ejecutado.
 
 #### Componentes y responsabilidades
 
@@ -1565,7 +1565,7 @@ Como `minSdk` permanece provisional en 23, se habilita core library desugaring 2
 
 #### Verificación
 
-Se añaden pruebas JVM para la generación de claves estables de seguimiento y la escala de clasificación. El CI seguirá sin iniciar emuladores ni ejecutar pruebas instrumentadas de interfaz, conforme a las instrucciones del proyecto. La verificación de integración exige compilar el APK debug y revisar el esquema Room exportado antes de marcar DEC-031 como COMPLETADO.
+Se añaden pruebas JVM para la generación de claves estables de seguimiento y la escala de clasificación. El CI seguirá sin iniciar emuladores ni ejecutar pruebas instrumentadas de interfaz, conforme a las instrucciones del proyecto. La verificación de integración ya comprobó que Room exporta siete tablas y que las referencias de `tracking_units` y `pending_items` a `catalog_items` usan `ON DELETE RESTRICT`. El JSON de esquema versión 1 quedó versionado en la ruta indicada. CI #68 compiló `:app:assembleDebug` y subió el APK de depuración y el esquema generado para el commit `a829e06180e75aafcec495b507f9b2e320592260`; CI #69 está ejecutándose sobre el commit que añade el esquema versionado. La Biblioteca observa ya los listados locales de Room para Películas/Series y Vistas/Pendientes. Las pruebas JVM están escritas, pero no se han ejecutado, por lo que DEC-031 permanece EN DESARROLLO. No se ejecutan emuladores ni pruebas instrumentadas de interfaz.
 
 #### Fuentes técnicas consultadas el 2026-12-24
 
@@ -1687,3 +1687,4 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba que una misma película o serie pueda tener varias clasificaciones independientes del historial. Cada clasificación nueva se guarda como registro separado y conserva las anteriores, sin sobrescribirlas. DEC-040 pasa a APROBADO. La edición/eliminación, la presentación de una puntuación general y la aplicación de clasificaciones a los niveles de una serie siguen pendientes en DEC-012/DEC-026. Se actualizan CLA-003, el modelo conceptual de 6.17 y las implicaciones para DEC-031; no se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director aprueba que las clasificaciones independientes de series tengan tres niveles opcionales e independientes: serie completa, temporada y episodio. El usuario puede registrar clasificaciones en cualquiera de ellos o combinarlos, sin que una clasificación en un nivel cree o modifique las de otros niveles. Se registra DEC-041 como APROBADO. Se actualizan CLA-003, el modelo conceptual 6.17, DEC-012 y el registro de decisiones; la edición/eliminación y la puntuación general siguen pendientes. No se modifica código ni se añaden dependencias. |
 | 2026-12-24 | Se inicia la implementación de DEC-031 en la rama `feat/room-local-data-layer`: se incorporan Room 2.8.5, KSP 2.3.15, core library desugaring para fechas locales, tablas normalizadas para catálogo/series/seguimiento/visionados/clasificaciones/Pendientes, DAO, repositorio transaccional y pruebas JVM de invariantes. DEC-031 pasa a EN DESARROLLO hasta la compilación de CI y la revisión del esquema exportado. |
+| 2026-12-25 | Room se exporta correctamente en CI #68 sobre `a829e06180e75aafcec495b507f9b2e320592260`; se revisa el JSON de siete tablas y las FKs `RESTRICT`, y se versiona `app/schemas/com.jcw.prisma.data.local.PrismaDatabase/1.json`. Biblioteca queda conectada a los flujos locales Room para las cuatro vistas aprobadas. CI #69 verifica la incorporación del esquema; las pruebas JVM siguen pendientes de ejecución, por lo que DEC-031 permanece EN DESARROLLO. |
