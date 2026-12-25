@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 internal fun SettingsHomeScreen(
     onOpenAppearance: () -> Unit,
+    onOpenTmdb: () -> Unit,
     onBack: () -> Unit
 ) {
     Column(
@@ -47,29 +48,55 @@ internal fun SettingsHomeScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 24.dp, vertical = 16.dp)
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 64.dp)
-                    .clickable(
-                        onClick = onOpenAppearance,
-                        role = Role.Button
-                    )
-                    .padding(horizontal = 8.dp, vertical = 12.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            SettingsNavigationRow(
+                titleResource = R.string.settings_appearance,
+                onClick = onOpenAppearance
+            )
+            SettingsNavigationRow(
+                titleResource = R.string.settings_tmdb,
+                descriptionResource = R.string.settings_tmdb_description,
+                onClick = onOpenTmdb
+            )
+        }
+    }
+}
+
+@Composable
+private fun SettingsNavigationRow(
+    titleResource: Int,
+    descriptionResource: Int? = null,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clickable(onClick = onClick, role = Role.Button)
+            .padding(horizontal = 8.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(
+                text = stringResource(titleResource),
+                style = MaterialTheme.typography.titleMedium
+            )
+            if (descriptionResource != null) {
                 Text(
-                    text = stringResource(R.string.settings_appearance),
-                    style = MaterialTheme.typography.titleMedium
-                )
-                Icon(
-                    painter = painterResource(R.drawable.ic_arrow_back),
-                    contentDescription = null,
-                    modifier = Modifier.rotate(180f)
+                    text = stringResource(descriptionResource),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
+        Icon(
+            painter = painterResource(R.drawable.ic_arrow_back),
+            contentDescription = null,
+            modifier = Modifier.rotate(180f)
+        )
     }
 }
 
@@ -125,7 +152,7 @@ internal fun AppearanceSettingsScreen(
 }
 
 @Composable
-private fun SettingsHeader(
+internal fun SettingsHeader(
     titleResource: Int,
     onBack: () -> Unit
 ) {

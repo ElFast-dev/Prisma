@@ -2,7 +2,7 @@
 
 **Estado del documento:** BORRADOR  
 **Estado del producto:** definición inicial con decisiones de base APROBADAS  
-**Última actualización:** 2026-12-22  
+**Última actualización:** 2026-12-25  
 **Plataforma:** Android  
 **Nombre:** Prisma  
 **Identificador permanente Android (`applicationId` / `namespace`):** `com.jcw.prisma`
@@ -1576,6 +1576,38 @@ Se añaden pruebas JVM para la generación de claves estables de seguimiento y l
 - [Android Developers — Versiones de Room (2.8.5)](https://developer.android.com/jetpack/androidx/releases/room)
 - [Android Developers — Core library desugaring](https://developer.android.com/studio/write/java8-support)
 - [Google KSP — Release 2.3.15](https://github.com/google/ksp/releases/tag/2.3.15)
+
+
+### 6.28 Almacenamiento seguro de credenciales TMDB (TMDB-001)
+
+**Estado:** EN DESARROLLO.
+
+La credencial de aplicación seleccionada para la integración será el **API Read Access Token** de TMDB. El cliente HTTP la enviará en el encabezado `Authorization: Bearer`; no se incluirá una credencial compartida en el código fuente, los recursos, la configuración Gradle ni el APK. Este token pertenece al usuario que lo proporciona y no implica autenticación de usuario TMDB ni acceso para modificar su cuenta.
+
+#### Protección local
+
+- La clave de cifrado AES de 256 bits se genera y conserva en **Android Keystore**, con permisos limitados a cifrar y descifrar mediante AES-GCM.
+- El token se cifra con `AES/GCM/NoPadding` y una IV aleatoria nueva para cada escritura. La IV y el texto cifrado se guardan juntos en un archivo de formato versionado, con etiqueta de autenticación GCM.
+- El archivo se almacena en `Context.noBackupFilesDir`, excluido de las copias automáticas Android. Esto evita restaurar un texto cifrado en otro dispositivo sin la clave correspondiente.
+- Las escrituras se realizan mediante `AtomicFile` para evitar dejar un archivo parcial si el proceso se interrumpe.
+- El token no se guarda en Room, Preferences DataStore, preferencias de texto plano ni logs. Tampoco se envía a servidores de Prisma.
+- La pantalla de Ajustes lo oculta mientras se introduce y permite reemplazarlo o eliminarlo. El estado de “guardado” solo confirma la persistencia local: no afirma que TMDB haya aceptado la credencial.
+- Si el usuario elimina la app o pierde la clave del Keystore, puede ser necesario volver a introducir su token. No existe recuperación automática de esta credencial desde una copia del archivo cifrado.
+
+No se utiliza `EncryptedSharedPreferences` ni `EncryptedFile` de AndroidX Security Crypto: la documentación oficial marca esas APIs y su `MasterKey` como obsoletas. Se usa directamente Android Keystore, disponible desde API 23 mediante `KeyGenParameterSpec`, y el almacenamiento privado del sistema.
+
+La protección reduce la exposición del token en reposo, pero no es una garantía frente a un dispositivo comprometido, código malicioso ejecutado con los permisos de la aplicación o inspección de memoria mientras la credencial se utiliza.
+
+#### Verificación y límites
+
+La pantalla puede guardar, sustituir y eliminar la credencial de forma local. Todavía no realiza una petición a TMDB; la validez de la credencial solo podrá comprobarse al integrar el cliente de red. La búsqueda, la presentación de resultados y la ficha básica continúan sujetas a BUS-002/DEC-028 y FIC-008/DEC-029, respectivamente.
+
+Fuentes oficiales consultadas el 2026-12-25:
+- [TMDB — Application authentication](https://developer.themoviedb.org/docs/authentication-application)
+- [Android — KeyGenParameterSpec](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec)
+- [Android — Context.noBackupFilesDir](https://developer.android.com/reference/android/content/Context#getNoBackupFilesDir())
+- [Android — AtomicFile](https://developer.android.com/reference/android/util/AtomicFile)
+- [AndroidX Security Crypto — APIs obsoletas](https://developer.android.com/reference/androidx/security/crypto/package-summary)
 
 ## 7. Decisiones pendientes del director
 

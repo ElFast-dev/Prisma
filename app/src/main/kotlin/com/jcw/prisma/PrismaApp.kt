@@ -40,11 +40,13 @@ import com.jcw.prisma.data.local.PrismaDatabaseProvider
 import com.jcw.prisma.data.model.CatalogMediaType
 import com.jcw.prisma.data.model.LibrarySection
 import com.jcw.prisma.data.repository.RoomLibraryRepository
+import com.jcw.prisma.data.security.TmdbTokenStore
 import kotlinx.coroutines.launch
 
 private enum class SettingsPage {
     HOME,
-    APPEARANCE
+    APPEARANCE,
+    TMDB
 }
 
 private enum class MainSection(val labelResource: Int) {
@@ -91,6 +93,9 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
     val libraryRepository = remember(context) {
         RoomLibraryRepository(PrismaDatabaseProvider.get(context))
     }
+    val tmdbTokenStore = remember(context) {
+        TmdbTokenStore(context)
+    }
     val libraryItemsFlow = remember(
         libraryRepository,
         selectedLibraryMedia,
@@ -135,7 +140,7 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
         when {
             showingSettings -> when (settingsPage) {
                 SettingsPage.HOME -> showingSettings = false
-                SettingsPage.APPEARANCE -> settingsPage = SettingsPage.HOME
+                SettingsPage.APPEARANCE, SettingsPage.TMDB -> settingsPage = SettingsPage.HOME
             }
             showingLibrary -> showingLibrary = false
         }
@@ -150,6 +155,7 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
                 showingSettings -> when (settingsPage) {
                     SettingsPage.HOME -> SettingsHomeScreen(
                         onOpenAppearance = { settingsPage = SettingsPage.APPEARANCE },
+                        onOpenTmdb = { settingsPage = SettingsPage.TMDB },
                         onBack = { showingSettings = false }
                     )
                     SettingsPage.APPEARANCE -> AppearanceSettingsScreen(
@@ -157,6 +163,10 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
                         onModeSelected = { mode ->
                             coroutineScope.launch { context.saveAppearanceMode(mode) }
                         },
+                        onBack = { settingsPage = SettingsPage.HOME }
+                    )
+                    SettingsPage.TMDB -> TmdbSettingsScreen(
+                        tokenStore = tmdbTokenStore,
                         onBack = { settingsPage = SettingsPage.HOME }
                     )
                 }
