@@ -46,4 +46,9 @@
     <string name="search_placeholder">Buscar...</string>
     <string name="search_icon_description">Buscar</string>
     <string name="search_filters_pending">Filtros, función pendiente de definir</string>
+    <string name="search_loading">Buscando en TMDB…</string>
+    <string name="search_results_empty">No se encontraron resultados.</string>
+    <string name="search_result_movie">Película</string>
+    <string name="search_result_series">Serie</string>
+    <string name="search_error_fallback">No se pudo completar la búsqueda.</string>
 </resources>

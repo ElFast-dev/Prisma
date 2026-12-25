@@ -202,11 +202,13 @@ El campo permite introducir texto para buscar películas y series en TMDB. La co
 El icono Filtros aparece únicamente en Descubrir y Biblioteca; permanece visualmente presente pero deshabilitado mientras BUS-004 no defina los filtros disponibles y su comportamiento.
 
 **BUS-002 — Presentación de resultados de búsqueda**  
-**Estado:** PENDIENTE DE DEFINICIÓN
+**Estado:** APROBADO PARCIALMENTE
 
-FLU-001 requiere mostrar resultados de películas y series para que el usuario pueda seleccionar un título y abrir su ficha básica. La cuadrícula de carátulas descrita inicialmente es una IDEA, no una decisión visual aprobada.
+El director aprueba presentar los resultados en una **lista vertical**. Cada fila muestra el título y el tipo de contenido (película o serie) para identificar el resultado. Se conserva el orden en el que TMDB devuelve los elementos; Prisma no aplica una ordenación local en esta fase. La lista utiliza carga diferida y claves estables basadas en el identificador local de catálogo para mantener el comportamiento eficiente y coherente al actualizar sus elementos.
 
-Quedan pendientes el formato de presentación (cuadrícula o lista), los datos visibles en cada resultado, el orden, la paginación, el tratamiento de carátulas ausentes y los estados de carga, error y ausencia de resultados (DEC-028). La acción al seleccionar un resultado queda aprobada en DEC-006.
+La presentación aprobada no incluye todavía carátulas, sinopsis ni título original. Tampoco añade interacción de selección mientras permanezca pendiente la ficha básica y su conjunto de campos (DEC-029). Se muestran estados operativos mínimos para búsqueda en curso, error de petición y lista sin resultados; su estilo y tratamiento definitivo siguen sujetos a revisión.
+
+Quedan pendientes la ficha visual completa de cada fila, el tratamiento de carátulas e imágenes ausentes, la política de ordenación, la paginación visible y el diseño definitivo de los estados de carga, error y ausencia de resultados (DEC-028). La acción de abrir una ficha al seleccionar un resultado está aprobada en DEC-006, pero su presentación sigue pendiente de DEC-029.
 
 **BUS-003 — Estado de búsqueda sin texto**  
 **Estado:** IDEA
@@ -1612,7 +1614,7 @@ Fuentes oficiales consultadas el 2026-12-25:
 
 ### 6.29 Cliente de búsqueda TMDB y persistencia de resultados (FLU-001)
 
-**Estado:** cliente de red, mapeo, persistencia local y disparo desde Buscar/Enter implementados en `feat/room-local-data-layer`. La presentación visual de resultados y sus estados siguen pendientes de DEC-028.
+**Estado:** cliente de red, mapeo, persistencia local, disparo desde Buscar/Enter y lista vertical inicial de resultados implementados en `feat/room-local-data-layer`. La interacción para abrir la ficha y la presentación visual definitiva siguen pendientes de DEC-029/DEC-028.
 
 #### Petición y autenticación
 
@@ -1633,7 +1635,7 @@ Fuentes oficiales consultadas el 2026-12-25:
 
 #### Alcance que permanece pendiente
 
-La barra inicia una consulta solo cuando el usuario pulsa Buscar/Enter; no hay peticiones por cada cambio de texto. La consulta se ejecuta con el token local y los resultados se cachean en Room antes de conservar la página recibida en la sesión. Una consulta vacía se descarta como validación técnica y no se envía a TMDB. Siguen pendientes en DEC-028 el diseño de resultados, orden, paginación visible y presentación de carga/error/lista vacía. Tampoco se establece el idioma final/fallback (DEC-001) ni los campos y diseño de la ficha básica (DEC-029). No se ha validado todavía una petición real con una credencial TMDB del director.
+La barra inicia una consulta solo cuando el usuario pulsa Buscar/Enter; no hay peticiones por cada cambio de texto. La consulta se ejecuta con el token local y los resultados se cachean en Room antes de conservar la página recibida en la sesión. Una consulta vacía se descarta como validación técnica y no se envía a TMDB. La lista vertical inicial muestra el título y el tipo de medio y conserva el orden recibido de TMDB. Se presentan mensajes operativos mínimos de carga, error y ausencia de resultados. Siguen pendientes en DEC-028 el diseño definitivo de filas, tratamiento de imágenes, política de ordenación, paginación visible y estilo definitivo de esos estados. La apertura de la ficha no se conecta hasta resolver DEC-029. Tampoco se establece el idioma final/fallback (DEC-001) ni los campos y diseño de la ficha básica (DEC-029). No se ha validado todavía una petición real con una credencial TMDB del director.
 
 #### Verificación técnica
 
@@ -1647,6 +1649,8 @@ Se añaden pruebas JVM con un servidor HTTP simulado para comprobar:
 El CI del proyecto sigue limitado a compilar el APK debug y subir el artefacto/esquema; no ejecuta emuladores. Las pruebas JVM están escritas pero deberán ejecutarse en un flujo autorizado antes de marcar el requisito como COMPLETADO.
 
 Fuentes oficiales consultadas el 2026-12-24:
+- [Android Developers — Lazy lists and grids in Jetpack Compose](https://developer.android.com/develop/ui/compose/lists)
+- [Android Developers — Compose performance best practices](https://developer.android.com/develop/ui/compose/performance/bestpractices)
 - [TMDB — Search Multi](https://developer.themoviedb.org/reference/search-multi)
 - [TMDB — Application authentication](https://developer.themoviedb.org/docs/authentication-application)
 - [TMDB — Errors](https://developer.themoviedb.org/docs/errors)
@@ -1689,7 +1693,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-025 | Comportamiento del selector Ajustes → Apariencia: Automático sigue el modo del sistema; Obsidiana fuerza oscuro; Cuarzo fuerza claro; Automático es el valor inicial y la selección se guarda localmente. | APROBADO |
 | DEC-026 | Tipografía, formas, iconografía, estilo de componentes y demás detalles de identidad visual de Obsidiana y Cuarzo, fuera de la paleta cromática aprobada en DEC-018. | PENDIENTE DE DEFINICIÓN |
 | DEC-027 | Revisión de la identidad cromática: sustituir la familia de acentos Océano por un azul moderado alrededor de `#76B5F0` para toda la app, manteniendo grises neutrales de Obsidiana, neutrales de Cuarzo y colores semánticos de éxito, advertencia y error. | APROBADO |
-| DEC-028 | Interacción de búsqueda: el disparo únicamente al pulsar Buscar/Enter está aprobado; siguen pendientes el tratamiento de consultas vacías, orden y paginación, formato de resultados y estados de carga, error y lista vacía. | PENDIENTE DE DEFINICIÓN |
+| DEC-028 | Interacción de búsqueda: disparo con Buscar/Enter y presentación inicial en lista vertical con título y tipo de medio aprobados; permanecen pendientes el estilo definitivo de filas, carátulas, tratamiento de consultas vacías, ordenación, paginación visible y diseño definitivo de estados. | PENDIENTE DE DEFINICIÓN |
 | DEC-029 | Campos y disposición de la ficha básica de película o serie que se abrirá desde un resultado en FLU-001. | PENDIENTE DE DEFINICIÓN |
 | DEC-030 | Modelo de Vistas/Pendientes: cada nuevo visionado crea un registro con la fecha local actual y retira la marca activa de Pendientes; Pendientes puede añadirse de nuevo en cualquier momento, incluso con visionados anteriores. | APROBADO |
 | DEC-031 | Esquema Room v1, relaciones, DAO, repositorio local, timestamps de caché e imágenes mediante rutas privadas; implementación y verificación en curso. | EN DESARROLLO |
@@ -1763,4 +1767,5 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director aprueba que una misma película o serie pueda tener varias clasificaciones independientes del historial. Cada clasificación nueva se guarda como registro separado y conserva las anteriores, sin sobrescribirlas. DEC-040 pasa a APROBADO. La edición/eliminación, la presentación de una puntuación general y la aplicación de clasificaciones a los niveles de una serie siguen pendientes en DEC-012/DEC-026. Se actualizan CLA-003, el modelo conceptual de 6.17 y las implicaciones para DEC-031; no se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director aprueba que las clasificaciones independientes de series tengan tres niveles opcionales e independientes: serie completa, temporada y episodio. El usuario puede registrar clasificaciones en cualquiera de ellos o combinarlos, sin que una clasificación en un nivel cree o modifique las de otros niveles. Se registra DEC-041 como APROBADO. Se actualizan CLA-003, el modelo conceptual 6.17, DEC-012 y el registro de decisiones; la edición/eliminación y la puntuación general siguen pendientes. No se modifica código ni se añaden dependencias. |
 | 2026-12-24 | Se inicia la implementación de DEC-031 en la rama `feat/room-local-data-layer`: se incorporan Room 2.8.5, KSP 2.3.15, core library desugaring para fechas locales, tablas normalizadas para catálogo/series/seguimiento/visionados/clasificaciones/Pendientes, DAO, repositorio transaccional y pruebas JVM de invariantes. DEC-031 pasa a EN DESARROLLO hasta la compilación de CI y la revisión del esquema exportado. |
-| 2026-12-24 | Se aprueba que la búsqueda compartida se inicie únicamente al pulsar Buscar/Enter. Se conectan Inicio, Biblioteca y Descubrir con el cliente autenticado TMDB; cada consulta se realiza sin enviar el token en parámetros, cancela el trabajo anterior y persiste la página obtenida en Room. El formato y la presentación de resultados permanecen pendientes de BUS-002/DEC-028. CI #73 compila correctamente el APK debug del commit `319cf02bc7bc427ccdef6fb4a0f63819ad039dba`; se actualiza README y PRD. |
+| 2026-12-24 | El director aprueba que la búsqueda compartida se inicie únicamente al pulsar Buscar/Enter. Se conectan Inicio, Biblioteca y Descubrir con el cliente autenticado TMDB; cada consulta se realiza sin enviar el token en parámetros, cancela el trabajo anterior y persiste la página obtenida en Room. El formato y la presentación de resultados permanecen pendientes de BUS-002/DEC-028. CI #73 compila correctamente el APK debug del commit `319cf02bc7bc427ccdef6fb4a0f63819ad039dba`; se actualiza README y PRD. |
+| 2026-12-24 | El director aprueba el formato de lista vertical para los resultados. Se implementa una fila por título con su tipo de medio, conservación del orden de TMDB y estados operativos iniciales de carga, error y lista vacía en Inicio, Biblioteca y Descubrir. Se mantienen pendientes el diseño definitivo, carátulas, paginación visible y ficha básica; no se añaden interacciones de selección antes de DEC-029. Se documenta la implementación técnica con LazyColumn y claves estables conforme a la guía oficial de Jetpack Compose. |

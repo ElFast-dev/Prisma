@@ -37,10 +37,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jcw.prisma.data.local.PrismaDatabaseProvider
+import com.jcw.prisma.data.local.entity.CatalogItemEntity
 import com.jcw.prisma.data.model.CatalogMediaType
 import com.jcw.prisma.data.remote.tmdb.TmdbCatalogSearchRepository
 import com.jcw.prisma.data.remote.tmdb.TmdbSearchApi
-import com.jcw.prisma.data.remote.tmdb.TmdbSearchPage
 import com.jcw.prisma.data.model.LibrarySection
 import com.jcw.prisma.data.repository.RoomLibraryRepository
 import com.jcw.prisma.data.security.TmdbTokenStore
@@ -108,24 +108,59 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
         )
     }
     var activeSearchJob by remember { mutableStateOf<Job?>(null) }
-    var latestSearchPage by remember { mutableStateOf<TmdbSearchPage?>(null) }
-    var latestSearchFailure by remember { mutableStateOf<Exception?>(null) }
+    var activeSearchRequestId by remember { mutableStateOf(0) }
+    var submittedSearchQuery by remember { mutableStateOf<String?>(null) }
+    var isSearching by remember { mutableStateOf(false) }
+    var searchResults by remember { mutableStateOf<List<CatalogItemEntity>>(emptyList()) }
+    var searchErrorMessage by remember { mutableStateOf<String?>(null) }
 
-    // Buscar/Enter es el único disparador. La presentación de resultados y sus
-    // estados siguen pendientes de BUS-002/DEC-028.
+    // Cambiar el texto no consulta TMDB: invalida los resultados anteriores.
+    val onSearchQueryChange: (String) -> Unit = { newQuery ->
+        searchQuery = newQuery
+        if (submittedSearchQuery != null && newQuery.trim() != submittedSearchQuery) {
+            activeSearchRequestId += 1
+            activeSearchJob?.cancel()
+            activeSearchJob = null
+            submittedSearchQuery = null
+            isSearching = false
+            searchResults = emptyList()
+            searchErrorMessage = null
+        }
+    }
+
+    // Buscar/Enter es el único disparador de la consulta.
     val onSearchSubmit: (String) -> Unit = { rawQuery ->
         val normalizedQuery = rawQuery.trim()
-        if (normalizedQuery.isNotEmpty()) {
-            activeSearchJob?.cancel()
-            latestSearchFailure = null
+        activeSearchRequestId += 1
+        val requestId = activeSearchRequestId
+        activeSearchJob?.cancel()
+        activeSearchJob = null
+        searchResults = emptyList()
+        searchErrorMessage = null
+
+        if (normalizedQuery.isEmpty()) {
+            submittedSearchQuery = null
+            isSearching = false
+        } else {
+            submittedSearchQuery = normalizedQuery
+            isSearching = true
             activeSearchJob = coroutineScope.launch {
                 try {
-                    latestSearchPage = tmdbSearchRepository.search(normalizedQuery)
+                    val page = tmdbSearchRepository.search(normalizedQuery)
+                    if (activeSearchRequestId == requestId) {
+                        searchResults = page.items
+                        isSearching = false
+                        activeSearchJob = null
+                    }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (failure: Exception) {
-                    // DEC-028 definirá cómo se comunica el error en pantalla.
-                    latestSearchFailure = failure
+                    if (activeSearchRequestId == requestId) {
+                        searchErrorMessage = failure.message
+                            ?: context.getString(R.string.search_error_fallback)
+                        isSearching = false
+                        activeSearchJob = null
+                    }
                 }
             }
         }
@@ -207,8 +242,12 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
 
                 showingLibrary -> LibraryScreen(
                     query = searchQuery,
-                    onQueryChange = { searchQuery = it },
+                    onQueryChange = onSearchQueryChange,
                     onSearchSubmit = onSearchSubmit,
+                    submittedSearchQuery = submittedSearchQuery,
+                    searchResults = searchResults,
+                    isSearching = isSearching,
+                    searchErrorMessage = searchErrorMessage,
                     selectedMediaType = LibraryMediaType.valueOf(selectedLibraryMedia),
                     selectedStatus = LibraryStatus.valueOf(selectedLibraryStatus),
                     items = libraryItems,
@@ -224,8 +263,12 @@ internal fun PrismaApp(initialAppearanceMode: AppearanceMode) {
                     selectedSection = selectedSection,
                     onSectionSelected = { selectedSection = it },
                     searchQuery = searchQuery,
-                    onSearchQueryChange = { searchQuery = it },
+                    onSearchQueryChange = onSearchQueryChange,
                     onSearchSubmit = onSearchSubmit,
+                    submittedSearchQuery = submittedSearchQuery,
+                    searchResults = searchResults,
+                    isSearching = isSearching,
+                    searchErrorMessage = searchErrorMessage,
                     navigationPillVisible = navigationPillVisible.value,
                     navigationScrollConnection = navigationScrollConnection,
                     onOpenSettings = {
@@ -246,6 +289,10 @@ private fun MainContent(
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
     onSearchSubmit: (String) -> Unit,
+    submittedSearchQuery: String?,
+    searchResults: List<CatalogItemEntity>,
+    isSearching: Boolean,
+    searchErrorMessage: String?,
     navigationPillVisible: Boolean,
     navigationScrollConnection: NestedScrollConnection,
     onOpenSettings: () -> Unit,
@@ -277,8 +324,23 @@ private fun MainContent(
             ) {
                 when (selectedSection) {
                     MainSection.PERSONAL -> PersonalHomeScreen(onOpenLibrary = onOpenLibrary)
-                    MainSection.HOME -> MainSectionPlaceholder(R.string.navigation_home)
-                    MainSection.DISCOVER -> MainSectionPlaceholder(R.string.navigation_search)
+                    MainSection.HOME, MainSection.DISCOVER -> {
+                        if (submittedSearchQuery != null) {
+                            SearchResultsContent(
+                                results = searchResults,
+                                isLoading = isSearching,
+                                errorMessage = searchErrorMessage,
+                                bottomContentPadding = 96.dp
+                            )
+                        } else {
+                            val title = if (selectedSection == MainSection.HOME) {
+                                R.string.navigation_home
+                            } else {
+                                R.string.navigation_search
+                            }
+                            MainSectionPlaceholder(title)
+                        }
+                    }
                 }
             }
         }

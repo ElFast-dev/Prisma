@@ -89,6 +89,10 @@ internal fun LibraryScreen(
     query: String,
     onQueryChange: (String) -> Unit,
     onSearchSubmit: (String) -> Unit,
+    submittedSearchQuery: String?,
+    searchResults: List<CatalogItemEntity>,
+    isSearching: Boolean,
+    searchErrorMessage: String?,
     selectedMediaType: LibraryMediaType,
     selectedStatus: LibraryStatus,
     items: List<CatalogItemEntity>,
@@ -106,30 +110,42 @@ internal fun LibraryScreen(
                 onOpenSettings = onOpenSettings
             )
 
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(2.dp)
-            ) {
-                LibraryStatusSelector(
-                    selected = selectedStatus,
-                    onSelected = onStatusSelected
+            if (submittedSearchQuery != null) {
+                SearchResultsContent(
+                    results = searchResults,
+                    isLoading = isSearching,
+                    errorMessage = searchErrorMessage,
+                    bottomContentPadding = 24.dp,
+                    modifier = Modifier.weight(1f)
+                )
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    LibraryStatusSelector(
+                        selected = selectedStatus,
+                        onSelected = onStatusSelected
+                    )
+                }
+
+                LibraryItemsGrid(
+                    items = items,
+                    emptyMessageResource = emptyMessageFor(selectedMediaType, selectedStatus),
+                    modifier = Modifier.weight(1f)
                 )
             }
-
-            LibraryItemsGrid(
-                items = items,
-                emptyMessageResource = emptyMessageFor(selectedMediaType, selectedStatus),
-                modifier = Modifier.weight(1f)
-            )
         }
 
-        LibraryMediaTypePill(
-            selected = selectedMediaType,
-            onSelected = onMediaTypeSelected,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 16.dp)
-        )
+        if (submittedSearchQuery == null) {
+            LibraryMediaTypePill(
+                selected = selectedMediaType,
+                onSelected = onMediaTypeSelected,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 16.dp)
+            )
+        }
     }
 }
 
