@@ -83,6 +83,9 @@ class RoomLibraryRepository(
 
         database.withTransaction {
             catalogDao.upsert(series)
+            requireNotNull(seriesMetadataDao.getSeason(series.catalogItemId, seasonNumber)) {
+                "Primero deben guardarse los metadatos de la temporada."
+            }
             if (episodes.isNotEmpty()) {
                 seriesMetadataDao.upsertEpisodes(episodes)
             }
