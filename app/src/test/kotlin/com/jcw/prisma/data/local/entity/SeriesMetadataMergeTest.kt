@@ -57,6 +57,6 @@ class SeriesMetadataMergeTest {
 
         assertEquals("/new.jpg", merged.stillPath)
         assertNull(merged.stillLocalPath)
-        assertEquals(45, merged.runtimeMinutes)
+        assertEquals(45, merged.runtimeMinutes ?: -1)
     }
 }
