@@ -19,7 +19,6 @@ import com.jcw.prisma.data.model.TrackingLevel
         )
     ],
     indices = [
-        Index(value = ["catalog_item_id"]),
         Index(value = ["catalog_item_id", "level"])
     ]
 )
@@ -38,4 +37,13 @@ data class TrackingUnitEntity(
 
     @ColumnInfo(name = "episode_number")
     val episodeNumber: Int? = null
-)
+) {
+    init {
+        require(trackingUnitId.startsWith("$catalogItemId|"))
+        when (level) {
+            TrackingLevel.TITLE -> require(seasonNumber == null && episodeNumber == null)
+            TrackingLevel.SEASON -> require(seasonNumber != null && seasonNumber >= 0 && episodeNumber == null)
+            TrackingLevel.EPISODE -> require(seasonNumber != null && seasonNumber >= 0 && episodeNumber != null && episodeNumber >= 1)
+        }
+    }
+}
