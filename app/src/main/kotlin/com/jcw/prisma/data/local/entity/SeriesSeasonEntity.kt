@@ -3,7 +3,7 @@ package com.jcw.prisma.data.local.entity
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
-import androidx.room.Index
+import androidx.room.PrimaryKey
 import java.time.LocalDate
 
 /** Metadatos cacheados de una temporada; la clave es serie + número. */
@@ -49,4 +49,23 @@ data class SeriesSeasonEntity(
         require(seasonNumber >= 0)
         require(title.isNotBlank())
     }
+}
+
+internal fun SeriesSeasonEntity.mergeWith(existing: SeriesSeasonEntity?): SeriesSeasonEntity {
+    if (existing == null) return this
+    require(seriesCatalogItemId == existing.seriesCatalogItemId)
+    require(seasonNumber == existing.seasonNumber)
+
+    val mergedPosterPath = posterPath ?: existing.posterPath
+    return copy(
+        tmdbSeasonId = tmdbSeasonId ?: existing.tmdbSeasonId,
+        overview = overview ?: existing.overview,
+        airDate = airDate ?: existing.airDate,
+        posterPath = mergedPosterPath,
+        posterLocalPath = posterLocalPath ?: if (mergedPosterPath == existing.posterPath) {
+            existing.posterLocalPath
+        } else {
+            null
+        }
+    )
 }
