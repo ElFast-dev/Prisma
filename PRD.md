@@ -1335,7 +1335,7 @@ Fuentes oficiales de TMDB:
 
 ### 6.17 Modelo conceptual de visionados, Pendientes y clasificaciones
 
-**Estado:** reglas funcionales aprobadas por el director; el esquema físico de Room sigue pendiente en DEC-031.
+**Estado:** reglas funcionales aprobadas por el director; el esquema físico Room v1 está EN DESARROLLO en DEC-031.
 
 El modelo debe preservar conceptos independientes:
 
@@ -1520,6 +1520,63 @@ Cada nivel es opcional y funciona de forma independiente. El usuario puede usar 
 
 Cada clasificación guardada se conserva como un registro separado, sin sobrescribir las anteriores, conforme a DEC-040. La escala sigue siendo de 1 a 10 según CLA-003. La edición/eliminación, la presentación de una puntuación general y la interfaz concreta permanecen pendientes de DEC-012/DEC-026.
 
+### 6.27 Esquema físico de persistencia local (DEC-031)
+
+**Estado:** EN DESARROLLO. El modelo, los DAO y el repositorio están implementados en la rama `feat/room-local-data-layer`; la compilación de integración, el esquema JSON generado y la revisión final siguen pendientes.
+
+#### Componentes y responsabilidades
+
+La base de datos se denomina `prisma_local.db`, utiliza Room 2.8.5 y se exporta desde KSP a `app/schemas`. La primera versión del esquema es la versión 1. El acceso se centraliza en `PrismaDatabaseProvider`; las pantallas no deben acceder directamente a los DAO. `RoomLibraryRepository` proporciona las operaciones locales y agrupa escrituras relacionadas en transacciones.
+
+#### Tablas
+
+| Tabla | Responsabilidad | Clave / relaciones |
+| --- | --- | --- |
+| `catalog_items` | Metadatos básicos cacheados de películas y series, rutas remotas de imágenes y rutas locales de archivos descargados. | ID estable `movie:{tmdbId}` o `tv:{tmdbId}`; combinación tipo + ID TMDB única. |
+| `series_seasons` | Metadatos locales de temporadas. | Clave compuesta serie + número de temporada; FK a `catalog_items`. |
+| `series_episodes` | Metadatos locales de episodios. | ID de episodio TMDB; FK compuesta a su temporada y unicidad serie + temporada + episodio. |
+| `tracking_units` | Unidad personal que puede recibir visionados y clasificaciones. | Clave estable por título, temporada o episodio; FK a `catalog_items`. |
+| `viewings` | Cada acción explícita de registrar una vista. | UUID independiente; FK a `tracking_units`. |
+| `ratings` | Clasificaciones asociadas a un visionado o independientes. | UUID independiente; FK a `tracking_units` y FK compuesta opcional al visionado de esa misma unidad. |
+| `pending_items` | Marca activa de Pendientes. | El ID del elemento de catálogo es la clave primaria; máximo una marca por película o serie completa. |
+
+#### Invariantes de negocio preservadas
+
+- Vistas se deriva de la existencia de uno o más registros en `viewings`; no se almacena un booleano `watched`.
+- Cada nuevo visionado crea un UUID nuevo. No hay restricción única por fecha, por lo que se conservan varios visionados intencionales del mismo título en un mismo día.
+- La fecha de visionado se guarda como `LocalDate` en formato ISO `YYYY-MM-DD`, separado del instante técnico de creación en milisegundos. El instante se captura una sola vez para mantener coherencia entre fecha local y orden de inserción.
+- Las unidades de serie completa, temporada y episodio tienen claves independientes. La capa de dominio rechaza temporadas y episodios para películas, y valida los números de temporada/episodio.
+- Cada clasificación se conserva como una fila nueva. `viewing_id = null` significa clasificación independiente del historial; cuando no es nulo, una FK compuesta garantiza que el visionado pertenezca a la misma unidad de seguimiento.
+- La puntuación se valida en el rango inclusivo 1–10 tanto en el objeto de dominio como en la entidad de persistencia.
+- Pendientes no depende del historial. Su clave primaria es el elemento de catálogo, de modo que solo puede existir una marca por título. En una transacción de registro de visionado se elimina esa marca, incluso si el visionado corresponde a una temporada o episodio de una serie.
+- La Biblioteca ordena los resultados alfabéticamente y deriva Películas/Series → Vistas/Pendientes mediante consultas que comprueban la existencia de registros.
+
+#### Integridad, caché e imágenes
+
+Las relaciones utilizan claves foráneas con borrado en cascada para evitar registros huérfanos; los índices cubren claves foráneas y filtros/ordenaciones de Biblioteca. Las escrituras que afectan a más de una tabla usan `RoomDatabase.withTransaction`.
+
+Los metadatos guardan el instante de obtención `metadata_fetched_at_epoch_ms`. No se aplica caducidad automática ni expulsión por antigüedad: una actualización posterior sustituye el contenido de metadatos mediante upsert y conserva los registros personales. Las imágenes no se guardan como BLOB en SQLite; las tablas conservan la ruta relativa del proveedor y la ruta al archivo dentro del almacenamiento privado de la aplicación. El ciclo de descarga, sustitución y limpieza de esos archivos se implementará junto con la integración de TMDB; no se debe borrar un archivo que todavía esté referenciado.
+
+No se configura `fallbackToDestructiveMigration`. Todo cambio futuro de esquema debe aumentar la versión, añadir una migración explícita y probar que los datos personales se conservan. Los JSON exportados de Room deben versionarse en `app/schemas` y utilizarse como referencia para futuras migraciones.
+
+#### Fechas en dispositivos compatibles
+
+Como `minSdk` permanece provisional en 23, se habilita core library desugaring 2.1.5 para utilizar `java.time.LocalDate` y `Clock` sin elevar el mínimo técnico de Android. La fecha personal se interpreta en la zona horaria local del dispositivo; no se almacena como instante UTC.
+
+#### Verificación
+
+Se añaden pruebas JVM para la generación de claves estables de seguimiento y la escala de clasificación. El CI seguirá sin iniciar emuladores ni ejecutar pruebas instrumentadas de interfaz, conforme a las instrucciones del proyecto. La verificación de integración exige compilar el APK debug y revisar el esquema Room exportado antes de marcar DEC-031 como COMPLETADO.
+
+#### Fuentes técnicas consultadas el 2026-12-24
+
+- [Android Developers — Room](https://developer.android.com/training/data-storage/room)
+- [Android Developers — Definir entidades](https://developer.android.com/training/data-storage/room/defining-data)
+- [Android Developers — Relaciones en Room](https://developer.android.com/training/data-storage/room/relationships)
+- [Android Developers — Migraciones de Room](https://developer.android.com/training/data-storage/room/migrating-db-versions)
+- [Android Developers — Versiones de Room (2.8.5)](https://developer.android.com/jetpack/androidx/releases/room)
+- [Android Developers — Core library desugaring](https://developer.android.com/studio/write/java8-support)
+- [Google KSP — Release 2.3.15](https://github.com/google/ksp/releases/tag/2.3.15)
+
 ## 7. Decisiones pendientes del director
 
 Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el desarrollo invente comportamientos.
@@ -1559,7 +1616,7 @@ Estas cuestiones no son propuestas aprobadas. Se registran para evitar que el de
 | DEC-028 | Interacción de búsqueda: cuándo se dispara la consulta, tratamiento de consultas vacías, orden y paginación de resultados, formato de cada resultado y estados de carga, error y lista vacía. | PENDIENTE DE DEFINICIÓN |
 | DEC-029 | Campos y disposición de la ficha básica de película o serie que se abrirá desde un resultado en FLU-001. | PENDIENTE DE DEFINICIÓN |
 | DEC-030 | Modelo de Vistas/Pendientes: cada nuevo visionado crea un registro con la fecha local actual y retira la marca activa de Pendientes; Pendientes puede añadirse de nuevo en cualquier momento, incluso con visionados anteriores. | APROBADO |
-| DEC-031 | Esquema de Room, relaciones, persistencia del catálogo consultado y reglas de vigencia, actualización e invalidación de caché. | PENDIENTE DE DEFINICIÓN |
+| DEC-031 | Esquema Room v1, relaciones, DAO, repositorio local, timestamps de caché e imágenes mediante rutas privadas; implementación y verificación en curso. | EN DESARROLLO |
 | DEC-032 | En series, Pendientes existe solo como una marca única de la serie completa; no hay Pendientes por temporada ni episodio. Registrar un visionado en cualquiera de los tres niveles elimina la marca única de la serie, que puede añadirse de nuevo manualmente. | APROBADO |
 | DEC-033 | Diseño visual y navegación aprobados para Biblioteca: acceso desde Personal, pantalla secundaria con Películas/Series y Vistas/Pendientes, cuadrícula adaptable de carátulas, estados vacíos y orden alfabético. Su implementación de interfaz está en desarrollo según PER-004. | APROBADO |
 | DEC-034 | Barra de búsqueda compartida en Inicio, Biblioteca y Descubrir; Inicio no muestra Filtros, Biblioteca y Descubrir sí (deshabilitado mientras BUS-004 siga pendiente). Ajustes funciona en las tres superficies. | APROBADO |
@@ -1629,3 +1686,5 @@ Hasta cumplir estos criterios, el requisito no puede marcarse como COMPLETADO.
 | 2026-12-22 | El director confirma que puede registrar la misma película o serie varias veces en un mismo día, según decida hacerlo. Cada acción explícita crea un registro independiente; Prisma no deduplica por fecha ni establece un máximo diario. Se registra DEC-039 como APROBADO. La corrección/eliminación de registros y el tratamiento de una pulsación accidental repetida permanecen pendientes en DEC-011. |
 | 2026-12-22 | El director aprueba que una misma película o serie pueda tener varias clasificaciones independientes del historial. Cada clasificación nueva se guarda como registro separado y conserva las anteriores, sin sobrescribirlas. DEC-040 pasa a APROBADO. La edición/eliminación, la presentación de una puntuación general y la aplicación de clasificaciones a los niveles de una serie siguen pendientes en DEC-012/DEC-026. Se actualizan CLA-003, el modelo conceptual de 6.17 y las implicaciones para DEC-031; no se modifica código ni se añaden dependencias. |
 | 2026-12-22 | El director aprueba que las clasificaciones independientes de series tengan tres niveles opcionales e independientes: serie completa, temporada y episodio. El usuario puede registrar clasificaciones en cualquiera de ellos o combinarlos, sin que una clasificación en un nivel cree o modifique las de otros niveles. Se registra DEC-041 como APROBADO. Se actualizan CLA-003, el modelo conceptual 6.17, DEC-012 y el registro de decisiones; la edición/eliminación y la puntuación general siguen pendientes. No se modifica código ni se añaden dependencias. |
+
+| 2026-12-24 | Se inicia la implementación de DEC-031 en la rama `feat/room-local-data-layer`: se incorporan Room 2.8.5, KSP 2.3.15, core library desugaring para fechas locales, tablas normalizadas para catálogo/series/seguimiento/visionados/clasificaciones/Pendientes, DAO, repositorio transaccional y pruebas JVM de invariantes. DEC-031 pasa a EN DESARROLLO hasta la compilación de CI y la revisión del esquema exportado. |
