@@ -65,3 +65,24 @@ data class SeriesEpisodeEntity(
         require(runtimeMinutes == null || runtimeMinutes >= 0)
     }
 }
+
+internal fun SeriesEpisodeEntity.mergeWith(existing: SeriesEpisodeEntity?): SeriesEpisodeEntity {
+    if (existing == null) return this
+    require(tmdbEpisodeId == existing.tmdbEpisodeId)
+    require(seriesCatalogItemId == existing.seriesCatalogItemId)
+    require(seasonNumber == existing.seasonNumber)
+    require(episodeNumber == existing.episodeNumber)
+
+    val mergedStillPath = stillPath ?: existing.stillPath
+    return copy(
+        overview = overview ?: existing.overview,
+        airDate = airDate ?: existing.airDate,
+        stillPath = mergedStillPath,
+        stillLocalPath = stillLocalPath ?: if (mergedStillPath == existing.stillPath) {
+            existing.stillLocalPath
+        } else {
+            null
+        },
+        runtimeMinutes = runtimeMinutes ?: existing.runtimeMinutes
+    )
+}
